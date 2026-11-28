@@ -1,11 +1,7 @@
-scanned 0 papers, queued 0, queue size 4 []
+scanned 0 papers, queued 0, queue size 1 []
 model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
-read (2*): Exchange Traded Funds (ETFs)
-model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
-read (2*): All in the family Nesting symmetric and asymmetric GARCH models
-model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
-read (1*): Put-Call Parity Violations and Market Frictions in China's SSE 50 ETF 
-read 3, AI units today 1316/7000
-curiosity asked: Strategy: LowGex_VRP_BreakOnHigh_Exp70Confluence
-tested: Strategy: LowGex_VRP_BreakOnHigh_Exp70Confluence - Low‑gamma -> NOT CONFIRMED on my data: too few trades (0 in 2014-2023, need 150). in-sample: no trades 
-testing used 154 AI units
+read (2*): Multiple Stopping and Exercise Boundaries for American Put Options
+read 1, AI units today 1632/7000
+curiosity asked: Strategy: LowGex_HurstGapBreak_MidAM
+tested: Strategy: LowGex_HurstGapBreak_MidAM - Break above overnight -> TRANSLATION FAILED - only > < >= <= comparisons allowed
+testing used 358 AI units

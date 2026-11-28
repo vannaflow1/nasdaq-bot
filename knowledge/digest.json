@@ -1,5 +1,20 @@
 [
 {
+"title": "Multiple Stopping and Exercise Boundaries for American Put Options",
+"learned": "The paper proves that for an American put with multiple optional exercise rights and a mandatory waiting period between exercises, the optimal policy is still a simple threshold rule: at any time you exercise if the spot price falls below a single boundary that depends on how many rights remain, and these boundaries are ordered (more rights \u2192 higher boundary). The authors derive regularity, smooth\u2011fit, and a recursive Volterra integral equation for each boundary, even allowing random termination.",
+"concepts": [
+"multiple stopping",
+"exercise boundary",
+"refractory period",
+"smooth fit",
+"recursive integral equation"
+],
+"relevance": 2,
+"verdict": "",
+"url": "https://arxiv.org/abs/2610.30637v1",
+"date": "2026-11-28"
+},
+{
 "title": "Put-Call Parity Violations and Market Frictions in China's SSE 50 ETF Options Market: Evidence from the AI Boom of 2023",
 "learned": "In China's SSE 50 ETF options market during 2023, calls were consistently overpriced relative to puts, driven by retail demand for AI\u2011related bullish bets and constrained arbitrage due to high margin requirements and short\u2011selling limits.",
 "concepts": [
@@ -4282,21 +4297,6 @@
 "relevance": 2,
 "verdict": "NO EDGE: range-forecast miss 0.531% -> 0.532% (-0.2%), better in 5/9 unseen years",
 "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/1540-6261.00460",
-"date": "2026-10-18"
-},
-{
-"title": "By Force of Habit: A Consumption-Based Explanation of Aggregate Stock Market Behavior",
-"learned": "Campbell and Cochrane build a model in which people judge their well-being against a slowly moving 'habit' level of consumption, so they become much more risk-averse in bad times when consumption falls close to that habit. This single feature explains why stock prices rise in booms and fall in busts, why high prices predict low returns over long horizons, and why stock market volatility is higher in downturns, and the model tracks much of the history of US stock prices using only consumption data. The repo's text file is unreadable scanned OCR, so this summary is from the abstract only.",
-"concepts": [
-"habit formation",
-"time-varying risk aversion",
-"equity premium",
-"countercyclical volatility",
-"long-horizon return predictability"
-],
-"relevance": 1,
-"verdict": "NO EDGE: range-forecast miss 0.531% -> 0.530% (+0.2%), better in 3/9 unseen years",
-"url": "https://doi.org/10.3386/w4995",
 "date": "2026-10-18"
 }
 ]
