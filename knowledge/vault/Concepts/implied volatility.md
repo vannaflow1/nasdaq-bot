@@ -2,10 +2,11 @@
 tags: [concept]
 ---
 # implied volatility
-11 papers mention this:
+12 papers mention this:
 
 - [[A Review of Methods for Predicting Stock Volatility A Comparison of Traditional Econometri]]
 - [[An International Comparison of Implied, Realized, and GARCH Volatility Forecasts]]
+- [[Comparative performance and return determinants of alternative collar structures in SET50 ]]
 - [[Does herding affect volatility Implications for the Spanish stock market]]
 - [[Essays on equity option behavior surrounding macroeconomic announcements]]
 - [[Expected Stock Returns and Variance Risk Premia]]

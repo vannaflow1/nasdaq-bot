@@ -94,11 +94,17 @@
   "No FOMC, CPI or jobs report on Mon 30 Nov."
  ],
  "learning": [
-  "LEARNING: 346 papers read (61 more skipped as not relevant enough), 156 ideas tested on my memory, 2 promising.",
+  "LEARNING: 349 papers read (61 more skipped as not relevant enough), 158 ideas tested on my memory, 2 promising.",
   "",
+  "\u2022 Mean\u2010Variance Hedging Under Rough Volatility Model (\u2605\u2605\u2605\u2606\u2606)",
+  "  The paper proposes a numerical method (a \"willow tree\") that can compute option prices and mean\u2011variance optimal hedging ratios directly under the rough Heston model by expanding the state space to three dimensions, avoi",
+  "  tested: queued for testing",
+  "\u2022 Delta-Vega Hedging with Deep Reinforcement Learning: From Simulation to Reality (\u2605\u2605\u2605\u2605\u2605)",
+  "  The paper shows that a deep\u2011reinforcement\u2011learning (PPO) policy trained on Heston\u2011model data can jointly hedge price and volatility risk by trading the underlying and a longer\u2011dated option. In simulations it matches the ",
+  "  tested: DOESN'T FIT MY DATA - The idea requires daily intra\u2011day hedging actions, P&L of a short\u2011dated SPX option, transaction\u2011cost accounting and the performance of a r",
   "\u2022 Delta-Vega Hedging with Deep Reinforcement Learning: From Simulation to Reality (\u2605\u2605\u2605\u2605\u2606)",
   "  The paper shows that a deep RL agent (PPO) trained on Heston\u2011simulated data can learn a Delta\u2011Vega hedging policy that uses both the underlying and a longer\u2011dated option, handling transaction costs better than classic De",
-  "  tested: queued for testing",
+  "  tested: NOT CONFIRMED on my data: 541 sell-vol + 952 buy-vol trades on real QQQ option prices, avg -6.0 bp of QQQ per trade (placebo avg -5.2, p=0.600), halves -9.2/-2.",
   "\u2022 Essays in financial economics (\u2605\u2605\u2605\u2606\u2606)",
   "  ETFs, especially leveraged ones, push VIX futures prices up by about 18.5% per year through rebalancing trades, and betting against that rebalancing has yielded Sharpe >\u202f2.",
   "  tested: DOESN'T FIT MY DATA - The dataset lacks VIX futures prices and ETF net asset change (AUM) series needed to compute the front\u2011month and next\u2011month spread and the",
@@ -108,13 +114,9 @@
   "\u2022 Amortized Neural Filtering for Calibrated Posteriors in Statistical Arbitrage (\u2605\u2605\u2605\u2606\u2606)",
   "  The paper proposes a Neural Filter Estimator that, after being trained on simulated mean\u2011reverting spread paths, provides a calibrated posterior (probability distribution) over the latent state of each spread instead of ",
   "  tested: NOT CONFIRMED on my data: 2224 signal days, hit 50.5% (always-long 56.6%), strategy +4.5 bps/day vs -1.0 for the same average exposure held constantly -> timing",
-  "\u2022 Call Option Price using Pearson Diffusion Processes (\u2605\u2605\u2605\u2606\u2606)",
-  "  The paper proposes pricing European call options by modeling log\u2011returns with Pearson diffusion processes, whose stationary distribution (Pearson Type\u202fIV) can capture skewness and excess kurtosis; they prove risk\u2011neutral",
-  "\u2022 Arbitrage-Free Implied Volatility Surface Reconstruction via Additive Martingales (\u2605\u2605\u2605\u2606\u2606)",
-  "  The paper introduces AddMart, a machine\u2011learning framework that builds a continuous, arbitrage\u2011free implied volatility surface from only a few quoted options by modeling an exponential additive martingale, ensuring stati",
-  "This week's tests: 34 run - 2 promising, 16 not confirmed, 2 don't fit my data, 14 translation failures",
+  "This week's tests: 37 run - 2 promising, 18 not confirmed, 3 don't fit my data, 14 translation failures",
   "",
-  "8 papers waiting in my queue."
+  "5 papers waiting in my queue."
  ],
  "today": [
   "TODAY:",

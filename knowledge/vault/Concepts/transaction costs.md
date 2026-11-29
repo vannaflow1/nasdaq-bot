@@ -2,7 +2,7 @@
 tags: [concept]
 ---
 # transaction costs
-4 papers mention this:
+5 papers mention this:
 
 - [[Deep hedging 0DTE options]]
 - [[Delta-Vega Hedging with Deep Reinforcement Learning From Simulation to Reality]]

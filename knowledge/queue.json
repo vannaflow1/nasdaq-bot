@@ -1,38 +1,5 @@
 [
  {
-  "id": "openalex:W7238090057",
-  "title": "Comparative performance and return determinants of alternative collar structures in SET50 Index Options",
-  "abstract": "SET50 Index Options are less actively traded than SET50 Index Futures but offer an alternative instrument for downside risk management. In thinly traded markets, liquidity and trading activity may vary between contract and market levels. This study examines whether and under what conditions zero-cost, net-debit, and net-credit collars outperform a buy-and-hold benchmark in the SET50 Index Options market during 2021\u20132025. A collar is successful when its expiration profit exceeds that of the unhedged position over the same holding period. Logit and linear regression models identify factors associated with collar success probability and outperformance magnitude. The findings indicate that collars may offer advantages during the 2023 bearish phase in terms of realized outperformance. Net-credit collars generally exhibit more favorable performance across time-to-maturity and moneyness categories, particularly for ATM/OTM combinations. Results are robust to certainty-equivalent analysis, alternative moneyness specifications, and bid\u2013ask execution costs. Implied volatility and basis are negatively associated with collar success probability and outperformance magnitude, while time to maturity has limited explanatory power. Moneyness is associated with the success probability of net-credit collars. For net-debit collars, contract- and market-level liquidity and trading activity are associated with success probability, whereas market-level activity is more closely associated with outperformance magnitude.",
-  "url": "https://www.tandfonline.com/doi/pdf/10.1080/23322039.2026.2762410?needAccess=true",
-  "source": "OpenAlex",
-  "date": "2026-11-22",
-  "score": 19,
-  "queued": "2026-11-29",
-  "text_failed": true
- },
- {
-  "id": "openalex:W7239729894",
-  "title": "Delta-Vega Hedging with Deep Reinforcement Learning: From Simulation to Reality",
-  "abstract": "Hedging an option portfolio with the underlying asset alone leaves the position exposed to changes in volatility, which can be managed by trading another derivative, at higher transaction costs. We propose a deep reinforcement learning approach to hedge both price and volatility risk under discrete-time trading and transaction costs, by trading the underlying asset and a second, longer-dated option. We train the agent with Proximal Policy Optimization (PPO) on synthetic data from a stochastic volatility model, and restrict its state to quantities observable in the market, so that the policy learned in simulation applies directly to market data. In simulation, we validate the policy against semi-analytical Delta and Delta-Vega hedging benchmarks. PPO matches Delta-Vega's objective at baseline transaction costs and increasingly outperforms it as costs rise, with both two-instrument strategies consistently outperforming the single-instrument Delta hedge. On historical S&P 500 index option data, we benchmark our approach against practitioner Black-Scholes Delta and Delta-Vega hedging strategies. The two-instrument strategies roughly halve the profit-and-loss dispersion of the Delta hedge, and PPO attains a lower profit-and-loss volatility than Delta-Vega at comparable transaction costs. PPO holds more of the hedging option than Delta-Vega, in line with the stochastic-volatility model hedge, and its advantage is concentrated in high-volatility episodes.",
-  "url": "https://arxiv.org/pdf/2611.32790",
-  "source": "OpenAlex",
-  "date": "2026-11-24",
-  "score": 16,
-  "queued": "2026-11-29",
-  "text_file": "knowledge/papers/openalex_W7239729894.txt"
- },
- {
-  "id": "openalex:W7239427614",
-  "title": "Mean\u2010Variance Hedging Under Rough Volatility Model",
-  "abstract": "This paper develops an efficient numerical framework for option pricing and mean\u2010variance (MV) hedging under the rough Heston model. While rough Heston captures the empirically observed \u201croughness\u201d of volatility, its non\u2010Markovian (Volterra) structure creates substantial analytical and computational challenges. We introduce a willow tree method that operates directly under rough Heston dynamics, avoiding Markovian approximations. By augmenting the state space with an auxiliary process, we reformulate the model as a three\u2010dimensional Volterra\u2010type affine system with a tractable moment\u2010generating function, yielding a fast algorithm for computing option prices and MV\u2010optimal hedging ratios. Numerical experiments show that our proposed framework therefore provides a practical and scalable tool for option valuation and MV hedging under rough\u2010volatility dynamics, with direct applicability to related risk\u2010management tasks.",
-  "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/fut.70152",
-  "source": "OpenAlex",
-  "date": "2026-11-23",
-  "score": 12,
-  "queued": "2026-11-29",
-  "text_failed": true
- },
- {
   "id": "openalex:W7239815142",
   "title": "Earnings Announcement Timing and Investor Reactions in Volatile Markets",
   "abstract": "Earnings announcements are scheduled information events, yet both the moment at which the news reaches the market and the market conditions prevailing at that moment can shape investor responses. This paper examines how two dimensions of announcement timing\u2014the trading session in which the news is first priced (before the open versus after the close) and the position of the announcement within the reporting season\u2014interact with market-wide volatility. Using 958 earnings conference calls of 386 S&P 500 firms from 2015 to 2017, daily price and volume data, and the CBOE VIX index, we identify each event\u2019s effective reaction day from trading volume and estimate market-model abnormal returns and abnormal volume. After-close announcements are followed by larger absolute two-day abnormal returns (4.75% versus 4.02%) and higher abnormal volume than pre-market announcements, and the difference is concentrated in high-VIX periods, where the interaction adds 1.56 percentage points to the absolute reaction. Late-season announcers attract stronger reactions in calm markets, but this premium disappears when the VIX is high. About 59% of the two-day reaction is impounded in the opening price gap without subsequent intraday reversal, and post-announcement drift is modest and similar across volatility regimes. The evidence shows that disclosure timing and market volatility jointly determine the intensity of investor reactions to earnings news, with implications for disclosure scheduling, event-study design, and trading around announcements.",

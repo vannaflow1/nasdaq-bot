@@ -1,5 +1,50 @@
 [
 {
+"title": "Mean\u2010Variance Hedging Under Rough Volatility Model",
+"learned": "The paper proposes a numerical method (a \"willow tree\") that can compute option prices and mean\u2011variance optimal hedging ratios directly under the rough Heston model by expanding the state space to three dimensions, avoiding the usual Markovian approximations.",
+"concepts": [
+"rough volatility",
+"mean\u2011variance hedging",
+"willow tree algorithm",
+"Volterra affine system",
+"optimal hedge ratio"
+],
+"relevance": 3,
+"verdict": "queued for testing",
+"url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/fut.70152",
+"date": "2026-11-29"
+},
+{
+"title": "Delta-Vega Hedging with Deep Reinforcement Learning: From Simulation to Reality",
+"learned": "The paper shows that a deep\u2011reinforcement\u2011learning (PPO) policy trained on Heston\u2011model data can jointly hedge price and volatility risk by trading the underlying and a longer\u2011dated option. In simulations it matches the classic Delta\u2011Vega hedge when transaction costs are low and outperforms it as costs rise; on real S&P\u202f500 options data it roughly halves the P&L dispersion of a Delta\u2011only hedge and yields lower P&L volatility than practitioner Delta\u2011Vega hedging, especially in high\u2011volatility periods.",
+"concepts": [
+"Delta\u2011Vega hedging",
+"deep reinforcement learning",
+"transaction costs",
+"Heston stochastic volatility",
+"sim\u2011to\u2011real transfer"
+],
+"relevance": 5,
+"verdict": "DOESN'T FIT MY DATA - The idea requires daily intra\u2011day hedging actions, P&L of a short\u2011dated SPX option, transaction\u2011cost accounting and the performance of a reinforcement\u2011learning policy, which are not captured by the available columns.",
+"url": "https://arxiv.org/pdf/2611.32790",
+"date": "2026-11-29"
+},
+{
+"title": "Comparative performance and return determinants of alternative collar structures in SET50 Index Options",
+"learned": "The paper studies zero-cost, net-debit, and net-credit collar strategies on Thailand's SET50 index options (2021\u20112025), finding that collars, especially net\u2011credit ones, sometimes outperformed a buy\u2011and\u2011hold during bearish periods, but success was hurt by high implied volatility and basis.",
+"concepts": [
+"collar options",
+"net\u2011credit collar",
+"net\u2011debit collar",
+"option liquidity",
+"implied volatility"
+],
+"relevance": 1,
+"verdict": "",
+"url": "https://www.tandfonline.com/doi/pdf/10.1080/23322039.2026.2762410?needAccess=true",
+"date": "2026-11-29"
+},
+{
 "title": "A Hierarchical Reinforcement Learning Framework for Indian Index Options Trading: Regime Aware Mixture of Experts Policies in Partially Observable Markets",
 "learned": "The paper proposes a hierarchical reinforcement\u2011learning system for trading Indian index options that uses a POMDP with explicit regime beliefs, a mixed discrete\u2011continuous action space, a Transformer\u2011based PPO policy, and a hidden\u2011Markov\u2011model\u2011gated mixture\u2011of\u2011experts to handle regime shifts and risk\u2011adjusted rewards.",
 "concepts": [
@@ -25,7 +70,7 @@
 "Mean\u2011variance objective"
 ],
 "relevance": 4,
-"verdict": "queued for testing",
+"verdict": "NOT CONFIRMED on my data: 541 sell-vol + 952 buy-vol trades on real QQQ option prices, avg -6.0 bp of QQQ per trade (placebo avg -5.2, p=0.600), halves -9.2/-2.8, win 46%, worst -973 bp, positive in 3/9 years, sell trades return -2.7% of max risk; 39% of its sell days are high-gamma days (the known edge)",
 "url": "https://arxiv.org/abs/2611.32790v1",
 "date": "2026-11-29"
 },
@@ -4252,51 +4297,6 @@
 "relevance": 2,
 "verdict": "NO EDGE: range-forecast miss 0.531% -> 0.541% (-1.9%), better in 3/9 unseen years",
 "url": "http://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp204.pdf",
-"date": "2026-10-18"
-},
-{
-"title": "Does herding affect volatility? Implications for the Spanish stock market",
-"learned": "Blasco, Corredor and Ferreruela measured herding (traders piling into the same side at the same time) in intraday Spanish stock trades, using the Patterson-Sharma herding intensity measure. They found herding raises volatility in a straight-line way across historical, realized and implied volatility, though the size of the effect differs by measure, and herding variables helped forecast volatility. The repo's text file is only the repository landing page (essentially the abstract), so no effect sizes are available.",
-"concepts": [
-"herding",
-"uninformed trading",
-"realized volatility",
-"implied volatility",
-"volatility forecasting"
-],
-"relevance": 1,
-"verdict": "not testable with my data yet",
-"url": "https://hdl.handle.net/2454/18653",
-"date": "2026-10-18"
-},
-{
-"title": "Dilemma not Trilemma: The Global Financial Cycle and Monetary Policy Independence",
-"learned": "Rey shows there is one global financial cycle: capital flows, credit growth, bank leverage and risky asset prices around the world rise and fall together, and the cycle moves opposite to the VIX (low VIX = money pours in, high VIX = flows collapse). A single global factor explains about 25% of the variation in returns across 858 risky assets worldwide, and in her quarterly VAR a cut in the Fed funds rate is followed by a lower VIX after about 5 quarters and more credit flows after about 12 quarters; other studies she cites find Fed rate shocks explain roughly 20-30% of VIX variation at horizons beyond 7-10 quarters. Her policy conclusion is that with free capital flows, countries lose monetary independence even with floating exchange rates unless they manage capital flows or use macroprudential limits on leverage.",
-"concepts": [
-"global financial cycle",
-"VIX as risk appetite",
-"capital flows",
-"bank leverage",
-"Fed policy spillovers"
-],
-"relevance": 1,
-"verdict": "NO EDGE: 1215 signal days, hit 56.9% (always-long 56.9%), strategy +4.3 bps/day vs +4.1 for the same average exposure held constantly -> timing adds +0.2 bps/day, t=0.13, positive in 5/9 years [re-tested 19 Oct with drift-corrected test]",
-"url": "https://doi.org/10.3386/w21162",
-"date": "2026-10-18"
-},
-{
-"title": "Central Bank Participation in Currency Options Markets",
-"learned": "The paper asks whether a central bank can calm an exchange rate by trading currency options instead of buying and selling the currency itself. Its key point is that if the central bank sells options, market makers end up long those options and their delta-hedging pushes against price moves (they sell rallies and buy dips), which dampens volatility; selling a strangle can also make a target zone more credible and may cost less than spot intervention, but it exposes the bank to unlimited losses. Worked from the abstract only (no full text in the repo), so no cost or volatility figures are given.",
-"concepts": [
-"dealer long gamma",
-"dynamic delta hedging",
-"short strangle",
-"target zone",
-"FX intervention"
-],
-"relevance": 2,
-"verdict": "NO EDGE: range-forecast miss 0.531% -> 0.534% (-0.5%), better in 5/9 unseen years",
-"url": "https://www.elibrary.imf.org/downloadpdf/view/journals/001/1999/140/001.1999.issue-140-en.pdf",
 "date": "2026-10-18"
 }
 ]
