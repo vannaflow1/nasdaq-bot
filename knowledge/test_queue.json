@@ -1,1 +1,10 @@
-[]
+[
+ {
+  "id": "arxiv:2611.32790v1",
+  "title": "Delta-Vega Hedging with Deep Reinforcement Learning: From Simulation to Reality",
+  "idea": "Train a PPO agent on synthetic Heston paths using only observable market features (e.g., implied vol term structure, skew, realized vol, range) to output positions in the index and a selected longer\u2011dated option; then apply the trained policy daily to hedge a target S&P\u202f500 option and compare its P&L volatility and transaction costs against practitioner Delta and Delta\u2011Vega hedges.",
+  "relevance": 4,
+  "added": "2026-11-29",
+  "hunt": null
+ }
+]

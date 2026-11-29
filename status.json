@@ -94,8 +94,11 @@
   "No FOMC, CPI or jobs report on Mon 30 Nov."
  ],
  "learning": [
-  "LEARNING: 343 papers read (61 more skipped as not relevant enough), 156 ideas tested on my memory, 2 promising.",
+  "LEARNING: 346 papers read (61 more skipped as not relevant enough), 156 ideas tested on my memory, 2 promising.",
   "",
+  "\u2022 Delta-Vega Hedging with Deep Reinforcement Learning: From Simulation to Reality (\u2605\u2605\u2605\u2605\u2606)",
+  "  The paper shows that a deep RL agent (PPO) trained on Heston\u2011simulated data can learn a Delta\u2011Vega hedging policy that uses both the underlying and a longer\u2011dated option, handling transaction costs better than classic De",
+  "  tested: queued for testing",
   "\u2022 Essays in financial economics (\u2605\u2605\u2605\u2606\u2606)",
   "  ETFs, especially leveraged ones, push VIX futures prices up by about 18.5% per year through rebalancing trades, and betting against that rebalancing has yielded Sharpe >\u202f2.",
   "  tested: DOESN'T FIT MY DATA - The dataset lacks VIX futures prices and ETF net asset change (AUM) series needed to compute the front\u2011month and next\u2011month spread and the",
@@ -109,12 +112,9 @@
   "  The paper proposes pricing European call options by modeling log\u2011returns with Pearson diffusion processes, whose stationary distribution (Pearson Type\u202fIV) can capture skewness and excess kurtosis; they prove risk\u2011neutral",
   "\u2022 Arbitrage-Free Implied Volatility Surface Reconstruction via Additive Martingales (\u2605\u2605\u2605\u2606\u2606)",
   "  The paper introduces AddMart, a machine\u2011learning framework that builds a continuous, arbitrage\u2011free implied volatility surface from only a few quoted options by modeling an exponential additive martingale, ensuring stati",
-  "\u2022 PIRanNN: Random-Feature Pricing and Calibration under Jump-Diffusion and Stochastic-Volatility Models (\u2605\u2605\u2605\u2606\u2606)",
-  "  The paper presents PIRanNN, a random\u2011feature (extreme learning machine) method that solves the pricing PDE/PIDE for European options under jump\u2011diffusion (Merton, Kou) and stochastic\u2011volatility (Heston, SABR) models in o",
-  "  tested: DOESN'T FIT MY DATA - The idea requires daily full option\u2011price surfaces and a calibrated jump\u2011diffusion model, which need per\u2011strike option data and a pricing ",
-  "This week's tests: 31 run - 2 promising, 15 not confirmed, 2 don't fit my data, 12 translation failures",
+  "This week's tests: 34 run - 2 promising, 16 not confirmed, 2 don't fit my data, 14 translation failures",
   "",
-  "0 papers waiting in my queue."
+  "8 papers waiting in my queue."
  ],
  "today": [
   "TODAY:",
@@ -195,8 +195,8 @@
   "Every strategy: pessimistic 1-minute fills + costs, must beat random entries, survive a stress test and pass a locked exam."
  ],
  "wishes": [
-  "VOLTA'S SELF-CHECK (2026-11-28)",
-  "I keep confirming a modest (~0.2%) edge on low\u2011dealer\u2011gamma (gex_rank\u202f<\u202f0.2) days but still lack a reliable intraday entry that captures it. My range forecasts still miss about 38% of the true daily swing, limiting my sizing. Today I will focus on whether the opening price itself is biased on low\u2011gex days and test a simple breakout\u2011style entry.",
+  "VOLTA'S SELF-CHECK (2026-11-29)",
+  "I still see a modest (~0.2%) edge on low\u2011dealer\u2011gamma (gex_rank\u202f<\u202f0.2) days but have no reliable intraday entry; my range forecasts still miss ~38% of the true swing, limiting sizing; I will focus on extracting a clean opening\u2011price breakout signal tied to low\u2011gex and fill the missing intraday GEX data for ES.",
   "",
   "WISHES (what I need to get better):",
   "#37 [needs the owner] 5\u2011minute intraday GEX rank series - All my current self\u2011actions and strategies need gex_rank at 5\u2011minute resolution; without it I cannot reliably filter low\u2011gamma moments intra",

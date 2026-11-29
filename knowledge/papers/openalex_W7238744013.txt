@@ -1,0 +1,860 @@
+Discover ComputingSravan et al. Discover Computing (2026) 29:922 
+https://doi.org/10.1007/s10791-026-10674-0
+RESEARCH Open Access
+ORS FXNet a reinforcement learning assisted 
+dual phase LSTM framework for multi currency 
+INR exchange rate forecasting
+Padala Sravan1*, M. Rajesh1, T. Ranjith. Kumar1, Pala Prathima2, Kodipaka Venkateshwara Rao4 and G. Yeshwanth3
+ * C o r r e s p o n d e n c e : 
+Padala Sravan
+padalasravanwgl@gmail.com
+1Kakatiya Institute of Technology 
+and Science Hasanparthy 
+Hanamkonda, Warangal, India
+2Vaagdevi Degree and PG College, 
+Hanamkonda, Warangal, India
+3Kakatiya Institute of Technology 
+and Science Warangal, 
+Yerragattugutta, Hanamkonda, 
+Warangal, India
+4Department of CSE(AIML), Kakatiya 
+Institute of Technology and 
+Science warangal, Hasanparthy, 
+Hanumakonda, Warangal, 
+Telangana, India
+© The Author(s) 2026. Open Access This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International 
+License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long as you give appropriate 
+credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if you modified the licensed material. 
+You do not have permission under this licence to share adapted material derived from this article or parts of it. The images or other third party 
+material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material 
+is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted 
+use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit h t t p : / / c r e a t i v e c o m m o n s . o r g / l i c e n s 
+e s / b y - n c - n d / 4 . 0 / . 
+Abstract
+Predicting the Indian Rupee (INR) has been challenging in the past. It is prone to 
+overtones not just in global currency fluctuations and commodity price shocks, but 
+also in the country’s macroeconomic conditions. Existing forecast models are either 
+independent FX-pair-based, linear-based, or single-scale neural network-based, and 
+thus fail to adequately model the multi-currency, multi-factor, and multi-time-scale 
+dynamics of the INR. To overcome these shortcomings, we introduce ORS-FXNet. 
+This hybrid forecast system combines (i) a multi-currency defined dataset on MOML-
+derived cross-rates with macro-sensitivity concentrated on INR, (ii) a Dual-Phase LSTM 
+encoder that learns short-term volatility fluctuations and long-term macroeconomic 
+trends, (iii) an Attention-Fusion mechanism with adaptive. The exploratory analysis 
+reveals a high level of correlation among INR movements, commodity cycles, 
+and global FX. Within a robust out-of-sample validation framework (2000–2019), 
+comprehensive tests demonstrate that ORS-FXNet underperforms less than control 
+architectures such as ARIMA, VAR, LSTM, BiLSTM, GRU, CNN-LSTM, and Transformer 
+designs, leveraging 19 years of daily data (2000–2019). The suggested framework 
+achieves an RMSE of 0.203, an MAE of 0.138, an MAPE of 0.89%, and 92.4% directional 
+accuracy, with Diebold-Mariano and Wilcoxon tests showing statistical significance. 
+The model is also reasonably cost-effective in terms of computational resources for 
+practical use. These results show that ORS-FXNet can learn heterogeneous temporal 
+structures, adapt to market volatility, and systematically incorporate macroeconomic 
+sensitivities. Within the INR forecasting context, the framework offers a powerful 
+and interpretable methodology, with potential relevance to trading strategies, risk 
+management, and policy evaluation for commodity-sensitive emerging-market 
+currencies. Generalisation to non-INR currency pairs remains an open direction for 
+future work. The results are for currency pairs denominated in INR and may require 
+further verification to enable generalisation.
+Clinical trial number
+Not applicable.
+Keywords Exchange rate forecasting, INR prediction, Dual-phase LSTM, Attention 
+fusion mechanism, Feature-sensitivity autoencoder, Time-series forecasting, Financial 
+volatility modelling, Multi-currency prediction
+Page 2 of 71
+Sravan et al. Discover Computing (2026) 29:922 
+ 1 Introduction
+The concept of exchange rate forecasting is fundamental across most fields, including 
+financial planning, international trade, investment management, and policy formula-
+tion. Particular emerging-market mills, comparable to those in the Indian Rupee (INR), 
+respond to relative changes in global trade costs, current commodity prices, specific 
+unusual financial shocks, and geopolitical instability. A combination of these forces leads 
+to nonlinearity on massive scales, with regime-dependent environments, making INR 
+prediction 100x harder than for simple major currencies. With the INR becoming a cur-
+rency that every emerging and developed country must now trade in, there is a need to 
+develop models that can analyse currency imbalances across countries, external shocks 
+induced by commodity prices, and the inner circuits of the economy. Among other time-
+series forecasting problems, such as environmental and climate prediction, machine 
+learning and deep learning techniques are widely used. Still, these types of problems dif-
+fer substantially from financial markets in their data dynamics and modelling goals.
+Mainly, traditional exchange-rate forecasting techniques have been based on econo-
+metric models, including ARIMA, GARCH, and VAR [1–3], which assume that financial 
+time series are linear and stationary. Yet the exchange-rate data are nonlinear and non-
+stationary [4], and are affected by complex global and macroeconomic interactions. To 
+overcome these shortcomings, machine learning techniques [5] were proposed that have 
+a greater capacity to model nonlinear relationships. Furthermore, deep learning models 
+such as LSTM, GRU, and Transformer models [6–8] have shown higher returns in learn-
+ing temporal correlations in financial data. Recently, more hybrid models that combine 
+various elements, such as attention mechanisms, macroeconomic features, and rein-
+forcement learning, have been developed to further improve predictive performance.
+FX markets inherently contain nonlinearities, multi-scale temporal patterns, and 
+abrupt structural shifts that are difficult to capture with classical forecasting approaches 
+such as ARIMA, GARCH, and VAR. While modern deep learning models such as 
+LSTMs, GRUs, CNN–LSTM hybrids, and Transformers have demonstrated superior 
+performance, they are largely static learners [9]. During bursts of volatility, commodity 
+disruptions and abrupt macroeconomic regime changes, their forecasting ability breaks 
+down. Moreover, while forecasting studies mainly examine EUR/USD and USD/JPY, lit-
+tle has been done to explore the role of INR in global capital flows and emerging-market 
+risk (as an economic variable).
+To address these limitations, we first present ORS-FXNet, a unified INR-centric 
+forecasting framework that incorporates multicurrency imbalances, macroeconomic 
+sensitivity, deep temporal embedding, and reinforcement-learning–based adaptive cor-
+rection. The experiment applies to two publicly available datasets: (i) a Global Multi-
+currency USD-denominated Exchange-rate Dataset that includes EUR/USD, GBP/USD, 
+JPY/USD, AUD/USD, and USD/INR data, (ii) A macroeconomic dataset with daily val-
+ues for gold prices, crude oil prices, Inflation, and USD/INR. Because public reposito-
+ries typically do not contain cross-currency pairs denominated in INR, it is necessary 
+to reconstruct missing pairs such as EUR/INR, GBP/INR, JPY/INR, and AUD/INR, as 
+well as triangular USD-based conversions against AUD/INR. This gives us an all-inclu-
+sive INR-centric dataset that incorporates the impact of all global currencies on INR 
+behaviour.
+Page 3 of 71
+Sravan et al. Discover Computing (2026) 29:922 
+The new architecture of ORS-FXNet contains four closely linked components. The 
+Dual-Phase LSTM encoder disentangles short-term volatility patterns from long-term 
+macroeconomic structures to enrich the temporal representation, with an attention 
+Fusion module that dynamically identifies important time intervals and feature interac-
+tions. A stable latent representation of heterogeneous macroeconomic inputs is obtained 
+using a Feature-Sensitivity Autoencoder to infer the attention outputs. Lastly, an ensem-
+ble of three Multi-Agent Reinforcement Learning algorithms (DQN, DDPG, and PPO) 
+is used for adaptive post-correction, enabling the model to respond intelligently to rap-
+idly changing market regimes. To overcome the static nature of existing deep-learning 
+systems, this multi-stage architecture combines predictive modelling with decision-
+oriented adaptability. Despite these developments, there are several major drawbacks. 
+The majority of current models rely on single-scale time templates and do not distin-
+guish between short-term volatility and long-term structural variations. Moreover, mac-
+roeconomic variables can be included not only as simple exogenous inputs but also as 
+unstructured inputs with no structured representation or sensitivity analysis. Moreover, 
+current deep learning models are generally non-adaptive and not dynamic enough to 
+suit rapidly transforming market regimes. The reinforcement learning methods used 
+are mainly applied to trading strategies [10], not to forecasting, and seldom account for 
+multi-agent correction mechanisms.
+With five INR-based currency pairs, we display a wide range of experiments on USD/
+INR, EUR/INR, GBP/INR, JPY/INR, and AUD/INR. We prove that ORS-FXNet out-
+performs classical models, deep learning control groups, and transformer controls, and 
+provide recent, indicative comparisons with literature controls using the metrics RMSE, 
+MAE, MAPE, and directional accuracy. It also reveals the extent to which the model 
+can withstand commodity and global currency shocks, demonstrating its robustness and 
+usefulness. Overall, ORS-FXNet is an explainable, effective and adaptable model spe-
+cially designed and validated for INR prediction. There is a need for empirical validation 
+of its applicability to financial markets in general, not just INR-denominated cross-pairs, 
+which is a priority for future research.
+Although other previous hybrid architectures have applied LSTM with attention (or 
+reinforcement learning) or reinforcement learning (but not attention) in isolation, ORS-
+FXNet differs in four concrete ways that are not possible in other existing work. On the 
+one hand, the Dual-Phase LSTM explicitly distinguishes between short-term volatility 
+and long-term macroeconomic structure via gated residual fusion. In contrast, exist-
+ing LSTM-attention hybrids give all time scales equal attention. Second, the Feature-
+Sensitivity Autoencoder has a gradient-based sensitivity constraint that causally relates 
+the macroeconomic latent codes to the forecast output. In contrast, earlier hybrids use 
+other autoencoders that optimise reconstruction. Third, the multi-agent RL ensemble 
+also reforms on three architecturally different agents, DQN, DDPG, and PPO, to execute 
+as an orchestrating layer on top of a fixed-point neural base, and all prior RL-based FX 
+research applies only one agent in trading choices. Fourth, the whole model is tailored 
+to and tested on INR, a commodity-sensitive currency of an emerging country, and on 
+a reconstructed multi-currency dataset with triple cross-rates, none of which have been 
+found in any previously published study.
+Page 4 of 71
+Sravan et al. Discover Computing (2026) 29:922 
+The key findings of the research can be summarised as follows:
+ • We introduce ORS-FXNet, a multi-stage forecasting system that combines 
+both single-phase and two-phase temporal modelling, attention-based feature 
+fusion, learning of macroeconomic sensitivity, and feature correction based on 
+reinforcement learning.
+ • We present a Dual-Phase LSTM that explicitly disaggregates the dynamics of 
+volatility in the short run and longer macroeconomic trends in the long run.
+Our approach, Feature-Sensitivity Autoencoder, enforces a strong interaction between 
+macroeconomic variables and prediction outputs.
+ • Our Multi-Agent Reinforcement Learning correction ensemble (DQN, DDPG, PPO) 
+is designed to refine its predictions to adapt to the non-stationary state of the market.
+ • We build a new INR-centric multi-currency dataset for cross-rate reconstruction 
+and macroeconomic integration.
+ • We justify our hypothesised framework with large-scale experiments, statistical 
+significance tests, and ablation experiments, showing higher performance and 
+stability as compared with the baseline models.
+2 Related work
+Lately, financial forecasting problems have shifted their focus to the fact that, in addition 
+to general nonlinear dynamics, effective representation of temporal anomalies, such as 
+sudden reversals, volatility peaks, and regime changes, is crucial for enhancing predic-
+tive performance. Such events are usually driven by intricate interactions among mul-
+tiple heterogeneous indicators, including macroeconomic indicators, cross-currency 
+dependencies, and external information. In this context, multi-source signal integration 
+has been shown to improve the detection of nonlinear risk patterns in financial time 
+series. As an illustration, research in crypto markets has shown that early warnings of 
+excess price movements can be enhanced by combining various inputs, including mar-
+ket and supportive signals. Such approaches may vary across domains but emphasise 
+the importance of multimodal feature fusion for capturing abnormal behaviours. Based 
+on these insights, the proposed ORS-FXNet framework incorporates exchange-rate 
+interactions among multiple currencies and representations of macroeconomic vari-
+ables within a single architecture. The design helps the model better represent regular 
+and irregular market dynamics, supporting more reliable exchange-rate forecasting. The 
+latest developments in optimisation techniques have been important in enhancing the 
+convergence and stability of machine learning models. Older stochastic approximation 
+algorithms laid the foundation for iterative learning in noisy environments, and newer 
+adaptive gradient algorithms, including AdaGrad and its derivatives, have significantly 
+improved training performance in high-dimensional scenarios.
+The forecasting of foreign exchange rates has been a staple of the financial economet-
+rics discipline, the study of international trade, and even quantitative finance, where 
+there are seemingly endless and wide scholars who opt to take a loose modelling perspec-
+tive that may be statistical, machine learning, deep learning, hybrid, macroeconomic, or 
+even reinforcement learning-based. In the field of currency forecasting, especially early 
+on, attention was nearly exclusively on statistical models such as ARIMA, GARCH, VAR, 
+and Bayesian time-series models. Such models were interpretable and not susceptible to 
+Page 5 of 71
+Sravan et al. Discover Computing (2026) 29:922 
+overfitting, but made strong assumptions of linearity and stationarity, neither of which is 
+likely to hold in a real financial market. To illustrate, Babu and Reddy [11] demonstrated 
+that ARIMA models could capture low-frequency oscillations in the USD/INR exchange 
+rate. Nevertheless, macroeconomic shocks do not cause sharp spikes, and Goncu [12] 
+noted the poor performance of statistical techniques when the data are volatile and 
+noisy. Similarly, the Ghanaian Cedi also entered the limelight, with Nyadroh [13] analys-
+ing it using Bayesian VAR and EGARCH models and observing that, although volatility 
+clustering is present, the models are unable to generalise overall [13]. The combination 
+of constraints in any classical approach to econometric models, in a parallel, forecasting 
+sense, cumulatively stimulated the pen-and-paper trend toward nonlinear, data-driven 
+models better able to reflect his-and-she-likes and to discover dynamic relationships.
+Deep learning has taken a significant step toward the state of the art in exchange rate 
+forecasting by recognising that recurrent networks, e.g., LSTM and GRU, are inherently 
+designed to handle time-series data. García et al. Combined with the largest major for-
+eign exchange pairs, they (5) compared ARIMA and LSTM architectures and discovered 
+that LSTM performed better than ARIMA on numerous sequences using a myriad of 
+error metrics, and more so, they found LSTM to represent nonlinear sequences best. 
+In a lengthy comparative analysis between LSTM and BiLSTM by the same authors 
+[6], it was then shown that bidirectional architectures can take advantage of both for-
+ward and backward context to lower prediction error even further–but, once again, this 
+comes with the trade-off of a more complex model and thus a greater risk of overfitting. 
+GRU–LSTM hybrids were proposed by Islam and Hossain [7]. They claimed that the 
+model’s stability was better than that of traditional LSTM, at the cost of greater sensitiv-
+ity to abrupt regime changes and to the observation of external, unmeasured variables. 
+Multiple studies evaluated precisely the INR behaviour. Shared and Jain have intro-
+duced a hybrid deep learning model to predict the INR value based on world curren-
+cies, historical rates, and technical indicators [3]. Even though the accuracy is higher, it 
+is subject to the risk of prediction instability amid economic turbulence, as global com-
+modity prices disproportionately affect INR behaviour. Vibhute et al. USD/INR forecast-
+ing using various LSTM variants was evaluated across different prediction horizons [4]. 
+Even though LSTM has shown promising results in the literature for short-term pre-
+dictions, the authors noted poor generalizability across various volatile periods, as the 
+model was unable to adapt to sharp depreciation. Biswas et al. Explicitly justify that cur-
+rency prediction is nonlinear and multi-factorial. [14] developed models for USD/BDT 
+forecasting and emphasised the need to incorporate macroeconomic indicators, which 
+significantly improved results.
+Attention mechanisms further expanded the representational power of deep networks 
+by allowing them to focus on relevant time steps. Based on their work, Ghahremani and 
+Nguyen [1] proposed an attention-augmented LSTM that achieved significant improve-
+ments in foreign exchange forecasting by prioritising relevant historical sequences. 
+While attention mechanisms address the long-sequence degradation problem in LSTMs, 
+their results emphasise that they do not help solve issues of volatility persistence or data 
+non-stationarity. Saadati and Manthouri [9] generalized this notion by applying atten-
+tion not only to the data but also to technical indicators to predict FX market up or 
+down trends, achieving similar gains with improved interpretibility; nevertheless, this 
+work was also still limited to utilizing only these market derived features and providing 
+Page 6 of 71
+Sravan et al. Discover Computing (2026) 29:922 
+analogue information for predicting future market trends without incorporating partic-
+ular macroeconomic market drivers such as gold or oil (specifically golden oil for the 
+INR [10]). Although attention represented a significant breakthrough, it still relied on 
+single-phase recurrent architectures that do not distinguish short-term shocks from 
+persistent structural changes.
+Exchange-rate prediction has also been performed using transformer-based architec-
+tures to capture long-range dependencies inaccessible to recurrent networks. Zhao and 
+Yan [2] used a transformer model to forecast FX, and the model significantly outper-
+formed LSTMs because it could model long-term dependencies without recurrence, like 
+Meng et al. Attention maps reflect temporal importance patterns in FX models; do not 
+use them to interpret or explain deep transformer-based FX models until they include 
+interpretability [15]. Despite these advances, transformer models remain constrained in 
+this regard, having generally assumed quasi-stationarity between training and test win-
+dows and, as such, continue to malfunction during sudden volatility bursts, monetary 
+policy actions, geopolitical friction, or commodity price bursts. Also, unlike transform-
+ers, reinforcement learning systems are equipped with built-in features that enable them 
+to adjust their behaviour in response to changing market regimes.
+Hybrid deep learning architectures have sought to integrate the strengths of different 
+components to achieve better forecasting performance. Shen et al. For example [16], 
+proposed a successful hybrid approach that combines feature engineering with LSTM 
+models, but did not demonstrate the consistency of the hybridisation across different 
+conditions. Van Hoa et al. An autoencoder + LSTM [17] hybrid that compresses high-
+dimensional features into compact, expressive latent representations. The hybrid FX 
+has been improved upon since then; for instance, Tang and Xie [18] combined adaptive 
+signal decomposition with a dynamic, optimised weighting method to demonstrate that 
+financial time series are apparently composed of multi-frequency components [18]. Xie 
+et al. Sun et al. [19] have explored a deep learning framework through enhanced opti-
+misation—FX forecasting in the deep ensemble model [20]. But hybrid models, though 
+more flexible, also rely on a static, non-regime-aware architecture that cannot proac-
+tively learn the dynamics of market shifts. Even more crucially, these models typically 
+incorporate macroeconomic indicators as basic exogenous features rather than richly 
+structured embeddings that provide granularity in sensitivity analysis.
+Reinforcement learning (RL) would also be testable on financial problems, but RL has 
+mostly been used for trading rather than forecasting. Tsai et al. Deep reinforcement 
+learning was used for FX trading in [21, 22], and [23]. In this respect [23], designed a 
+DRL-based trading framework with ensemble strategies. Arabha et al. FX trading by 
+adding auxiliary tasks [24], which aim to enhance the performance of RL. While these 
+works illustrate RL’s capability for dynamic decision-making in the financial domain, 
+each focuses on buy/sell actions rather than predictive modelling. More critically, pre-
+vious RL-based methods consider only a single agent and cannot adapt to multi-agent 
+worlds with complex decision landscapes. Schulman et al. Although PPO [25] is a base-
+line-stable RL algorithm commonly used for various financial tasks, it still does not 
+simultaneously account for discrete, continuous, and policy-optimisation dynamics. 
+While exploring multiple predictive behaviours during market transitions is especially 
+important for forecasting, a multi-agent RL strategy offers a unique advantage in this 
+regard that has not been investigated before.
+Page 7 of 71
+Sravan et al. Discover Computing (2026) 29:922 
+Beyond financial models, multiple studies emphasise that macroeconomic and com-
+modity-driven signals influence exchange rate behaviour. Muthangi et al. [26], Kalidasu 
+and Prasad [27, 28], and Fang et al. In [29], the gold price, macroeconomic fundamentals, 
+commodity volatility, and reinforcement learning for individual currencies (e.g., INR) 
+were analysed, as India is a major gold-importing country. In this context, Alsharif [26] 
+analysed macroeconomic factors behind gold–oil correlations and indicated that these 
+commodity price movements are transmitted to currency markets. These studies pro-
+vide evidence that forecasting models that harness macroeconomic drivers must do so 
+in a structured manner, using mechanisms that account for their sensitivity rather than 
+treating them as static features. Breakthroughs in optimisation and deep learning archi-
+tectures have significantly impacted the development of forecasting models. Iterative 
+learning under noisy conditions has a theoretical basis in classical stochastic approxima-
+tion algorithms [30] and a practical implementation that improves efficiency in high-
+dimensional problems via adaptive gradient algorithms such as AdaGrad [31]. Deep 
+learning models have also been effectively applied to other asset classes in the financial 
+field, and, most importantly, to the equity markets. An example is the DeepLOB archi-
+tecture [32], which uses convolutional and recurrent neural networks to predict limit 
+order book dynamics, enabling effective learning of both spatial and temporal tasks on 
+high-frequency trading data. The methods underpin the efficacy of hybrid and multi-
+component designs in personifying the complex financial systems. A few studies have 
+examined deep learning-based methods for forecasting in commodity and agricultural 
+markets, demonstrating that time-based nonlinear dynamical systems can be effectively 
+modelled using neural architectures. Kumari et al. [33] demonstrate that recurrent neu-
+ral networks can successfully learn more complex price patterns, and Kumari et al. [34] 
+introduce a hybrid GAN-LSTM framework to improve prediction accuracy in chang-
+ing market segments. Similarly, Harshith and Kumari [35] use memory-based neural 
+networks to enhance the representation of temporal features. In contrast, Chandan and 
+Kumari [36] also consider exogenous variables in sequence-based models to improve 
+predictive performance. Besides, Kumari et al. [37] combine automated machine learn-
+ing with feature selection methods to improve effectiveness, and Kumari et al. [38] 
+demonstrate the feasibility of applying AutoML-based methods to commodity price pre-
+diction. These approaches have proven very effective in their areas of application. Still, 
+the method’s direct applicability to forecasting financial exchange rates remains in doubt 
+due to differences in market structure, volatility, and macroeconomic dependence.
+Inspired by these advancements, the proposed ORS-FXNet framework builds on 
+these principles by applying them to exchange-rate forecasting through the combina-
+tion of multi-scale time-driven modelling, learning of macroeconomic characteristics, 
+and reinforcement-learning-based correction. In recent years, studies on financial risk 
+forecasting have shown that combining multiple, heterogeneous sources of information 
+can be highly useful for modelling nonlinear temporal dynamics and abnormal mar-
+ket behaviour. Ke et al. [39] were able to demonstrate that a combination of blockchain 
+indicators, social sentiment indicators, and regulatory information, with LSTM-based 
+temporal modelling, improved cryptocurrency reversal-risk prediction and showed 
+robustness across rolling market windows. Based on these results, the proposed ORS-
+FXNet framework is motivated to adopt a multi-source temporal learning strategy that 
+combines currency interactions with the influence of macroeconomic factors such as 
+Page 8 of 71
+Sravan et al. Discover Computing (2026) 29:922 
+gold and crude oil prices and inflation indicators. It is an integrated representation that 
+allows the model to capture both market-specific and macroeconomic impacts on cur-
+rency movements denominated in INR. To extract informative patterns from limit order 
+book data for financial forecasting, DeepLOB [32] is proposed, a deep learning frame-
+work that combines temporal modelling with convolutional neural networks. Their 
+study demonstrated the power of deep architectures to capture complex market dynam-
+ics and short-term price movements. These results also demonstrate the effectiveness 
+of cutting-edge temporal representation learning for financial prediction tasks, which 
+inspired elements of the proposed ORS-FXNet. To enhance the accuracy of trend pre-
+diction in the financial market, Mutinda and Yong [40] proposed a hybrid prediction 
+model that combines stability-enhanced dynamic thresholding feature selection with 
+artificial intelligence models. The effectiveness of adaptive feature selection in complex, 
+dynamic financial market data is demonstrated by their approach. To capture temporal 
+patterns at different scales from financial time series, Mutinda and Yong [41] proposed a 
+multi-stage forecasting framework that integrates CEEMDAN, VMD, BiGRU, and Ridge 
+Regression. Their hierarchical signal decomposition approach proved very effective at 
+improving forecast accuracy and robustness across a set of global stock market indices.
+Previously cited literature highlights substantial advances in areas as diverse as deep 
+learning, attention, transformers, hybrid models, and reinforcement learning, both indi-
+vidually and collectively. Yet significant gaps remain. The traditional LSTM and GRU 
+models do not distinguish between short- and long-term macro-driven behaviour, which 
+is intended for short-volatility shocks. While attention and transformer models may 
+enhance comprehension of sequential context, they still provide a static representation 
+of the sequence that cannot adapt dynamically to non-stationary settings. These hybrid 
+architectures are more robust but do not benefit from dynamic reinforcement-based 
+adaptation. We still ignore multi-agent cooperation, and RL methods focus on trading 
+rather than forecasting. Further, almost nothing in prior work marries all these dimen-
+sions (simultaneously learning multi-currency, macro-sensitive, dual-phase temporal 
+structure, and reinforcement learning–based adaptivity) within a unified forecasting 
+architecture.—particularly for INR, which has peculiarities for being strongly driven by 
+the global commodity cycle as well as domestic macro fundamentals.
+In general, the literature can be divided into five main clusters:
+Interestingly,
+(1) linear statistical models (with linearity assumption and unable to deal with high 
+volatility), including ARIMA, GARCH, and VAR;
+(2) Four deep learning models based on LSTM/GRU, which describe non-linear patterns 
+but are static and non-adaptive;
+(3) Attention and Transformer architectures that model long-range dependencies better 
+but are still unaware of the regime;
+(4) Hybrid architectures that merge several elements, but lack embedding floors of 
+macro-sensitivity, or adaptive learning; and
+(5) Reinforcement learning methods—most commonly used for trading and not 
+forecasting, often with a single agent.
+Collectively, these limitations underscore the demand for an INR-targeted forecast 
+engine that possesses temporal decomposition, attention-based feature prioritisation, 
+Page 9 of 71
+Sravan et al. Discover Computing (2026) 29:922 
+macroeconomic sensitivity, and adaptive reinforcement learning—which ORS-FXNet 
+uniquely provides.
+Additionally, we construct a unique INR forecasting dataset by merging global FX data 
+with commodity-sensitive macroeconomic factors (gold, crude oil, and inflation) that 
+have not been previously integrated into a single INR forecasting dataset.
+Although there has been significant advancement in exchange-rate prediction, sev-
+eral limitations remain in research on this topic. To begin with, most deep learning 
+approaches, such as LSTM, BiLSTM, and Transformer architectures, use single-scale 
+representations of time, which makes it impossible to separate short-term fluctua-
+tions from long-term structural patterns. Second, attention-based and hybrid models, 
+although enhancing predictive accuracy, tend to rely excessively on technical indicators 
+and do not enable the structured incorporation of macroeconomic variables. Thirdly, 
+methods based on autoencoders encourage feature compression rather than semanti-
+cally necessitating a relationship between macroeconomic variables and prediction 
+errors. Lastly, the reinforcement learning strategies implemented in the FX domain are 
+used to optimise trading strategies rather than predict, and are based on a single-agent 
+model without corrective strategies.
+Such shortcomings underscore our desire for a single framework that accounts for 
+multi-scale temporal modelling, macroeconomic sensitivity, and concurrent adaptive 
+learning in a non-stationary market setting. The suggested ORS-FXNet will help address 
+these deficiencies by incorporating dual-phase temporal encoding, attention-based fea-
+ture fusion, learning a macro-sensitive representation, and multi-agent reinforcement 
+learning-based correction.
+Although many attempts have been made to improve financial forecasting, there are 
+still a number of research gaps regarding the creation of reliable, accurate and generaliz-
+able prediction models. Prior studies have explored the application of different machine 
+learning and deep learning methods to exchange rate forecasting, gold price prediction, 
+financial market volatility, commodity price estimation, and cryptocurrency risk analysis 
+[42–61]. While these methods show good performances, many are targeting particular 
+financial assets or prediction techniques, reducing their utility in various financial mar-
+kets. Moreover, it is difficult to accurately model nonlinear relationships, complex tem-
+poral dependence, sudden fluctuations in the markets and changing financial patterns.
+Another key research question relates to combining predictive accuracy, computational 
+efficiency, interpretability, and robustness in a single forecasting framework. Although 
+the forecasting capabilities have been enhanced by hybrid architectures, optimization 
+algorithms and adaptive learning techniques, their performance in the context of chang-
+ing market conditions is still to be explored. Furthermore, it is hard to compare exist-
+ing approaches because of differences in the characteristics of datasets, feature selection, 
+data preprocessing techniques and evaluation protocols. In DeepLOB, the researchers 
+share the potential of deep learning in financial data analysis, and recent works point to 
+the possibilities of better financial feature selection and trend prediction [51, 61, 62]. In 
+this regard, this research proposes to fill these gaps by designing an integrated financial 
+forecasting system with abilities to learn complex temporal patterns, achieve higher pre-
+diction accuracy, and be robust for various financial assets. The proposed approach will 
+be assessed with the same experimental procedures and proven measures.
+Page 10 of 71
+Sravan et al. Discover Computing (2026) 29:922 
+To close this literature gap, our ORS-FXNet consists of six decoupled parts: a struc-
+tural-decomposing Dual-Phase LSTM, an Attention Fusion dynamic time-step weight-
+ing, an embedding-based Feature-Sensitivity Autoencoder macroeconomic embedding, 
+and a Multi-Agent Reinforcement Learning module (DQN, DDPG, PPO) that jointly 
+produces an adaptive forecast. This integration should provide a multi-currency fore-
+casting framework that is consistent, accurate, and adaptable. Thus, a focus on INR will 
+allow addressing all traded currencies and establishing a foundation for an oriented 
+forecasting solution that should not have been developed in previous articles. Table 1 
+provides an overview of the most representative works in the area of exchange-rate fore-
+casting, their methodologies, main results and major limitations.
+3 Methodology
+The integration of macroeconomic and cross-currency signals also facilitates the model-
+ling of temporal anomalies, such as volatility spikes and regime shifts. The ORS-FXNet 
+framework provides a high-level conceptual overview, as illustrated in the block diagram 
+in Fig. 1. The layered architecture, the data flow of the INR pathway deconvolution pro-
+cess with examples, and the high-level computational steps our system follows from raw 
+data to final INR predictions are shown. This estimate can help you judge the architec-
+tural ideology of ORS-FXNet as a unified predictor across all time-series you can imag-
+ine, spanning financial time-series modelling, macroeconomics-based representation 
+learning, deep temporal neural networks, and reinforcement learning. Most univariate-
+based FX forecasting models (autoregressive and deep learning-based) model markets 
+in isolation, but ORS-FXNet models INR as a multi-driven currency that co-evolves in 
+Table 1 Comparative analysis of existing exchange rate forecasting approaches and their limitations
+Ref Data Time 
+Span
+Input Space Output Methodology Key Findings Limitations
+[1] Multiple FX 
+pairs
+Daily Price series FX rate Attention-LSTM Captures tempo-
+ral dependencies
+Single-scale; 
+no macro; not 
+adaptive
+[2] Public FX 
+datasets
+Daily Price series FX rate Transformer Long-range 
+dependency 
+modeling
+Poor under 
+abrupt shifts; no 
+adaptivity
+[3] INR vs 
+global FX
+Daily FX + limited 
+features
+INR rate Hybrid LSTM Improved INR 
+prediction
+No attention or 
+RL; unstable in 
+shocks
+[4] USD/INR Daily Price series FX rate LSTM variants Captures se-
+quence patterns
+No macro inputs; 
+weak under 
+regime change
+[5] Major FX 
+pairs
+Daily Univariate FX rate ARIMA vs LSTM DL outperforms 
+classical
+Fails in nonlinear 
+environments
+[6] FX datasets Daily Price series FX rate LSTM/BiLSTM BiLSTM improves 
+accuracy
+Still static; no 
+adaptivity
+[16] Currency 
+data
+Daily Price + features FX rate Hybrid LSTM Better than 
+standalone 
+models
+No attention; no 
+macro structure
+[9] Indicator 
+datasets
+Daily Technical 
+indicators
+FX rate Attention-DL Improved feature 
+weighting
+Requires 
+manual features; 
+no macro
+[17] FX 
+sequences
+Daily Encoded 
+features
+FX rate AE-LSTM Dimensionality 
+reduction
+No macro 
+sensitivity; no 
+adaptivity
+[21] FX price 
+data
+Daily Price series Decision Deep RL Effective for 
+trading
+Not forecasting; 
+single-agent
+Page 11 of 71
+Sravan et al. Discover Computing (2026) 29:922 
+real time with other currencies via global capital flows, commodity prices, and the home 
+country’s macroeconomic environment. Simple adds depth and realism to an entire line 
+that would have been impossible with conventional methods. Although the model uses 
+attention and latent representations, which may support interpretability, these processes 
+are not presupposed to yield direct causal explanations.
+The block shown first in the diagram is the combined dataset, which is a major con-
+tribution of this work. Data freely available on the web for INR forecasting often lacks 
+valuable cross-currency INR rates, such as EUR/INR and GBP/INR. However, these cur-
+rency pairs influence USD/INR movements through triangular arbitrage, international 
+trade linkages, and global risk sentiment. Illustration of missing INR rate construction 
+via triangular conversion in ORS-FXNet (shown in the standard block diagram struc-
+ture). This ensures that the forecasting pipeline accurately reflects how broader global 
+currency movements are reflected in INR in near real time. It also includes multi-cur-
+rency FX and macro indicators such as gold, crude oil, and inflation. These are important 
+variables, as INR has been vulnerable to historical data points, including gold import 
+costs, oil price rallies, and inflation cycles, all of which have affected monetary policy.
+The following block in the diagram is the most important architectural novelty: the 
+Dual-Phase LSTM. Conventional LSTMs encapsulate the effects of time and describe 
+all dynamics using a single timescale. But it is also true that the financial markets are 
+multi-timescale - the day-to-day volatility and the multi-month structure. These extra 
+processing pathways identified by ORS-FXNet are revealed in the block diagram: (1) 
+short-term processing, and (2) long-term processing. Those spike-like behaviours that 
+are brief and quick are the short-term path, whereas the time-compounded composition 
+Fig. 1 Comprehensive block diagram of the proposed ORS-FXNet model
+
+Page 12 of 71
+Sravan et al. Discover Computing (2026) 29:922 
+of macroeconomic pressures is the long-term path. This two-stage, compartmentalised 
+separation restricts excessive noise and slow, cumulative drift on both sides before they 
+are introduced into the neural network.
+Type of block: Attention Fusion Layer (first one). Not all days matter in history; in 
+financial markets, certain days are disruptive, others are down days, and others are 
+structural reversals. The attention mechanism learns to assign greater weight to more 
+significant segments of the history. In Fig. 1, this block is used only to describe how the 
+system adaptively filters and prioritises temporal data, thereby compelling the model to 
+pay attention only to those components of the time series that are significant.
+The second one is the Feature-Sensitivity Autoencoder block. It generalises the fore-
+casting power of macroeconomic variables into a single interpretable set of latent vari-
+ables. This is a prime argument because it is not only that gold, oil, and inflation are 
+additional advantages, but that they become standardised as a macro-code that func-
+tions as macro-codified time embeddings (Block II). Macro shifts alter INR behaviour 
+and familiarise the model with it.
+Lastly, the block diagram is the Multi-Agent Reinforcement Learning Module. 
+Although the output of a common neural network is not altered, ORS-FXNet suggests 
+three RL agents: a DQN-based approach for directional correction, DDPG to adjust 
+magnitude, and PPO to ensure stability. It helps the system to modify its base prediction 
+in accordance with the current market conditions. This enables this model to be pliable 
+and able to withstand extreme market dynamics.
+3.1 Notation and symbol definitions
+For clarity, the principal symbols used throughout the ORS-FXNet framework are 
+defined here. Let 𝑋𝑋𝑡𝑡 denote the multivariate feature vector at time step 𝑡𝑡, containing 
+exchange-rate variables, commodity indicators, and macroeconomic factors. A super-
+vised sample is constructed using a fixed sliding window of 𝑊𝑊 𝑊 𝑊𝑊 trading days, rep-
+resented as 𝑋𝑋𝑡𝑡𝑡𝑡𝑡𝑡𝑡𝑡𝑡𝑡 , with the forecasting target defined as the next-day exchange rate 
+𝑦𝑦𝑡𝑡𝑡𝑡.
+The short-term and long-term LSTM outputs are represented by ℎ𝑠𝑠 and ℎ𝑙𝑙 , respec-
+tively, while the fused temporal representation is denoted by ℎ𝑓𝑓 . The attention context 
+vector is represented by 𝑐𝑐, and the macroeconomic latent representation generated by 
+the Feature-Sensitivity Autoencoder is denoted by 𝑧𝑧. The base forecast generated by the 
+Fusion Head is represented as ̂𝑦𝑦𝑏𝑏𝑏𝑏𝑏𝑏𝑏𝑏, while the final corrected forecast after reinforce-
+ment-learning adjustment is represented by ̂𝑦𝑦𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓.
+Root Mean Square Error (RMSE), Mean Absolute Error (MAE), Mean Absolute Per-
+centage Error (MAPE), and Directional Accuracy (DA) are used to evaluate the perfor-
+mance. All symbols are used in a consistent manner throughout the manuscript.
+3.2 Dataset construction and preprocessing
+A statistical forecasting dataset based on the notion of INR is formed in this study by 
+combining two publicly available data sets, including (i) the Foreign Exchange Rates per 
+Dollar dataset (2000–2019) [63], and (ii) the Gold Forecasting dataset, which also has 
+gold prices, crude oil prices, and indicators related to inflation [64]. Data were gathered 
+on a daily basis and harmonized between sources to the same trading dates. The pro-
+posed study develops a coherent forecasting dataset in INR by combining two publicly 
+Page 13 of 71
+Sravan et al. Discover Computing (2026) 29:922 
+available financial dataset, such as the dataset of Foreign Exchange Rates per Dollar 
+(2000–2019) and the Gold Forecasting dataset made out of gold, crude oil, and infla-
+tion data. INR-denominated cross-currency pairs (e.g., EUR/INR, GBP/INR, AUD/INR, 
+and JPY/INR) are not available directly, as good data tends to be made available in USD 
+format in publicly accessible data sets. In order to fill this gap, we substituted all missing 
+INR cross-rates, by using the previously well-known, triangular transformation relation 
+between cross-rates, namely in Eq. (1): 
+ 𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝑡𝑡 = (𝑈𝑈𝑈𝑈𝑈𝑈𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝑡𝑡 ) × (𝐶𝐶𝐶𝑈𝑈𝑈𝑈𝑈𝑈𝑡𝑡 ) (1)
+where 𝐶𝐶 represents the target foreign currency, 𝑈𝑈𝑈𝑈𝑈𝑈𝑈𝑈𝑈𝑈𝑈𝑈𝑈 denotes the Indian Rupee 
+value of one US Dollar, and 𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝐶 denotes the exchange rate between currency 𝐶𝐶 and 
+the US Dollar.
+This specification allows for the dataset to implicitly also consider the indirect impact 
+of changes in currencies such as USD and others that are mediated through USD when 
+trading INR, allowing for more realistic modeling through currencies interacting in this 
+manner.
+Following this entire FX set, the dataset was combined with macroeconomic indica-
+tors. A hybrid imputation strategy was applied to treat occasional missing values (due to 
+market holidays or discontinuities in macro records). Forward fill was used for correct-
+ing gaps in Eq. (2): 
+ 𝑥𝑥𝑡𝑡 =𝑥𝑥𝑡𝑡𝑡𝑡(for single − step missing values) (2)
+while longer gaps were handled using causality-preserving imputation restricted to his-
+torical observations within each training fold, avoiding any use of future values Eq. (3) 
+ 𝑥𝑥𝑡𝑡 = spline (𝑥𝑥𝑡𝑡𝑡𝑡𝑡 ,…,𝑥𝑥𝑡𝑡𝑡𝑡,𝑥𝑥𝑡𝑡𝑡𝑡,…,𝑥𝑥𝑡𝑡𝑡𝑡𝑡 ) (3)
+and also used robust scaling on the highly volatile series like gold and crude oil series, to 
+minimize the effect of outliers.
+We converted the continuous time series to testable supervised learning samples over 
+time, using a window sliding of 60 days for temporal modeling. The inputs in each sam-
+ple are the 60 previous observations in Eq. (4). 
+
+𝑥𝑥𝑛𝑛𝑛𝑛𝑛𝑛𝑛𝑛 𝑡𝑡 = 𝑥𝑥𝑡𝑡 −𝑥𝑥𝑛𝑛𝑚𝑚𝑛𝑛 𝑥𝑥𝑛𝑛𝑚𝑚𝑚𝑚 −𝑥𝑥𝑛𝑛𝑚𝑚𝑛𝑛 (4)
+where 𝑋𝑋𝑡𝑡 represents the multivariate feature vector observed at time step 𝑡𝑡 in Eq. (5): 
+ 𝑋𝑋𝑡𝑡 = [𝑥𝑥𝑡𝑡𝑡𝑡𝑡,𝑥𝑥𝑡𝑡𝑡𝑡𝑡,…,𝑥𝑥𝑡𝑡 ] (5)
+where 𝑊𝑊 𝑊 𝑊𝑊 denotes the sliding-window length used to construct supervised learning 
+samples.
+and the model is trained to predict the next-day USD/INR value in Eq. (6): 
+ 𝑦𝑦𝑡𝑡𝑡𝑡 = USD/INR𝑡𝑡𝑡𝑡 (6)
+where 𝑦𝑦𝑡𝑡𝑡𝑡 denotes the exchange rate value to be predicted for the next trading day.
+The sliding-window formulation not only allows the model to learn short-term move-
+ments but also medium-term economic effects present within macroeconomic input 
+sequences.
+Page 14 of 71
+Sravan et al. Discover Computing (2026) 29:922 
+Lastly, data were divided into training (2000–2012), validation (2013–2016), and test-
+ing (2017–2019) sets to maintain the temporal context for forecasting. This chrono-
+logical separation also prevents information leakage from one portion to another and 
+provides a near-accurate idea of generalisation performance in the case of inequity trad-
+ing. This implies that the restructured data, processed sequentially within the pipelined 
+preprocessing structure, forms a backbone of stability and information volume ideal for 
+the ORS-FXNet forecasting architecture for training. Table 2 summarises the dataset 
+and preprocessing pipeline details, which are important for comprehensive handling and 
+reproduction.
+This structured representation ensures consistency in feature construction, alignment, 
+and transformation across all model inputs.
+To support multi-currency exchange-rate forecasting, ORS-FXNet adopts a shared-
+encoder, pair-specific-head architecture. The shared encoder consists of the Dual-
+Phase LSTM, Attention Fusion Layer, and Feature-Sensitivity Autoencoder, which are 
+jointly trained using data from five INR-denominated currency pairs: USD/INR, EUR/
+INR, GBP/INR, JPY/INR, and AUD/INR. This shared representation enables the model 
+to learn common temporal patterns, cross-currency interactions, and macroeconomic 
+dependencies that are transferable across different currency pairs.
+Following the shared encoding stage, the Fusion Head and Multi-Agent Rein-
+forcement Learning (MARL) Correction Ensemble employ pair-specific output 
+heads to generate forecasts for each currency pair independently. For a currency pair 
+𝑐𝑐 ∈ {USD, EUR, GBP, JPY, AUD}, the model predicts the next-day exchange rate ̂𝑦𝑦(𝑐𝑐) 𝑡𝑡𝑡𝑡, 
+where ̂𝑦𝑦(𝑐𝑐) 𝑡𝑡𝑡𝑡 corresponds to the forecasted value of 𝑐𝑐𝑐𝑐𝑐𝑐 at time 𝑡𝑡𝑡𝑡. The supervised 
+learning target is therefore generalized as 𝑦𝑦(𝑐𝑐) 𝑡𝑡𝑡𝑡 = ( 𝑐𝑐 INR ) 𝑡𝑡𝑡𝑡 where 𝑐𝑐 denotes the target 
+currency. This architecture enables ORS-FXNet to leverage on shared representation 
+learning across currencies while maintaining the capability to generate individualized 
+forecasts for each currency pair. To analyze the pair-specific performance of the fore-
+cast, all the evaluation metrics reported in Sect. 4 are calculated for every currency pair. 
+A walk-forward validation approach was used in the experiments throughout the analy-
+sis of the financial time-series forecasting to provide a realistic evaluation environment. 
+The model was first trained with the historical observations from the training period and 
+then tested for validation and test periods that were chronologically later. Only infor-
+mation before the prediction date was used to train the models and select the hyper 
+parameters in each stage. No random shuffle was done, thus maintaining the temporal 
+Table 2 Summary of variables and preprocessing steps
+Category Variable / Feature Description Frequency Preprocessing Step
+FX Rates USD/INR, EUR/INR, 
+GBP/INR, JPY/INR
+Direct exchange rates against 
+INR
+Daily Normalization, 
+alignment
+Derived FX Pairs Cross-currency 
+rates
+Computed using triangular 
+arbitrage relationships
+Daily Standardization, consis-
+tency check
+Commodity 
+Indicators
+Gold Price, Crude 
+Oil Price
+Key macroeconomic drivers Daily Missing value handling, 
+normalization
+Macroeconomic 
+Data
+Inflation Rate Monthly macroeconomic 
+indicator
+Monthly Lag alignment, 
+forward-fill
+Temporal 
+Features
+Lagged values, roll-
+ing statistics
+Historical trend and volatility 
+features
+Daily Sliding window con-
+struction (60-day input)
+Derived Features Volatility measures Local variance or rolling 
+standard deviation
+Daily Computed over rolling 
+windows
+Page 15 of 71
+Sravan et al. Discover Computing (2026) 29:922 
+ordering and avoiding information leakage. This evaluation protocol is more representa-
+tive of actual deployment conditions and more likely to deliver a more credible view of 
+the forecasting performance in changing market regimes.
+3.2.1 Temporal consistency and leakage prevention
+To ensure the validity of the forecasting setup, all preprocessing and feature construc-
+tion steps were designed to strictly avoid any form of look-ahead bias or future infor-
+mation leakage. At each prediction time step 𝑡𝑡, only information available up to time 𝑡𝑡
+is used for feature construction and model input. The sliding window generation fol-
+lows a chronological structure, where each input sequence consists of historical obser-
+vations from 𝑡𝑡𝑡𝑡𝑡 to 𝑡𝑡𝑡𝑡, and the model predicts the value at time 𝑡𝑡. No future values 
+are included in the input window. For macroeconomic variables with lower sampling 
+frequency (e.g., monthly inflation), alignment is performed using a point-in-time proto-
+col, where values are incorporated only after their official release and are forward-filled 
+until the next available update. This ensures that no future macroeconomic information 
+is introduced into past predictions. Missing value handling and normalization are per-
+formed independently within each training fold, without access to future test data. Any 
+interpolation or smoothing procedures are restricted to past observations only, thereby 
+preserving the chronological integrity of the dataset. These measures collectively ensure 
+that the experimental setup reflects a realistic forecasting scenario and that the reported 
+results are free from information leakage.
+3.2.2 Stationarity considerations
+Financial time series, such as exchange rates, are usually non-stationary due to trends, 
+structural changes, and changing market dynamics. The explicit time-based stationar-
+ity transformations (such as differencing) were not strictly required in the current work, 
+since the suggested deep neural network is trained to capture temporal correlations in 
+raw sequences. Rather, we used normalisation and scaling procedures to stabilise the 
+input distributions and increase training convergence. The two-phase dynamic model-
+ling also allows the network to address deviations at a short-term level but long-term 
+structural dynamics without imposing stationarity constraints. It is worth mentioning 
+that deep learning models, especially recurrent and attention-based architectures, have 
+been shown to be effective on unfixed-point data by intuitively learning representations 
+that change with varying statistical properties. Nevertheless, the formal stationarity test-
+ing and transformation methods are also suggested to introduce more information and 
+are viewed as possible future research.
+3.2.3 Point-in-time data alignment protocol
+To achieve realistic forecasting and avoid the look-ahead bias, a point-in-time data engi-
+neering protocol was used to synchronise all features by using information that is avail-
+able at the prediction time alone.
+The FX series (USD/ INR, EUR/ INR, GBP/ INR, JPY/ INR, AUD/ INR), resource 
+prices (gold) and crude oil prices should have a natural frequency of daily and directly 
+correspond to the date of prediction t. Nevertheless, macroeconomic data (e.g. inflation) 
+are published at lower frequencies (monthly) and lag in publication.
+Page 16 of 71
+Sravan et al. Discover Computing (2026) 29:922 
+To address this, inflation values were incorporated using a lag-aware alignment strat-
+egy. Specifically, the most recently published inflation value available at time 𝑡𝑡was for-
+ward-filled until the next official release date. This ensures that no future or unreleased 
+macroeconomic information is used during model training or inference.
+Formally, for any prediction date 𝑡𝑡, the inflation value 𝐼𝐼𝑡𝑡 is defined as in Eq. (7): 
+ 𝐼𝐼𝑡𝑡 =𝐼𝐼𝑡𝑡𝑡𝑡𝑡 (7)
+where 𝛿𝛿 represents the publication lag between the actual observation period and its 
+release date. This lag-aware formulation ensures that the model only accesses inflation 
+data that would have been known to market participants at time 𝑡𝑡. The revisions of mac-
+roeconomic data were also not included, as well as only the original values were used, 
+which depict a real-time forecasting situation. The features were synchronised in time 
+to maintain causality, with all features in the past, and the model purely following a for-
+ward-looking prediction model.
+The protocol ensures data leakage in the forecasting pipeline is avoided, and the pipe-
+line roughly simulates real-world deployment conditions. All preprocessing operations 
+were carried out in a strictly chronological workflow to avoid information leakage and 
+to ensure temporal consistency. Only exchange-rate observations at the same timestamp 
+were used to reconstruct the INR cross-rate, as there were no observations at the miss-
+ing timestamp. However, missing-value imputation was based solely on historical obser-
+vations and did not incorporate any future information. In addition, the normalisation 
+and robust-scaling parameters were estimated only from the training set of each evalu-
+ation fold and then reused on the validation and test sets of that fold. Sliding-window 
+samples have been generated only after preprocessing. Accordingly, no data from the 
+future observations, the validation periods or the test periods was used for the training; 
+thus, the forecasting system was leakage-free.
+The missing-value treatment was thoughtfully implemented to avoid look-ahead bias 
+and thus ensure the validity of the forecasts. For both FX and macroeconomic variables, 
+short gaps were filled using forward-fill imputation, which uses only observed histori-
+cal values and maintains temporal direction. To handle longer gaps, global interpolation 
+over the entire dataset was not used; instead, imputation was performed leakage-free 
+within each training fold. Particularly, any interpolation (including interpolations based 
+on spline) was limited to apply splines with the use of only up-to-time 𝑡𝑡, historical obser-
+vations and not access to future values in validation or test interval. In the evaluation 
+of the models, no imputation was permitted to use any information that would not be 
+available at the time of the forecast.
+Formally, for any missing value at time 𝑡𝑡, the imputed value 𝑥𝑥𝑡𝑡 is computed as a func-
+tion of past observations only in Eq. (8). 
+ 𝑥𝑥𝑡𝑡 =𝑓𝑓(𝑥𝑥𝑡𝑡𝑡𝑡,𝑥𝑥𝑡𝑡𝑡𝑡,…,𝑥𝑥𝑡𝑡𝑡𝑡𝑡 ) (8)
+where 𝑓𝑓 (⋅) represents a causal imputation function constrained to historical data.
+The preprocessing pipeline was additionally applied in training, validation, and test 
+splits with the issue that, no information leakage should take place over time. This 
+ensures that the forecasting model accurately models the true deployment situations. 
+A standardized protocol was chosen to all exchange-rate transformations to provide 
+Page 17 of 71
+Sravan et al. Discover Computing (2026) 29:922 
+consistency, accuracy, and reproducibility of the construction of INR-denominated 
+cross-currency pairs.
+The base FX rates were then all adjusted to a standard quote convention. In particular, 
+all of the exchange rates were presented in direct quote form (that is, the number of 
+events of INR per one unit of foreign currency [e.g., USD/INR, EUR/INR]. Mixed con-
+ventions frequently arise in source datasets (e.g. USD/EUR vs EUR/USD), and thus such 
+inverses were made as needed to make things uniform before calculation of cross rates.
+The triangular relationship of arbitrage, Eq. (9) was then used to construct the INR 
+cross rates: 
+ C/INR𝑡𝑡 = (USD/INR𝑡𝑡 ) × (C/USD𝑡𝑡 ) (9)
+where all components were aligned to consistent units and quote directions. For curren-
+cies originally quoted as USD/C (e.g., USD/JPY), the inverse rate was first computed in 
+Eq. (10): 
+
+C/USD𝑡𝑡 = 1 USD/C𝑡𝑡 (10)
+before applying the triangular conversion.
+The low-magnitude currency pairs, such as JPY, were handled separately. As JPY is 
+usually quoted in units of 100 in some financial data repositories, any JPY-based series 
+was rescaled to a unit basis before being ingested into a model to ensure numerical sta-
+bility and cross-currency comparability. A common day-to-day calendar was built to 
+resolve non-synchronous trading calendars and market holidays across regions. Holiday 
+gaps were filled forward using forward-fill based on the previous trading value, ensuring 
+continuity over time without incorporating future observations. Lastly, any constructed 
+cross-rate series were tested for numerical consistency and no-arbitrage violations 
+before being used to train a model. The standardisation of the pipeline ensures that all 
+currency pairs are comparable, time-sensitive, and free of discrepancies arising from 
+heterogeneous data sources.
+3.2.4 Multi-scale temporal modelling and input windowing
+The controlled learning samples are built on a fixed 60-day sliding window, as the major 
+input sequence to the forecasting model. The input samples are 60 days of histori-
+cal observations and the newest one, all forming the input samples for a prediction to 
+proceed to the next time step. In this input window, the suggested dual-phase tempo-
+ral architecture works with varying temporal scales. In particular, the short-term LSTM 
+emphasises recent dynamics within a 721-day sub-window, capturing rapid changes and 
+short-term volatility. In parallel, the long-term LSTM is more general in its temporal 
+relationships and takes advantage of longer historical context (as far as 90- 360 days), 
+which is added via hierarchical time encoding and aggregated historical representa-
+tions. Therefore, the input structure is determined by the 60-day sliding window, and the 
+dual-phase LSTM internally extracts the features at various temporal resolutions. This 
+design allows the model to capture both short-term fluctuations and long-term struc-
+tural changes in a single predictive stream. Sho

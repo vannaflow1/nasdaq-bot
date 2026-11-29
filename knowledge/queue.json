@@ -1,1 +1,90 @@
-[]
+[
+ {
+  "id": "openalex:W7238090057",
+  "title": "Comparative performance and return determinants of alternative collar structures in SET50 Index Options",
+  "abstract": "SET50 Index Options are less actively traded than SET50 Index Futures but offer an alternative instrument for downside risk management. In thinly traded markets, liquidity and trading activity may vary between contract and market levels. This study examines whether and under what conditions zero-cost, net-debit, and net-credit collars outperform a buy-and-hold benchmark in the SET50 Index Options market during 2021\u20132025. A collar is successful when its expiration profit exceeds that of the unhedged position over the same holding period. Logit and linear regression models identify factors associated with collar success probability and outperformance magnitude. The findings indicate that collars may offer advantages during the 2023 bearish phase in terms of realized outperformance. Net-credit collars generally exhibit more favorable performance across time-to-maturity and moneyness categories, particularly for ATM/OTM combinations. Results are robust to certainty-equivalent analysis, alternative moneyness specifications, and bid\u2013ask execution costs. Implied volatility and basis are negatively associated with collar success probability and outperformance magnitude, while time to maturity has limited explanatory power. Moneyness is associated with the success probability of net-credit collars. For net-debit collars, contract- and market-level liquidity and trading activity are associated with success probability, whereas market-level activity is more closely associated with outperformance magnitude.",
+  "url": "https://www.tandfonline.com/doi/pdf/10.1080/23322039.2026.2762410?needAccess=true",
+  "source": "OpenAlex",
+  "date": "2026-11-22",
+  "score": 19,
+  "queued": "2026-11-29",
+  "text_failed": true
+ },
+ {
+  "id": "openalex:W7239729894",
+  "title": "Delta-Vega Hedging with Deep Reinforcement Learning: From Simulation to Reality",
+  "abstract": "Hedging an option portfolio with the underlying asset alone leaves the position exposed to changes in volatility, which can be managed by trading another derivative, at higher transaction costs. We propose a deep reinforcement learning approach to hedge both price and volatility risk under discrete-time trading and transaction costs, by trading the underlying asset and a second, longer-dated option. We train the agent with Proximal Policy Optimization (PPO) on synthetic data from a stochastic volatility model, and restrict its state to quantities observable in the market, so that the policy learned in simulation applies directly to market data. In simulation, we validate the policy against semi-analytical Delta and Delta-Vega hedging benchmarks. PPO matches Delta-Vega's objective at baseline transaction costs and increasingly outperforms it as costs rise, with both two-instrument strategies consistently outperforming the single-instrument Delta hedge. On historical S&P 500 index option data, we benchmark our approach against practitioner Black-Scholes Delta and Delta-Vega hedging strategies. The two-instrument strategies roughly halve the profit-and-loss dispersion of the Delta hedge, and PPO attains a lower profit-and-loss volatility than Delta-Vega at comparable transaction costs. PPO holds more of the hedging option than Delta-Vega, in line with the stochastic-volatility model hedge, and its advantage is concentrated in high-volatility episodes.",
+  "url": "https://arxiv.org/pdf/2611.32790",
+  "source": "OpenAlex",
+  "date": "2026-11-24",
+  "score": 16,
+  "queued": "2026-11-29",
+  "text_file": "knowledge/papers/openalex_W7239729894.txt"
+ },
+ {
+  "id": "openalex:W7239427614",
+  "title": "Mean\u2010Variance Hedging Under Rough Volatility Model",
+  "abstract": "This paper develops an efficient numerical framework for option pricing and mean\u2010variance (MV) hedging under the rough Heston model. While rough Heston captures the empirically observed \u201croughness\u201d of volatility, its non\u2010Markovian (Volterra) structure creates substantial analytical and computational challenges. We introduce a willow tree method that operates directly under rough Heston dynamics, avoiding Markovian approximations. By augmenting the state space with an auxiliary process, we reformulate the model as a three\u2010dimensional Volterra\u2010type affine system with a tractable moment\u2010generating function, yielding a fast algorithm for computing option prices and MV\u2010optimal hedging ratios. Numerical experiments show that our proposed framework therefore provides a practical and scalable tool for option valuation and MV hedging under rough\u2010volatility dynamics, with direct applicability to related risk\u2010management tasks.",
+  "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/fut.70152",
+  "source": "OpenAlex",
+  "date": "2026-11-23",
+  "score": 12,
+  "queued": "2026-11-29",
+  "text_failed": true
+ },
+ {
+  "id": "openalex:W7239815142",
+  "title": "Earnings Announcement Timing and Investor Reactions in Volatile Markets",
+  "abstract": "Earnings announcements are scheduled information events, yet both the moment at which the news reaches the market and the market conditions prevailing at that moment can shape investor responses. This paper examines how two dimensions of announcement timing\u2014the trading session in which the news is first priced (before the open versus after the close) and the position of the announcement within the reporting season\u2014interact with market-wide volatility. Using 958 earnings conference calls of 386 S&P 500 firms from 2015 to 2017, daily price and volume data, and the CBOE VIX index, we identify each event\u2019s effective reaction day from trading volume and estimate market-model abnormal returns and abnormal volume. After-close announcements are followed by larger absolute two-day abnormal returns (4.75% versus 4.02%) and higher abnormal volume than pre-market announcements, and the difference is concentrated in high-VIX periods, where the interaction adds 1.56 percentage points to the absolute reaction. Late-season announcers attract stronger reactions in calm markets, but this premium disappears when the VIX is high. About 59% of the two-day reaction is impounded in the opening price gap without subsequent intraday reversal, and post-announcement drift is modest and similar across volatility regimes. The evidence shows that disclosure timing and market volatility jointly determine the intensity of investor reactions to earnings news, with implications for disclosure scheduling, event-study design, and trading around announcements.",
+  "url": "https://www.ajofa.org/index.php/ojs/article/download/45/39",
+  "source": "OpenAlex",
+  "date": "2026-11-25",
+  "score": 10,
+  "queued": "2026-11-29",
+  "text_failed": true
+ },
+ {
+  "id": "openalex:W7239403617",
+  "title": "Marked INAR model and the rough Hawkes--Heston limit",
+  "abstract": "We develop a discrete-time Monte Carlo algorithm for the rough Hawkes-Heston model based on a nearly unstable marked integer-valued autoregressive (INAR) process. We implement the algorithm with a block fast Fourier transform (FFT) scheme that evaluates the excitation convolution in $O(N\\log^2 N)$ operations per path on an $N$-bin grid. We prove joint convergence in law of the spot variance, log price and common marked point measure to their rough Hawkes-Heston limits. We prove convergence of European call and put option prices, as well as convergence of arithmetic Asian and down-and-out put option prices to their continuously monitored values. For European options, the one-year implied volatility smiles computed from the grid transform approach the continuous affine reference across four roughness levels. Monte Carlo experiments on the same three grids compare arithmetic Asian and down-and-out put option prices with a finer-grid reference and demonstrate the efficiency of the proposed algorithm.",
+  "url": "https://arxiv.org/pdf/2611.29565",
+  "source": "OpenAlex",
+  "date": "2026-11-22",
+  "score": 10,
+  "queued": "2026-11-29",
+  "text_file": "knowledge/papers/openalex_W7239403617.txt"
+ },
+ {
+  "id": "openalex:W7238744013",
+  "title": "ORS FXNet a reinforcement learning assisted dual phase LSTM framework for multi currency INR exchange rate forecasting",
+  "abstract": "Predicting the Indian Rupee (INR) has been challenging in the past. It is prone to overtones not just in global currency fluctuations and commodity price shocks, but also in the country\u2019s macroeconomic conditions. Existing forecast models are either independent FX-pair-based, linear-based, or single-scale neural network-based, and thus fail to adequately model the multi-currency, multi-factor, and multi-time-scale dynamics of the INR. To overcome these shortcomings, we introduce ORS-FXNet. This hybrid forecast system combines (i) a multi-currency defined dataset on MOML-derived cross-rates with macro-sensitivity concentrated on INR, (ii) a Dual-Phase LSTM encoder that learns short-term volatility fluctuations and long-term macroeconomic trends, (iii) an Attention-Fusion mechanism with adaptive. The exploratory analysis reveals a high level of correlation among INR movements, commodity cycles, and global FX. Within a robust out-of-sample validation framework (2000\u20132019), comprehensive tests demonstrate that ORS-FXNet underperforms less than control architectures such as ARIMA, VAR, LSTM, BiLSTM, GRU, CNN-LSTM, and Transformer designs, leveraging 19 years of daily data (2000\u20132019). The suggested framework achieves an RMSE of 0.203, an MAE of 0.138, an MAPE of 0.89%, and 92.4% directional accuracy, with Diebold-Mariano and Wilcoxon tests showing statistical significance. The model is also reasonably cost-effective in terms of computational resources for practical use. These results show that ORS-FXNet can learn heterogeneous temporal structures, adapt to market volatility, and systematically incorporate macroeconomic sensitivities. Within the INR forecasting context, the framework offers a powerful and interpretable methodology, with potential relevance to trading strategies, risk management, and policy evaluation for commodity-sensitive emerging-market currencies. Generalisation to non-INR currency pairs remains an open direction for future work. The results are for currency pairs denominated in INR and may require further verification to enable generalisation.",
+  "url": "https://link.springer.com/content/pdf/10.1007/s10791-026-10674-0.pdf",
+  "source": "OpenAlex",
+  "date": "2026-11-23",
+  "score": 10,
+  "queued": "2026-11-29",
+  "text_file": "knowledge/papers/openalex_W7238744013.txt"
+ },
+ {
+  "id": "openalex:W7240071853",
+  "title": "Large deviations for integrated exponentials of Gaussian Volterra processes - application to variance options",
+  "abstract": "We prove small-time large deviations for the normalised time integral of the exponential of a Gaussian Volterra process, and complement it with a central limit theorem and moderate deviations. As an application, we obtain short-maturity asymptotics for out-of-the-money and at-the-money variance options in rough volatility models, as well as implied volatility expansions which we validate numerically.",
+  "url": "https://arxiv.org/pdf/2611.34567",
+  "source": "OpenAlex",
+  "date": "2026-11-25",
+  "score": 9,
+  "queued": "2026-11-29",
+  "text_file": "knowledge/papers/openalex_W7240071853.txt"
+ },
+ {
+  "id": "openalex:W7239393170",
+  "title": "Modeling Hedging of Renewable Energy Price Fluctuations: Risk Management Strategies with Forward Contracts, Futures Contracts, Options, and Energy Swaps",
+  "abstract": "This paper explores a scientific approach using the technology of modelling and analysis of risk management strategies for renewable energy price fluctuations to achieve economic growth. It investigates the application of forward contracts, futures contracts, options, and energy swaps in mitigating the financial risks associated with price volatility in renewable energy markets. The paper presents mathematical formulations for each of these instruments, provides solutions, and offers a comprehensive analysis of their effectiveness in hedging risk. Numerical simulations demonstrate the application of these models in real-world scenarios, highlighting their role in stabilising energy markets with positive consequential economic growth.",
+  "url": "https://abjournals.org/ajmss/9/3/modeling-hedging-of-renewable-energy-price-fluctuations-risk-management-strategies-with-forward-contracts-futures-contracts-options-and-energy-swaps.pdf",
+  "source": "OpenAlex",
+  "date": "2026-11-24",
+  "score": 9,
+  "queued": "2026-11-29",
+  "text_file": "knowledge/papers/openalex_W7239393170.txt"
+ }
+]

@@ -1,0 +1,1568 @@
+Marked INAR model and the rough Hawkes–Heston limit∗
+Xiaoyu Wang† Yingli Wang‡ Lingjiong Zhu§
+November 24, 2026
+Abstract
+Wedevelopadiscrete-timeMonteCarloalgorithmfortheroughHawkes–Hestonmodelbased
+on a nearly unstable marked integer-valued autoregressive (INAR) process. We implement the
+algorithm with a block fast Fourier transform (FFT) scheme that evaluates the excitation convo-
+lution inO(N log2 N) operations per path on anN-bin grid. We prove joint convergence in law
+of the spot variance, log price and common marked point measure to their rough Hawkes–Heston
+limits. We prove convergence of European call and put option prices, as well as convergence of
+arithmetic Asian and down-and-out put option prices to their continuously monitored values.
+For European options, the one-year implied volatility smiles computed from the grid transform
+approach the continuous affine reference across four roughness levels. Monte Carlo experiments
+on the same three grids compare arithmetic Asian and down-and-out put option prices with a
+finer-grid reference that demonstrate the efficiency of the proposed algorithm.
+1 Introduction
+Hawkes processes are self-exciting point processes whose conditional event intensity is the sum of a
+baseline rate and nonnegative kernel contributions from past events (Hawkes, 1971). In multivariate
+models, events of one type can also increase the arrival rates of other types, allowing the model to
+capture both clustering and interactions between event streams. They are widely used in finance to
+model trades, price changes and order-book dynamics (Hawkes, 2018). For example, Bacry et al.
+(2013) use mutually exciting point processes to model microstructure noise and dependence between
+asset prices, while Morariu-Patrichi and Pakkanen (2022) use state-dependent Hawkes processes to
+describe the feedback between order flow and the state of the limit order book.
+An order that changes a quote can also alter the rate of subsequent orders. Marked Hawkes
+processes describe this feedback by attaching a size or type to each event. LetN (ds, dz) record
+event times and marks in a space E, and let F be the law of a new mark, sampled independently
+of the past. For a nonnegative baseline µ, lag kernel ϕ and mark response g :E→ R+, a separable
+marked Hawkes model has the predictable intensity:
+λt =µ(t) +
+∫
+[0,t)×E
+ϕ(t−s)g(z)N (ds, dz),
+∗The code used in the numerical experiments is available on GitHub.
+†FinTech Thrust, Hong Kong University of Science and Technology (Guangzhou), Guangzhou, Guangdong, Peo-
+ple’s Republic of China; xiaoyuwang@hkust-gz.edu.cn
+‡Corresponding Author. School of Mathematical Sciences, Fudan University, Shanghai, People’s Republic of
+China.
+yingliwang@fudan.edu.cn
+§Department of Mathematics, Florida State University, Tallahassee, Florida, United States of America.
+zhu@math.fsu.edu
+1
+arXiv:2611.29565v1 [q-fin.CP] 22 Nov 2026
+and marked compensatorλtdtF (dz). The choiceg≡ 1 recovers the linear Hawkes model of Hawkes
+(1971). In the immigration-birth (branching) interpretation of Hawkes and Oakes (1974), a parent
+with mark z produces offspring at rate ϕ(u)g(z) at lag u> 0. Thus the same mark can determine
+both an immediate price response and the excitation of future orders. Karabash and Zhu (2015)
+study the limit theorems for marked Hawkes processes. Horst and Xu (2021) establish functional
+laws of large numbers and central limit theorems for marked Hawkes point measures and their
+associated shot-noise processes.
+There is a discrete-time analogue of the marked Hawkes model. For observations recorded in
+bins, the primitive quantities are integer counts. Integer-valued autoregressions (INAR) propagate
+counts by thinning (Alzaid and Al-Osh, 1990). A marked INAR(∞) model with Poisson offspring
+assigns a markζj,k to thekth event in binj. Given the historyHn−1 of counts and marks through
+bin n− 1, it satisfies
+Nn |Hn−1 ∼ Pois
+
+µn +
+n−1∑
+j=0
+ϕn−j
+Nj∑
+k=1
+g(ζj,k)
+
+, n≥ 1.
+Similar to the Hawkes process (Hawkes and Oakes, 1974), there is also an immigration-birth rep-
+resentation for the INAR model. Here immigrants in bin n have Poisson mean µn ≥ 0, and
+each parent contributes an independent Poisson number of offspring with mean ϕn−jg(ζj,k), where
+ϕn−j > 0 and g : E→ R+. New marks are sampled independently from F. The counts remain
+integer valued even when the marks and their excitation weights are real valued. For g≡ 1, this is
+the Poisson-thinning INAR recursion used by Kirchner (2016) to approximate the continuous-time
+Hawkes processes. With mark-dependent excitation, it is a discrete-time marked Hawkes model of
+the type studied by Wang (2022), who proves laws of large numbers and central limit theorems.
+The model below combines signed regular counts and rare marked counts, with their frequencies
+and excitation weights depending on the mesh.
+Nearly unstable self-excitation also provides a mechanism for stochastic volatility. Jaisson and
+Rosenbaum (2015) obtain a square-root diffusion from nearly unstable Hawkes processes, and Jais-
+son and Rosenbaum (2016) obtain fractional dynamics from heavy-tailed excitation. Gatheral et al.
+(2018) document the roughness of log volatility. El Euch et al. (2018) connect asymmetric order
+flow to leverage and rough volatility. In a Hawkes order-flow framework, Jusselin and Rosenbaum
+(2020) relate the no-arbitrage condition to power-law market impact and rough volatility at the
+macroscopic scale. Horst et al. (2026a) prove convergence of the rescaled heavy-tailed Hawkes inten-
+sity itself and joint convergence of price and volatility to the rough Heston model, usingC-tightness
+estimates for the intensity processes.
+Let St be the discounted stock price with S0 > 0, Xt := log(St/S0) the log return, and At :=∫t
+0 Vsds the quadratic variation of its continuous martingale part, where Vt is the variance process.
+We call V the spot variance. The rough Heston model of El Euch and Rosenbaum (2019) uses the
+fractional kernel Kα(t) :=tα−1/Γ(α) for t> 0 and 1/2<α< 1, whose dynamics is given by:
+Xt =
+∫ t
+0
+√
+VsdBS s − 1 2At, (1.1)
+Vt =G0(t) +b
+∫ t
+0
+Kα(t−s)Vsds + √c ∫ t
+0
+Kα(t−s)
+√
+VsdBV s , (1.2)
+where the initial curveG0 is deterministic, continuous and nondecreasing on [0,∞), withG0(0)≥ 0.
+The marked INAR scaling below takes G0(t) = v0 +ηtα/Γ(1 +α), with v0,η≥ 0. Here b < 0 is
+the mean-reversion coefficient, and √c is the volatility of volatility. BS and BV are standard
+2
+Brownian motions that satisfy d⟨BS,BV⟩t =ρ dt. A negative ρ gives leverage, and α− 1 2 governs
+the roughness of V.
+In discrete time, Cai et al. (2026) derive a fractional diffusion limit from a univariate cumulative
+INAR process. Wang et al. (2026a) obtain the joint rough Heston price and variance from bivariate
+counts and derive an exact lattice transform for European option pricing. Their Section 4.3 com-
+pares grid-monitored Asian and barrier option prices with a classical Heston benchmark at α = 1.
+In the diffusion-driven Volterra–Heston model, Custers et al. (2026) study discretely monitored
+arithmetic and geometric Asian options.
+For macroscopic jump dynamics, Horst and Xu (2022) derive stochastic volatility models with
+self-exciting price–volatility co-jumps from microscopic order flow, with separate Poisson random
+measures for exogenous and endogenous shocks. Horst et al. (2026b) combine persistent market-
+order impact and temporary limit-order impact to obtain rough volatility driven by an additional
+Poisson random measure, producing volatility spikes and clusters of spikes.
+El Euch and Rosenbaum (2019) express the rough Heston characteristic function through a
+fractional Riccati equation. Abi Jaber et al. (2019) derive Fourier–Laplace functionals for affine
+Volterra processes. Abi Jaber (2021) establishes weak existence, uniqueness and stability for affine
+stochastic Volterra equations with locally integrable kernels and jumps. In the rough Hawkes–
+Heston model, Bondi et al. (2024, Sections 3–4) obtain transform formulas for European stock
+options and VIX derivatives. A down-and-out option also records whether a price decline at an
+intermediate time crossed its barrier. For example, a common mark of size z knocks the stock
+below a level L whenever St−>L>St−e−Λz, regardless of the price at maturity.
+Wang et al. (2026b) obtain this model from a continuous-time heavy-tailed marked Hawkes
+system. Their Proposition 4.8 proves C-tightness of the centered regular order flow. Their Theo-
+rem 5.1 gives joint convergence of the spot variance inL2(0, 1), the log price inJ1 and the common
+jump measure in the vague topology. Their Figure 2 compares two short-dated SPX smiles.
+The rough Hawkes–Heston model of Bondi et al. (2024) adds a common marked point measure
+J to the two rough Heston equations (1.1)-(1.2). Its predictable compensator is Vsdsν(dz). We
+consider a finite measureν on (0,∞) with finite second moment and write ~J (ds, dz) :=J (ds, dz)−
+Vsdsν(dz). In compensated form the equations are
+Xt =
+∫ t
+0
+√
+VsdBS s −
+[
+1
+2 +
+∫
+(0,∞)
+(
+e−Λz − 1 + Λz ) ν(dz) ] At − Λ ∫
+(0,t]×(0,∞)
+z ~J (ds, dz),
+Vt =G0(t) +b
+∫ t
+0
+Kα(t−s)Vsds + √c ∫ t
+0
+Kα(t−s)
+√
+VsdBV s
++ξ
+∫
+[0,t)×(0,∞)
+Kα(t−s)z ~J (ds, dz),
+(1.3)
+where BS,BV are standard Brownian motions with correlation ρ, G0(0) =v0 and G0(t)−G0(s) =
+η
+∫t
+s Kα(u)du≥ 0 for 0≤ s < t, which satisfies Bondi et al. (2024, Hypothesis 2.2), b < 0 is the
+mean-reversion coefficient, and √c is the volatility of volatility. A markz at times changes the log
+price by−Λz, with Λ≥ 0. Its contribution to the raw mark integral in the variance equation is the
+function t↦→ ξzKα(t−s) for t > s, with ξ > 0. This term enters the spot variance that governs
+the arrival rate of future marks. The variance equation holds for almost every t. Setting ν = 0
+recovers the rough Heston model (1.1)-(1.2). Equations (2.13)–(2.14) express the jump model in
+terms of its martingale drivers and raw marks.
+However, the rough Hawkes–Heston model (1.3) is a continuous-time model, and in practice
+one needs an algorithm to implement it. Recently, Serva (2025, Chapter 3) develops a Monte Carlo
+3
+scheme for the rough Hawkes–Heston model using a multifactor approximation of the fractional
+kernel, Hawkes jump simulation and Euler time stepping for the log price. In our paper, we adopt
+a novel approach by proposing a marked INAR process as a practically implementable algorithm
+that can approximate the continuous-time rough Hawkes–Heston model (1.3). We establish rigorous
+convergence results to provide a solid theoretical foundation. Our numerical scheme starts from a
+marked INAR process that generates counts and marks bin by bin, with events in the same bin
+sharing a recorded time. To our knowledge, this is the first numerical scheme based on a marked
+INAR model for the rough Hawkes–Heston model with a rigorous proof of joint convergence of the
+spot variance, log price and common marked point measure. We implement the scheme with a
+divide-and-conquer FFT algorithm for the excitation convolution (Section 4.2).
+Contributions
+1. We propose a novel discrete-time Monte Carlo algorithm for the rough Hawkes–Heston model
+basedonanearlyunstablemarkedinteger-valuedautoregressive(INAR)process(Section2.1).
+Theorem 2.2 proves that the spot variance, log price and common marked point measure of
+the marked INAR model converge jointly in law to their rough Hawkes–Heston limits. The
+respective topologies are the norm topology of L2(0,T ), the Skorokhod J1 topology and the
+vague topology. A limiting mark of size z at time s produces a log-price jump−Λz and the
+response ξzKα(t−s), t>s, in the variance convolution.
+2. Corollary 3.1 proves convergence of European call and put option prices. We compute one-
+year European option implied volatility smiles from the marked INAR transform and compare
+them with the continuous affine reference (Figure 1). At each of the four roughness levels,
+the maximum absolute difference in implied volatility over the eleven strikes decreases as the
+grid is refined from 128 to 512 to 2,048 bins (Table 2).
+3. For the path-dependent options covered by Corollary 3.3, the option prices computed on
+the marked INAR grid converge to the continuously monitored prices as the mesh tends to
+zero. To the best of our knowledge, this is the first convergence result for path-dependent
+option prices in the rough Hawkes–Heston model with marks that drive both price jumps and
+variance excitation. For the down-and-out put option, the convergence holds at every lower
+barrier L∈ (0,S0) because the limiting running minimum has no atom there (Lemma 3.2).
+For the arithmetic Asian put options and down-and-out put options in Table 3, the 2,048-bin
+Monte Carlo estimates differ from their 16,384-bin references by 0.4–2.4 basis points of spot
+in absolute value.
+Organization of the paper Section 2 constructs the marked order flow model using a marked
+INAR process and states its joint scaling limit. Section 3.1 proves convergence of European option
+prices and Section 3.2 proves convergence of path-dependent option prices. Section 4.1 compares
+the one-year European option implied volatility smiles of the grid and limiting models. Section 4.2
+examines Asian and down-and-out put option prices across monitoring grids. Section 5 concludes.
+All the technical proofs are presented in Appendix A.
+Notation Fix a horizon T > 0, let h = T/N, N∈ N, and let tn = nh. For one-sided sequences
+and functions, respectively, write
+(f∗g)n :=
+n∑
+j=0
+fn−jgj, (f∗g)(t) :=
+∫ t
+0
+f(t−s)g(s)ds.
+4
+The integrated fractional kernel is
+Gα(t) :=
+∫ t
+0
+Kα(s)ds = tα Γ(1 +α).
+Write D for the space of right-continuous paths with left limits with the Skorokhod J1 topology,
+and Mp for locally finite point measures on [0,T ]× (0,∞) with the vague topology. Constants in
+estimates may depend on the fixed model parameters and T.
+2 Main Results
+We construct the order flow model using a marked INAR process. Then, we identify its joint limit
+as the rough Hawkes–Heston model. Section 3 then applies the log-price convergence to European
+options and contracts monitored over the life of the option.
+2.1 Marked INAR model
+Fix 1/2<α< 1, v0,η≥ 0, b< 0, c,ξ > 0 and Λ≥ 0. Let ν be a finite positive measure on (0,∞)
+with
+mj :=
+∫
+(0,∞)
+zjν(dz)<∞, j = 0, 1, 2.
+Here c is the variance of the continuous variance driver per unit activity. Its diffusion coefficient is√c. Specify the lag law by its tail
+s0 := 1, sn := n−α Γ(1−α), n≥ 1,
+ϕ0 := 0, ϕk :=sk−1 −sk, k≥ 1.
+(2.1)
+This is the lattice law of Wang et al. (2026a, Definition 2.1). Choose a sign asymmetry β > 1 and
+a relative up-tick 0<q≤ 1. Define
+ω+ := 2 1 +q, ω− := 2q 1 +q, (γ+,γ−) := (1,β), (p+,p−) := (q,−1),
+D0 :=
+∑
+i∈{+,−}
+ωiγi, H :=
+∑
+i∈{+,−}
+ωip2 i,
+ℓ0 :=
+∑
+i∈{+,−}ωiγ2 i
+cD2 0 , ℓ :=ℓ0h1−2α, ri :=ωiℓ,
+(2.2)
+and let
+yi :=pi
+√
+h
+ℓH, gi := h1−αγi ℓD0 , d :=ξm1 −b, a := (1 +dhα)−1. (2.3)
+Let Fn contain all outcomes through bin n− 1. The activity Vn in bin n is Fn-measurable.
+Conditional onFn, the two regular counts
+Nn,i ∼ Pois(riVn),
+and the Poisson random measure Πn with mean hVnν(dz) are mutually independent. Let
+Zn :=
+∫
+(0,∞)
+zΠn(dz).
+5
+The predictable recursion, with empty history and n = 0,...,N− 1, is
+Hn :=a (v0sn +ηhα),
+Yn :=ahα−1
+
+ ∑
+i∈{+,−}
+giNn,i +ξZn
+
+,
+Vn :=Hn +
+n−1∑
+j=0
+ϕn−jYj.
+(2.4)
+In particular V0 = H0 on the grid and V0 → v0. Use the same aggregate mark in the log-price
+increment, with Xh 0 = 0, Sh =S0 expXh,
+Dh =
+∑
+i∈{+,−}
+ri (eyi − 1) +h
+∫
+(0,∞)
+(
+e−Λz − 1 ) ν(dz),
+∆Xn =
+∑
+i∈{+,−}
+yiNn,i − ΛZn −DhVn,
+Xh t = ∑
+0≤n<N
+tn+1≤t
+∆Xn.
+(2.5)
+Thepricechangesattherightendpointofthebin, anditsmarkfirstchangesactivityinthenextbin.
+Multiplemarkswithinonebinareallretained. Theregularpriceinnovationhasconditionalvariance
+hVn. Including the conditionally independent mark sum gives Var(∆Xn |Fn) =hVn(1 + Λ2m2).
+Let E :={+,−}∪ (0,∞) be the event type space, where + and− label the two regular event
+types. Extend ν by zero on{+,−}. Define the mean arrival measure per unit activity and the
+excitation weight of a parent of type e∈E by
+µh :=r+δ+ +r−δ− +hν,
+wh(i) :=ahα−1gi (i∈{+,−}), wh(z) :=ahα−1ξz (z∈ (0,∞)). (2.6)
+Write ˆNn,i :=Nn,i−riVn for the centered regular counts. The next proposition computes the mean
+offspring operator from (2.6) and the covariance of the regular innovations from the loadings in
+(2.3).
+Proposition 2.1. The activity recursion (2.4) is nonnegative. The mean offspring operator,
+summed over all lags, is
+(Mhf)(e) =wh(e)
+∫
+E
+f(e′)µh(de′), f∈L2(E,µh), µh-a.e. e∈E. (2.7)
+Its spectral radius is a(1 +ξm1hα)< 1. The discounted stock Sh is a martingale. The two regular
+innovations have conditional covariance matrix hVnQ, i.e.
+Cov
+
+ ∑
+i∈{+,−}
+(gi,yi)⊤ˆNn,i
+⏐⏐⏐⏐⏐⏐ Fn   =Vn ∑ i∈{+,−} ri(gi,yi)⊤(gi,yi) =hVnQ, (2.8)
+where hVn is the bin’s increment of activity time and
+Q =
+(
+c ρ√c
+ρ√c 1
+)
+, ρ =− (β− 1)√q√
+(1 +q)(1 +β2q). (2.9)
+6
+Every ρ∈ (−1, 0) is attainable. For m0 > 0, as h↓ 0 the marked share of the arrival rate per unit
+activity and the offspring weight of a fixed markz > 0 relative to a regular parent of typei∈{+,−}
+satisfy
+µh((0,∞))
+µh(E) = hm0 2ℓ +hm0 = m0h2α 2ℓ0 +m0h2α ∼ m0 2ℓ0 h2α,
+wh(z)
+wh(i) = ξz gi = ξzℓ0D0 γi h−α.
+(2.10)
+Proof. We provide the proof in Appendix A.1.
+We use regular martingalesBh,Wh, the cumulative number and mass of marked eventsCh,Jh,
+and a predictable activity clockAh. They all start at zero and are constant between bin endpoints,
+with increments
+(∆Bn, ∆Wn) =
+∑
+i∈{+,−}
+(gi,yi) ˆNn,i,
+(∆Cn, ∆Jn) = (Πn((0,∞)),Zn),
+∆An =hVn,
+∆Mn = ∆Bn +ξ (Zn −m1hVn).
+(2.11)
+For the point measure with marks retained let
+Jh(dt, dz) :=
+N−1∑
+n=0
+δtn+1 (dt)Πn(dz).
+Let Vh(t) := V⌊t/h⌋ on [0,T ) and Vh(T ) := VN−1. The step function defines the same element of
+L2(0,T ) for every choice of Vh(T ), since{T} has Lebesgue measure zero.
+To express the grid recursion in the form of the limiting variance equation, let
+U0 := 1, Un :=
+n∑
+j=1
+ϕjUn−j, un :=Un − 1{n=0}.
+For 0≤t<T, the deterministic part of the grid variance and its limit are
+Gh(t) =a
+
+v0 +ηhα
+⌊t/h⌋∑
+j=0
+Uj
+
+, G0(t) =v0 +ηGα(t).
+The renewal sequence U and the compensated increments in (2.11) give, for 0≤n<N,
+Vn =Gh(tn) +a
+n−1∑
+j=0
+hα−1un−j (bhVj + ∆Mj). (2.12)
+Lemma A.1 in Appendix A.2 derives (2.12) from (2.4).
+2.2 The joint rough Hawkes–Heston limit
+Let V be a random element of L2(0,T ) that is nonnegative almost everywhere, with continuous
+adapted integral
+At :=
+∫ t
+0
+Vsds.
+7
+In stochastic integrals and compensators we use the predictable version of V given by the finite
+limit ofn(At−A(t−1/n)+ ) where it exists, and zero elsewhere. The Lebesgue differentiation theorem
+identifies this version withV almost everywhere. LetB,W be continuous local martingales starting
+at zero, with bracket matrix QA in the order B,W. LetJ be a point measure with no mark at
+time zero, simple in time, with compensator Vsdsν(dz) in the same filtration. Let
+Jt :=
+∫
+(0,t]×(0,∞)
+zJ (ds, dz), Ct :=J ((0,t]× (0,∞)),
+Mt :=Bt +ξ (Jt −m1At), κ := 1 2 + ∫ (0,∞) ( e−Λz − 1 ) ν(dz).
+The target system is
+V (t) =G0(t) +
+∫ t
+0
+Kα(t−s)bVsds +
+∫
+[0,t)
+Kα(t−s)dMs, (2.13)
+Xt =Wt − ΛJt −κAt, St =S0eXt . (2.14)
+The variance equation (2.13) is an equality in L2(0,T ). Its convolution integrals are defined for
+Lebesgue-a.e. t∈ (0,T ). In the Brownian representation the continuous coefficients are √cVt and√Vt with correlation ρ. Indeed, normalize the martingales
+B√c, W−ρB/√c√ 1−ρ2
+by integratingV−1/2 on{V > 0}. On{V = 0} fill in the two missing brackets with an independent
+two-dimensional Brownian motion on an extension. The resulting continuous martingales have
+brackettI2, so Lévy’s characterization gives the two Brownian drivers. Itô’s formula in (2.14) gives
+dSt
+St−
+= dWt +
+∫
+(0,∞)
+(
+e−Λz − 1 ) (J (dt, dz)−Vtν(dz)dt),
+since the continuous quadratic variation contributes 1 2 dAt and a raw mark multiplies the stock
+by e−Λz. Under the change of mark y = ξz, the mark measure in the compensator becomes the
+pushforward of ν by z↦→ξz. In the notation of Bondi et al. (2024), the variance driver jumps by
+y and the log price by−(Λ/ξ)y.
+Following Wang et al. (2026a, Proposition 2.3), define the normalized counts and centered
+martingales for the two regular event types i∈{+,−} by
+Lh,i t := h ri ∑ 0≤n<N
+tn+1≤t
+Nn,i,
+Zh,i t :=
+√
+h
+ri
+∑
+0≤n<N
+tn+1≤t
+ˆNn,i, Zh := ( Zh,+,Zh,− )⊤ . (2.15)
+Equations (2.11) and (2.15) give (Bh,Wh)⊤ = PZh, where
+P·i :=
+√
+ri/h (gi,yi)⊤ =
+(γi √ωi
+D0
+√ℓ0 ,pi
+√ωi√
+H
+)⊤
+, i∈{+,−}. (2.16)
+8
+This matrix is independent of h, and PP⊤ =Q by (2.8). In particular P is invertible since|ρ|< 1.
+The following theorem identifies the joint limit of the grid variance, regular martingales, log
+price and marked point measure as the system (2.13)–(2.14). It also shows that both normalized
+regular counts converge to the same activity clock, while their centered fluctuations retain the
+covariance structure in (2.16).
+Theorem 2.2 (Joint scaling limit). For the parameters of (2.1)–(2.3),
+(
+Vh,Bh,Wh,Xh,Jh
+)
+=⇒ (V,B,W,X,J )
+in the product space
+L2(0,T )×D([0,T ], R3)×Mp.
+The limiting joint law solving (2.13)–(2.14) is unique. The clock Ah converges jointly to A in D
+with continuous limit. The two counts in (2.15) both converge jointly to A. The regular martingale
+vector converges jointly to Z = P−1(B,W )⊤, with P as in (2.16) and bracket I2A in the joint
+filtration.
+Proof. We provide the proof in Appendix A.2.1.
+3 Option prices
+3.1 European option prices
+The terminal-value map is continuous for the J1 topology, so Theorem 2.2 gives convergence of
+European put option prices. The martingale property of the discounted stock in both models then
+gives convergence of European call option prices through put–call parity.
+Corollary 3.1 (European option prices). Under the assumptions of Theorem 2.2, for every strike
+K > 0 and maturity T > 0,
+lim
+h↓0
+E
+[(
+K−Sh T
+)+]
+= E
+[
+(K−ST )+] ,
+lim
+h↓0
+E
+[(
+Sh T −K )+] = E [ (ST −K)+] . (3.1)
+Proof. We provide the proof in Appendix A.3. The argument also verifies the identity E[St] =S0
+used below for arithmetic Asian call options.
+3.2 Path-dependent option prices
+Let S0 > 0 and let K > 0 be the strike in discounted stock units. For a positive càdlàg price path
+s on [0,T ], define its arithmetic average and running minimum by
+sT := 1 T ∫ T 0 s(t)dt, sT := inf 0≤t≤T s(t).
+With the price convention in (2.5), the corresponding quantities for the marked INAR model are
+exactly
+Sh T := 1 N N−1∑ n=0 Sh tn , Sh T := min 0≤n≤N Sh tn . (3.2)
+9
+Contract F (s)
+Arithmetic Asian put option (K−sT )+
+Arithmetic Asian call option (sT −K)+
+Down-and-out put option (K−s(T ))+1{sT >L}
+Table 1: Payoff functions for path-dependent options.
+The price atT enters the minimum. It receives zero weight in the time average because each return
+is recorded at the right endpoint of its bin. We monitor a lower barrier at every grid date, so that
+the monitoring mesh also tends to zero in the continuous-time limit.
+The payoff of a down-and-out option can be discontinuous when the minimum equals the barrier.
+To rule out an atom below the initial price, we condition on the variance, its continuous driver and
+the marks, then use the remaining Gaussian component of the log price.
+Lemma 3.2. Under the assumptions of Theorem 2.2, for every 0<L<S0,
+P(ST =L) = 0.
+Proof. We provide the proof in Appendix A.4.
+Next, we study the convergence of path-dependent option prices under marked INAR model to
+that under rough Hawkes–Heston model. The Asian option payoffs depend on the time average.
+The down-and-out put has zero rebate and is knocked out on touching the barrier. Their payoff
+functions are summarized in Table 1.
+The next corollary combines Theorem 2.2 and Lemma 3.2 to justify convergence of the grid
+prices for all three payoffs in Table 1.
+Corollary 3.3 (Path-dependent option prices). Under the assumptions of Theorem 2.2, fix the
+strike K > 0 and the lower barrier 0<L<S0. For each payoff F in Table 1,
+lim
+h↓0
+E
+[
+F
+(
+Sh
+)]
+= E[F (S)]. (3.3)
+Proof. We provide the proof in Appendix A.5.
+4 Numerical experiments
+Both experiments have maturity T = 1, unit forward F = S0 = 1, and INAR grids with N =
+128, 512, 2,048 bins. The macroscopic parameters other than roughness follow Bondi et al. (2024,
+Table 1), with unit mark loading in the variance driver and exponential marks, b = −1.812,
+c = 0.115, ρ = −0.731, Λ = 0.276, v0 = 0.0079, η = 0.049, ξ = 1, and ν(dz) = e−zdz. For
+each α, we set β = 8 and solve (2.8) on 0<q < 1/8, giving q≃ 0.041605.
+4.1 One-year European option implied volatility smiles
+Figure 1 compares one-year European option smiles from the marked INAR model and an adapta-
+tion ofthe multifactorEuler schemeof Serva (2025)with therough Hawkes–Heston modelreference.
+10
+Following Wang et al. (2026a, Figure 1), we vary α over 0.55, 0.62, 0.80, 0.95. At each value, the
+discrete variance equation uses Gh from (2.12), which converges uniformly to the initial curve
+G0(t) =v0 +ηGα(t).
+For the finite-grid curve leth := 1/N,w := 1/2 + iu, and Φh(w) := E[exp(wXh 1 )]. Conditioning
+backward in (2.4)–(2.5) gives the recursion, for 0≤n<N,
+xn =ahα−1
+n−1∑
+j=0
+ϕn−jU⋆ j,
+U⋆ n = ∑
+i∈{+,−}
+ri
+(
+ewyi+xngi − 1 ) +h ( 1 1 + Λw−ξxn − 1 ) −wDh,
+Φh(w) = exp
+(N−1∑
+n=0
+HN−1−nU⋆ n
+)
+. (4.1)
+Indeed, when integrating out bin m = N− 1−n, the later bins contribute the coefficient s⋆ n =∑n−1
+j=0 ϕn−jU⋆ j of Ym. With xn =ahα−1s⋆ n, the conditional Poisson formula gives
+E[exp (w∆Xm +s⋆ nYm)|Fm] = exp (VmU⋆ n).
+Substitution of Vm from (2.4) retains the constant HmU⋆ n and adds ϕm−lU⋆ n to the coefficient of
+each earlier Yl, 0≤l<m. Backward induction gives the last line of (4.1).
+The mark integral in each conditioning step is finite on this contour. Indeed x0 = 0. If
+Rexn ≤ 0, then Re(1 + Λw−ξxn)≥ 1. Since Rew = 1/2 and ev/2 − 1≤ (ev− 1)/2 for realv, (2.5)
+gives
+ReU⋆ n ≤ ∑
+i∈{+,−}
+ri
+(
+eyi/2 − 1 ) +h ∫
+(0,∞)
+(
+e−Λz/2 − 1 ) ν(dz)−Dh/2≤ 0.
+The nonnegative lag weights now give Rexn+1 ≤ 0 by induction. For the continuous curve we
+evaluate Φ(w) = E[exp(wX1)] using the Riccati–Volterra transform of Bondi et al. (2024, Theo-
+rems 3.1 and 3.3). We approximate the fractional kernel by a sum of 129 exponentials, including
+one constant term, and use linear product integration on 1,024 time intervals. For Ψ = Φh or Φ
+and k = log(K/F )∈ R, the normalized call option price is given by the inversion formula of Bondi
+et al. (2024, Proposition 3.5),
+C(1,K)
+S0
+= 1− ek/2
+π
+∫ ∞
+0
+Re
+[
+e−iukΨ(1/2 + iu) ]
+u2 + 1/4 du.
+To see that the formula applies at every strike in both models, write x for the terminal log re-
+turn. Then min(ex, ek) = e(x+k)/2e−|x−k|/2. Fourier inversion of e−|y|/2 gives π−1 ∫∞ 0 cos(uy)(u2 +
+1/4)−1du = e−|y|/2. Since E[ex] = 1 and E[ex/2]≤ 1, Fubini’s theorem applies when taking ex-
+pectations in (ex − ek)+ = ex − min(ex, ek). We truncate at u = 480 and apply Gauss–Legendre
+quadrature on intervals of width four, with 32 nodes on the first interval and 16 on each subsequent
+interval.
+Figure 1 plots the 512-bin and continuous transform curves at 101 equally spaced log-forward
+strikes on [−0.5, 0.5]. To check the 512-bin curve, we simulate 220 = 1,048,576 independent paths
+on this grid for each α. The same paths price all eleven strikes k =−0.5,−0.4,..., 0.5 in each
+panel. We use put options for k < 0 and call options otherwise. To check the second moment on
+this grid, let Rh(x) denote the right-hand side defining U⋆ n in (4.1) at w = 2 and xn = x. It is
+11
+Table 2: Maximum absolute implied-volatility difference between the lattice transform and the
+continuous affine reference over the eleven one-year strikes, in volatility percentage points.
+α 128 steps 512 steps 2,048 steps
+0.55 1.119 0.510 0.234
+0.62 0.790 0.326 0.137
+0.80 0.322 0.106 0.035
+0.95 0.153 0.041 0.011
+increasing forx< 1+2Λ, sinceξ = 1. For each of the four parameter sets, substitution of (2.3) gives
+Rh(1)<h1−α/a. Starting at x0 = 0, the nonnegative lag weights with sum at most one therefore
+givexn ≤ 1 at every step. The mark denominator is at least 2Λ> 0, so Φh(2)<∞ and the payoffs
+have finite variance. We invert the Black price at the sample mean and at the endpoints of its
+normal interval, 1.96 estimated standard errors on either side, to obtain a pointwise asymptotic
+95% interval for implied volatility. The 512-bin transform value falls within the interval at 42 of
+the 44 strike–parameter pairs. The two exceptions occur at α = 0.62 and k∈{0.4, 0.5}.
+The multifactor Euler comparison uses the same parameters, 512 steps and 220 independent
+paths for each value of α. We use 64 exponential factors from the geometric quadrature of Serva
+(2025, Section 2.1) and add a constant factor for the kernel mass below the first quadrature interval.
+On each time step we freeze the continuous contribution to the jump intensity and use the left-
+endpoint intensity as the initial thinning bound. The jump factors decay between proposals and are
+updated after each accepted mark. We use the variance floor 10−5 of Serva (2025, Algorithm A.1).
+LetV E n denote the floored left-endpoint variance,ZE n the total size of the marks accepted during the
+step and (GV n,GS n) a standard normal pair with correlation ρ. The Euler updates use the diffusion
+coefficients and jump compensation of the continuous-time equations. With mj and xj the weight
+and decay rate of factor j, they are
+Cj,n+1 = e−xj hCj,n +mj
+(
+(b− 1)V E n h +
+√
+cV En hGV n
+)
+,
+∆XE n =
+(
+−1 2 + Λ 1 + Λ ) V E n h + √ V En hGS n − ΛZE n.
+HereCj,n is the continuous contribution to factorj. The same marks enter the jump factors and the
+log price. We invert the Monte Carlo prices and their pointwise intervals at the same eleven strikes
+as for the INAR simulation. The maximum absolute differences between the Euler estimates and
+the affine reference are 0.564, 0.266, 0.076 and 0.039 volatility percentage points in increasing order
+of α. The variance floor binds at 44.82%, 34.82%, 10.27% and 1.57% of grid updates, respectively.
+Table 2 compares the lattice transform with the continuous reference at the same eleven strikes.
+For eachα, the maximum absolute implied-volatility difference decreases with each grid refinement.
+On all three grids the maximum occurs at k = 0.1 for all four values of α.
+12
+10
+15
+20
+25Implied volatility (%)
+α = 0.55
+ α = 0.62
+−0.4 −0.2 0.0 0.2 0.4
+log(K/F)
+10
+15
+20
+25Implied volatility (%)
+α = 0.80
+−0.4 −0.2 0.0 0.2 0.4
+log(K/F)
+α = 0.95
+Affine limit INAR transform Serva Euler (adapted) INAR simulation
+Figure 1: One-year smiles for the exponential mark law. The transform curves use 101 log-forward
+strikes. The marked INAR simulation and the adapted Serva Euler scheme show Monte Carlo
+estimates and pointwise 95% intervals at eleven strikes. Both simulations and the INAR transform
+use 512 time steps.
+4.2 Arithmetic Asian and down-and-out put options
+We price an arithmetic Asian put option and a down-and-out put option with strike K = 1 at
+α = 0.62 and 0.80. The down-and-out barrier isL = 0.85. AtK =S0, Asian option put–call parity
+gives identical Asian call and put option prices, so we report the put.
+Simulation by block convolution. The regular counts and the common marks enter the same
+scalar excitation Yj in (2.4). Thus the history needed before drawing bin n is the one-sided con-
+volution ∑n−1 j=0 ϕn−jYj. We adapt the divide-and-conquer FFT algorithm of Wang et al. (2026a,
+Section 4.1, Algorithm 1) to this marked excitation. Consider a completed block of d bins starting
+at m, followed by a block of at most d bins. Its contribution to the activity in bin m +d +k <N
+of the second block is
+d−1∑
+i=0
+ϕd+k−iYm+i = [IFFT2d (FFT2d(y)⊙ FFT2d(p))]d+k, 0≤k<d, (4.2)
+where y = (Ym,...,Ym+d−1, 0,..., 0) and p = (ϕ0,...,ϕ2d−1) have length 2d, with ϕ0 = 0. Kernel
+entries beyond the simulation horizon may be set to zero, and⊙ denotes componentwise multipli-
+cation. Since 1≤d +k−i≤ 2d− 1, the retained entries give the linear convolution in (4.2).
+We precompute the kernel transform for each block length. Within blocks of 64 bins or fewer,
+we sum the lags directly and draw the counts in time order. For the exponential mark law, a bin
+with j≥ 1 marks has total mark size Zn distributed as Gamma with shape j and unit scale. The
+13
+same Zn enters Yn and the return in (2.5). Every pair of bins in distinct small blocks contributes
+once, when its earlier bin lies in the left half and its later bin in the right half of their smallest
+common block. At each block length 2d there are at most⌈N/(2d)⌉ block updates per path, each
+costingO(d logd). Summing over the dyadic lengths givesO(N log2 N) operations per path to
+compute the excitation history. Along each path we update the arithmetic average and running
+minimum in (3.2). We estimate the Asian and down-and-out put option prices by their respective
+sample means.
+Grid refinement. Table 3 compares N = 128, 512, 2,048 bins over one year. A separate N =
+16,384 estimate provides a finite-grid reference. Each combination of N and α uses 200,000 in-
+dependent paths, with independent random streams across combinations. Prices are reported per
+100 units of spot. For each price, parentheses give the sample standard deviation of the payoff
+divided by √200,000. For a difference between independent grid estimates, the standard error is
+the square root of the sum of their squared standard errors. For each of these three grids and each
+α, timing starts before kernel setup and ends after both payoffs have been averaged over the same
+200,000 simulated paths. We report the median elapsed time of three runs with identical seeds
+after compilation, using ten worker threads on an Apple M4 Pro.
+Table 3: Path-dependent put option prices per 100 units of spot. The final column gives the
+2,048-bin price minus the reference, in basis points of spot. Parentheses give Monte Carlo standard
+errors in the units of the corresponding column. Each runtime covers all 200,000 paths and both
+put option prices for one (α,N) pair.
+Simulation grid Reference Difference
+α Quantity 128 512 2,048 16,384 (bp)
+0.62 Arithmetic Asian put option 2.360 (0.011) 2.411 (0.011) 2.442 (0.011) 2.446 (0.011) −0.4 (1.6)
+Down-and-out put option 0.969 (0.005) 0.950 (0.005) 0.938 (0.005) 0.914 (0.005) +2.4 (0.7)
+Total runtime (s) 0.50 1.98 9.76 — —
+0.80 Arithmetic Asian put option 2.383 (0.011) 2.447 (0.011) 2.443 (0.011) 2.431 (0.011) +1.2 (1.6)
+Down-and-out put option 1.056 (0.006) 1.032 (0.006) 0.984 (0.005) 0.968 (0.005) +1.6 (0.8)
+Total runtime (s) 0.53 2.06 10.52 — —
+Moving from 512 to 2,048 bins changes the four estimated prices by 0.4–4.8 basis points of spot
+in absolute value. Relative to the 16,384-bin reference, the 2,048-bin Asian put option estimate lies
+0.4 basis points below at α = 0.62 and 1.2 basis points above at α = 0.80. Both differences are
+smaller than one Monte Carlo standard error. The down-and-out estimates exceed their respective
+references by 2.4 and 1.6 basis points of spot, about 3.3 and 2.2 standard errors, respectively. For
+the barrier option contract, refinement changes both the marked INAR price dynamics and the set
+of dates on which a knockout can occur. The fixed-strike lookback put shows larger differences in
+these experiments, with 2,048-bin estimates 29.3 and 17.7 basis points of spot below the respective
+references.
+5 Conclusion
+We propose the marked INAR model as an implementable discrete-time Monte Carlo algorithm
+for the rough Hawkes–Heston model. We provide rigorous convergence results of the discrete-time
+14
+marked INAR model to the continuous-time rough Hawkes–Heston model, which provides a solid
+theoretical foundation for the proposed algorithm.
+We implement the algorithm with a divide-and-conquer FFT scheme that computes the exci-
+tation history inO(N log2 N) operations per path on an N-bin grid. As the grid is refined, the log
+price, spot variance and common marked point measure converge jointly. With positive price-jump
+loading, the same marked order lowers the stock price and excites future variance. In the European
+option experiment, the one-year implied volatility smile on the INAR grid moved closer to the
+continuous-model smile at each refinement for all four roughness levels tested.
+The convergence of price paths also justifies using the marked INAR model for contracts that
+might depend on the stock’s history, including the path-dependent options such as arithmetic Asian
+options and barrier options. As the monitoring grid is refined, arithmetic Asian call and put options
+and down-and-out put options converge in price to their continuously monitored counterparts. The
+barrier option result holds for every positive barrier below the initial stock price. The Monte Carlo
+experiments are presented to demonstrate the efficiency of our numerical scheme.
+A Technical Proofs
+A.1 Proof of Proposition 2.1
+Proof. In (2.1), s1 < 1, sn ↓ 0, and hence
+ϕk ≥ 0,
+∞∑
+k=1
+ϕk = 1.
+By (2.2)–(2.4), ∑
+i∈{+,−}
+rigi =h1−α, E[Yn |Fn] =a (1 +ξm1hα)Vn.
+In the thinning construction, a parent of typee generates an independent Poisson offspring measure
+at lag k≥ 1 with mean ϕkwh(e)µh, using (2.6). Independent Poisson immigration in bin n has
+mean measure Hnµh. Superposition gives the conditional mean measure Vnµh of (2.4). For a test
+function f∈L2(E,µh), the expected sum of f over the offspring of a type-e parent is
+∞∑
+k=1
+ϕkwh(e)
+∫
+E
+f(e′)µh(de′) =wh(e)
+∫
+E
+f(e′)µh(de′),
+which proves (2.7). Since µh(E) <∞ and wh ∈ L2(E,µh) by m2 <∞, the operator is bounded
+and has rank one. Its unique nonzero eigenvalue is
+∫
+E
+wh(e)µh(de) =ahα−1
+
+ ∑
+i∈{+,−}
+rigi +ξhm1
+
+ =a(1 +ξm1hα).
+By the definition of a in (2.3), its gap from one is
+1−a(1 +ξm1hα) =−abhα > 0.
+Induction in (2.4) gives nonnegative, finite bin intensities. The conditional Poisson exponential
+formula applied to (2.5) gives
+E[exp(∆Xn)|Fn] = exp{Vn(Dh −Dh)} = 1.
+15
+By conditional independence and the Poisson variance formula,
+Cov
+(
+ˆNn,i, ˆNn,j |Fn
+)
+= 1{i=j}riVn, i,j∈{+,−}.
+Thus, the covariance in (2.8) isVn times the sum of the two weighted outer products. Substituting
+(2.2)–(2.3) gives the entries of Q and shows that the regular price increment has zero conditional
+mean. Indeed, we have
+1
+h
+∑
+i∈{+,−}
+rig2 i =
+∑
+i∈{+,−}ωiγ2 i
+ℓ0D2 0 =c, 1 h ∑ i∈{+,−} riy2 i = ∑ i∈{+,−}ωip2 i H = 1,
+1
+h
+∑
+i∈{+,−}
+rigiyi = √c
+∑
+i∈{+,−}ωiγipi √
+H∑ i∈{+,−}ωiγ2 i =−√c (β− 1)√q√ (1 +q)(1 +β2q),
+∑
+i∈{+,−}
+riyi =
+√
+hℓ
+H
+∑
+i∈{+,−}
+ωipi = 0.
+For fixed β > 1, write fβ(q) =ρ2 as in (2.8). Then
+f′ β(q) = (β− 1)2(1−β2q2) (1 +q)2(1 +β2q)2 , fβ(0) = 0, fβ(1/β) = (β− 1 β + 1 )2 .
+For any prescribedρ⋆ ∈ (−1, 0), chooseβ > (1+|ρ⋆|)/(1−|ρ⋆|). Continuity and strict monotonicity
+on (0, 1/β) give a unique q in this interval such that fβ(q) = ρ2 ⋆. The negative sign in (2.8) gives
+ρ =ρ⋆. Finally, (2.2)–(2.3) and (2.6) give
+µh((0,∞)) =hm0, r+ +r− = 2ℓ, gi = γi ℓ0D0 hα.
+Substitution into the two ratios in (2.10) gives the claimed scaling.
+A.2 Proof of Theorem 2.2
+Before we proceed to the proof of Theorem 2.2, we state and prove a technical lemma. For t≥ 0,
+the renewal kernel of the grid model is
+kh(t) :=hα−1u⌊t/h⌋+1.
+We use its L2 convergence to pass to the limit in the variance convolution and a uniform second-
+moment bound on Vn to control the activity clock.
+Lemma A.1. For the lag law (2.1), un ∼nα−1/Γ(α) as n→∞. As h =T/N↓ 0,
+∥kh −Kα∥L2(0,T ) −→ 0, max 0≤n≤N
+⏐⏐⏐⏐⏐⏐ hα n∑ j=1 uj −Gα(tn) ⏐⏐⏐⏐⏐⏐ −→ 0. (A.1)
+The variance satisfies (2.12) and, with the supremum norm on [0,T ),
+∥Gh −G0∥∞−→ 0, sup N≥1 max 0≤n<N E
+[
+V 2 n
+]
+<∞.
+16
+Proof. The tail of the lag law is ∑∞ k=n+1 ϕk = sn by (2.1). It has span one since ϕ1,ϕ2 > 0. For
+n≥ 1, the renewal mass isun = ∑n j=1(ϕ∗j)n. Sinceα> 1/2, the arithmetic strong renewal theorem
+(Caravenna and Doney, 2019, Theorem 1.4) gives
+un ∼ sin(πα) πnsn = sin(πα)Γ(1−α) π nα−1 = nα−1 Γ(α) ,
+where the last equality is Euler’s reflection formula. Enlarging the constant to cover finitely many
+indices gives un ≤Cnα−1 for every n≥ 1. For 0<t≤T, kh(t)→Kα(t) and kh(t)≤Ctα−1. Since
+2α− 2>−1, the dominated convergence theorem gives convergence in L2(0,T ). By the definition
+of kh,
+max
+0≤n≤N
+⏐⏐⏐⏐⏐⏐ hα n∑ j=1 uj −Gα(tn) ⏐⏐⏐⏐⏐⏐ = max 0≤n≤N ⏐⏐⏐⏐ ∫ tn 0 (kh(s)−Kα(s))ds ⏐⏐⏐⏐≤ √ T∥kh −Kα∥2 −→ 0.
+Substitute (2.11) into (2.4) and divide bya. Withδ0 the unit sequence at zero andU =δ0 +u,
+this gives
+(I−ϕ∗)V =v0s +ηhα1−dhαV +ϕ∗ ( ξm1hαV +hα−1∆M ) .
+The renewal recursion givesU∗ (δ0 −ϕ) =δ0 andU∗ϕ =u. The tail identitys = (δ0 −ϕ)∗ 1 then
+gives U∗s = 1. Convolving with U and using ξm1 −d =b gives
+(1 +dhα)V =v01 +ηhαU∗ 1 +u∗ ( bhαV +hα−1∆M ) ,
+which is (2.12). For tn ≤t<tn+1, the definition of Gh gives
+Gh(t)−G0(t) = (a− 1)G0(t) +aη
+
+hα +hα
+n∑
+j=1
+uj −Gα(tn) +Gα(tn)−Gα(t)
+
+.
+Since a→ 1 and Gα is uniformly continuous on [0,T ], (A.1) gives∥Gh −G0∥∞→ 0.
+By the conditional Poisson laws and (2.11), the conditional moments satisfy
+E[∆Mj |Fj] = 0, E
+[
+(∆Mj)2 |Fj
+]
+=
+(
+c +ξ2m2
+)
+hVj. (A.2)
+All bin moments of order two exist by finite induction in (2.4). Since b< 0 and Vn ≥ 0,
+E [Vn]≤Gh(tn), 0≤Vn ≤Gh(tn) +a
+n−1∑
+j=0
+hα−1un−j∆Mj.
+Squaring the nonnegative upper bound for Vn, taking expectations and using orthogonality of the
+martingale differences gives
+E
+[
+V 2 n
+]
+≤ (Gh(tn))2 +a2
+(
+c +ξ2m2
+)n−1∑
+j=0
+h
+(
+hα−1un−j
+)2
+E[Vj]
+≤∥Gh∥2 ∞ + ( c +ξ2m2 ) ∥Gh∥∞ ∫ tn
+0
+(kh(s))2 ds. (A.3)
+The convergence∥Gh −G0∥∞ → 0 and the L2(0,T ) convergence in (A.1) bound both norms for
+all sufficiently large N. On each of the finitely many remaining grids, Gh and kh are bounded step
+functions on [0,T ). Thus, with h =T/N for each positive integer N,
+sup
+N≥1
+∥Gh∥∞<∞, sup
+N≥1
+∥kh∥L2(0,T ) <∞.
+Taking the maximum over 0≤ n < N and then the supremum over N ≥ 1 in (A.3) proves the
+uniform second-moment bound.
+17
+A.2.1 Proof of Theorem 2.2
+Proof. The clock Ah determines both the predictable brackets of the regular martingales and the
+compensator of the marked counts.
+Step 1. The activity clock and the regular order flow. A family in D([0,T ], Rd) is C-
+tight if it is tight for J1 and every subsequential weak limit is supported on continuous paths. We
+use the piecewise constant filtrationFh t =F⌊t/h⌋, withFN at T. We take the discrete predictable
+brackets in this filtration. Let∥·∥∞ denote the supremum norm on [0,T ], and define
+¯Ah t :=
+∫ t
+0
+Vh(s)ds, 0≤t≤T. (A.4)
+By the step-function definition ofVh and the second-moment bound in Lemma A.1, withh =T/N,
+HT := sup
+N≥1
+E
+[‖‖‖Vh ‖‖‖ 2
+L2(0,T )
+]
+= sup
+N≥1
+N−1∑
+n=0
+hE[V 2 n ]≤T sup
+N≥1
+max
+0≤n<N
+E[V 2 n ]<∞.
+For 0≤s≤t≤T, apply the Cauchy–Schwarz inequality to ¯Ah t − ¯Ah s = ∫t s Vh(u)du in (A.4). Using
+∆An =hVn from (2.11) gives
+⏐⏐⏐ ¯Ah t − ¯Ah s ⏐⏐⏐≤|t−s|1/2 ‖‖‖Vh ‖‖‖ 2 ,
+Ah t = ¯Ah h⌊t/h⌋, E
+[‖‖‖Ah − ¯Ah ‖‖‖ 2
+∞
+]
+≤hHT.
+(A.5)
+On{∥Vh∥2 ≤ R} the interpolated clock starts at zero and has 1/2-Hölder seminorm at most R.
+These paths lie in a compact subset of C[0,T ] by the Arzelà–Ascoli theorem, and the complement
+has probability at most HT/R2. Thus (A.5) proves C-tightness of Ah. By (2.15),
+Lh,i −Ah =
+√
+h
+ri
+Zh,i.
+GivenFn, the regular counts Nn,+ and Nn,− are independent Poisson variables with means r+Vn
+and r−Vn. The increments of (2.15) therefore satisfy
+Cov
+(√
+h/ri ˆNn,i,
+√
+h/rj ˆNn,j |Fn
+)
+= 1{i=j}hVn, i,j∈{+,−}.
+Summing over bins and using ∆An =hVn in (2.11) gives
+⟨
+Zh,i,Zh,j
+⟩
+t
+= 1{i=j}Ah t.
+Doob’s L2 maximal inequality gives
+E
+[‖‖‖Lh,i −Ah ‖‖‖ 2
+∞
+]
+≤ 4(h/ri)E
+[
+Ah T
+]
+≤CTh2α. (A.6)
+Here h/ri =h2α/(ωiℓ0) by (2.2).
+For bounded stopping times 0≤σ≤τ≤ (σ +δ)∧T, the two grid points in (A.5) are at most
+δ +h apart. Optional sampling theorem for Zh,i and (Zh,i)2 −Ah gives
+E
+[⏐⏐⏐Zh τ − Zh σ ⏐⏐⏐ 2] = 2E [( Ah τ −Ah σ )] ≤ 2 √ HT (δ +h). (A.7)
+18
+Also,
+E
+[
+sup
+t≤T
+⏐⏐⏐Zh t ⏐⏐⏐ 2 ] ≤ 8E [ Ah T ] ≤ 8 √ THT. (A.8)
+For R,ε> 0, Markov’s inequality and (A.7) give
+P
+(
+sup
+0≤t≤T
+⏐⏐⏐Zh t ⏐⏐⏐>R ) ≤ 8√THT R2 , sup σ,τ P (⏐⏐⏐Zh τ − Zh σ ⏐⏐⏐>ε ) ≤ 2 √ HT (δ +h) ε2 , (A.9)
+where the supremum is over the stopping times in (A.7). The first bound in (A.9) gives compact
+containment. Taking lim suph↓0 and then δ ↓ 0 in the second bound in (A.9) verifies Aldous’
+tightness criterion (Billingsley, 1999, Theorem 16.10) for Zh = ( Zh,+,Zh,− )⊤ in D([0,T ], R2).
+Write Dn,i :=
+√
+h/ri ˆNn,i. A Poisson variable of mean λ has fourth centered moment λ + 3λ2.
+Hence
+E
+[
+D4 n,i |Fn
+]
+= h2
+ri
+Vn + 3h2V 2 n,
+N−1∑
+n=0
+E
+[
+D4 n,i
+]
+≤CT
+(
+h2α +h ) ,
+P
+(
+max
+n<N
+|∆Zn|>ε
+)
+≤CTε−4
+(
+h2α +h ) .
+(A.10)
+Indeed,|∆Zn|4 = (D2 n,++D2 n,−)2 ≤ 2(D4 n,++D4 n,−). Thus the union bound and Markov’s inequality
+give
+P
+(
+max
+0≤n<N
+|∆Zn|>ε
+)
+≤ε−4
+N−1∑
+n=0
+E
+[
+|∆Zn|4
+]
+≤ 2ε−4 ∑
+i∈{+,−}
+N−1∑
+n=0
+E
+[
+D4 n,i
+]
+,
+which gives the last bound in (A.10). If xk → x in vector J1, there are time changes λk with
+∥xk ◦λk −x∥∞→ 0. Taking left limits gives
+sup
+0<t≤T
+|∆x(t)|≤ sup
+0<t≤T
+|∆xk(t)| + 2∥xk ◦λk −x∥∞.
+Thus, (A.10) makes every limit of the tight martingale vector continuous. The clock and the mar-
+tingale vector are jointly C-tight since all their marginal limits are continuous and J1 convergence
+to continuous paths gives uniform convergence. Equation (A.6) transfers this to the count vector.
+By (2.16), adjoining the two regular drivers Bh,Wh preserves joint C-tightness.
+For i,j∈{+,−}, the error in the optional covariation is the martingale
+Uh,ij t := [ Zh,i,Zh,j ] t − 1{i=j}Ah t = ∑ 0≤n<N
+tn+1≤t
+(
+Dn,iDn,j − 1{i=j}hVn
+)
+.
+Its conditional increment variance is
+Var (Dn,iDn,j |Fn) =
+{
+(h2/ri)Vn + 2h2V 2 n, i =j,
+h2V 2 n, i̸=j.
+The diagonal follows from (A.10), and the off-diagonal follows by conditional independence. Sum-
+ming these variances and applying Doob’s L2 maximal inequality yields
+max
+i,j∈{+,−}
+E
+[‖‖‖Uh,ij ‖‖‖ 2
+∞
+]
+≤CT
+(
+h2α +h ) −→ 0. (A.11)
+19
+Step 2. Tightness of the marked coordinates. Let Yh ◦ := (Bh,Wh,Ch,Jh) as in (2.11).
+Its third coordinate Ch counts marks and its fourth coordinate Jh sums their positive sizes, so
+both are increasing. The processes Ch −m0Ah and Jh −m1Ah are square-integrable martingales
+by conditional Poisson sampling and m2 <∞. For the stopping times of (A.7), optional sampling
+theorem gives
+E
+[(
+Ch τ −Ch σ
+)
++
+(
+Jh τ −Jh σ
+)]
+= (m0 +m1)E
+[(
+Ah τ −Ah σ
+)]
+≤ (m0 +m1)
+√
+HT (δ +h).
+Also,
+E
+[(
+Ch T +Jh T
+)]
+= (m0 +m1)E
+[
+Ah T
+]
+≤ (m0 +m1)
+√
+THT.
+Markov’s inequality and Aldous’ criterion (Billingsley, 1999, Theorem 16.10) give tightness of the
+pair (Ch,Jh)invectorJ1. AdjoiningtheC-tightregularcoordinatesandclockfromStep1preserves
+vectorJ1 tightness because, along a convergent product subsequence, the time changes for (Ch,Jh)
+also work for the uniformly converging continuous-limit coordinates. The conditional factorial
+moment of the Poisson count gives
+P(∃n<N : ∆Cn ≥ 2)≤ 1 2 N−1∑ n=0 E[∆Cn(∆Cn − 1)] = 1 2m2 0h2 N−1∑ n=0 E [ V 2 n ] ≤CTh. (A.12)
+Fix a deterministic t∈ [0,T ] and a radius δ > 0. Let
+Iδ(t) := [t−δ,t +δ]∩ [0,T ] and Eh(t,δ) :={0≤n<N :tn+1 ∈Iδ(t)}.
+There are at most 2δ/h + 2 such endpoints. Since E[Πn((0,∞))|Fn] =hm0Vn,
+P
+(
+Jh(Iδ(t)× (0,∞))> 0 ) ≤ ∑
+n∈Eh(t,δ)
+E[Πn((0,∞))]≤m0(2δ + 2h) max 0≤n<N E[Vn]. (A.13)
+Along a subsequence converging in vector J1, take a Skorokhod representation of (Ch,Jh) with
+limit (C,J) and time changes λh for which
+∥λh − id∥∞ +
+‖‖‖ ( Ch,Jh ) ◦λh − (C,J) ‖‖‖ ∞ → 0,
+almost surely. For t∈ (0,T ], the aligned jump converges to (∆Ct, ∆Jt), since taking left limits
+preserves the uniform bound. A nonzero limit jump therefore requires a marked endpoint in Iδ(t)
+eventually. Along this subsequence, Fatou’s lemma and (A.13) give the first two inequalities below.
+The Cauchy–Schwarz inequality gives the last one.
+P ((∆Ct, ∆Jt)̸= (0, 0))≤ lim inf h↓0 P
+(
+Jh(Iδ(t)× (0,∞))> 0 )
+≤ 2m0δ sup
+N≥1
+max
+0≤n<N
+E[Vn]
+≤ 2m0δ
+(
+sup
+N≥1
+max
+0≤n<N
+E[V 2 n ]
+)1/2
+.
+In these suprema h = T/N. By Lemma A.1, the final bound tends to zero as δ↓ 0, so (C,J) has
+no jump at this fixed t almost surely. At t = 0, Ch 0 =Jh 0 = 0, and
+lim
+δ↓0
+lim sup
+h↓0
+P
+(
+Jh([0,δ]× (0,∞))> 0 ) = 0,
+20
+by (A.13) with t = 0. Thus no mark can accumulate at the initial endpoint.
+Step 3. The singular convolution. Let Dh ◦ =bAh +Mh, where (2.11) gives
+Mh t = ∑
+0≤j<N
+tj+1≤t
+[∆Bj +ξ (Zj −m1hVj)] =Bh t +ξ ( Jh t −m1Ah t ) .
+Step 2 gives vectorJ1 tightness of
+(
+Ah,Bh,Wh,Ch,Jh
+)
+. The same time change works for its linear
+image
+Dh ◦ = (b−ξm1)Ah +Bh +ξJh,
+so that Dh ◦ is jointly tight with these coordinates. For f∈C∞ c ((0,∞)), extended by zero, define
+Tf(x)(t) :=
+∫ t
+0
+f′(t−s)x(s)ds on D([0,T ], R).
+Integration by parts for a càdlàg semimartingale D with D0 = 0 gives
+∫
+(0,t]
+f(t−s)dDs =f(0)Dt −f(t)D0 +
+∫ t
+0
+f′(t−s)Dsds =Tf(D)(t), (A.14)
+since f(0) = 0. If xj →x in J1, the paths are uniformly bounded and converge at every continuity
+point of x. Thus,
+∥Tf(xj)−Tf(x)∥∞≤∥f′∥∞∥xj −x∥L1(0,T ) → 0.
+For deterministic lagsl∈L2(0,T ), Fubini’s theorem, orthogonality of the martingale differences in
+(A.2) and the Cauchy–Schwarz inequality for the drift sum give
+E
+
+
+∫ T
+0
+⏐⏐⏐⏐⏐⏐ ∑ 0≤j<N,tj+1≤t l(t−tj+1)∆Mj ⏐⏐⏐⏐⏐⏐ 2 dt  ≤ ( c +ξ2m2 )N−1∑ j=0 hE[Vj]∥l∥2 2,
+E
+
+
+∫ T
+0
+⏐⏐⏐⏐⏐⏐ ∑ 0≤j<N,tj+1≤t l(t−tj+1)hVj ⏐⏐⏐⏐⏐⏐ 2 dt  ≤T N−1∑ j=0 hE [ V 2 j ] ∥l∥2 2.
+For tn ≤ t < tn+1 and 0≤ j < n,⌊(t−tj+1)/h⌋ + 1 = n−j. Thus the coefficient hα−1un−j in
+(2.12) is precisely kh(t−tj+1). Applying the two bounds with l =kh −f gives
+E
+[‖‖‖Vh −Gh −aTf ( Dh ◦ )‖‖‖ 2 2 ] ≤CT∥kh −f∥2 2. (A.15)
+Choose fp ∈C∞ c ((0,T )) with
+∥fp −Kα∥2 −−−→p→∞ 0. (A.16)
+Let Vh,p :=Gh +aTfp (Dh ◦). From any sequence h↓ 0, extract a subsequence for which the vector
+Yh = ( Ah,Bh,Wh,Ch,Jh,Dh ◦ ) converges toY in vector J1. Write D◦ for its last coordinate. For
+each fixed p,q, the continuous mapping theorem, a→ 1 and∥Gh −G0∥∞→ 0 give
+(
+Yh,Vh,p,Vh,q
+)
+=⇒ (Y,Vp,Vq), Vp =G0 +Tfp (D◦).
+21
+By lower semicontinuity of the squared norm, (A.15) and∥kh −Kα∥2 → 0,
+E
+[
+∥Vp −Vq∥2 2 ] ≤ lim inf h↓0 E [‖‖‖Vh,p −Vh,q ‖‖‖ 2 2 ] ≤ 2CT ( ∥Kα −fp∥2 2 +∥Kα −fq∥2 2 ) .
+Completeness of L2(Ω;L2(0,T )) gives Vp →V in that space (the smooth convolutions are square
+integrable by the bounds in Lemma A.1 and (A.15)). For every ε> 0, Markov’s inequality gives
+lim sup
+h↓0
+P
+(‖‖‖Vh −Vh,p ‖‖‖
+2
+>ε
+)
+≤CTε−2 ∥Kα −fp∥2 2 −−−→p→∞ 0.
+The converging-together theorem (Billingsley, 1999, Theorem 3.2), applied to the pairs
+(
+Yh,Vh,p
+)
+,
+yields
+(
+Yh,Vh
+)
+⇒ (Y,V ) along this subsequence, with the norm topology on L2(0,T ). By (A.5),
+‖‖‖‖Ah − ∫ · 0 Vh(s)ds ‖‖‖‖ ∞ −→ 0 in probability.
+The integration map is continuous from L2(0,T ) to C[0,T ] by the Cauchy–Schwarz inequality, so
+At =
+∫t
+0 Vsds simultaneously for 0≤t≤T almost surely. The positive cone inL2 is closed, soV ≥ 0
+almost everywhere almost surely. The uniform count approximation in (A.6) gives L+ =L− =A.
+Equation (2.16) also gives
+Z = P−1(B,W )⊤.
+Step 4. Characteristics in the joint filtration. For θ = (θ1,...,θ4)∈ R4, write
+θr := (θ1,θ2), li :=θ1gi +θ2yi.
+The conditional characteristic function of one increment of Yh ◦ is exp{hVnPh(θ)}, where
+Ph(θ) =h−1 ∑
+i∈{+,−}
+ri
+(
+eili − 1− ili
+)
++
+∫
+(0,∞)
+(
+ei(θ3+θ4z) − 1 ) ν(dz),
+P (θ) =−1 2θrQθ⊤ r + ∫ (0,∞) ( ei(θ3+θ4z) − 1 ) ν(dz). (A.17)
+The Taylor remainder and (2.8) imply
+|Ph(θ)−P (θ)|≤Cθhα.
+For fixed θ, RePh ≤ 0. The integral Taylor formula gives|ez − 1−z|≤|z|2/2 for Rez≤ 0. Thus
+Lemma A.1 and (A.17) give
+E
+[N−1∑
+n=0
+⏐⏐⏐ehVnPh(θ) − 1−hVnP (θ) ⏐⏐⏐ ] ≤ 1 2|Ph(θ)|2h2 N−1∑ n=0 E [ V 2 n ] +|Ph(θ)−P (θ)|E [ Ah T ]
+≤Cθ (h +hα)−→ 0. (A.18)
+It follows for each subsequential limit Y◦ = (B,W,C,J) that
+eiθ·Y◦,t −P (θ)
+∫ t
+0
+eiθ·Y◦,s− dAs is a martingale. (A.19)
+22
+Fix 0≤s<t≤T. Let Fh s be a bounded continuous function of Vh|(0,s) in L2(0,s) and of finitely
+many values of
+(
+Ah,Yh ◦
+)
+at deterministic timesr≤s. These variables areFh s-measurable. WriteFs
+for the same function of the limit coordinates. Step 2 excludes fixed jumps, so on a joint Skorokhod
+representation Fh s → Fs almost surely. With Eh r = exp(iθ·Yh ◦,r), conditional expectation bin by
+bin gives
+E
+
+Fh s
+
+Eh t −Eh s − ∑
+0≤n<N,s<tn+1≤t
+Eh tn {exp (hVnPh(θ))− 1}
+
+
+
+ = 0. (A.20)
+By (A.18), replacing exp(hVnPh(θ))− 1 by hVnP (θ) in (A.20) gives an L1 error tending to zero.
+Define uh := h⌊u/h⌋ and Er := exp(iθ·Y◦,r). Since Eh r = Eh tn and Vh(r) = Vn for tn ≤ r < tn+1,
+the sum in (A.20) after this replacement satisfies
+∑
+0≤n<N
+s<tn+1≤t
+Eh tn hVnP (θ) =P (θ)
+⌊t/h⌋−1∑
+n=⌊s/h⌋
+∫ tn+1
+tn
+Eh rVh(r)dr =P (θ)
+∫ th
+sh
+Eh rVh(r)dr, (A.21)
+with an empty sum equal to zero. The integral in (A.21) satisfies
+⏐⏐⏐⏐ ∫ th
+sh
+Eh rVh(r)dr−
+∫ t
+s
+Er−Vrdr
+⏐⏐⏐⏐≤ 2 √ h ‖‖‖Vh ‖‖‖ 2 + √ T ‖‖‖Vh −V ‖‖‖ 2
++
+∫ t
+s
+⏐⏐⏐Eh r −Er− ⏐⏐⏐Vrdr. (A.22)
+Thefirsttwotermsontheright-handsideof (A.22)tendtozeroalmostsurelyontherepresentation.
+For the last term, Eh r →Er− at every continuity point of Y◦, and 2V ∈L1(0,T ), so the dominated
+convergence theorem applies. The integrals in (A.21) are uniformly integrable since their absolute
+values are bounded by
+√
+T∥Vh∥2 and suph E∥Vh∥2 2 <∞ by Lemma A.1. Passing to the limit in
+(A.20) using (A.18), (A.21) and (A.22) gives
+E
+[
+Fs
+(
+Et −Es −P (θ)
+∫ t
+s
+Er−dAr
+)]
+= 0. (A.23)
+The monotone class theorem extends (A.23) to the joint past generated by V|(0,s) and (A,Y◦)|[0,s].
+For sj ↓ s, the process in (A.19) converges at sj to its value at s by right continuity, and its
+absolute value is bounded by 1 +|P (θ)|AT. The dominated convergence theorem gives (A.23) in
+the right-continuous augmentation. Likewise,
+E
+[
+Fh s
+((
+Bh t ,Wh t
+)
+−
+(
+Bh s,Wh s
+))]
+= 0.
+The uniform L2 maximal bound (A.8) and the linear relation (2.16) give uniform integrability of
+these increments. Passing to the limit proves that (B,W ) is a continuous martingale in the same
+filtration.
+The other coordinates C,J are increasing, so Y◦ = (B,W,C,J) is a semimartingale. Let
+(B,C,N ) be its predictable characteristics for χ(y) = y1{|y|≤1}, and let ι(z) := (0, 0, 1,z), Q4 :=
+diag(Q, 02×2). Applying Itô’s formula to Et = exp(iθ·Y◦,t) and comparing its predictable finite-
+variation part with P (θ)
+∫t
+0 Es−dAs in (A.19) gives, after division by Et−̸= 0,
+iθ· dBt − 1 2θ dCtθ⊤ + ∫ R4 ( eiθ·y − 1− iθ·χ(y) ) N (dt, dy) =P (θ)dAt. (A.24)
+23
+Take Radon–Nikodym densities of both sides of (A.24) with respect to the locally finite dominating
+measure
+dAt +|dBt| + tr(dCt) +
+∫
+R4
+(
+1∧|y|2
+)
+N (dt, dy).
+The density equality obtained from (A.24) holds outside a common null set for all θ∈ Q4, and
+continuity in θ extends it to every θ∈ R4. Since|ι(z)| > 1 for z > 0, χ(ι(z)) = 0. Uniqueness of
+the Lévy–Khintchine triplet applied to (A.24) with the symbol (A.17) gives
+dBt = 0, dCt =Q4 dAt, N (dt, dy) = dAt
+∫
+(0,∞)
+δι(z)(dy)ν(dz).
+The expected number of jumps outside ι((0,∞)) is zero, and the expected number in ι((0,∞)) is
+m0E[AT ]<∞. The semimartingale decomposition for χ now gives
+(Ct,Jt) =
+∑
+0<r≤t
+∆Cr =1
+(1, ∆Jr), J =
+∑
+0<r≤T
+∆Cr =1
+δ(r,∆Jr ).
+ThusJ is simple in time. The continuous bracket matrix and the predictable compensator ofJ
+are ⟨
+(B,W )⊤
+⟩
+t
+=QAt, νJ (dt, dz) = dAtν(dz). (A.25)
+Using (A.25) in (2.16) gives
+⟨Z⟩ = P−1Q ( P−1 )⊤ A =I2A.
+Every square-integrable integral againstJ−νJ is purely discontinuous, so that its covariations
+with B,W vanish.
+To recover convergence of the marked measures, define ˆJh := ∑ 0<r≤T : ∆Chr =1 δ(r,∆J hr ), a function
+of (Ch,Jh). By (A.12), P( ˆJh ̸= Jh) ≤ CTh. On the joint representation, the common time
+changes satisfy∥Ch ◦λh −C∥∞ < 1/2 eventually. The grid and limiting marked counts Ch t =
+Jh((0,t]× (0,∞)) and Ct =J ((0,t]× (0,∞)) are integer valued. Thus Ch λh(t) = Ct for every
+t∈ [0,T ] once the bound holds. If r1,...,rCT are the jump times of C, the jump times of Ch are
+λh(rj), and ⏐⏐⏐∆Jh λh(rj ) − ∆Jrj ⏐⏐⏐≤ 2 ‖‖‖Jh ◦λh −J ‖‖‖ ∞ → 0.
+For g∈Cc([0,T ]× (0,∞)) this gives
+∫
+[0,T ]×(0,∞)
+g d ˆJh =
+CT∑
+j=1
+g
+(
+λh(rj), ∆Jh λh(rj )
+)
+−→
+CT∑
+j=1
+g
+(
+rj, ∆Jrj
+)
+=
+∫
+[0,T ]×(0,∞)
+g dJ.
+Since P( ˆJh ̸=Jh)→ 0, the same joint weak convergence holds forJh and the coordinates in
+Step 3.
+Step 5. Identification and uniqueness. The identity D◦ =bA +M follows from the linear
+identity in Step 3, with M = B +ξ(J−m1A). The bracket and compensator in (A.25) give
+⟨M⟩ = (c +ξ2m2)A because B is continuous and J−m1A is a purely discontinuous martingale.
+Lower semicontinuity gives E[∥V∥2 2]≤HT. For lp =fp −Kα, Itô’s isometry and Tonelli’s theorem
+give
+E
+
+
+∫ T
+0
+⏐⏐⏐⏐⏐ ∫ [0,t) lp(t−s)dMs ⏐⏐⏐⏐⏐ 2 dt   = ( c +ξ2m2 ) E [∫ T 0 Vs ∫ T s |lp(t−s)|2dt ds ]
+≤
+(
+c +ξ2m2
+)
+E[AT ]∥lp∥2 2. (A.26)
+24
+Applying the Cauchy–Schwarz inequality to the drift integral gives
+E
+[∫ T
+0
+⏐⏐⏐⏐b ∫ t 0 lp(t−s)Vsds ⏐⏐⏐⏐ 2 dt ] ≤b2T E [ ∥V∥2 2 ] ∥lp∥2 2. (A.27)
+The mean-square errors from replacingKα byfp in the martingale and drift convolutions, bounded
+in (A.26) and (A.27), tend to zero asp→∞ by (A.16). By (A.14) withD◦ =bA +M, the smooth
+approximations in Step 3 satisfy
+Vp(t) =G0(t) +b
+∫ t
+0
+fp(t−s)Vsds +
+∫
+[0,t)
+fp(t−s)dMs.
+Since Vp → V in L2(Ω;L2(0,T )) by Step 3, the two mean-square estimates identify V with the
+right-hand side of (2.13) in that space.
+For the price, ∑ i∈{+,−}riyi = 0 and ∑ i∈{+,−}riy2 i = h by (2.8) and its proof. Hence (2.5)
+yields Xh =Wh − ΛJh − (Dh/h)Ah, with
+⏐⏐⏐⏐ Dh h −κ ⏐⏐⏐⏐ = 1 h ⏐⏐⏐⏐⏐⏐ ∑ i∈{+,−} ri ( eyi − 1−yi − 1 2y2 i )⏐⏐⏐⏐⏐⏐ ≤ emaxi |yi| 6h ∑ i∈{+,−} ri|yi|3 =O(hα).
+The bound uses maxi|yi| =O(hα) from (2.3). Thus vector J1 convergence of (Ah,Bh,Wh,Jh)
+identifies X =W− ΛJ−κA jointly with V,B,W,J.
+For uniqueness, normalize the variance martingale by ~B =B/√c. The bracket matrix in (A.25)
+and the entries of Q in (2.8) give
+⟨
+~B
+⟩
+=⟨W⟩ =A,
+⟨
+~B,W
+⟩
+=ρA.
+Both normalized drivers are continuous local martingales and are strongly orthogonal to stochastic
+integrals againstJ (dt, dz)− dAtν(dz), which are purely discontinuous. Since A,B are continuous
+andJ is simple in time, the jump measure of D◦ =bA +B +ξ(J−m1A) is
+∑
+0<s≤T
+∆D◦,s̸=0
+δ(s,∆D◦,s) = (id× (z↦→ξz))#J,
+where # denotes pushforward. Thus (V, ~B,W,J,X) satisfies the complete canonical system of
+Wang et al. (2026b, Definition 5.4), with their parameters (¯cB, ¯ξ,νJ) = (c,ξ,ν). Indeed, the
+restricted L2(0,t) class of V is recovered from the past of A by left differentiation. Conversely,
+At =
+∫t
+0 Vsds. The paths of C,J up to t are determined by the marks up to t, and Step 4
+recovers those marks from their jumps. Thus the filtration in Step 4 agrees with the completed,
+right-continuous canonical filtration. Their Assumption 2.1 holds because Λ≥ 0, m0,m2 <∞,
+and ν is supported on (0,∞). The initial-curve condition of their Assumption 2.3 holds for the
+continuous, nondecreasing function G0(t) =v0 +ηGα(t), defined for all t≥ 0. Finally c,ξ > 0 and
+−1<ρ< 0 by (2.8). To apply Wang et al. (2026b, Proposition 5.5) on its stated unit horizon, set
+ˆVu := TVTu, ˆAu := ATu for 0≤ u≤ 1, and record each mark (s,z) at (s/T,z). The normalized
+martingales ~BTu,WTu have bracket matrix
+( 1 ρ
+ρ 1
+)
+ˆAu, and the mark compensator is d ˆAuν(dz).
+Since TKα(Tu) =TαKα(u), multiplying (2.13) at Tu by T gives the unit-horizon parameters
+ˆG0(u) =TG0(Tu),
+(
+ˆb, √ ˆc,ˆξ ) =Tα( b,√c,ξ ) .
+25
+The log price XTu satisfies (2.14) with clock ˆA and the same price loading. The rescaled curve ˆG0
+is continuous and nondecreasing, with ˆG0(0) = Tv0 ≥ 0. The time change preserves the sign and
+integrability conditions above. Wang et al. (2026b, Proposition 5.5) therefore give weak uniqueness
+of the complete canonical law on [0, 1]. Inverting the time change gives the unique complete
+canonical lawP⋆ of
+(
+V, ~B,W,J,X
+)
+on [0,T ]. Define F
+(
+v,~b,w,µ,x
+)
+:=
+(
+v,√c~b,w,x,µ ) . For
+every subsequential lawP identified above,
+P =L(V,B,W,X,J ) =F#P⋆.
+Every sequence of meshes tending to zero has a subsequence with this law as its limit, which proves
+convergence along the full sequence. This completes the proof.
+A.3 Proof of Corollary 3.1
+Proof. Ifxj →xinJ1 on [0,T ], theassociatedtimechangesfixT, soxj(T )→x(T ). Thecontinuous
+mapping theorem applied to Theorem 2.2 therefore gives
+Sh T =S0eX h T =⇒ S0eXT =ST.
+Since s↦→ (K−s)+ is continuous and bounded by K on [0,∞), the first limit in (3.1) follows.
+For the call option, we verify the martingale property ofS using Bondi et al. (2024, Theorem 3.3
+and Corollary 3.4). LetLα(ds) =s−αds/Γ(1−α). This measure has a nonnegative, nonincreasing,
+locally integrable density. For x,y > 0, Euler’s beta integral defines the beta function (Askey and
+Roy, 2010, Eq. (5.12.1)).
+B(x,y) :=
+∫ 1
+0
+vx−1(1−v)y−1dv = Γ(x)Γ(y) Γ(x +y) . (A.28)
+With v =s/t and (x,y) = (1−α,α) in (A.28), we obtain
+∫ t
+0
+Kα(t−s)Lα(ds) = B(1−α,α) Γ(α)Γ

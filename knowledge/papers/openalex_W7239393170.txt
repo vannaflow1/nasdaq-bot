@@ -1,0 +1,974 @@
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 172
+RESEARCH ARTICLE Received: 20 Oct 2025, Accepted: 5 Nov 2025, Published: 24 Nov 2026
+Modeling Hedging of Renewable Energy Price
+Fluctuations: Risk Management Strategies with
+Forward Contracts, Futures Contracts, Options, and
+Energy Swaps
+Isaac M. Mankilik1*, Silas A. Ihedioha2
+¹Department of Industrial Mathematics, Admiralty University of Nigeria, Delta State, Nigeria.
+²Department of Mathematics, Plateau State University Bokkos, Plateau State, Nigeria. .
+*Corresponding Author’s Email: isaacmankilik@yahoo.co.uk
+Abstract
+Thispaperexploresascientificapproachusingthetechnologyofmodellingandanalysisof
+risk management strategies for renewable energy price fluctuations to achieve economic
+growth. It investigates the application of forward contracts, futures contracts, options, and
+energy swaps in mitigating the financial risks associated with price volatility in renewable
+energy markets. The paper presents mathematical formulations for each of these
+instruments, provides solutions, and offers a comprehensive analysis of their effectiveness
+inhedgingrisk.Numerical simulationsdemonstrate the applicationofthese modelsinreal-
+world scenarios, highlighting their role in stabilising energy markets with positive
+consequential economic growth.
+Keywords: Energy Markets, Energy Swaps, Forward Contracts, Futures Contracts,
+Hedging, Mathematical Models, Options, Price Fluctuations, Renewable Energy, Risk
+Management
+How to Cite: Mankilik, I. M., & Ihedioha, S. A. (2026). Modeling Hedging of Renewable
+Energy Price Fluctuations: Risk Management Strategies with Forward Contracts, Futures
+Contracts, Options, and Energy Swaps.African Journal of Mathematics and Statistics Studies,
+9(3), 172–195. https://doi.org/10.52589/AJMSS-RX2UJSV8
+© 2026 by the authors. Published by AB Journals. This is an open access article distributed under the terms of
+the Creative Commons Attribution (CC BY 4.0) license.
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 173
+INTRODUCTION
+Overview of Renewable Energy Markets and Their Increasing Importance
+Renewable energy markets have experienced unprecedented growth in recent years, driven by
+technologicaladvancements,policyincentives,andtheurgentneedtomitigateclimatechange.
+The global renewable energy sector, encompassing solar, wind, hydro, geothermal, and
+biomass, is projected to supply over 50% of the world's electricity by 2050 (International
+Energy Agency [IEA], 2024). This shift is largely attributed to decreasing costs, with solar
+panel prices falling by 66% in the past decade and battery storage costs declining by 58% in
+the last year (Reuters, 2025).
+Oneoftheprimarydriversofrenewableenergyadoptionisitsroleinreducinggreenhousegas
+emissions. Unlike fossil fuels, renewable sources generate minimal carbon emissions over
+their lifecycle, significantly contributing to climate change mitigation (REN21, 2025).
+Additionally,renewableenergyenhancesenergysecuritybyreducingdependenceonimported
+fuelsanddiversifyingtheenergysupply(U.S.EnvironmentalProtectionAgency[EPA],2024).
+Governments worldwide have implemented policies, including tax incentives, subsidies, and
+renewable portfolio standards, to accelerate this transition.
+Despite its rapid expansion, the renewable energy market faces challenges, including policy
+uncertainties and infrastructure limitations. For example, shifts in government policies can
+influence investment in clean energy projects (The Guardian, 2025). Additionally, integrating
+variable renewable sources such as solar and wind into existing energy grids requires
+substantial upgrades to maintain grid stability and reliability (IEA, 2024).
+In conclusion, the renewable energy market is set to play a crucial role in the global energy
+transition. With continued technological improvements, supportive policies, and strategic
+investments in infrastructure, renewable energy is positioned to drive economic growth,
+enhance energy security, and significantly reduce environmental impacts.
+Price Volatility in Renewable Energy Markets
+Pricevolatilityinrenewableenergymarketsisinfluencedbyseveralfactors,includingweather
+variability, technological advancements, and policy changes. These elements create
+fluctuations in energy supply, demand, and investment trends, affecting market stability and
+pricing.
+Weather Variability
+Renewableenergysourcessuchassolarandwindarehighlydependentonweatherconditions,
+leading to fluctuations in electricity generation. Variability in solar radiation and wind speeds
+can cause supply shortages or surpluses, affecting market prices (Kabir et al., 2023). A study
+on the New York State power system found that renewable energy output can vary by up to
+17% annually, with hourly fluctuations reaching 100%, leading to a 9% change in average
+electricity prices and up to a 56% increase in price spikes (Kabir et al., 2023). These
+fluctuations make energy pricing unpredictable, requiring effective grid management and
+energy storage solutions to stabilize prices.
+Technological Advancements
+Innovation in renewable energy technologies can influence price volatility by reducing
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 174
+production costs and improving efficiency. Advances in battery storage, energy-efficient
+architecture, and smart grids have enhanced energy reliability and decreased costs (Wired,
+2023). For example, wind-powered ships and energy-efficient building designs have
+contributed to cost reductions and more sustainable energy use. As technology continues to
+evolve, production costs decrease, leading to lower and more stable prices. However, rapid
+technological changes can also introduce uncertainty in investment decisions and market
+pricing.
+Policy Changes
+Government policies significantly impact renewable energy markets by shaping investment
+incentives, regulatory frameworks, and subsidy structures. Policy reforms aimed at
+acceleratingthegreenenergytransitioncanreducepricevolatilitybycreatingmorepredictable
+market conditions (Cevik, 2022). For instance, an International Monetary Fund (IMF) study
+found that policy-driven transitions to low-carbon energy sources could lead to a significant
+decrease in electricity prices over time (Cevik, 2022). However, sudden regulatory changes,
+such as subsidy reductions or shifts in government priorities, can create uncertainty and
+contribute to price fluctuations.
+Price volatility in renewable energy markets is driven by weather variability, technological
+advancements, and policy changes. While technological progress and policy interventions can
+help stabilize prices, unpredictable weather patterns and shifting regulations continue to pose
+challenges.Addressingthesefactorsthroughstrategicinvestmentingridinfrastructure,energy
+storage,andstableregulatoryframeworksisessentialformitigatingvolatilityandensuringthe
+long-term stability of renewable energy markets.
+ImportanceofRiskManagementandHedgingStrategiesinStabilizingEnergyProducers
+and Consumers
+Theenergysectorishighlyvolatileduetofluctuationsincommodityprices,geopoliticalrisks,
+and regulatory changes. Effective risk management and hedging strategies are essential for
+energyproducersandconsumerstostabilizerevenues,ensurecostpredictability,andmaintain
+financial stability (Montel Energy, 2023).
+Risk Management in the Energy Sector
+Risk management involves identifying, assessing, and mitigating uncertainties that affect
+energy markets. These uncertainties arise from factors such as supply chain disruptions,
+demand fluctuations, and macroeconomic conditions. For energy producers, unhedged
+exposure to price volatility can lead to revenue instability, making it difficult to plan
+investments in infrastructure and operations. Consumers, such as manufacturing firms and
+utilities, face risks related to fluctuating energy costs, which can impact profitability and
+budgeting (Mercatus Energy Advisors, 2022). Implementing structured risk management
+frameworks helps mitigate these risks and provides financial resilience.
+Hedging Strategies for Energy Market Stability
+Hedging strategies enable market participants to protect against unfavorable price movements
+by using financial instruments such as futures, options, and swaps. These tools provide
+mechanisms to lock in prices and reduce exposure to market fluctuations.
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 175
+FuturesContracts:Theseallowenergyproducerstoselltheiroutputatpredeterminedprices,
+ensuring stable revenues regardless of market price changes. For example, Uniper, a German
+energycompany,hashedgedasignificantportionofitsfuturehydropowerproductiontosecure
+favorable prices for 2025 and 2026 (Reuters, 2024).
+Options: Options contracts provide flexibility by granting the right (but not the obligation) to
+buy or sell energy commodities at a set price. This helps companies manage price uncertainty
+while still benefiting from favorable market conditions.
+Swaps: Energy swaps involve exchanging cash flows based on fixed or floating prices,
+enabling producers and consumers to stabilize costs and revenues. Swaps are particularly
+usefulforcompanieswithlong-termenergyprocurementneeds,ensuringcoststabilitydespite
+market volatility (Montel Energy, 2023).
+Benefits of Hedging in the Energy Market
+Revenue and Cost Stability: By mitigating price risks, energy producers can ensure steady
+cash flow, while consumers can budget more accurately.
+Investment Confidence: Stable financial planning enables companies to invest in
+infrastructure, renewable projects, and technological advancements.
+Market Competitiveness: Businesses that effectively hedge against price fluctuations can
+maintain competitive pricing and operational efficiency.
+Risk management and hedging strategies are crucial for stabilizing the energy sector, ensuring
+price predictability, and mitigating financial uncertainties. By leveraging futures, options, and
+swaps, energy producers and consumers can reduce exposure to price volatility, enhance
+financial planning, and support long-term market stability.
+LITERATURE REVIEW
+Introduction
+The volatility of renewable energy prices arises from supply-demand imbalances, regulatory
+changes, technological advancements, and weather uncertainties (Bessembinder & Lemmon,
+2002). Effective risk management strategies are necessary to mitigate these fluctuations and
+ensure financial stability for energy producers, utilities, and investors. Hedging instruments,
+including forward contracts, futures, options, and energy swaps, play a critical role in
+stabilizing cash flows and reducing exposure to adverse price movements (Hinz et al., 2020).
+Forward Contracts
+Forward contracts are customized agreements between two parties to buy or sell a specified
+amount of energy at a predetermined price on a future date. They provide price certainty but
+exposecounterpartiestocreditrisk(Redl&Bunn,2013).Inrenewableenergymarkets,power
+purchase agreements (PPAs) act as long-term forward contracts, enabling wind and solar
+producers to secure revenues while protecting consumers from price volatility (Klessmann et
+al., 2008). However, the lack of liquidity in forward markets can limit their effectiveness
+(Fanone et al., 2013).
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 176
+Futures Contracts
+Unlike forwards, futures contracts are standardized and traded on exchanges, reducing
+counterparty risk through margin requirements and daily settlements (Pirrong, 2011).
+Renewable energy futures, such as those traded on the European Energy Exchange (EEX) and
+the Chicago Mercantile Exchange (CME), provide a mechanism for market participants to
+hedge against short-term price fluctuations (Kozlova, 2017). Nevertheless, basis risk—arising
+from the imperfect correlation between the futures price and the spot price of renewable
+energy—can reduce the effectiveness of these contracts (Bessembinder et al., 2014).
+Options Contracts
+Options provide the right, but not the obligation, to buy (call) or sell (put) energy at a
+predetermined price, offering flexibility in hedging strategies (Geman, 2005). Call options
+help utilities manage demand uncertainty, while put options protect renewable energy
+producers from declining prices (Hinz & Novikov, 2010). Weather derivatives, a type of
+options contract, are also used to hedge risks related to wind and solar generation variability
+(Cao & Wei, 2004). However, options tend to be more expensive due to premium costs,
+limiting their widespread adoption (Deng & Oren, 2006).
+Energy Swaps
+Energy swaps involve an exchange of fixed and floating price payments, allowing parties to
+stabilize revenues and costs over time (Eydeland & Wolyniec, 2003). They are particularly
+useful for hedging renewable energy price risks, as they enable energy producers to lock in
+fixed prices while counterparties take on the floating price risk (Litzenberger & Rabinowitz,
+1995).However,similartoforwards,swapsexposeparticipantstocreditandcounterpartyrisk
+(Zhou et al., 2018).
+Comparative Effectiveness and Challenges
+Each hedging instrument has advantages and limitations depending on market conditions and
+participant risk profiles. Forward contracts and swaps provide long-term stability but lack
+liquidity, whereas futures offer liquidity but are susceptible to basis risk. Options provide
+flexibility but at a cost, and their effectiveness depends on volatility levels. The integration of
+these instruments into risk management strategies requires a careful assessment of market
+conditions, regulatory constraints, and financial objectives (Ketterer, 2014).
+The hedging of renewable energy price fluctuations is essential for market stability and
+investment sustainability. Forward contracts, futures, options, and swaps each offer distinct
+benefits and limitations. A combination of these instruments can provide comprehensive risk
+management solutions, ensuring financial resilience in the evolving renewable energy
+landscape (Bunn & Fezzi, 2008).
+MATHEMATICAL FRAMEWORK
+The price of renewable energy can be modeled using stochastic processes, which capture the
+uncertaintyandfluctuationsinenergypricesduetomarketdynamics,supply-demandchanges,
+and external factors like weather variability and policy shifts. Two commonly used stochastic
+models are:
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 177
+Geometric Brownian motion (GBM)
+Geometric Brownian motion is a widely used model for asset prices, including energy prices,
+assumingthatpricesfollowacontinuous,randomprocesswithadriftandvolatilitycomponent.
+Mathematical Definition:
+𝑑𝑃(𝑡) = 𝜇𝑃(𝑡)𝑑𝑡 + 𝜎𝑃(𝑡)𝑑𝑊(𝑡), (1)
+where:
+● P(t)​is the price of renewable energy at time 𝑡
+● 𝜇 is the drift rate, representing the average rate of price increase (growth rate) over
+time
+● 𝜎 is the volatility, indicating the magnitude of random fluctuations in price
+● 𝑊(𝑡) is the Wiener process (Brownian motion), a random term representing market
+shocks
+● 𝑑𝑡 is the small time increment
+Explanation of Parameters:
+● The drift term 𝜇𝑃(𝑡) represents the expected price trend over time. If 𝜇 > 0, the price
+tends to increase, where as 𝜇 < 0 implies a long-term decline.
+● The volatility term 𝜎𝑃(𝑡)𝑑𝑊(𝑡) captures random price fluctuations. Higher 𝜎 values
+indicate more unpredictable prices.
+● The Wiener process 𝑊(𝑡) ensures that the price changes randomly, with normally
+distributed increments.
+Limitations of GBM:
+● It assumes that prices follow an exponential growth pattern and never revert to a mean
+value.
+● Renewable energy prices often exhibit mean-reverting behavior due to regulatory
+interventions and cost structures.
+Mean-Reverting Process (Ornstein-Uhlenbeck Process)
+Renewable energy prices often fluctuate around a long-term equilibrium due to factors like
+production costs, subsidies, and policy changes. A mean-reverting process models this
+tendency.
+Mathematical Definition:
+𝑑𝑃(𝑡) = 𝜅(𝜃 − 𝑃(𝑡))𝑑𝑡 + 𝜎𝑑𝑊(𝑡), (2)
+where:
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 178
+● 𝑃(𝑡) is the price of renewable energy at time 𝑡.
+● 𝜃 is the Long-term mean price, around which prices tend to fluctuate
+● 𝜅 is the speed of reversion, determining how quickly the price returns to 𝜃.
+● 𝜎 is the volatility, representing random price fluctuations
+● 𝑊(𝑡) ​is the Wiener process, modeling unpredictable market shocks
+● 𝑑𝑡 is the small time increment
+Explanation of Parameters:
+● Thedriftterm 𝜅(𝜃 − 𝑃(𝑡))𝑑𝑡 ensuresthatifthepriceisabove 𝜃,ittendstodecrease,and
+if it is below 𝜃 it increases. A larger 𝜅 means faster reversion.
+● The volatility term 𝜎𝑑𝑊(𝑡) introduces randomness, reflecting unpredictable price
+changes.
+● The long-term mean price 𝜃is influenced by fundamental market conditions such as
+production costs, policy incentives, and technological advancements.
+Advantages of Mean-Reverting Models:
+● More realistic for energy markets, as prices tend to stabilize over time rather than
+exhibit infinite growth.
+● Captures the effect of government policies and regulatory interventions that limit
+extreme price movements.
+Both geometric Brownian motion (GBM) and mean-reverting models are useful for modeling
+renewable energy prices. GBM is suitable for long-term price modeling with upward trends,
+whereas mean-reverting models better represent short-term price fluctuations around a
+fundamental level. The choice depends on the specific characteristics of the renewable energy
+market being studied.
+Risk Management Strategies
+In the renewable energy sector, managing price fluctuations is crucial for both producers and
+consumers. Financial instruments such as forward contracts, futures contracts, options
+contracts,andenergyswapsarecommonlyusedtohedgeagainstthesepricevolatilities.Below
+are simplified yet detailed definitions of these instruments, including explanations of their
+parameters and their roles in hedging renewable energy price fluctuations.
+Forward Contracts
+A forward contract is a customized, over-the-counter agreement between two parties to buy or
+sell a specific quantity of an asset, such as renewable energy, at a predetermined price on a
+future date.
+Parameters:
+● Asset: The underlying commodity, e.g., a specified amount of renewable energy.
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 179
+● Quantity: The agreed-upon amount of the asset to be traded.
+● Price: The fixed price at which the asset will be bought or sold.
+● Maturity Date: The future date on which the transaction will occur.
+In hedging, renewable energy producers may enter into forward contracts to lock in a selling
+price for their future output, ensuring revenue stability despite market price fluctuations.
+Conversely, consumers, such as utility companies, might use forward contracts to secure a
+stable purchase price for future energy needs, aiding in budgeting and cost management.
+Futures Contracts
+Futures contracts are standardized agreements traded on exchanges to buy or sell a specific
+quantity of an asset at a predetermined price on a set future date.
+Parameters:
+● Asset: The underlying commodity, standardized by the exchange.
+● Quantity: The standardized amount specified by the contract.
+● Price: The agreed-upon price at which the asset will be transacted.
+● Maturity Date: The specific future date when the contract expires.
+Futures contracts help hedge against price volatility by allowing parties to lock in prices. For
+example, a renewable energy producer can sell futures contracts to guarantee a fixed selling
+price for their energy, mitigating the risk of price declines. Similarly, an energy consumer can
+purchase futures to secure a stable purchase price, protecting against potential price increases.
+(investopedia.com)
+Options Contracts
+An options contract provides the holder the right, but not the obligation, to buy or sell an asset
+at a specified price before or on a certain date.
+Parameters:
+● Asset: The underlying commodity, such as renewable energy.
+● Strike Price: The price at which the asset can be bought (call option) or sold (put
+option).
+● Premium: The cost paid by the buyer to the seller for the option.
+● Expiration Date: The date by which the option must be exercised.
+In hedging, a renewable energy producer might purchase a put option to sell energy at a
+guaranteed price, protecting against potential price drops. Conversely, an energy consumer
+could buy a call option to purchase energy at a set price, safeguarding against price hikes,
+(investopedia.com).
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 180
+Energy Swaps
+An energy swap is a financial agreement where two parties exchange cash flows related to
+energy prices, typically swapping a fixed price for a floating price over a specified period.
+Parameters:
+● Notional Amount: The agreed-upon quantity of energy underlying the swap.
+● Fixed Price: The set price one party agrees to pay.
+● Floating Price: The market price, which fluctuates over time.
+● Settlement Dates: The dates on which cash flow exchanges occur.
+● Duration: The length of time the swap agreement is in effect.
+Energy swaps allow producers and consumers to stabilize cash flows by exchanging variable
+market prices for predictable fixed prices. For instance, a renewable energy producer might
+enter a swap to receive a fixed price for their energy, thus securing steady revenue despite
+market volatility (en.wikipedia.org).
+By utilizing these financial instruments, participants in the renewable energy market can
+effectively hedge against price fluctuations, ensuring greater financial stability and
+predictability.
+Hedging Renewable Energy Price Fluctuations Using Financial Instruments
+Managing price fluctuations is essential for both producers and consumers, in the renewable
+energy sector. The commonly used financial instruments to hedge against price volatilities in
+the renewable energy sector are forward contracts, futures contracts, options contracts, and
+energy swaps. Below are detailed definitions of these instruments, including explanations of
+their parameters and their roles in hedging renewable energy price fluctuations.
+Forward Contracts
+Aforwardcontractisacustomized,over-the-counter(OTC)agreementbetweentwopartiesto
+buy or sell a specific quantity of an asset, such as renewable energy, at a predetermined price
+on a future date (Hull, 2022).
+Mathematical Representation:
+𝐹(𝑡) = 𝑃0𝑒𝑟𝑇, (3)
+where:
+● 𝐹(𝑡) is the Forward price
+● 𝑃0 is the Spot price of renewable energy at present
+● 𝑟 is the Risk-free interest rate
+● 𝑇 is the Time to contract maturity
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 181
+Key Parameters:
+● Asset: The underlying commodity (e.g., a specified amount of renewable energy).
+● Quantity: The agreed-upon amount of the asset to be traded.
+● Price: The fixed price at which the asset will be bought or sold.
+● Maturity Date: The future date on which the transaction will occur.
+Hedging Application:
+Renewable energy producers enter into forward contracts to lock in a selling price for future
+energy production, reducing exposure to falling prices. Conversely, utility companies and
+industrial energy consumers use forward contracts to secure a stable purchase price, aiding in
+cost management (Investopedia, 2023).
+Futures Contracts
+A futures contract is a standardized financial agreement traded on an exchange to buy or sell
+anassetatapredeterminedpriceonasetfuturedate(Hull,2022).Unlikeforwards,futuresare
+regulated and require daily margin settlements.
+Mathematical Representation:
+𝑀(𝑡) = 𝑃0𝑒(𝑟−𝜎2/2)𝑇, (4)
+where:
+● 𝑀 𝑡 is the Futures price at time 𝑡
+● 𝑃0 is the Spot price of renewable energy at time 𝑡
+● 𝑟 is the Risk-free rate
+● 𝜎 is the Volatility of energy prices
+● 𝑇 Time to expiration
+Key Parameters:
+● Asset: The standardized energy contract, such as renewable electricity or carbon
+credits.
+● Quantity: The standardized amount of energy specified by the contract.
+● Price: The agreed-upon price at which the asset will be transacted.
+● Maturity Date: The specific future date when the contract expires.
+Hedging Application:
+Renewable energy producers sell futures contracts to guarantee a fixed selling price for their
+energy, reducing revenue uncertainty. Energy consumers purchase futures to lock in stable
+energy costs and hedge against price increases (CME Group, 2023).
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 182
+Options Contracts
+An options contract provides the holder the right, but not the obligation, to buy or sell an asset
+at a specified price before or on a certain date (Black & Scholes, 1973).
+Mathematical Representation (Black-Scholes Model for Option Pricing):
+𝐶(𝑡) = 𝑃0𝑁(𝑑1) − 𝑃(𝑡)𝑒−𝑟𝑇𝑁(𝑑2), (5)
+where:
+𝑑1 =
+𝑙𝑛 (𝑃0/𝑃(𝑡))+(𝑟+𝜎2/2)
+𝜎√𝑇
+​
+𝑑2 = 𝑑1 − 𝜎√𝑇
+and:
+● 𝐶(𝑡) is the Call option price
+● 𝑃0 is the Current spot price of renewable energy
+● 𝑃(𝑡) is the Strike price
+● 𝑟 is the Risk-free rate
+● 𝜎 is the Volatility of the asset
+● 𝑇 Time to expiration
+● 𝑁(𝑑) is the Cumulative standard normal distribution
+Key Parameters:
+● Strike Price: The price at which the asset can be bought (call option) or sold (put
+option).
+● Premium: The cost paid by the buyer to the seller for the option.
+● Expiration Date: The date by which the option must be exercised.
+Hedging Application:
+● Producers: A renewable energy producer might buy a put option to sell energy at a
+guaranteed price, protecting against potential price drops.
+● Consumers:Anenergybuyercouldbuyacalloptiontopurchaseenergyatasetprice,
+safeguarding against rising costs (Investopedia, 2023).
+Energy Swaps
+An energy swap is a financial agreement where two parties exchange cash flows related to
+energyprices,typicallyswappingafixedpriceforafloatingpriceoveraspecifiedperiod(Hull,
+2022).
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 183
+Mathematical Representation:
+𝑁𝑒𝑡 𝑃𝑎𝑦𝑚𝑒𝑛𝑡 = (𝑃𝑓𝑖𝑥𝑒𝑑 − 𝑃𝑓𝑙𝑜𝑎𝑡𝑖𝑛𝑔) × 𝑄, (6)
+where:
+● 𝑃𝑓𝑖𝑥𝑒𝑑 is the Agreed-upon fixed price
+● 𝑃𝑓𝑙𝑜𝑎𝑡𝑖𝑛𝑔Market price of energy at the settlement time
+● 𝑄is the Quantity of energy transacted
+Key Parameters:
+● Notional Amount: The agreed-upon quantity of energy underlying the swap.
+● Fixed Price: The price agreed upon in advance.
+● Floating Price: The market price, which fluctuates over time.
+● Settlement Dates: The dates on which cash flows are exchanged.
+● Duration: The length of time the swap agreement remains active.
+Hedging Application:
+Energy producers enter swaps to receive a fixed price for their energy output, ensuring stable
+revenue. Consumers use swaps to secure predictable energy costs despite price fluctuations
+(Montel Energy, 2023).
+By utilizing forward contracts, futures contracts, options contracts, and energy swaps,
+renewable energy market participants can effectively hedge against price fluctuations. These
+financial instruments help stabilize cash flows, reduce risk exposure, and enable long-term
+investment planning.
+Optimal Combination of Hedging Strategies
+Scenario-based Hedging Strategy
+Market Condition Recommended Hedging
+Instrument
+Explanation
+Stable Market Forward Contracts Secures long-term energy
+prices, reducing
+High Volatility Futures Contracts Liquid market ensures
+effective short-term risk
+Uncertain Future Prices Options Contracts Provides flexibility with
+downside protection
+Revenue Stabilization needs Energy Swaps Converts variable income into
+predictable cash flows.
+Tobuildarobusthedgingstrategy,aneffectivehedgingstrategyforrenewableenergyshould:
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 184
+● Diversify risk across multiple financial instruments.
+● Align with the project duration and risk appetite of producers/consumers.
+● Balance cost and flexibility, minimizing financial burden.
+By integrating forwards, futures, options, and swaps, renewable energy participants can
+stabilizerevenues,secureinvestments,andensurelong-termfinancialviability,despitemarket
+uncertainties.
+The model: A Stochastic Differential Equation (SDE) Model for Hedging Renewable
+Energy Price Fluctuations
+To incorporate all major factors influencing renewable energy price fluctuations—including
+weather variability, technological advancements, policy changes, and market volatility—we
+develop a stochastic control model based on a mean-reverting jump-diffusion process. This
+model captures:
+● Mean reversion to account for long-term price equilibrium due to regulatory and
+technological advancements.
+● Stochastic volatility to model fluctuating market conditions.
+● Control variables to represent hedging instruments (forwards, futures, options, and
+swaps).
+The Hedged Portfolio: To incorporate hedging strategies, we introduce a portfolio value
+function, where the hedging portfolio consists of:
+● Forward contracts 𝐹(𝑡): Provides price certainty.
+● Futures contracts 𝑀(𝑡): Adjusts exposure dynamically.
+● Options 𝑂(𝑡) : Protects against extreme movements.
+● Swaps 𝑆(𝑡): Ensures predictable cash flows.
+Thus, the hedged portfolio value 𝑉(𝑡) satisfies the following stochastic control equation:
+𝑑𝑉 𝑡 = 𝛼𝐹𝑑 𝐹 𝑡 + 𝛼 𝑀𝑑𝑀 𝑡 + 𝛼𝑂𝑑 𝑂 𝑡 + 𝛼𝑆𝑆(𝑡), (7)
+where:
+𝛼𝐹, 𝛼 𝑀 , 𝛼𝑂 and 𝛼𝑆 are control parameters representing optimal hedge ratios for each
+instrument.
+THE SOLUTION WITH DISCUSSIONS
+We aim to solve the stochastic differential equation (SDE) governing the hedged portfolio
+value:
+𝑑𝑉(𝑡) = 𝛼𝐹𝑑𝐹(𝑡) + 𝛼𝑀𝑑𝑀(𝑡) + 𝛼𝑂𝑑𝑂(𝑡) + 𝛼𝑆𝑑 𝑆(𝑡)
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 185
+where:
+𝑉(𝑡) is the Portfolio value at time 𝑡
+𝛼𝐹,𝛼𝑀,𝛼𝑂,𝛼𝑆 = Hedge ratios for Forward Contracts, Futures Contracts, Options Contracts,
+and Swaps, respectively.
+ 𝐹(𝑡), 𝑀(𝑡),𝑂(𝑡), and 𝑆(𝑡) are the prices of forward, futures, options, and swap contracts,
+respectively.
+Definition of the Stochastic Processes for Each Hedging Instrument
+Each derivative contract follows a stochastic process influenced by market fluctuations:
+a. Forward Contract Price 𝐹(𝑡)
+Forward prices typically follow a deterministic drift in risk-neutral pricing:
+𝑑 𝐹(𝑡) = 𝑟 𝐹(𝑡)𝑑𝑡, (8)
+where:
+● 𝑟 = Risk-free interest rate
+The price of a forward contract grows exponentially with time.
+b. Futures Contract Price 𝑀(𝑡)
+Futures prices are governed by a Geometric Brownian Motion (GBM):
+𝑑𝑀(𝑡) = 𝜇𝑀(𝑡)𝑑 𝑡 + 𝜎𝑀𝑀(𝑡)𝑑 𝑊(𝑡), (9)
+where:
+● 𝜇 = Expected drift rate
+● 𝜎𝑀 = Volatility of futures price
+● 𝑊𝑡 = Standard Wiener process (random fluctuation)
+Futures prices fluctuate with random shocks and long-term drift.
+c. Options Contract Price 𝑂(𝑡)
+The Black-Scholes-Merton model gives an SDE for an option
+𝑑𝑂(𝑡) = 𝜇𝑂 𝑂(𝑡)𝑑 𝑡 + 𝜎𝑂 𝑂(𝑡)𝑑𝑊(𝑡), (10)
+where:
+● 𝜇 = Drift rate of option price
+● 𝜎𝑂 = Volatility of option price
+Option prices follow a stochastic process with drift and randomness.
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 186
+d. Swap Contract Value 𝑆(𝑡)
+Energyswapshedgepriceriskbyexchangingafloatingpriceforafixedprice.Theswapprice
+evolves as:
+𝑑𝑆(𝑡) = (𝜆𝑃 𝑡 − 𝜌)𝑑𝑡, (11)
+where:
+● 𝜆 = Weight of the floating price component
+● 𝑃(𝑡) = Spot market price of renewable energy
+● 𝜌 = Fixed swap rate
+Swaps balance floating and fixed energy prices to stabilize revenue.
+Substitution of the Stochastic Processes into 𝑑𝑉(𝑡)
+𝑑𝑉(𝑡) = 𝛼𝐹𝑑𝐹(𝑡) + 𝛼𝑀𝑑𝑀(𝑡) + 𝛼𝑂𝑑𝑂(𝑡) + 𝛼𝑆𝑑𝑆(𝑡)
+Substituting the equations for 𝑑𝐹(𝑡) 𝑑𝑀(𝑡), 𝑑𝑂(𝑡), and 𝑑 𝑆(𝑡)𝑡:
+𝑑𝑉(𝑡) = 𝛼𝐹( 𝑟𝐹(𝑡) 𝑑𝑡) + 𝛼𝑀( 𝜇𝑀(𝑡)𝑑𝑡 + 𝜎𝑀𝑀(𝑡)𝑑𝑊(𝑡)) + 𝛼𝑂(𝜇𝑂𝑂(𝑡)𝑑𝑡 +
+ 𝜎𝑂𝑂(𝑡)𝑑𝑊(𝑡)) + 𝛼𝑆(𝜆𝑃(𝑡) − 𝜌)𝑑𝑡. (12)
+Rearranging the terms of equation (12), we obtain,
+𝑑𝑉(𝑡) = 𝛼𝐹𝑟𝐹(𝑡) + 𝛼𝑀𝜇 𝑀(𝑡) + 𝛼𝑂𝜇𝑂𝑂(𝑡) + 𝛼𝑆 𝜆𝑃(𝑡) − 𝜌 𝑑𝑡 +
+ 𝛼𝑀𝜎𝑀𝑀(𝑡) + 𝛼𝑂𝜎𝑂𝑂(𝑡) 𝑑𝑊(𝑡). (13)
+This is the SDE for the hedged portfolio value.
+Solve for the Optimal Hedging Weights
+To minimize risk, we require zero volatility in the portfolio. This means setting the stochastic
+term (i.e., 𝑑𝑊(𝑡) component) of equation (12), to zero, we have,
+𝛼𝑀𝜎𝑀𝑀(𝑡) + 𝛼𝑂𝜎𝑂𝑂(𝑡) = 0. (14)
+Solving for 𝛼𝑀in equation (14) above gives,
+𝛼𝑀 =−
+𝛼𝑂𝜎𝑂𝑂(𝑡)
+𝜎𝑀𝑀(𝑡) . (15)
+This ensures that price fluctuations in options and futures offset each other, stabilizing the
+portfolio.
+For the expected return component, we solve for 𝛼𝑂 by equating the deterministic part of
+equation (12) to zero to obtain
+𝛼𝐹𝑟𝐹(𝑡) + 𝛼𝑀𝜇𝑀(𝑡) + 𝛼𝑂𝜇𝑂𝑂(𝑡) + 𝛼𝑆(𝜆𝑃(𝑡) − 𝜌) = 0, (16)
+and substituting 𝛼𝑀 as obtained in equation (16), we have,
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 187
+𝛼𝐹𝑟𝐹(𝑡) −
+𝛼𝑂𝜎𝑂𝑂𝑡
+𝜎𝑀𝑀𝑡 𝜇𝑀(𝑡) + 𝛼𝑂𝜇𝑂𝑂(𝑡) + 𝛼𝑆( 𝜆𝑃(𝑡) − 𝜌) = 0, (17)
+from which we get,
+𝛼𝑂 = 
+𝛼𝐹𝑟𝐹 𝑡 +𝛼𝑆 𝜆𝑃 𝑡 − 𝜌
+𝜇𝑂𝑂 𝑡 −
+𝜎𝑂𝑂 𝑡 𝜇𝑀 𝑡
+𝜎𝑀𝑀 𝑡
+=
+𝛼𝐹𝑟𝐹(𝑡) +𝛼𝑆( 𝜆𝑃(𝑡) − 𝜌)
+𝜇𝑂𝑂(𝑡)−
+𝜎𝑂𝑂(𝑡)𝜇
+𝜎𝑀
+. (18)
+Thus, the optimal hedging strategy is given by:
+𝛼𝑀 = −
+𝛼𝑂𝜎𝑂𝑂(𝑡)
+𝜎𝑀𝑀(𝑡) , 𝛼𝑂 =
+𝛼𝐹𝑟𝐹(𝑡) +𝛼𝑆( 𝜆𝑃(𝑡) − 𝜌)
+𝜇𝑂𝑂(𝑡)−
+𝜎𝑂𝑂(𝑡)𝜇
+𝜎𝑀
+. (19)
+Interpretation of the Optimal Hedge Ratios
+● 𝛼𝐹 (Forwards) is used to anchor pricing at long-term equilibrium.
+● 𝛼𝑀 (Futures) adjusts exposure dynamically to short-term price movements.
+● 𝛼𝑂 (Options) protects against extreme price fluctuations.
+● 𝛼𝑆 (Swaps) stabilizes revenue over time by swapping floating prices for fixed prices.
+Solving for 𝛼𝐹,𝛼𝑀,𝛼𝑂,𝛼𝑆, we construct a balanced hedging strategy that neutralizes price risk
+and minimizes fluctuations in portfolio value.
+Thederivedstochasticdifferentialequationandoptimalhedgeratiosprovidearisk-minimising
+framework for renewable energy producers and consumers. The strategy eliminates random
+volatility by balancing futures and options hedging, ensures long-term revenue stability using
+forwards and swaps, and dynamically adjusts risk exposure based on market conditions. This
+mathematically optimized strategy is crucial for hedging renewable energy price fluctuations
+in a volatile market.
+The Value of the Hedged Portfolio
+Toobtainthevalueofthehedgedportfolio,wesolvethestochasticdifferentialequation(SDE).
+𝑑𝑉 𝑡 = 𝛼𝐹𝑟𝐹 𝑡 + 𝛼𝑀𝜇 𝑀 𝑡 + 𝛼𝑂𝜇𝑂𝑂 𝑡 + 𝛼𝑆 𝜆𝑃 𝑡 − 𝜌 𝑑𝑡 +
+ 𝛼𝑀𝜎𝑀𝑀 𝑡 + 𝛼𝑂𝜎𝑂𝑂 𝑡 𝑑𝑊(𝑡).
+(20)
+But we have,
+1. 𝒅𝑭 𝒕 = 𝒓𝑭(𝒕)𝒅𝒕
+for which
+𝐹 𝑡 = 𝐹0𝑒𝑟𝑡
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 188
+and
+∫𝑡 0 𝐹 𝑠 𝑑𝑠 = 𝐹0𝑒𝑟𝑡−1 𝑟 . (21)
+2. 𝒅𝑺 𝒕 = (𝝀𝑷 𝒕 − 𝝆)𝒅𝒕.
+If 𝑃 𝑡 is governed by geometric Brownian motion, we get
+𝑃 𝑡 = 𝑃0𝑒
+𝜇𝑃−
+𝜎2 𝑃
+2 𝑡+𝜎𝑃𝑊(𝑡)
+, (22)
+and
+∫𝑡 0 𝑃 𝑠 𝑑𝑠 = 𝑃0𝑒
+𝜇𝑃−
+𝜎2 𝑃
+2 𝑡+𝜎𝑃𝑊(𝑡)
+−1
+𝜇𝑃−
+𝜎2 𝑃
+2
+. (23)
+3. For
+𝑑𝑂 𝑡 = 𝜇𝑂𝑂 𝑡 𝑑𝑡 + 𝜎𝑂𝑂 𝑡 𝑑𝑊(𝑡),
+we have
+𝑂 𝑡 = 𝑂0𝑒
+𝜇𝑂−
+𝜎2 𝑂
+2 𝑡+𝜎𝑂𝑊(𝑡)
+, (24)
+and
+∫𝑡 0 𝑂 𝑠 𝑑𝑠 = 𝑂0𝑒
+𝜇𝑂−
+𝜎2 𝑂
+2 𝑡+𝜎𝑂𝑊(𝑡)
+−1
+𝜇𝑂−
+𝜎2 𝑂
+2
+. (25)
+4. For
+𝑑𝑀 𝑡 = 𝜇𝑀𝑀 𝑡 𝑑𝑡 + 𝜎𝑀𝑀 𝑡 𝑑𝑊(𝑡),
+𝑀 𝑡 = 𝑀𝑒
+𝜇𝑀−
+𝜎2 𝑀
+2 𝑡+𝜎𝑀𝑊(𝑡)
+, (26)
+and
+∫𝑡 0 𝑀 𝑠 𝑑𝑠 = 𝑀0𝑒
+𝜇𝑀−
+𝜎2 𝑀
+2 𝑡+𝜎𝑀𝑊(𝑡)
+−1
+𝜇𝑀−
+𝜎2 𝑀
+2
+. (27)
+To obtain the value of the hedged portfolio, we integrate equation (20) to get,
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 189
+∫𝑡 0 𝑑𝑉(𝑡) =
+∫𝑡 0 𝛼𝐹𝑟𝐹 𝑡 + 𝛼𝑀𝜇 𝑀 𝑡 + 𝛼𝑂𝜇𝑂𝑂 𝑡 + 𝛼𝑆 𝜆𝑃 𝑡 − 𝜌 𝑑𝑡 +
+ 𝛼𝑀𝜎𝑀𝑀 𝑡 + 𝛼𝑂𝜎𝑂𝑂 𝑡 𝑑𝑊(𝑡) , (28)
+from which we obtain,
+𝑉 𝑡 = 𝑉 0 + 𝛼𝐹
+𝑟𝐹0𝑒𝑟𝑡−1
+𝑟 + 𝛼𝑀𝜇𝑀
+𝑀0𝑒
+𝜇𝑀−
+𝜎2 𝑀
+2 𝑡+𝜎𝑀𝑊(𝑡)
+−1
+𝜇𝑀−
+𝜎2 𝑀
+2
++
+ 𝛼𝑀𝜎𝑀∫𝑡 0 𝑀0𝑒
+𝜇𝑀−
+𝜎2 𝑀
+2 𝑡+𝜎𝑀𝑊(𝑡)
+𝑑𝑊 𝑠 + 𝛼𝑂𝜇𝑂
+𝑂0𝑒
+𝜇𝑂−
+𝜎2 𝑂
+2 𝑡+𝜎𝑂𝑊(𝑡)
+−1
+𝜇𝑂−
+𝜎2 𝑂
+2
++
+ 𝛼𝑂𝜎𝑂∫𝑡 0 𝑀𝑂𝑒
+𝜇𝑀𝑂−
+𝜎2 𝑂
+2 𝑠+𝜎𝑂𝑊(𝑠)
+𝑑𝑠 + 𝛼𝑆𝜆
+𝑃0𝑒
+𝜇𝑃−
+𝜎2 𝑃
+2 𝑡+𝜎𝑃𝑊(𝑡)
+−1
+𝜇𝑃−
+𝜎2 𝑃
+2
+− 𝛼𝑆𝜌𝑡. (29)
+Overview of Euler-Maruyama Method
+The Euler-Maruyama method is a numerical scheme used to approximate solutions of
+stochastic differential equations (SDEs). It is an extension of the Euler method for ordinary
+differential equations (ODEs), adapted to incorporate the stochastic component driven by a
+Wiener process (Brownian motion).
+Euler-Maruyama Method
+For an SDE of the form:
+𝑑𝑋(𝑡) = 𝑓(𝑋 (𝑡), 𝑡)𝑑𝑡 + 𝑔(𝑋(𝑡) , 𝑡)𝑑𝑊(𝑡) , (30)
+where:
+𝑋(𝑡) is the stochastic process,
+𝑓(𝑋 (𝑡), 𝑡) represents the drift term,
+𝑔(𝑋(𝑡) , 𝑡) represents the diffusion term,
+𝑊(𝑡) is a Wiener process.
+The Euler-Maruyama discretization over a time step is given by:
+𝑋𝑛+1 = 𝑋𝑛 + 𝑓( 𝑋𝑛, 𝑡𝑛)𝛥𝑡 + 𝑔( 𝑋𝑛 , 𝑡𝑛 )𝛥 𝑊𝑛 , (31)
+where:
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 190
+𝛥 𝑊𝑛 = 𝑊𝑡𝑛+1 + 𝑊𝑡𝑛 is normally distributed as 𝑁 (0, 𝛥𝑡) with the hey futures of:
+● Simplicity: Easy to implement, similar to Euler’s method for deterministic ODEs.
+● First-order accuracy: Converges weakly with order 𝑂 𝛥𝑡 .
+● Limited precision: May require small step sizes for accurate solutions, particularly for
+stiff SDEs.
+● Useful for financial models: Applied in option pricing, stochastic volatility modeling,
+and risk assessment.
+Forhigheraccuracy,moreadvancedschemesliketheMilsteinmethodorhigher-orderRunge-
+Kutta methods for SDEs are preferred.
+The Graph of 𝑉(𝑡)
+To plot the graph of 𝑉(𝑡), a numerical simulation using the Euler-Maruyama method was
+employed.
+Figure 1: Hedging Renewable Energy Price Fluctuation Using Freactional Calculus
+Models
+The graph depicts 𝑉(𝑡), the hedged renewable energy price fluctuation, over time. This
+stochastic process incorporates fundamental market forces, liquidity restoration, market
+sentiment, and external shocks. A detailed breakdown of the behavior observed in the graph is
+given thus:
+a) General Trend: Upward Movement with Stochastic Fluctuations
+Theoveralltrajectoryof 𝑉(𝑡) increasesovertime,reflectingtheinfluenceoffundamentalprice
+growth and hedging mechanisms that stabilize renewable energy price fluctuations.
+The stochastic fluctuations in the graph indicate market uncertainties and external influences,
+such as investor sentiment, policy changes, or energy supply shocks.
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 191
+b) Contributions of Key Market Factors
+The observed fluctuations result from multiple interacting components:
+Fundamental Price Growth 𝑭(𝒕): The component 𝑑𝐹 𝑡 = 𝑟𝐹 𝑡 𝑑𝑡 represents exponential
+price growth, contributing a steady upward drift. Since 𝐹 𝑡 = 𝐹0𝑒𝑟𝑡, it introduces a baseline
+increasing trend, influenced by the risk-free rate. This reflects long-term market appreciation,
+independent of short-term shocks.
+Liquidity Restoration 𝑺(𝒕), modeled by 𝒅𝑺(𝒕) = (𝝀𝑷 𝒕 − 𝝆)𝒅𝒕 accounts for liquidity
+recovery: The trend in 𝑆 𝑡 prevents sharp declines, ensuring the stability of the market over
+time. When 𝜆𝑃 𝑡 is high relative to 𝜌, liquidity restoration increases, pushing 𝑉(𝑡) upward.
+Market Sentiment: 𝑂 𝑡 The stochastic term 𝑑𝑂(𝑡) = 𝜇𝑂 𝑂(𝑡)𝑑 𝑡 + 𝜎𝑂 𝑂(𝑡)𝑑𝑊(𝑡) captures
+investor confidence, risk perception, and macroeconomic factors. This introduces random
+volatility in the system, leading to short-term market fluctuations and the spikes and dips in
+𝑉(𝑡) reflect rapid changes in investor sentiment, often seen in energy markets.
+Renewable Energy Price Uncertainty M 𝒕 : The market's stochastic exposure to renewable
+energy price fluctuations appears in. If energy prices become highly volatile, this increases
+uncertainty, seen as larger fluctuations in
+c) Key Observations from the Graph
+Sustained Growth over Time: The general upward trend suggests that the hedging strategy
+mitigates extreme volatility, allowing price stabilization.
+Periodic Spikes and Dips: Sharp increases correspond to positive sentiment shifts,
+government subsidies, or favorable market conditions. Sudden drops indicate supply chain
+disruptions, policy changes, or macroeconomic downturns affecting renewable energy
+investments.
+Impact of Hedging Coefficients (𝜶𝑭 , 𝜶𝑴, 𝜶𝑶, and 𝜶𝑺): The choice of weights determines
+the sensitivity of 𝑉(𝑡) to different market components. If 𝛼𝑂 is high, sentiment-driven
+fluctuations dominate. If 𝛼𝑆 is strong, liquidity recovery stabilizes the market faster.
+Smooth Recovery Mechanism: The system shows resilience to shocks, indicating that
+liquidity restoration and price stabilization mechanisms effectively counteract extreme
+fluctuations.
+d) Practical Implications
+This model provides valuable insights for energy market risk management:
+Renewable Energy Investment Strategies: Investors can use this model to design hedging
+strategies that minimize excessive exposure to price fluctuations.
+Government Policy Considerations: Policymakers can optimize liquidity interventions (
+𝜆𝑃 𝑡 ) to stabilize energy markets, reducing volatility risks.
+Risk Management for Energy Firms: Energy firms can use the hedging model to mitigate
+uncertainties in pricing, ensuring stable cash flows despite external shocks.
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 192
+In conclusion this graph effectively captures the dynamic interplay of fundamental growth,
+market sentiment, liquidity effects, and renewable energy price fluctuations. The hedging
+mechanism successfully stabilizes price movements, making it a useful tool for managing
+renewable energy market risks.
+FINDINGS AND SUMMARY
+Findings
+Effectiveness of Hedging Instruments:
+ Forward contracts provide long-term price certainty but expose parties to credit risk
+and illiquidity (Redl & Bunn, 2013).
+ Futures contracts are standardized and mitigate credit risk but introduce basis risk due
+to imperfect correlation with spot prices (Bessembinder et al., 2014).
+ Options offer flexibility but come at a higher cost due to premium payments (Deng &
+Oren, 2006).
+ Energy swaps enable price stabilization by exchanging fixed and floating payments,
+yet counterparty risk remains a concern (Litzenberger & Rabinowitz, 1995).
+Market Participation and Liquidity:
+ Futures contracts are more liquid due to exchange trading, whereas forward contracts
+and swaps suffer from limited secondary markets (Pirrong, 2011).
+ Renewable energy derivatives markets are still evolving, with regional disparities in
+contract availability and regulatory frameworks affecting their usage (Kozlova, 2017).
+Impact of Renewable Energy Characteristics:
+ Weather-related variability influences hedging effectiveness, making weather
+derivatives an important complementary tool (Cao & Wei, 2004).
+ Theincreasingpenetrationofrenewableenergyintogridshasamplifiedpricevolatility,
+necessitating dynamic hedging approaches (Ketterer, 2014).
+Regulatory and Policy Implications:
+ Governmentpolicies,suchasfeed-intariffsandsubsidies,impacttheneedforhedging
+and the choice of instruments (Klessmann et al., 2008).
+ Carbon pricing mechanisms and emissions trading schemes introduce additional risk
+factors that interact with renewable energy price hedging (Bunn & Fezzi, 2008).
+Summary
+This review has analyzed risk management strategies for hedging renewable energy price
+fluctuations using forward contracts, futures, options, and energy swaps. Each instrument has
+distinct advantages and limitations, and their effectiveness depends on market liquidity,
+regulatory frameworks, and the inherent volatility of renewable energy sources. Forward
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 193
+contracts and swaps provide long-term stability but expose participants to counterparty risk.
+Futures contracts mitigate credit risk but suffer from basis risk, while options offer flexibility
+at a higher cost.
+Akeyinsightisthatnosingleinstrumentisuniversallysuperior;rather,acombinationofthese
+hedging strategies tailored to specific market conditions yields optimal results. Moreover,
+renewable energy’s dependency on weather conditions and regulatory interventions makes
+dynamic hedging strategies increasingly relevant.
+CONCLUSION
+Hedging strategies play a critical role in mitigating the financial risks associated with
+renewable energy price fluctuations. The choice of risk management instruments depends on
+factors such as market liquidity, risk tolerance, and regulatory considerations. While forward
+contractsandswapsremainusefulforlong-termpricestabilization,futuresandoptionsprovide
+greater flexibility and liquidity. However, challenges such as basis risk, credit risk, and
+regulatory uncertainty continue to impact the effectiveness of these instruments.
+Giventheevolvingnatureofrenewableenergymarkets,continuousimprovementsinfinancial
+instruments,dataanalytics,andpolicyframeworksarenecessarytoenhancehedgingstrategies.
+A multi-faceted approach incorporating different risk management tools will be essential to
+support the financial sustainability of renewable energy investments.
+Recommendations
+To enhance the effectiveness of hedging strategies in managing renewable energy price
+fluctuations, market participants should adopt a diversified approach that integrates multiple
+financialinstruments,includingforwardcontracts,futures,options,andenergyswaps,tailored
+to their specific risk profiles. Policymakers should work towards improving market liquidity
+by encouraging the development of standardized renewable energy derivatives and enhancing
+transparency in pricing mechanisms. Additionally, regulatory bodies should establish clear
+frameworks to mitigate counterparty risk in over-the-counter (OTC) markets and promote the
+integration of carbon pricing mechanisms with existing hedging instruments. Financial
+institutions and energy firms should invest in advanced data analytics, machine learning
+models, and stochastic methods to develop dynamic hedging strategies that adapt to real-time
+market fluctuations. Furthermore, interdisciplinary collaboration between economists,
+financial analysts, and energy sector stakeholders is crucial to designing innovative risk
+managementsolutionsthatalignwiththeevolvinglandscapeofrenewableenergyinvestments.
+Future Research Directions
+Integration of Machine Learning in Hedging Strategies:
+ Exploring AI-driven predictive models for optimizing hedging strategies in volatile
+renewable energy markets.
+Development of New Financial Instruments:
+ Investigatinginnovativederivativestailoredspecificallyforrenewableenergymarkets,
+suchashybridcontractscombiningfeaturesofswaps,options,andweatherderivatives.
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 194
+Impact of Carbon Markets on Hedging:
+ Examining how carbon trading schemes and emission reduction policies affect the
+pricing and effectiveness of renewable energy hedging instruments.
+Regulatory and Market Design Studies:
+ Assessing the role of policy interventions in shaping hedging effectiveness, including
+the impact of subsidy reforms and renewable energy credit markets.
+Cross-Market Hedging Strategies:
+ Exploring how cross-commodity hedging with oil, gas, and electricity futures can
+enhance risk management in renewable energy markets.
+Dynamic Hedging Techniques:
+ Investigating real-time hedging approaches using stochastic modeling and fractional
+calculus to capture the complexities of renewable energy price movements.
+By advancing research in these areas, financial risk management tools can be further refined
+to enhance the resilience of renewable energy markets in the face of increasing volatility.
+REFERENCES
+Bessembinder, H., & Lemmon, M. L. (2002). Equilibrium pricing and optimal hedging in
+electricity forward markets. Journal of Finance, 57(3), 1347-1382.
+Bessembinder, H., Coughenour, J. F., Seguin, P. J., & Smoller, M. M. (2014). Mean reversion
+in equilibrium asset prices: Evidence from the futures term structure. Journal of
+Finance, 69(1), 247-284.
+Black, F., & Scholes, M. (1973). The pricing of options and corporate liabilities. Journal of
+Political Economy, 81(3), 637-654.
+Bunn, D. W., & Fezzi, C. (2008). A vector error correction model of the interactions among
+gas, electricity, and carbon prices in the UK. Energy Economics, 30(6), 2683-2701.
+Cao, M., & Wei, J. (2004). Weather derivatives valuation and market price of weather risk.
+Journal of Futures Markets, 24(11), 1065-1089.
+Cevik, S. (2022). Energy transition and electricity prices in Europe. International Monetary
+Fund.
+CME Group. (2023). Renewable energy futures and options market overview. Retrieved from
+https://www.cmegroup.com
+Deng, S. J., & Oren, S. S. (2006). Electricity derivatives and risk management. Energy, 31(6-
+7), 940-953.
+Dixit, A., & Pindyck, R. (1994). Investment under uncertainty. Princeton University Press.
+Eydeland,A.,&Wolyniec,K.(2003).Energyandpowerriskmanagement:Newdevelopments
+in modeling, pricing, and hedging. Wiley.
+Fanone, E., Gamba, A., & Prokopczuk, M. (2013). The case of negative day-ahead electricity
+prices. Energy Economics, 35, 22-34.
+Geman, H. (2005). Commodities and commodity derivatives: Modeling and pricing for
+agriculturals, metals, and energy. Wiley.
+Hinz, J., & Novikov, A. (2010). Pricing of energy derivatives: Pricing electricity derivatives
+withintheframeworkofmultiscalemodeling.InternationalJournalofTheoreticaland
+Applied Finance, 13(8), 1253-1276.
+African Journal of Mathematics and Statistics Studies
+ISSN 2689-5323 • Volume 9, Issue 3, 2026 • pp. 172–195
+https://doi.org/10.52589/AJMSS-RX2UJSV8 195
+Hinz, J., Kondratyev, A., & Nicolosi, M. (2020). Electricity risk premia in forward markets.
+Journal of Energy Markets, 13(2), 1-30.
+Hull, J. C. (2022). Options, futures, and other derivatives. Pearson Education.
+International Energy Agency. (2024). Renewables 2024 – Global overview. Retrieved from
+https://www.iea.org/reports/renewables-2024/global-overview
+Investopedia. (2023). Hedging renewable energy prices with derivatives. Retrieved from
+https://www.investopedia.com
+Kabir, E., Srikrishnan, V., Liu, M. V., Steinschneider, S., & Anderson, C. L. (2023).
+Quantifying the multiscale and multi-resource impacts of large-scale adoption of
+renewable energy sources. arXiv.
+Ketterer, J. C. (2014). The impact of wind power generation on electricity prices in Germany.
+Energy Economics, 44, 270-280.
+Klessmann, C., Nabe, C., & Burges, K. (2008). Pros and cons of exposing renewables to
+electricity market risks—A comparison of the market integration approaches in
+Germany, Spain, and the UK. Energy Policy, 36(10), 3646-3661.
+Kozlova, M. (2017). Real options valuation in renewable energy literature: Research focus,
+trends, and design. Renewable and Sustainable Energy Reviews, 80, 180-196.
+Litzenberger, R. H., & Rabinowitz, N. (1995). Backwardation in oil futures markets: Theory
+and empirical evidence. Journal of Finance, 50(5), 1517-1545.
+Mercatus Energy Advisors. (2012, November 9). Hedging energy risk with price targets: A
+losing proposition? Retrieved from
+https://www.mercatusenergy.com/blog/bid/87696/hedging-energyrisk-with-price-
+targets-a-losing-proposition
+Merton,R.C.(1976).Optionpricingwhenunderlyingstockreturnsarediscontinuous.Journal
+of Financial Economics, 3(1-2), 125-144.
+Montel Energy. (2023). How to implement hedging strategies in energy trading. Retrieved
+from https://montel.energy/blog
+Montel Energy. (2023, October 15). How to implement hedging strategies in energy trading.
+Retrieved from https://montel.energy/blog/how-to-implement-hedging-strategies-in-
+energy-trading
+Pirrong, C. (2011). The economics of commodity trading firms. Trafigura Research Series, 1-
+45.
+Redl, C., & Bunn, D. W. (2013). Determinants of the premium in forward contracts. Journal
+of Regulatory Economics, 43(1), 90-111.
+REN21. (2025). Why is renewable energy important? Retrieved from
+https://www.ren21.net/why-isrenewable-energy-important
+Reuters. (2024, November 5). Uniper sells German hydropower for 2025, 2026 as part of
+hedging strategy. Retrieved from https://www.reuters.com/business/energy/uniper-
+sells-germanhydropower-2025-2026-part-hedging-strategy-2024-11-05/
+Reuters. (2025, February 13). Cheaper solar panels, batteries to expand renewables' role in
+power market, Scatec CEO says. Retrieved from
+https://www.reuters.com/sustainability/cheaper-solarpanels-batteries-expand-
+renewables-role-power-market-scatec-ceo-2025-02-13
+The Guardian. (2025, February 12). Record-breaking growth in renewable energy in US
+threatened by Trump. Retrieved from https://www.theguardian.com/us-
+news/2025/feb/12/renewable-energygrowth-trump
+U.S. Environmental Protection Agency. (2024). Local renewable energy benefits and
+resources. Retrieved from https://www.epa.gov/statelocalenergy/local-renewable-
+energy-benefits-andresources
+Wired. (2023, November 15). How to create a future of cheap energy for all.
+Zhou, Y., Zhang, D., & Li, Y. (2018). The impact of renewable energy development on
+electricity price in China: A regional analysis. Energy Policy, 113, 99-113.
