@@ -19,6 +19,6 @@ Provides a practical way to get MV‑optimal hedge ratios under a realistic roug
 Compare the out‑of‑sample performance of the MV‑optimal hedge ratio derived from the rough Heston willow‑tree (using daily ATM IV, term structure and realized vol from the data) against a standard Black‑Scholes delta hedge on Nasdaq futures options, measuring the reduction in hedging error (e.g., variance of P&L).
 
 ## Test
-queued for testing
+[[DOESN'T FIT]] - DOESN'T FIT MY DATA - requires option‑level price and P&L data to compute hedge ratios and hedging errors, which are not available in the provided dataset
 
 Part of [[Research engine]]

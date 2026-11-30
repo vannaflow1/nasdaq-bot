@@ -93,13 +93,13 @@
   "No FOMC, CPI or jobs report on Mon 30 Nov."
  ],
  "learning": [
-  "LEARNING: 352 papers read (61 more skipped as not relevant enough), 158 ideas tested on my memory, 2 promising.",
+  "LEARNING: 354 papers read (61 more skipped as not relevant enough), 159 ideas tested on my memory, 2 promising.",
   "",
   "\u2022 Earnings Announcement Timing and Investor Reactions in Volatile Markets (\u2605\u2605\u2605\u2606\u2606)",
   "  Earnings released after market close generate larger 2\u2011day absolute abnormal returns (4.75% vs 4.02%) and higher abnormal volume than pre\u2011market releases, especially when market volatility (VIX) is high. Late\u2011season rele",
   "\u2022 Mean\u2010Variance Hedging Under Rough Volatility Model (\u2605\u2605\u2605\u2606\u2606)",
   "  The paper proposes a numerical method (a \"willow tree\") that can compute option prices and mean\u2011variance optimal hedging ratios directly under the rough Heston model by expanding the state space to three dimensions, avoi",
-  "  tested: queued for testing",
+  "  tested: DOESN'T FIT MY DATA - requires option\u2011level price and P&L data to compute hedge ratios and hedging errors, which are not available in the provided dataset",
   "\u2022 Delta-Vega Hedging with Deep Reinforcement Learning: From Simulation to Reality (\u2605\u2605\u2605\u2605\u2605)",
   "  The paper shows that a deep\u2011reinforcement\u2011learning (PPO) policy trained on Heston\u2011model data can jointly hedge price and volatility risk by trading the underlying and a longer\u2011dated option. In simulations it matches the ",
   "  tested: DOESN'T FIT MY DATA - The idea requires daily intra\u2011day hedging actions, P&L of a short\u2011dated SPX option, transaction\u2011cost accounting and the performance of a r",
@@ -112,9 +112,9 @@
   "\u2022 Overreaction to volatility shock and option returns (\u2605\u2605\u2605\u2606\u2606)",
   "  The thesis studies how market participants overreact to sudden changes in implied volatility and how that affects subsequent option returns.",
   "  tested: NOT TESTABLE (fewer than 100 trade days)",
-  "This week's tests: 3 run - 0 promising, 0 not confirmed, 1 don't fit my data, 2 translation failures",
+  "This week's tests: 5 run - 0 promising, 1 not confirmed, 2 don't fit my data, 2 translation failures",
   "",
-  "2 papers waiting in my queue."
+  "0 papers waiting in my queue."
  ],
  "today": [
   "TODAY:",

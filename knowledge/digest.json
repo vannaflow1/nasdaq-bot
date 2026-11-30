@@ -1,5 +1,35 @@
 [
 {
+"title": "Modeling Hedging of Renewable Energy Price Fluctuations: Risk Management Strategies with Forward Contracts, Futures Contracts, Options, and Energy Swaps",
+"learned": "The paper surveys how forwards, futures, options, and swaps can be used to hedge renewable\u2011energy price risk, presenting mathematical formulations and simulation examples.",
+"concepts": [
+"energy forwards",
+"renewable futures",
+"energy options",
+"energy swaps",
+"basis risk"
+],
+"relevance": 1,
+"verdict": "",
+"url": "https://abjournals.org/ajmss/9/3/modeling-hedging-of-renewable-energy-price-fluctuations-risk-management-strategies-with-forward-contracts-futures-contracts-options-and-energy-swaps.pdf",
+"date": "2026-11-30"
+},
+{
+"title": "Large deviations for integrated exponentials of Gaussian Volterra processes - application to variance options",
+"learned": "The paper proves large\u2011deviation, CLT and moderate\u2011deviation results for the time\u2011integral of the exponential of a Gaussian Volterra (rough volatility) process, and uses these to derive short\u2011maturity asymptotics and implied\u2011volatility expansions for variance (realised\u2011variance) options.",
+"concepts": [
+"large deviations",
+"rough volatility",
+"variance (realised\u2011variance) options",
+"short\u2011maturity asymptotics",
+"implied volatility expansion"
+],
+"relevance": 1,
+"verdict": "",
+"url": "https://arxiv.org/pdf/2611.34567",
+"date": "2026-11-30"
+},
+{
 "title": "ORS FXNet a reinforcement learning assisted dual phase LSTM framework for multi currency INR exchange rate forecasting",
 "learned": "The paper proposes a complex deep\u2011learning system (dual\u2011phase LSTM, attention fusion, auto\u2011encoder and multi\u2011agent reinforcement learning) to forecast INR exchange rates using a multi\u2011currency dataset and macro variables, achieving ~0.9% MAPE and 92% directional accuracy on daily data from 2000\u20112019.",
 "concepts": [
@@ -55,7 +85,7 @@
 "optimal hedge ratio"
 ],
 "relevance": 3,
-"verdict": "queued for testing",
+"verdict": "DOESN'T FIT MY DATA - requires option\u2011level price and P&L data to compute hedge ratios and hedging errors, which are not available in the provided dataset",
 "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/fut.70152",
 "date": "2026-11-29"
 },
@@ -4267,36 +4297,6 @@
 "relevance": 3,
 "verdict": "TRANSLATION FAILED - RuntimeError: free AI daily limit reached",
 "url": "https://link.springer.com/content/pdf/10.1057/s41261-025-00306-w.pdf",
-"date": "2026-10-18"
-},
-{
-"title": "The Death of Fundamental Analysis? How Option Market Makers Now Dictate Spot Equity Prices",
-"learned": "This is a second listing of the same Vishal Chopra working paper on Gamma Exposure (GEX), framed as 'market makers now dictate spot prices'. It argues that dealers' mechanical delta hedging anchors prices when they are long gamma and accelerates moves when they are short gamma, and it describes trader tools such as the 'gamma flip' level, call walls and put walls as support, resistance and speed-change zones. No sample, test or numbers are given in the description. Worked from the abstract only (no full text in the repo).",
-"concepts": [
-"gamma flip",
-"call wall / put wall",
-"dealer hedging flows",
-"0DTE options",
-"reflexivity"
-],
-"relevance": 1,
-"verdict": "NO EDGE: 418 days, hit 46.2% (always-long 58.6%), avg -4.3 bps/day, t=-0.50, positive in 4/9 years",
-"url": "https://doi.org/10.5281/zenodo.20572981",
-"date": "2026-10-18"
-},
-{
-"title": "Institutional Equity Derivatives & Market Microstructure: Analyzing the Mechanics of Option Gamma Exposure (GEX) and its Empirical Impact on Underlying Asset Volatility",
-"learned": "This working paper explains Gamma Exposure (GEX): adding up option gamma across the chain tells you roughly how many dollars of stock dealers must buy or sell for each 1% move. When dealers are net long gamma they sell rallies and buy dips, which damps volatility and can pin price near big strikes; when they are net short gamma (often after heavy put buying) they chase the move and can amplify crashes or squeezes. The abstract describes formulas and mechanisms but reports no tested data, sample or numbers. Worked from the abstract only (no full text in the repo).",
-"concepts": [
-"gamma exposure (GEX)",
-"dealer delta hedging",
-"positive vs negative gamma regime",
-"gamma squeeze",
-"strike pinning"
-],
-"relevance": 2,
-"verdict": "NO EDGE: range-forecast miss 0.531% -> 0.533% (-0.4%), better in 5/9 unseen years",
-"url": "https://doi.org/10.5281/zenodo.20572275",
 "date": "2026-10-18"
 }
 ]
