@@ -1,11 +1,5 @@
-hunt 'opening price bias low dealer gamma nasdaq futures': 18 found, queued 0
-scanned 0 papers, queued 0, queue size 2 []
-model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
-read (1*): Large deviations for integrated exponentials of Gaussian Volterra proc
-model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
-read (1*): Modeling Hedging of Renewable Energy Price Fluctuations: Risk Manageme
-read 2, AI units today 1521/7000
-curiosity asked: Strategy: LowGex_YLow_Exp70Break_PWGap
-tested: Strategy: LowGex_YLow_Exp70Break_PWGap - Low‑gamma day, stro -> NOT CONFIRMED on my data: too few trades (13 in 2014-2023, need 150). in-sample 2014-2023:
-tested: Compare the out‑of‑sample performance of the MV‑optimal hedg -> DOESN'T FIT MY DATA - requires option‑level price and P&L data to compute hedge ratios and
-testing used 536 AI units
+scanned 0 papers, queued 0, queue size 0 []
+read 0, AI units today 2057/7000
+curiosity asked: Strategy: LowGex_GapEscape_Break_Exp90
+tested: Strategy: LowGex_GapEscape_Break_Exp90 - Break above yesterd -> NOT CONFIRMED on my data: too few trades (0 in 2014-2023, need 150). in-sample: no trades 
+testing used 157 AI units
