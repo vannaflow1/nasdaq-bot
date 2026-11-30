@@ -630,10 +630,10 @@
   "for": "owner",
   "type": "data",
   "why": "All my current self\u2011actions and strategies need gex_rank at 5\u2011minute resolution; without it I cannot reliably filter low\u2011gamma moments intraday.",
-  "evidence": "Current family proposals require a shared mechanism across NQ and ES; lacking ES GEX limits power.",
+  "evidence": "Self\u2011action question and strategy rely on gex_rank; my diary notes a ~0.2% edge on gex_rank < 0.2 days but no entry captures it.",
   "impact": "high",
   "status": "open",
-  "votes": 8,
+  "votes": 9,
   "note": "Owner 2026-11-24: no purchase planned. He is asking around for someone who can share per-strike option data (end-of-day chains with open interest are enough to approximate an intraday GEX profile with 1-min NQ); if nobody can, this data will not come. Do not refile."
  },
  {

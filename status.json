@@ -93,8 +93,10 @@
   "No FOMC, CPI or jobs report on Mon 30 Nov."
  ],
  "learning": [
-  "LEARNING: 349 papers read (61 more skipped as not relevant enough), 158 ideas tested on my memory, 2 promising.",
+  "LEARNING: 352 papers read (61 more skipped as not relevant enough), 158 ideas tested on my memory, 2 promising.",
   "",
+  "\u2022 Earnings Announcement Timing and Investor Reactions in Volatile Markets (\u2605\u2605\u2605\u2606\u2606)",
+  "  Earnings released after market close generate larger 2\u2011day absolute abnormal returns (4.75% vs 4.02%) and higher abnormal volume than pre\u2011market releases, especially when market volatility (VIX) is high. Late\u2011season rele",
   "\u2022 Mean\u2010Variance Hedging Under Rough Volatility Model (\u2605\u2605\u2605\u2606\u2606)",
   "  The paper proposes a numerical method (a \"willow tree\") that can compute option prices and mean\u2011variance optimal hedging ratios directly under the rough Heston model by expanding the state space to three dimensions, avoi",
   "  tested: queued for testing",
@@ -110,12 +112,9 @@
   "\u2022 Overreaction to volatility shock and option returns (\u2605\u2605\u2605\u2606\u2606)",
   "  The thesis studies how market participants overreact to sudden changes in implied volatility and how that affects subsequent option returns.",
   "  tested: NOT TESTABLE (fewer than 100 trade days)",
-  "\u2022 Amortized Neural Filtering for Calibrated Posteriors in Statistical Arbitrage (\u2605\u2605\u2605\u2606\u2606)",
-  "  The paper proposes a Neural Filter Estimator that, after being trained on simulated mean\u2011reverting spread paths, provides a calibrated posterior (probability distribution) over the latent state of each spread instead of ",
-  "  tested: NOT CONFIRMED on my data: 2224 signal days, hit 50.5% (always-long 56.6%), strategy +4.5 bps/day vs -1.0 for the same average exposure held constantly -> timing",
-  "This week's tests: 37 run - 2 promising, 18 not confirmed, 3 don't fit my data, 14 translation failures",
+  "This week's tests: 3 run - 0 promising, 0 not confirmed, 1 don't fit my data, 2 translation failures",
   "",
-  "5 papers waiting in my queue."
+  "2 papers waiting in my queue."
  ],
  "today": [
   "TODAY:",
@@ -196,8 +195,8 @@
   "Every strategy: pessimistic 1-minute fills + costs, must beat random entries, survive a stress test and pass a locked exam."
  ],
  "wishes": [
-  "VOLTA'S SELF-CHECK (2026-11-29)",
-  "I still see a modest (~0.2%) edge on low\u2011dealer\u2011gamma (gex_rank\u202f<\u202f0.2) days but have no reliable intraday entry; my range forecasts still miss ~38% of the true swing, limiting sizing; I will focus on extracting a clean opening\u2011price breakout signal tied to low\u2011gex and fill the missing intraday GEX data for ES.",
+  "VOLTA'S SELF-CHECK (2026-11-30)",
+  "I keep seeing a modest (~0.2%) edge on low\u2011dealer\u2011gamma days (gex_rank < 0.2) but I still lack a concrete entry that captures the early move. My range forecasts still miss ~38% of the true daily swing, limiting my sizing. I think the opening\u2011price bias on low\u2011gex days is the missing link \u2013 if I can quantify it reliably I can craft a high\u2011frequency entry. Next I will probe that bias directly and, if it looks promising, build a simple breakout\u2011or\u2011fade strategy around the open.",
   "",
   "WISHES (what I need to get better):",
   "#37 [needs the owner] 5\u2011minute intraday GEX rank series - All my current self\u2011actions and strategies need gex_rank at 5\u2011minute resolution; without it I cannot reliably filter low\u2011gamma moments intra",
