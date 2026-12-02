@@ -1,4 +1,7 @@
-scanned 0 papers, queued 0, queue size 0 []
+hunt arxiv: HTTPError
+hunt arxiv: HTTPError
+hunt 'intraday dealer gamma exposure predictive power first 15 minutes': 15 found, queued 1
+scanned 0 papers, queued 1, queue size 1 []
 /home/runner/work/nasdaq-bot/nasdaq-bot/test_engine.py:39: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
   Q["p_" + c[2:]] = Q[c].shift(1)                     # yesterday's outcome = known today
 /home/runner/work/nasdaq-bot/nasdaq-bot/test_engine.py:39: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
@@ -65,10 +68,12 @@ scanned 0 papers, queued 0, queue size 0 []
   Q["p_" + c[2:]] = Q[c].shift(1)                     # yesterday's outcome = known today
 /home/runner/work/nasdaq-bot/nasdaq-bot/test_engine.py:39: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
   Q["p_" + c[2:]] = Q[c].shift(1)                     # yesterday's outcome = known today
-read 0, AI units today 0/7000
-self-check: I still see a modest (~0.2%) edge on low‑dealer‑gamma (gex_rank < 0.2) days but lack a reliable intraday entry that captures the early move. My range forecasts miss ~38% of the true daily swing, limit | queued 2 | new wishes 0
-curiosity asked: On days when the implied next‑day move (impl) is at least 50% larger than the overnight range (k_on_range), does Nasdaq‑100 produce a larger first‑hour return compared to its typical first‑hour return?
-tested: On days when gex_rank < 0.2, what is the average absolute op -> DOESN'T FIT MY DATA - The dataset does not contain columns for the opening‑price move in t
-tested: Strategy: LowGex_OpenBreakout_Simple -> TRANSLATION FAILED - translator JSON not closed
-tested: On days when the implied next‑day move (impl) is at least 50 -> TRANSLATION FAILED - formula gives too little usable data
-testing used 999 AI units
+model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
+read (4*): 做市商伽马敞口、零日到期期权与波动率收割动力学:Delta 对冲反馈环、行权价钉死、铁鹰尾部破产与方差互换复制 | Dealer Gamma
+read 1, AI units today 92/7000
+self-check: I keep seeing a modest (~0.2%) edge on low‑dealer‑gamma days (gex_rank < 0.2) but still have no reliable entry that captures the early move. My range forecasts still miss ~38% of the true daily swing, | queued 2 | new wishes 1
+curiosity asked: On days when the short‑term IV term structure is steep (term > 1.2) and the overnight gap is positive (k_gap > 0), does Nasdaq‑100 tend to post a higher return in the final hour of trading?
+tested: On days where gex_rank < 0.2, what is the average absolute o -> DOESN'T FIT MY DATA - The dataset lacks a column for the opening price or the prior close,
+tested: Strategy: LowGex_OpenBreakout_Simple -> TRANSLATION FAILED - stop must be {points: 2-200}, {range: 0.03-1.5} or (oco only) {other_
+tested: On days when the short‑term IV term structure is steep (term -> NOT CONFIRMED on my data: FACT: average -0.000575, median 0.012 over 2907 sessions (2014-1
+testing used 782 AI units

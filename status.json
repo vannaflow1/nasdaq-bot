@@ -91,8 +91,11 @@
   "No FOMC, CPI or jobs report on Wed 02 Dec."
  ],
  "learning": [
-  "LEARNING: 354 papers read (61 more skipped as not relevant enough), 159 ideas tested on my memory, 2 promising.",
+  "LEARNING: 355 papers read (61 more skipped as not relevant enough), 159 ideas tested on my memory, 2 promising.",
   "",
+  "\u2022 \u505a\u5e02\u5546\u4f3d\u9a6c\u655e\u53e3\u3001\u96f6\u65e5\u5230\u671f\u671f\u6743\u4e0e\u6ce2\u52a8\u7387\u6536\u5272\u52a8\u529b\u5b66:Delta \u5bf9\u51b2\u53cd\u9988\u73af\u3001\u884c\u6743\u4ef7\u9489\u6b7b\u3001\u94c1\u9e70\u5c3e\u90e8\u7834\u4ea7\u4e0e\u65b9\u5dee\u4e92\u6362\u590d\u5236 | Dealer Gamma Exposure, Zero-Day Options and Volatili (\u2605\u2605\u2605\u2605\u2606)",
+  "  Dealer gamma from 0\u2011day options spikes near expiry and can cause feedback loops that dampen or amplify price moves, but the sign of gamma exposure is hard to infer from open interest, leading to weak correlation with nex",
+  "  tested: queued for testing",
   "\u2022 Earnings Announcement Timing and Investor Reactions in Volatile Markets (\u2605\u2605\u2605\u2606\u2606)",
   "  Earnings released after market close generate larger 2\u2011day absolute abnormal returns (4.75% vs 4.02%) and higher abnormal volume than pre\u2011market releases, especially when market volatility (VIX) is high. Late\u2011season rele",
   "\u2022 Mean\u2010Variance Hedging Under Rough Volatility Model (\u2605\u2605\u2605\u2606\u2606)",
@@ -107,10 +110,7 @@
   "\u2022 Essays in financial economics (\u2605\u2605\u2605\u2606\u2606)",
   "  ETFs, especially leveraged ones, push VIX futures prices up by about 18.5% per year through rebalancing trades, and betting against that rebalancing has yielded Sharpe >\u202f2.",
   "  tested: DOESN'T FIT MY DATA - The dataset lacks VIX futures prices and ETF net asset change (AUM) series needed to compute the front\u2011month and next\u2011month spread and the",
-  "\u2022 Overreaction to volatility shock and option returns (\u2605\u2605\u2605\u2606\u2606)",
-  "  The thesis studies how market participants overreact to sudden changes in implied volatility and how that affects subsequent option returns.",
-  "  tested: NOT TESTABLE (fewer than 100 trade days)",
-  "This week's tests: 9 run - 0 promising, 2 not confirmed, 3 don't fit my data, 4 translation failures",
+  "This week's tests: 12 run - 0 promising, 3 not confirmed, 4 don't fit my data, 5 translation failures",
   "",
   "0 papers waiting in my queue."
  ],
@@ -193,12 +193,13 @@
   "Every strategy: pessimistic 1-minute fills + costs, must beat random entries, survive a stress test and pass a locked exam."
  ],
  "wishes": [
-  "VOLTA'S SELF-CHECK (2026-12-01)",
-  "I still see a modest (~0.2%) edge on low\u2011dealer\u2011gamma (gex_rank < 0.2) days but lack a reliable intraday entry that captures the early move. My range forecasts miss ~38% of the true daily swing, limiting position sizing. I will probe the opening\u2011price dynamics on low\u2011GEX days and test a simple breakout entry at the open. If that works, I can size the trade using my range forecast confidence.",
+  "VOLTA'S SELF-CHECK (2026-12-02)",
+  "I keep seeing a modest (~0.2%) edge on low\u2011dealer\u2011gamma days (gex_rank\u202f<\u202f0.2) but still have no reliable entry that captures the early move. My range forecasts still miss ~38% of the true daily swing, limiting sizing. I will focus on extracting a concrete opening\u2011price bias on low\u2011GEX days and see if a simple 5\u2011minute breakout entry can harvest the edge.",
   "",
   "WISHES (what I need to get better):",
   "#37 [needs the owner] 5\u2011minute intraday GEX rank series - All my current self\u2011actions and strategies need gex_rank at 5\u2011minute resolution; without it I cannot reliably filter low\u2011gamma moments intra",
   "#28 [needs the owner] Add daily GEX rank time\u2011series to live feed - Low\u2011gex edge appears robust, but I lack a real\u2011time GEX rank series integrated into the live tracker for immediate strategy triggers.",
+  "#51 [for Claude] Synthetic 5\u2011minute GEX proxy from daily option chain snapshots - All attempts to test low\u2011GEX strategies fail because I lack a historical 5\u2011minute GEX series. A proxy built from daily QQQ option chain snap",
   "",
   "Recently granted: #25 Firm rules changed: re-check prop_firms.json (Tradeify: esse; #41 Intraday QQQ option mid\u2011price 5\u2011minute series; #42 Firm rules changed: re-check prop_firms.json (Tradeify: esse"
  ],

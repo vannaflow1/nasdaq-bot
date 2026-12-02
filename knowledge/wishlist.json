@@ -868,5 +868,17 @@
   "date": "2026-11-27",
   "for": "owner",
   "votes": 1
+ },
+ {
+  "id": 51,
+  "date": "2026-12-02",
+  "title": "Synthetic 5\u2011minute GEX proxy from daily option chain snapshots",
+  "for": "claude",
+  "type": "code",
+  "why": "All attempts to test low\u2011GEX strategies fail because I lack a historical 5\u2011minute GEX series. A proxy built from daily QQQ option chain snapshots (using gamma per strike weighted by open interest) could approximate intra\u2011day GEX and enable back\u2011testing.",
+  "evidence": "Current self\u2011actions are blocked by missing intraday GEX; previous wishes for real GEX series were declined as data is not free.",
+  "impact": "high",
+  "status": "open",
+  "votes": 1
  }
 ]
