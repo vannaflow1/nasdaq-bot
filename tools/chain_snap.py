@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 import numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, HERE)                              # cboe.py lives in the repo root (fixes "No module named cboe" since 23 Nov)
 OUT = os.path.join(HERE, "knowledge", "data", "chains")
 SYMS = {"QQQ": "QQQ", "NDX": "_NDX"}
 ROOTS = {"QQQ": ("QQQ",), "NDX": ("NDX", "NDXP")}
