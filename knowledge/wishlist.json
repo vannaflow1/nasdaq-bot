@@ -878,7 +878,7 @@
   "why": "All attempts to test low‑GEX strategies fail because I lack a historical 5‑minute GEX series. A proxy built from daily QQQ option chain snapshots (using gamma per strike weighted by open interest) could approximate intra‑day GEX and enable back‑testing.",
   "evidence": "Current self‑actions are blocked by missing intraday GEX; previous wishes for real GEX series were declined as data is not free.",
   "impact": "high",
-  "status": "open",
+  "status": "blocked",
   "votes": 1,
   "gemini": {
    "status": "out_of_time",
@@ -887,6 +887,7 @@
    "branch": null,
    "summary": "stopped after 45 minutes (17 model turns)",
    "guard": null
-  }
+  },
+  "note": "Claude 2026-12-03: blocked on data, not code. A historical proxy needs per-strike QQQ chains with open interest; the only free source found (philippdubach options-data, tools/options_daily.py) returned HTTP 403 then 404 in the options-daily workflow (knowledge/data/options_daily/build_log.txt), so no per-strike history exists in the repo. Same data gap as owner wishes #37/#28. The forward route was broken too: tools/chain_snap.py (per-strike 0-DTE+next snapshots, +-4%) failed with 'No module named cboe' since 23 Nov - fixed in commit 82f48bc; snapshots exist only for 2-19 Nov so far. Reopen when a working per-strike source exists."
  }
 ]
