@@ -19,6 +19,8 @@ Directly studies 0‑DTE gamma dynamics and GEX, which are key for Nasdaq future
 Use the daily gex_rank (dealer gamma rank) column to predict the sign and magnitude of next_dow's next‑day NQ range (y_rng) and compare correlation with the paper's reported -0.238, checking if a properly signed GEX improves predictability.
 
 ## Test
-queued for testing
+[[NOT CONFIRMED]] - NOT CONFIRMED on my data: range-forecast miss 0.557% -> 0.557% (-0.0%), better in 3/8 unseen years
+How: feature `-rank(gex_rank, 252)` added to the brain's range model
+Touches: [[Brain]]
 
 Part of [[Research engine]]
