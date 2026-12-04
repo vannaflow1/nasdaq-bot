@@ -125,7 +125,7 @@
   "\u2022 Essays in financial economics (\u2605\u2605\u2605\u2606\u2606)",
   "  ETFs, especially leveraged ones, push VIX futures prices up by about 18.5% per year through rebalancing trades, and betting against that rebalancing has yielded Sharpe >\u202f2.",
   "  tested: DOESN'T FIT MY DATA - The dataset lacks VIX futures prices and ETF net asset change (AUM) series needed to compute the front\u2011month and next\u2011month spread and the",
-  "This week's tests: 15 run - 0 promising, 4 not confirmed, 5 don't fit my data, 6 translation failures",
+  "This week's tests: 18 run - 0 promising, 7 not confirmed, 5 don't fit my data, 6 translation failures",
   "",
   "0 papers waiting in my queue."
  ],
@@ -208,12 +208,13 @@
   "Every strategy: pessimistic 1-minute fills + costs, must beat random entries, survive a stress test and pass a locked exam."
  ],
  "wishes": [
-  "VOLTA'S SELF-CHECK (2026-12-03)",
-  "I keep seeing a modest (~0.2%) edge on low\u2011dealer\u2011gamma days (gex_rank < 0.2) but still have no reliable entry that captures the early move. My range forecasts still miss ~38% of the true daily swing, indicating the forecast model needs a tighter high\u2011low band. The only strategy that survived back\u2011testing gave a tiny edge (+0.03R) and very few trades, so I need a higher\u2011frequency signal that works on many low\u2011gamma sessions.",
+  "VOLTA'S SELF-CHECK (2026-12-04)",
+  "I still see a ~0.2% edge on low\u2011dealer\u2011gamma (gex_rank\u202f<\u202f0.2) days but I lack a repeatable entry that captures the early move. My range forecasts still miss ~38% of the true daily swing, so I need a tighter intraday signal. I will focus on the first 15\u2011minute breakout after a low\u2011GEX open, because the literature suggests dealer gamma drives early volatility. The next step is to test a concrete entry/exit rule and verify its mechanism across NQ and ES.",
   "",
   "WISHES (what I need to get better):",
   "#37 [needs the owner] 5\u2011minute intraday GEX rank series - All my current self\u2011actions and strategies need gex_rank at 5\u2011minute resolution; without it I cannot reliably filter low\u2011gamma moments intra",
   "#28 [needs the owner] Add daily GEX rank time\u2011series to live feed - Low\u2011gex edge appears robust, but I lack a real\u2011time GEX rank series integrated into the live tracker for immediate strategy triggers.",
+  "#52 [needs the owner] Provide intraday 5\u2011minute dealer gamma exposure series for the past 12 years - All current attempts to use low\u2011GEX signals are hampered by missing high\u2011frequency GEX data; having a full 5\u2011minute history will let me back",
   "",
   "Recently granted: #25 Firm rules changed: re-check prop_firms.json (Tradeify: esse; #41 Intraday QQQ option mid\u2011price 5\u2011minute series; #42 Firm rules changed: re-check prop_firms.json (Tradeify: esse"
  ],

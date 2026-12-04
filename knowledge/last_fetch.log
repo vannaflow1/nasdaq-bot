@@ -66,9 +66,9 @@ scanned 0 papers, queued 0, queue size 0 []
 /home/runner/work/nasdaq-bot/nasdaq-bot/test_engine.py:39: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
   Q["p_" + c[2:]] = Q[c].shift(1)                     # yesterday's outcome = known today
 read 0, AI units today 0/7000
-self-check: I keep seeing a modest (~0.2%) edge on low‑dealer‑gamma days (gex_rank < 0.2) but still have no reliable entry that captures the early move. My range forecasts still miss ~38% of the true daily swing, | queued 2 | new wishes 0
-curiosity asked: On days when the volatility risk premium (vrp) is high and the short‑term IV term structure is steep (term > 1.1), does Nasdaq‑100 produce a larger first‑hour return relative to its typical 20‑day average range?
-tested: Strategy: LowGex_OpenBreakout_15min -> TRANSLATION FAILED - stop must be {points: 2-200}, {range: 0.03-1.5} or (oco only) {other_
-tested: What fraction of the opening‑price move (open – yday_close)  -> DOESN'T FIT MY DATA - The required outcome variable (opening‑price move = open – yesterday
-tested: On days when the volatility risk premium (vrp) is high and t -> NOT CONFIRMED on my data: FACT: average 0.00311, median 0.0157 over 2906 sessions (2014-19
-testing used 784 AI units
+self-check: I still see a ~0.2% edge on low‑dealer‑gamma (gex_rank < 0.2) days but I lack a repeatable entry that captures the early move. My range forecasts still miss ~38% of the true daily swing, so I need a t | queued 2 | new wishes 1
+curiosity asked: On days when the implied event move is large (event_prem > 1) and the overnight gap is negative (k_gap < 0), does Nasdaq‑100 tend to post a positive first‑hour return?
+tested: Strategy: LowGex_Open15min_Breakout -> NOT CONFIRMED on my data: in-sample 2014-2023: 326 trades, win 29%, avg -0.06R (-0.9 pts/t
+tested: What is the average first‑hour return of NQ on days with gex -> NOT CONFIRMED on my data: FACT: average 0.00772, median 0.0202 over 2907 sessions (2014-19
+tested: On days when the implied event move is large (event_prem > 1 -> NOT CONFIRMED on my data: FACT: average 0.00772, median 0.0202 over 2907 sessions (2014-19
+testing used 592 AI units

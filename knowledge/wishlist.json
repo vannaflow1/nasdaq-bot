@@ -193,7 +193,7 @@
   "evidence": "All 65 tested strategies failed due to missing intraday option quotes; the only live edge (short\u2011vol straddle) requires precise 0\u2011DTE pricing.",
   "impact": "high",
   "status": "needs",
-  "votes": 1,
+  "votes": 2,
   "gemini": {
    "status": "rejected by guard",
    "date": "2026-10-25",
@@ -889,5 +889,17 @@
    "guard": null
   },
   "note": "Claude 2026-12-03: blocked on data, not code. A historical proxy needs per-strike QQQ chains with open interest; the only free source found (philippdubach options-data, tools/options_daily.py) returned HTTP 403 then 404 in the options-daily workflow (knowledge/data/options_daily/build_log.txt), so no per-strike history exists in the repo. Same data gap as owner wishes #37/#28. The forward route was broken too: tools/chain_snap.py (per-strike 0-DTE+next snapshots, +-4%) failed with 'No module named cboe' since 23 Nov - fixed in commit 82f48bc; snapshots exist only for 2-19 Nov so far. Reopen when a working per-strike source exists."
+ },
+ {
+  "id": 52,
+  "date": "2026-12-04",
+  "title": "Provide intraday 5\u2011minute dealer gamma exposure series for the past 12 years",
+  "for": "owner",
+  "type": "data",
+  "why": "All current attempts to use low\u2011GEX signals are hampered by missing high\u2011frequency GEX data; having a full 5\u2011minute history will let me back\u2011test and refine entry rules robustly.",
+  "evidence": "Current backtests rely on daily or sparse GEX proxies, leading to noisy results and low statistical power.",
+  "impact": "high",
+  "status": "open",
+  "votes": 1
  }
 ]
