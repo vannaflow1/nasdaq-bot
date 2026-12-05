@@ -727,7 +727,7 @@
   "forward_variant": 43,
   "scored": "2026-10-22",
   "forward": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "decision": "CONTINUE",
    "n": 27,
    "edge": 0.1527,
@@ -925,7 +925,7 @@
    "record": "knowledge/ledgers/null_v3_rescore.json"
   },
   "forward": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "decision": "CONTINUE",
    "n": 26,
    "edge": 0.1973,
@@ -1026,16 +1026,16 @@
   },
   "scored": "2026-10-24",
   "forward": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "decision": "CONTINUE",
-   "n": 50,
-   "edge": 0.2804,
-   "posterior_mean": 0.034,
+   "n": 51,
+   "edge": 0.2552,
+   "posterior_mean": 0.0335,
    "posterior_sd": 0.0325,
-   "p_edge_pos": 0.852,
-   "cond_power": 0.258,
-   "cusum": 0.0,
-   "z": 1.9331,
+   "p_edge_pos": 0.849,
+   "cond_power": 0.247,
+   "cusum": 1.08,
+   "z": 1.877,
    "look": 0
   }
  },
