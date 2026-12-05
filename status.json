@@ -117,7 +117,7 @@
   "\u2022 Delta-Vega Hedging with Deep Reinforcement Learning: From Simulation to Reality (\u2605\u2605\u2605\u2605\u2606)",
   "  The paper shows that a deep RL agent (PPO) trained on Heston\u2011simulated data can learn a Delta\u2011Vega hedging policy that uses both the underlying and a longer\u2011dated option, handling transaction costs better than classic De",
   "  tested: NOT CONFIRMED on my data: 541 sell-vol + 952 buy-vol trades on real QQQ option prices, avg -6.0 bp of QQQ per trade (placebo avg -5.2, p=0.600), halves -9.2/-2.",
-  "This week's tests: 25 run - 0 promising, 10 not confirmed, 5 don't fit my data, 10 translation failures",
+  "This week's tests: 26 run - 0 promising, 11 not confirmed, 5 don't fit my data, 10 translation failures",
   "",
   "0 papers waiting in my queue."
  ],

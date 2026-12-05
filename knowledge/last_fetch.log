@@ -1,10 +1,5 @@
-hunt openalex: HTTPError
-hunt 'intraday dealer gamma exposure impact opening price': 15 found, queued 1
-scanned 0 papers, queued 1, queue size 1 []
-model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
-read (3*): The Hidden Architecture of Price: How Dealer Flows Shape Every Intrada
-read 1, AI units today 838/7000
-curiosity asked: Strategy: LowGex_HurstSMT_FadeMid_GapTakeBlend
-tested: Strategy: LowGex_HurstSMT_FadeMid_GapTakeBlend - Fade the in -> TRANSLATION FAILED - only > < >= <= comparisons allowed
-tested: Test whether days with a high dealer gamma exposure rank (ge -> NOT CONFIRMED on my data: range-forecast miss 0.531% -> 0.531% (-0.0%), better in 5/9 unse
-testing used 541 AI units
+scanned 0 papers, queued 0, queue size 0 []
+read 0, AI units today 1380/7000
+curiosity asked: Strategy: LowGex_BreakYHigh_Exp70Confluent
+tested: Strategy: LowGex_BreakYHigh_Exp70Confluent - In low‑gamma re -> NOT CONFIRMED on my data: too few trades (14 in 2014-2023, need 150). in-sample 2014-2023:
+testing used 167 AI units
