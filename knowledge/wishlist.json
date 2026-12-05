@@ -630,10 +630,10 @@
   "for": "owner",
   "type": "data",
   "why": "All my current self\u2011actions and strategies need gex_rank at 5\u2011minute resolution; without it I cannot reliably filter low\u2011gamma moments intraday.",
-  "evidence": "No existing 1\u2011min GEX series; all prior wishes target 5\u2011min resolution and have been blocked or fulfilled.",
+  "evidence": "Current power curve shows only ~0.2% edge on low\u2011GEX days but no repeatable entry; 5\u2011minute GEX data would let me test dozens of variants.",
   "impact": "high",
   "status": "open",
-  "votes": 10,
+  "votes": 11,
   "note": "Owner 2026-11-24: no purchase planned. He is asking around for someone who can share per-strike option data (end-of-day chains with open interest are enough to approximate an intraday GEX profile with 1-min NQ); if nobody can, this data will not come. Do not refile."
  },
  {
