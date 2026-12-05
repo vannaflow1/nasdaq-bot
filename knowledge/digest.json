@@ -1,5 +1,20 @@
 [
 {
+"title": "The Hidden Architecture of Price: How Dealer Flows Shape Every Intraday Move",
+"learned": "Dealer gamma exposure (as measured by SpotGamma TRACE/HIRO data) appears to drive SPX intraday moves, especially when the market is in a negative\u2011gamma regime.",
+"concepts": [
+"dealer gamma exposure",
+"negative\u2011gamma regime",
+"intraday price impact",
+"spot\u2011gamma data",
+"hedge walls"
+],
+"relevance": 3,
+"verdict": "NOT CONFIRMED on my data: range-forecast miss 0.531% -> 0.531% (-0.0%), better in 5/9 unseen years",
+"url": "https://zenodo.org/records/17645060/files/SpotGamma_DealerFlow_Analysis_SINGLE_FINAL.pdf",
+"date": "2026-12-05"
+},
+{
 "title": "\u505a\u5e02\u5546\u4f3d\u9a6c\u655e\u53e3\u3001\u96f6\u65e5\u5230\u671f\u671f\u6743\u4e0e\u6ce2\u52a8\u7387\u6536\u5272\u52a8\u529b\u5b66:Delta \u5bf9\u51b2\u53cd\u9988\u73af\u3001\u884c\u6743\u4ef7\u9489\u6b7b\u3001\u94c1\u9e70\u5c3e\u90e8\u7834\u4ea7\u4e0e\u65b9\u5dee\u4e92\u6362\u590d\u5236 | Dealer Gamma Exposure, Zero-Day Options and Volatility Harvesting Dynamics: Delta-Hedging Feedback Loops, Strike Pinning, Iron Condor Tail Ruin and Variance Swap Replication",
 "learned": "Dealer gamma from 0\u2011day options spikes near expiry and can cause feedback loops that dampen or amplify price moves, but the sign of gamma exposure is hard to infer from open interest, leading to weak correlation with next\u2011day moves. Selling daily 0\u2011DTE iron condors appears to win ~85% of days but has a narrow growth\u2011optimal leverage near the bust point.",
 "concepts": [
@@ -4282,21 +4297,6 @@
 "relevance": 1,
 "verdict": "not testable with my data yet",
 "url": "https://doi.org/10.5281/zenodo.20044961",
-"date": "2026-10-18"
-},
-{
-"title": "Temporal Obfuscation Testing for LLM Structural Reasoning: From Single-Day Dealer Constraints to Persistent Market Regimes",
-"learned": "The paper is mainly about checking whether a large language model really reasons or just remembers: it strips dates and tickers from dealer gamma exposure (GEX) data and asks the model to spot hedging patterns from the numbers alone, over 2,221 evaluations from 2020-2025. It reports 91.2% predictive accuracy on single-day patterns, and that raw strike-level data beat pre-computed GEX numbers by 30.8 points (92.3% vs 61.5%). For multi-day regimes, detection rose from 3.7% in 2021 to 100% in 2024 alongside 0DTE growth and GEX size growing from $3.0B to $20.3B, while the related strategy's Sharpe fell from 1.8 to 0.1, which the author reads as a real structure that is no longer profitable. Worked from the abstract only (no full text in the repo).",
-"concepts": [
-"temporal obfuscation",
-"LLM validation",
-"gamma exposure regimes",
-"0DTE adoption",
-"strike-level data"
-],
-"relevance": 2,
-"verdict": "not testable with my data yet",
-"url": "https://doi.org/10.3390/jrfm19060382",
 "date": "2026-10-18"
 }
 ]

@@ -523,7 +523,10 @@
   "query": "intraday dealer gamma exposure impact opening price",
   "why": "I have no concrete evidence that low GEX at the open drives a systematic early move; a focused literature search may reveal mechanisms or prior empirical results to guide my entry design.",
   "source": "self-check",
-  "status": "open",
-  "papers": []
+  "status": "searched",
+  "papers": [
+   "openalex:W7106042404"
+  ],
+  "searched": "2026-12-05"
  }
 ]
