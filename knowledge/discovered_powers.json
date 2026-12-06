@@ -113,7 +113,8 @@
   "target": "y_range / k_range20",
   "expr": "term * (1 - clip(event_prem, 0, 1))",
   "verdict": "PROMISING (stress test: survived) : FACT: average 1.03, median 0.907 over 2906 sessions (2014-19: 1.03, 2020-25: 1.03). Predictor: lowest-fifth days 0.916 vs highest-fifth 1.29, skill +7.3% vs the base rate, better in 9/9 unseen years",
-  "active": true
+  "active": true,
+  "review": "FRAGILE (Claude, 2026-12-06): no look-ahead (session_table row d is the NEXT session; term and event_prem are priced at close d). Re-run gives the same +7.3% skill, 9/9 unseen years. But the formula does not test the question: event_prem is below 1 on 95% of days, so the 'modest event' condition is almost always true, and the term part adds nothing - 1 - clip(event_prem,0,1) alone gives the same +7.3% (term alone +6.1%). More importantly the obvious 'options-implied move vs recent range' (impl / rng20) already explains +26.6% of the range ratio walk-forward; adding this formula on top makes it slightly worse (+26.3%). Real but redundant: no new information for the range forecast."
  },
  {
   "id": 13,
@@ -122,6 +123,7 @@
   "target": "y_took_yday_high",
   "expr": "where(gex_rank < 0.2, 1, 0)",
   "verdict": "PROMISING (stress test: survived) : FACT: happens on 56% of 2808 sessions (2014-19: 57%, 2020-25: 55%). Predictor: lowest-fifth days 40% vs highest-fifth 59%, skill +2.8% vs the base rate, better in 8/9 unseen years",
-  "active": true
+  "active": true,
+  "review": "FRAGILE (Claude, 2026-12-06): no look-ahead, and the re-run matches (+2.8% skill, 8/9 unseen years). But the answer is the OPPOSITE of the question: on low-gamma days (gex_rank < 0.2, 21% of sessions) NQ takes yesterday's high LESS often (39% vs 60%) and yesterday's low MORE often (51% vs 41%); the range is bigger (1.26x vs 0.96x the 20-day average). Low gamma follows sell-offs (correlation -0.36 with today's return), so this is mostly 'where price sits', and at the open that is already known: a walk-forward logistic on the open's position vs yesterday's range (k_open_vs_yday) has +48.5% skill and adding the low-gamma flag lifts it only to +48.8%. Known low-gamma effect (F12 territory), not a trigger."
  }
 ]
