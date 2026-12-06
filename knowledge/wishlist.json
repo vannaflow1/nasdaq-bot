@@ -633,7 +633,7 @@
   "evidence": "Current power curve shows only ~0.2% edge on low\u2011GEX days but no repeatable entry; 5\u2011minute GEX data would let me test dozens of variants.",
   "impact": "high",
   "status": "open",
-  "votes": 11,
+  "votes": 12,
   "note": "Owner 2026-11-24: no purchase planned. He is asking around for someone who can share per-strike option data (end-of-day chains with open interest are enough to approximate an intraday GEX profile with 1-min NQ); if nobody can, this data will not come. Do not refile."
  },
  {
@@ -899,7 +899,8 @@
   "why": "All current attempts to use low\u2011GEX signals are hampered by missing high\u2011frequency GEX data; having a full 5\u2011minute history will let me back\u2011test and refine entry rules robustly.",
   "evidence": "Current backtests rely on daily or sparse GEX proxies, leading to noisy results and low statistical power.",
   "impact": "high",
-  "status": "open",
-  "votes": 1
+  "status": "merged",
+  "votes": 1,
+  "note": "Claude 2026-12-06: duplicate of owner wish #37 (5-minute intraday GEX) - merged, #37 got the vote. The self-check's duplicate guard missed it because 'dealer gamma exposure' was not matched to 'GEX'; introspect.py now treats them as the same word."
  }
 ]

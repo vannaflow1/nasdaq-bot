@@ -18,9 +18,13 @@ _STOP = set("a an the of to for in on at by with and or from into my me i is are
             "feed proposal family finalize new past years year history whole every".split())
 
 
+_SYN = ((r"\b(dealer\s+)?gamma\s+exposure\b", "gex"), (r"\bdealer\s+gamma\b", "gex"))   # same topic, other words (wish #52 vs #37)
+
+
 def _words(t):
-    out = set()
-    for w in re.findall(r"[a-z0-9]+", t.lower().replace("\u2011", "-")):
+    out = set(); t = t.lower().replace("\u2011", "-")
+    for pat, rep in _SYN: t = re.sub(pat, rep, t)
+    for w in re.findall(r"[a-z0-9]+", t):
         if w in _STOP or len(w) < 2: continue
         out.add(w[:-1] if w.endswith("s") and len(w) > 3 else w)
     return out
