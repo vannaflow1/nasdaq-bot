@@ -99,8 +99,11 @@
   "No FOMC, CPI or jobs report on Mon 07 Dec."
  ],
  "learning": [
-  "LEARNING: 361 papers read (62 more skipped as not relevant enough), 162 ideas tested on my memory, 2 promising.",
+  "LEARNING: 364 papers read (62 more skipped as not relevant enough), 163 ideas tested on my memory, 2 promising.",
   "",
+  "\u2022 A Regime-Adaptive Fractional-Order Neural Stochastic State-Space Model: A Financial Volatility Forecasting Fra (\u2605\u2605\u2605\u2606\u2606)",
+  "  The paper proposes a state\u2011space volatility model that combines hidden market regimes, fractional (long\u2011memory) dynamics, and neural\u2011network nonlinear residuals, achieving top rankings for RMSE and QLIKE versus standard ",
+  "  tested: NOT TESTABLE (fewer than 100 trade days)",
   "\u2022 Momentum Crashes in China: Predicting Crash States with Financing Constraints, Retail Flows and Option-Implied (\u2605\u2605\u2605\u2605\u2606)",
   "  In China, momentum crashes happen about 5% of months and can be forecasted using funding constraints, retail flow, and especially option\u2011implied left\u2011tail risk. Adding the option tail measures (IV skew or a crash\u2011index) ",
   "  tested: NOT CONFIRMED on my data: 1732 signal days, hit 55.4% (always-long 55.4%), strategy +3.4 bps/day vs +5.1 for the same average exposure held constantly -> timing",
@@ -115,12 +118,9 @@
   "\u2022 Mean\u2010Variance Hedging Under Rough Volatility Model (\u2605\u2605\u2605\u2606\u2606)",
   "  The paper proposes a numerical method (a \"willow tree\") that can compute option prices and mean\u2011variance optimal hedging ratios directly under the rough Heston model by expanding the state space to three dimensions, avoi",
   "  tested: DOESN'T FIT MY DATA - requires option\u2011level price and P&L data to compute hedge ratios and hedging errors, which are not available in the provided dataset",
-  "\u2022 Delta-Vega Hedging with Deep Reinforcement Learning: From Simulation to Reality (\u2605\u2605\u2605\u2605\u2605)",
-  "  The paper shows that a deep\u2011reinforcement\u2011learning (PPO) policy trained on Heston\u2011model data can jointly hedge price and volatility risk by trading the underlying and a longer\u2011dated option. In simulations it matches the ",
-  "  tested: DOESN'T FIT MY DATA - The idea requires daily intra\u2011day hedging actions, P&L of a short\u2011dated SPX option, transaction\u2011cost accounting and the performance of a r",
-  "This week's tests: 31 run - 0 promising, 13 not confirmed, 5 don't fit my data, 13 translation failures",
+  "This week's tests: 33 run - 0 promising, 15 not confirmed, 5 don't fit my data, 13 translation failures",
   "",
-  "6 papers waiting in my queue."
+  "3 papers waiting in my queue."
  ],
  "today": [
   "TODAY:",

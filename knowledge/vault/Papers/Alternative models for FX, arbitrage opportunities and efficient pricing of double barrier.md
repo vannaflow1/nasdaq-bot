@@ -13,7 +13,7 @@ The paper shows that double‑no‑touch (DNT) option prices can differ dramatic
 Provides insight into potential DNT mis‑pricing and a fast pricing algorithm, but no direct empirical results for Nasdaq futures in the paper.
 
 ## Concepts
-double‑no‑touch options, pure‑jump lévy models, regime‑switching, gaver‑wynn‑rho acceleration, model mis‑pricing arbitrage
+double‑no‑touch options, pure‑jump lévy models, [[regime‑switching]], gaver‑wynn‑rho acceleration, model mis‑pricing arbitrage
 
 
 Part of [[Research engine]]

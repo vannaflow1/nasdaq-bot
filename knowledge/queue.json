@@ -1,39 +1,5 @@
 [
  {
-  "id": "arxiv:2612.05866v1",
-  "title": "The Consensus Trap: LLM-Driven Algorithmic Trading, Crowding, and Fragility in Digital Asset Markets",
-  "abstract": "Institutional traders increasingly deploy foundation large language models (LLMs) to parse real-time news and execute low-latency algorithmic strategies, yet shared model architectures risk synchronizing order flows across the market. Exploiting the public launch of GPT4 as an exogenous shock in a 24/7 digital asset market free of trading halts, we employ a triple-difference (DDD) design across 20 major digital assets, comparing news-intensive to news-sparse digital assets during acute information arrivals. We uncover a fundamental efficiency-fragility trade-off: while foundation LLMs compress effective bid-ask spreads and accelerate intraday price discovery during news shocks, they simultaneously trigger a 48.30% surge in intraday flash crash tail risk. Using explainable machine learning, including Extreme Gradient Boosting (XGBoost) and Shapley Additive Explanations (SHAP), along with non-parametric bootstrap mediation, we show that non-linear cross-asset algorithmic crowding mediates 47.22% of the tail-risk amplification, whereas granular order splitting acts as a benign liquidity-provision mechanism. At the systemic level, unsupervised regime-switching and network structure analyses reveal that AI-driven synchronization increases latent contagion-regime occupancy, intensifies cross-group return co-movement, and expands multi-asset co-crash breadth by 54.57%. These findings remain robust to macroeconomic confounders, placebo falsifications, and alternative microstructure specifications. Finally, a friction-adjusted out-of-sample backtest demonstrates that conditioning market-making exposure on real-time crowding signals substantially mitigates flash-crash drawdowns. Overall, model homogeneity in AI trading acts as a novel channel of endogenous systemic fragility, underscoring the need for crowding-aware risk controls.",
-  "url": "https://arxiv.org/abs/2612.05866v1",
-  "pdf": "https://arxiv.org/pdf/2612.05866v1",
-  "source": "arXiv",
-  "date": "2026-12-03",
-  "score": 18,
-  "queued": "2026-12-06",
-  "text_file": "knowledge/papers/arxiv_2612.05866v1.txt"
- },
- {
-  "id": "openalex:W7242563495",
-  "title": "A state-dependent adjustment to the Black-Scholes delta for TAIEX options under proportional transaction costs",
-  "abstract": "This paper tests whether a state-dependent hedge reduces the cost-adjusted error of daily hedging for monthly TAIEX index options. BMS-TXO 1.4.2.post1 adjusts the delta implied by each option\u2019s settlement price using a correction selected on chronologically earlier observations. The benchmarkfits one Black\u2013Merton\u2013Scholes volatility per day. Both rules hedge the same short options with same-expiry futures and pay one basis point per side on futures trades. The model outperformed flat volatility Black\u2013Merton\u2013Scholes on after-cost root mean square hedging error in all four evaluation windows. In a 2022\u20132023 historical replay spanning 7,648 contract intervals, error fell from 10.896 to 9.716 basis points of opening futures value, a 10.83% reduction. The primary October 2026 test yielded a smaller reduction of 1.47% over 11 active sessions. Its paired 95% confidence interval for the gain ranged from \u22120.713 to 0.793 basis points. Reductions were 1.19% in the previously examined April\u2013September window and 6.42% in the overlapping October\u2013November extension. The historical gain was concentrated in 2022, while evidence from the short primary test remains inconclusive.",
-  "url": "https://doi.org/10.5281/zenodo.24833268",
-  "source": "OpenAlex",
-  "date": "2026-12-04",
-  "score": 16,
-  "queued": "2026-12-06",
-  "text_failed": true
- },
- {
-  "id": "openalex:W7242019424",
-  "title": "A Regime-Adaptive Fractional-Order Neural Stochastic State-Space Model: A Financial Volatility Forecasting Framework Integrating Long-Term Memory, Market State Switching, and Nonlinear Learning",
-  "abstract": "Financial volatility exhibits clustering, heavy tails, long memory, and state dependence, yet GARCH-family models and purely data-driven learners capture only a subset of these features. We propose a regime-adaptive fractional-order neural stochastic state-space model that unifies latent regimes, regime-specific tempered fractional memory, spline-based nonlinear residuals, and Student-t mixture innovations within a single constrained recursion. We establish well-posedness, stability, positivity, and finite bounds on recursive errors under Lipschitz and contraction conditions. Using a Garman\u2013Klass range-based variance proxy for ten OHLC instruments and a close-to-close proxy for two FRED series, we evaluate 12 assets against nine benchmarks using a chronological 60/20/20 split. The proposed model achieves the best average ranks in RMSE (3.167) and QLIKE (2.000) and the second-best average rank in MAE (3.917). Pooled Diebold\u2013Mariano tests yield statistically significant results at the 5% level against all nine benchmarks under QLIKE, although asset-level gains over strong neural and fractional benchmarks are modest. Ablation results show that regime gating improves one-step accuracy, whereas fractional memory primarily benefits medium-to-long forecast horizons. Sensitivity and robustness checks support these findings. The gains over strong benchmarks vary by loss function and forecast horizon.",
-  "url": "https://www.mdpi.com/2227-7390/14/23/4409/pdf",
-  "source": "OpenAlex",
-  "date": "2026-12-01",
-  "score": 16,
-  "queued": "2026-12-06",
-  "text_failed": true
- },
- {
   "id": "openalex:W4416897195",
   "title": "Explainable Deep Learning for American Rate and Volatility Models",
   "abstract": "This research presents an explainable, modular deep learning method for American option valuation under constant and stochastic volatility and interest rate models. We reformulate the resulting free boundary problem using the Landau transformation. Our neural network implementation normalizes the time domain and value function interval. We design various network architectures, leading to a range of approximants (which we term IMNA, IMNA -D, and IMNA - MoS), which predict the value function, Greeks, and early exercise boundary, as illustrated with several examples",

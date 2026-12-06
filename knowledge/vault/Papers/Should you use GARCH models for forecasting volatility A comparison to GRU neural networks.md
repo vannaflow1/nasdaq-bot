@@ -13,7 +13,7 @@ Walk-forward comparison of GARCH, Markov-switching GARCH, HMM and GRU: GRU forec
 volatility forecasting - my range brain already does this better
 
 ## Concepts
-gru, regime switching, walk-forward
+gru, [[regime switching]], walk-forward
 
 ## Lesson for Volta
 Keep implied vol at the core; only add GARCH-type or RNN hybrids if they beat the brain out-of-sample.

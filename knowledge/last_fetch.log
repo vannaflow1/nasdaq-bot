@@ -1,12 +1,12 @@
-hunt 'intraday dealer gamma impact first 15 minutes nasdaq futures': 15 found, queued 0
-scanned 0 papers, queued 0, queue size 9 []
-read for the mission (1*): Transport phenomena in nanofluidics
+scanned 0 papers, queued 0, queue size 6 []
 model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
-read (1*): Ito — Stochastic Volatility & Path-Dependent Pricing Engine
+read (1*): The Consensus Trap: LLM-Driven Algorithmic Trading, Crowding, and Frag
 model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
-read (4*): Momentum Crashes in China: Predicting Crash States with Financing Cons
-read 3, AI units today 1503/7000
-curiosity asked: Strategy: HighGex_GapTake_Break_YLow_ProbBlend
-tested: Strategy: HighGex_GapTake_Break_YLow_ProbBlend - In high‑gam -> TRANSLATION FAILED - only > < >= <= comparisons allowed
-tested: Compute daily IV_skew (or CIX_proxy) from the options pack;  -> NOT CONFIRMED on my data: 1732 signal days, hit 55.4% (always-long 55.4%), strategy +3.4 b
-testing used 551 AI units
+read (2*): A state-dependent adjustment to the Black-Scholes delta for TAIEX opti
+model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
+read (3*): A Regime-Adaptive Fractional-Order Neural Stochastic State-Space Model
+read 3, AI units today 2341/7000
+curiosity asked: Strategy: LowGex_SMTLow_Exp70Break_PWGapFill
+tested: Strategy: LowGex_SMTLow_Exp70Break_PWGapFill - Break long wh -> NOT CONFIRMED on my data: too few trades (0 in 2014-2023, need 150). in-sample: no trades 
+tested: Fit the regime‑adaptive fractional‑order neural state‑space  -> NOT TESTABLE (fewer than 100 trade days)
+testing used 547 AI units

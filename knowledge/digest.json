@@ -1,5 +1,49 @@
 [
 {
+"title": "A Regime-Adaptive Fractional-Order Neural Stochastic State-Space Model: A Financial Volatility Forecasting Framework Integrating Long-Term Memory, Market State Switching, and Nonlinear Learning",
+"learned": "The paper proposes a state\u2011space volatility model that combines hidden market regimes, fractional (long\u2011memory) dynamics, and neural\u2011network nonlinear residuals, achieving top rankings for RMSE and QLIKE versus standard GARCH and neural benchmarks.",
+"concepts": [
+"regime switching",
+"fractional memory",
+"state\u2011space model",
+"student\u2011t mixture",
+"neural residuals"
+],
+"relevance": 3,
+"verdict": "NOT TESTABLE (fewer than 100 trade days)",
+"url": "https://www.mdpi.com/2227-7390/14/23/4409/pdf",
+"date": "2026-12-06"
+},
+{
+"title": "A state-dependent adjustment to the Black-Scholes delta for TAIEX options under proportional transaction costs",
+"learned": "The authors propose a state\u2011dependent correction to the Black\u2011Scholes delta that is chosen from past data and applied to monthly index options, showing a modest reduction in after\u2011cost hedging error versus a flat\u2011volatility BSM hedge.",
+"concepts": [
+"state\u2011dependent delta adjustment",
+"transaction\u2011cost\u2011adjusted hedging",
+"root\u2011mean\u2011square hedging error",
+"historical replay evaluation"
+],
+"relevance": 2,
+"verdict": "not testable with my data yet",
+"url": "https://doi.org/10.5281/zenodo.24833268",
+"date": "2026-12-06"
+},
+{
+"title": "The Consensus Trap: LLM-Driven Algorithmic Trading, Crowding, and Fragility in Digital Asset Markets",
+"learned": "The paper finds that after the public launch of GPT\u20114, institutional traders using large language models narrowed bid\u2011ask spreads during news shocks but also caused a 48% rise in flash\u2011crash tail risk, mainly due to cross\u2011asset algorithmic crowding rather than order\u2011splitting. Real\u2011time crowding signals can help market\u2011making exposure to mitigate drawdowns.",
+"concepts": [
+"LLM\u2011driven trading",
+"algorithmic crowding",
+"flash\u2011crash tail risk",
+"explainable ML (XGBoost, SHAP)",
+"regime\u2011switching"
+],
+"relevance": 1,
+"verdict": "",
+"url": "https://arxiv.org/abs/2612.05866v1",
+"date": "2026-12-06"
+},
+{
 "title": "Momentum Crashes in China: Predicting Crash States with Financing Constraints, Retail Flows and Option-Implied Tail Risk",
 "learned": "In China, momentum crashes happen about 5% of months and can be forecasted using funding constraints, retail flow, and especially option\u2011implied left\u2011tail risk. Adding the option tail measures (IV skew or a crash\u2011index) to a baseline model raises the AUC from ~0.62 to ~0.72, and the full model reaches ~0.75\u20110.77.",
 "concepts": [
@@ -4252,51 +4296,6 @@
 "relevance": 2,
 "verdict": "not testable with my data yet",
 "url": "https://arxiv.org/pdf/2603.29430",
-"date": "2026-10-18"
-},
-{
-"title": "Short\u2010Selling Bans Around the World: Evidence from the 2007\u201309 Crisis",
-"learned": "Beber and Pagano study the short-selling bans that regulators around the world imposed in 2007-09, using the fact that bans started, ended and applied differently across countries and stocks. Banned stocks became much less liquid: in the U.S. their median bid-ask spread rose 243% versus 54% for exempt stocks, and a covered-short ban added roughly 1.6-2.0 percentage points to spreads against a 3.9% average, with the damage about three times larger for stocks without listed options. Bans also slowed price discovery, especially in falling markets, and did not hold prices up, except possibly for U.S. financial stocks. The repo text covers the liquidity results and the start of the price-discovery section.",
-"concepts": [
-"short-selling ban",
-"bid-ask spread",
-"price discovery",
-"market liquidity",
-"listed options as a substitute"
-],
-"relevance": 1,
-"verdict": "not testable with my data yet",
-"url": "http://papers.tinbergen.nl/10106.pdf",
-"date": "2026-10-18"
-},
-{
-"title": "Crashes, Volatility, and the Equity Premium: Lessons from S&P 500 Options",
-"learned": "Santa-Clara and Yan pull two risk measures out of S&P 500 option prices every day: smooth (diffusive) volatility and the expected rate of crashes (jump intensity). Turned into a required return, the premium investors demand for these forward-looking risks averages 70% more than the premium for volatility that actually happened, and this option-implied equity premium significantly predicts later stock market returns. Worked from the abstract only (no full text in the repo).",
-"concepts": [
-"option-implied equity premium",
-"jump intensity",
-"ex ante risk",
-"return predictability",
-"crash risk"
-],
-"relevance": 3,
-"verdict": "NOT CONFIRMED on my data: 1149 signal days, hit 58.5% (always-long 58.5%), strategy +6.3 bps/day vs +3.8 for the same average exposure held constantly -> timing adds +2.5 bps/day, t=1.61, positive in 8/9 years",
-"url": "https://direct.mit.edu/rest/article-pdf/92/2/435/1617563/rest.2010.11549.pdf",
-"date": "2026-10-18"
-},
-{
-"title": "Specification Analysis of Option Pricing Models Based on Time\u2010Changed L\u00e9vy Processes",
-"learned": "The authors (Huang and Wu) compare many option-pricing models for S&P 500 index options that are built by speeding up or slowing down a jump process's clock. The best fit needs frequent small jumps in returns and two separate sources of changing volatility, one tied to the jumps and one to the smooth part of price moves. Worked from the abstract only (no full text in the repo), so no fit statistics are given.",
-"concepts": [
-"time-changed L\u00e9vy processes",
-"high-frequency jumps",
-"stochastic volatility",
-"S&P 500 index options",
-"model specification"
-],
-"relevance": 1,
-"verdict": "not testable with my data yet",
-"url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/j.1540-6261.2004.00667.x",
 "date": "2026-10-18"
 }
 ]
