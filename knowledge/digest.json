@@ -1,5 +1,50 @@
 [
 {
+"title": "Momentum Crashes in China: Predicting Crash States with Financing Constraints, Retail Flows and Option-Implied Tail Risk",
+"learned": "In China, momentum crashes happen about 5% of months and can be forecasted using funding constraints, retail flow, and especially option\u2011implied left\u2011tail risk. Adding the option tail measures (IV skew or a crash\u2011index) to a baseline model raises the AUC from ~0.62 to ~0.72, and the full model reaches ~0.75\u20110.77.",
+"concepts": [
+"momentum crash",
+"option-implied tail risk",
+"probabilistic overlay",
+"AUC performance",
+"funding constraints"
+],
+"relevance": 4,
+"verdict": "NOT CONFIRMED on my data: 1732 signal days, hit 55.4% (always-long 55.4%), strategy +3.4 bps/day vs +5.1 for the same average exposure held constantly -> timing adds -1.7 bps/day, t=-1.25, positive in 1/10 years",
+"url": "https://system.wisacad-pub.com/index.php/ies/article/download/343/440",
+"date": "2026-12-06"
+},
+{
+"title": "Ito \u2014 Stochastic Volatility & Path-Dependent Pricing Engine",
+"learned": "The paper describes Ito, a C++20 engine for pricing and hedging stochastic\u2011volatility and jump\u2011diffusion derivatives using advanced numerical methods (QE-M discretization, Sobol QMC, COS expansions).",
+"concepts": [
+"stochastic volatility",
+"jump\u2011diffusion",
+"Monte Carlo QMC",
+"American option LSMC",
+"Heston model"
+],
+"relevance": 1,
+"verdict": "",
+"url": "https://doi.org/10.5281/zenodo.24714747",
+"date": "2026-12-06"
+},
+{
+"title": "Transport phenomena in nanofluidics",
+"learned": "Nanofluidics shows that when system dimensions approach intrinsic physical length scales (e.g., Debye length), transport becomes dominated by surface effects and exhibits sharp selectivity thresholds. Small changes in geometry cause large changes in outcome.",
+"concepts": [
+"threshold effects",
+"surface-dominated dynamics",
+"size-selective barriers",
+"nonlinear response",
+"scale-dependent selectivity"
+],
+"relevance": 1,
+"verdict": "prop mission - feeds my strategy designer and self-check",
+"url": "https://link.aps.org/pdf/10.1103/RevModPhys.80.839",
+"date": "2026-12-06"
+},
+{
 "title": "VolSDEFactor: Learning Symbolic Factors for Stochastic Volatility Forecasting",
 "learned": "The paper proposes VolSDEFactor, a method that discovers symbolic mathematical formulas and uses them as factors in an Ornstein\u2011Uhlenbeck stochastic volatility model, achieving better cross\u2011sectional volatility forecasts (higher IC/ICIR, lower QLIKE) on Chinese equity universes while needing far fewer formula searches.",
 "concepts": [
@@ -4252,51 +4297,6 @@
 "relevance": 1,
 "verdict": "not testable with my data yet",
 "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/j.1540-6261.2004.00667.x",
-"date": "2026-10-18"
-},
-{
-"title": "Model Specification and Risk Premia: Evidence from Futures Options",
-"learned": "Using S&P 500 futures option prices from 1987 to 2003, the authors find strong evidence that both prices and volatility itself can jump, not just drift smoothly. They also find that investors pay a sizeable, statistically significant premium for protection against those jumps, and say this jump premium is key to understanding why options (especially puts) earn the returns they do. Worked from the abstract only (no full text in the repo), so the size of the premia is not given.",
-"concepts": [
-"jump risk premium",
-"volatility jumps",
-"diffusive risk premium",
-"S&P futures options",
-"model specification"
-],
-"relevance": 2,
-"verdict": "NOT CONFIRMED on my data: 1084 signal days, hit 57.7% (always-long 57.7%), strategy +2.8 bps/day vs +3.6 for the same average exposure held constantly -> timing adds -0.8 bps/day, t=-0.50, positive in 5/9 years",
-"url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/j.1540-6261.2007.01241.x",
-"date": "2026-10-18"
-},
-{
-"title": "Real-Time Probabilistic Pricing of Short-Horizon on-Chain Range-Prediction Markets",
-"learned": "The paper designs a pricing engine (TESSERA) for crypto 'range-prediction' bets where a user wagers the price stays inside a band for a few seconds to minutes, quoting a payout about once per second from a live price feed. Its volatility estimate is a recency-weighted average with a shock mode, and its anti-exploit rules (re-price on acceptance, kill stale quotes) drive stale-quote leakage from 0.78% to zero in simulation. On simulated data it was well calibrated (0.88% error at a 4.67% house margin), but on real 1-second BTC/USD ticks it failed at first (26% error) until one volatility-floor setting was re-fitted (5.5%), and jumps remained its main weakness.",
-"concepts": [
-"range-prediction markets",
-"EWMA volatility",
-"calibration error",
-"latency arbitrage",
-"jump risk"
-],
-"relevance": 1,
-"verdict": "NO EDGE: range-forecast miss 0.531% -> 0.532% (-0.1%), better in 4/9 unseen years",
-"url": "https://rsisinternational.org/journals/ijrias/uploads/vol11-iss8-pg2102-2115-202609_pdf.pdf",
-"date": "2026-10-18"
-},
-{
-"title": "Differential Machine Learning for 0DTE Options with Stochastic Volatility and Jumps",
-"learned": "The author trains a neural network to price 0DTE options and their Greeks under a model with both changing volatility and sudden jumps (Bates), learning prices and Greeks together so that one fast evaluation gives price, delta and gamma. A three-stage training that separately supervises the jump part cut the jump-term error from about 0.093 to 0.014 while keeping price errors similar, and adding jump-sensitivity labels brought the estimated jump intensity much closer to the truth (0.569 vs a true 0.60, compared with 0.739 without them). Everything is on simulated data; the author says applying it to real market data is future work, and notes gamma near the money remains the hardest thing to get right for 0DTE.",
-"concepts": [
-"differential machine learning",
-"jump-diffusion (Bates model)",
-"0DTE Greeks",
-"delta hedging",
-"model calibration"
-],
-"relevance": 1,
-"verdict": "not testable with my data yet",
-"url": "https://arxiv.org/pdf/2603.07600",
 "date": "2026-10-18"
 }
 ]
