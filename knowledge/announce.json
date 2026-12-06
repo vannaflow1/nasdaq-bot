@@ -1,0 +1,10 @@
+[
+ {
+  "title": "\ud83d\uddd3\ufe0f Sunday review, 6 Dec 2026",
+  "body": "Two PROMISING questions from week 48 were judged, both FRAGILE: (1) 'steep IV term + modest event move -> bigger NY range' is real but adds nothing beyond the options-implied move vs the 20-day range (+26.6% skill alone, +26.3% with it); (2) 'low dealer gamma -> NQ takes yesterday's high' points the other way (39% vs 60%; low-gamma days take yesterday's LOW more often) and is almost fully explained by where NQ opens. No PROMISING STRATEGY is waiting. No wishes for Claude were open, so no wish was granted. One small research-side fix: the self-check's duplicate-wish guard now knows 'dealer gamma exposure' = GEX, so wish #52 was merged into #37 as a vote (replayed over all 52 wishes: no other match changed; undo: git revert 20e2e6cd). Open owner wishes #28 and #37 now say exactly what they need: per-strike option chains with open interest."
+ },
+ {
+  "title": "\ud83e\ude9e Weekly reflection (week 49)",
+  "body": "Week 49 was the slowest test week since tracking began: the engine tested 29 ideas (37, 51 and 58 in the three weeks before), 12 were NOT CONFIRMED, 5 did not fit the data, 12 failed to translate, and none were PROMISING. The library gained 15 papers from 29 Nov to 6 Dec (none dated 1, 3 or 4 Dec), dominated by reinforcement learning for hedging and trading, rough volatility and dealer-gamma flows. Run as a volatility trade on real QQQ option prices, the deep-RL delta-vega hedging idea lost -6.0 bp per trade over 1,493 trades (placebo -5.2 bp, p = 0.60, positive in 3/9 years), and both dealer-gamma-flow papers left the range-forecast miss unchanged (0.557% and 0.531%). Two hedging papers (deep-RL delta-vega, mean-variance hedging under rough volatility) needed option-level P&L that Volta does not have, and the gold-futures macro-volatility paper is not testable yet."
+ }
+]
