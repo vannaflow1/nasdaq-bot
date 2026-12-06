@@ -1,0 +1,1069 @@
+Explainable deep learning for American rate and
+volatility models
+Chinonso Nwankwo 
+University of Calgary https://orcid.org/0000-0001-5526-1337
+Tony Ware 
+University of Calgary
+Weizhong Dai 
+Louisiana Tech University
+Research Article
+Keywords: PDE, American constant and stochastic volatility and interest rate models, Early exercise
+boundary, Multiplicative modular learning, Domain decomposition
+Posted Date: December 2nd, 2025
+DOI: https://doi.org/10.21203/rs.3.rs-8233569/v1
+License:   This work is licensed under a Creative Commons Attribution 4.0 International License.  
+Read Full License
+Additional Declarations: The authors declare no competing interests.
+Explainable deep learning for American rate and volatility models
+Chinonso Nwankwo * 1, Tony Ware1 and Weizhong Dai2
+1Department of Mathematics and Statistics, University of Calgary, Calgary T2N 1N4, Canada
+2Mathematics and Statistics, Louisiana Tech University, Ruston, LA 71272, USA
+Abstract
+This research presents an explainable, modular deep learning method for American option valuation
+under constant and stochastic volatility and interest rate models. We reformulate the resulting free
+boundary problem using the Landau transformation. Our neural network implementation normal-
+izes the time domain and value function interval. We design various network architectures, leading
+to a range of approximants (which we term IMNA, IMNA-D, and IMNA-MoS), which predict the
+value function, Greeks, and early exercise boundary, as illustrated with several examples.
+Keywords: PDE, American constant and stochastic volatility and interest rate models, Early
+exercise boundary, Multiplicative modular learning, Domain decomposition.
+1 Introduction
+In this work we consider the American option valuation problem with stochastic volatility and inter-
+est rate. The free boundary problem that governs the option value is reformulated using the Landau
+transform. The option value and the free boundary are together modelled as functions of time to ma-
+turity and initial asset price, volatility and interest rate, with the functions constructed using a neural
+network. A variety of network architectures are considered, as are alternative stochastic volatility
+and interest rate models. In the penultimate chapter, the constant volatility and interest rate case is
+considered, and is seen to be an extension of earlier work on the one-dimensional problem [27].
+Note that the American stochastic volatility and interest rate models we consider involve a coupled
+system of stochastic diﬀerential equations (SDEs) comprising one tradable asset St (which we assume
+pays a continuous dividend yield δ) and two non-tradable assets υt and rt, taking the following general
+form:
+dSt = (rt − δ)Stdt + f2(t, υt, St)dW 1 t , (1.1)
+dυt = g1(t, υt)dt + g2(t, υt)dW 2 t , (1.2)
+drt = h1(t, rt)dt + h2(t, rt)dW 3 t , (1.3)
+where, under the risk-neutral measure, [W 1 t , W 2 t , W 3 t ], t > 0 is a standard correlated Brownian motion,
+with dW 1 t dW 2 t = ρi,j dt, i, j ∈ {1, 2, 3} and ρ ∈ [−1, 1] is the correlation factor.
+Let V (t, S, υ, r) denote the value of an American put option written on the underlying asset St with
+maturity time T , and strike price K. The governing generalized free boundary partial diﬀerential
+* Corresponding author: chinonso.nwankwo@ucalgary.ca
+1
+Deep learning and American pricing models 2
+equation (PDE) based on the SDE in (1.13)-(1.15) is
+∂V (t, S, υ, r)
+∂t + f 2 2 (S, υ) 2 ∂2V (t, S, υ, r) ∂S2 + g2 2 (S, υ) 2 ∂2V (t, S, υ, r) ∂υ2 + h2 2(S, r) 2 ∂2V (t, S, υ, r) ∂r2
++ ρ1,2f2(S, υ)g2(υ) ∂2V (t, S, υ, r) ∂S∂υ + ρ1,3f2(S, υ)h2(r) ∂2V (t, S, υ, r) ∂S∂r
++ ρ2,3g2(υ)h2(r) ∂2V (t, S, υ, r) ∂υ∂r + rS ∂V (t, S, υ, r) ∂S + g1(υ) ∂V (t, S, υ) ∂υ + h1(t, r) ∂V (t, S, υ, r) ∂r
+= rV (t, S, υ, r), S > ˆsf (t, υ, r), t ∈ [0, T ), υ, r > 0, (1.4)
+where sf (t, υ, r) represents the free boundary. Common to all settings we consider here, we have the
+boundary conditions
+V (T, S, υ, r) = (K − S)+, S, υ, r > 0, (1.5)
+V (t, ˆsf (t, υ, r), υ, r) = K − ˆsf (t, υ, r), t ∈ [0, T ), υ, r > 0 (1.6)
+∂
+∂S V (t, ˆsf (t, υ, r), υ, r) = −1, t ∈ [0, T ), υ, r > 0 (1.7)
+lim
+S→∞
+V (t, S, υ, r) = 0, t ∈ [0, T ), υ, r > 0. (1.8)
+and we will later (when necessary) specify conditions that hold as υ and r approach 0 or ∞.
+In particular, two stochastic volatility and interest rate models considered in this research are the
+Heston-HW and Heston-CIR models. For the Heston-HW model, the associated SDEs are as follows:
+dSt = (rt − δ)Stdt + St
+√υtdW 1 t , (1.9)
+dυt = κ(η − υt)dt + σ1
+√υtdW 2 t , (1.10)
+drt = b(at − rt)dt + σ2dW 3 t . (1.11)
+Here, the parameters κ and b represent the speed of mean reversion for the variance and interest rate,
+respectively. η and at are the long time means for the variance and interest rate, respectively. It is
+worth mentioning that, if at is constant, then we have a Vasicek model as the third SDE instead of a
+Hull-White model and the coupled SDEs in (1.9)-(1.11) can be thought of as a Heston-Vasicek model.
+If at = 0, we obtain a Heston-OU model (where OU stands for Ornstein-Uhlenbeck).
+Under the Heston-HW model, we obtain the following three-dimensional free boundary partial diﬀer-
+ential equation:
+∂V (t, S, υ, r)
+∂t + υS2 2 ∂2V (t, S, υ, r) ∂S2 + υσ2 1 2 ∂2V (t, S, υ, r) ∂υ2 + σ2 2 2 ∂2V (t, S, υ, r) ∂r2
++ ρ1,2σ1υS ∂2V (t, S, υ, r) ∂S∂υ + ρ1,3σ2 √υS ∂2V (t, S, υ, r) ∂S∂r + ρ2,3σ1σ2 √υ ∂2V (t, S, υ, r) ∂υ∂r
++ (r − δ)S ∂V (t, S, υ, r) ∂S + κ(θ − υ) ∂V (t, S, υ, r) ∂υ + b(at − r) ∂V (t, S, υ, r) ∂r
+= rV (t, S, υ, r), S > ˆsf (t, υ, r), t ∈ [0, T ), υ, r > 0. (1.12)
+Here, δ represents the dividend. For the Heston-CIR model, the associated coupled SDEs are as
+follows:
+dSt = (rt − δ)Stdt + St
+√υtdWt(1). (1.13)
+dυt = κ(η − υt)dt + σ1
+√υtdWt(2). (1.14)
+drt = b(a − rt)dt + σ2
+√rtdWt(3). (1.15)
+The second and third SDEs are based on the CIR model. The non-tradable parameters υt and rt
+are the variance and interest rate. The parameters κ and b represent the speed of mean reversion for
+Deep learning and American pricing models 3
+both the variance and interest rate, respectively. Moreover, St is the underlying asset price which is
+tradable and η and a are the long time mean for the variance and interest rate, respectively. Under
+risk neutral probability and considering the Heston-CIR model, we obtain the three-dimensional free
+boundary partial diﬀerential equation as given below:
+∂V (t, S, υ, r)
+∂t + υS2 2 ∂2V (t, S, υ, r) ∂S2 + υσ2 1 2 ∂2V (t, S, υ, r) ∂υ2 + rσ2 2 2 ∂2V (t, S, υ, r) ∂r2
++ ρ1,2σ1υS ∂2V (t, S, υ, r) ∂S∂υ + ρ1,3σ2 √υ√rS ∂2V (t, S, υ, r) ∂S∂r + ρ2,3σ1σ2 √υ√r ∂2V (t, S, υ, r) ∂υ∂r
++ (r − δ)S ∂V (t, S, υ, r) ∂S + κ(θ − υ) ∂V (t, S, υ, r) ∂υ + b(a − r) ∂V (t, S, υ, r) ∂r
+= rV (t, S, υ, r), S > ˆsf (t, υ, r), t ∈ [0, T ), υ, r > 0. (1.16)
+Solving the presented three-dimensional American style stochastic volatility and interest rate PDE
+models in (1.4) and (1.16) as a free boundary problem implies that the early exercise boundary sur-
+faces will be approximated simultaneously with the value function. We also obtain an approximations
+for the Greeks. This is quite challenging because solving even a one-dimensional American options
+pricing model is both challenging and analytically intractable. Hence, it needs to develop analytical
+approximation and numerical methods.
+As we observed and was further mentioned in the work of Boyarchenko and Levendorski˘I [6] and
+Briani et al. [7], the literature under stochastic volatility and interest rate models is limited, and even
+more so when American options are considered. Here, we only review the iterature that solved high
+dimensional American pricing PDE models (dimension ≥ 3) involving stochastic volatility, interest
+rate and/or dividend. Briani et al. [7] solved the Heston-HW model in both European and American
+styles using hybrid tree/ﬁnite-diﬀerence approach. Medvedev and Scaillet [22] derived an analytical
+approximation based on a short-maturity asymptotic expansion for solving the American stochastic
+volatility and interest rate model. Boyarchenko and Levendorski˘I [6] solved the American style options
+in the Heston model with stochastic interest rate and its generalizations using a combination of ﬁnite
+diﬀerence methods, Carr’s randomization, and the Wiener-Hopf factorization. Chiarella and Ziveyi
+[9] implemented an integral method for solving a three-dimensional American call options with two
+stochastic volatilities, which was proposed by Christoﬀersen et al. [11]. Samimi et al. [33] solved
+the American Heston-CIR and Heston-HW models using the least square method (LSM). Zhang and
+Zhang [36] implemented an asymptotic expansion method for solving a four factor American options
+pricing model involving one stochastic interest rate and double stochastic volatilities. Kang and Meyer
+[18] solved American call options involving stochastic volatility and interest rate model. Chiarella and
+Kang [10] proposed sparse grid techniques for solving American compound put options with stochastic
+volatility and interest rate.
+We noticed that the important contribution of the work of Boyarchenko and Levendorski˘I [6] and
+Chiarella and Ziveyi [9] is that the early exercise boundary is approximated simultaneously with the
+value function. However, Boyarchenko and Levendorski˘I [6] considered only the early exercise bound-
+ary and the value function while Chiarella and Ziveyi [9] considered the early exercise boundary, value
+function, and Delta. Moreover, an eﬃcient approximation of other Greeks like the Vega, Gamma, etc.,
+is pertinent because some of these Greeks are important trading variables for option hedging and risk
+management.
+In this research, we propose modular-based deep learning methods for solving three-dimensional free
+boundary American stochastic volatility and interest rate models as a free boundary problem. Here,
+the early exercise boundary surfaces are approximated simultaneously with the surfaces of the value
+function and Greeks. Modular-based neural network architectures have been implemented in physical,
+ﬁnancial, and enginnering systems. Shubham et al. [34] developed a predictive learning method for
+solving European contract using ensemble model and multi-asset data. Bischof and Kraus [5] presented
+a physics based Mixture of Expert (MoE) ensemble learning technique for solving partial diﬀerential
+Deep learning and American pricing models 4
+equations. In addition, it is worth acknowledging some existing literature that implemented neural
+network and deep learning methods for solving high-dimensional ﬁxed and free boundary options pric-
+ing models (American options, Bermudan options, barrier options, etc) pricing models for which we
+reference [2, 3, 4, 8, 14, 16, 19, 24, 35, 37].
+Before describing the advantages and the major contributions of our proposed neural network method,
+it is worth mentioning the challenges pointed out by Boyarchenko and Levendorski˘I [6] in their work
+on solving high dimensional American options. One of the challenges with the ﬁnite diﬀerence method
+is the necessity to satisfy the smooth pasting condition in the multidimensional case. In our previous
+work [27, 28], we described how to include a Robin boundary term in the loss function which couples
+the value matching and smooth pasting conditions together. Furthermore, we have also used similar
+Robin boundary condition for solving single and multiple free boundary problems with high-order
+ﬁnite diﬀerence schemes [25, 26]. In this work, we will further exploit the Robin boundary condition
+term in the three-dimensional American stochastic volatility and interest rate model. The second ma-
+jor challenge mentioned in the work of Boyarchenko and Levendorski˘I [6] based on the Monte-Carlo
+method is the computation of the early exercise boundary. Even the Longstaﬀ-Schwartz method, a
+remedy to some limitation of Monte-Carlo method, needs days to obtain suﬃciently reasonable accu-
+racy with 2-3 factor models as described in the work of Boyarchenko and Levendorski˘I [6]. However,
+neural network methods predict solutions only in milliseconds. Any learning set-ups that eﬃciently
+predict the early exercise boundaries simultaneously with the value function and Greeks have an edge
+over ﬁnite diﬀerence and Monte-Carlo techniques. Under this notions, we now highlight the major
+contributions of our research work as given below:
+ We present a suite of explainable and interactive modular neural network solution frameworks
+for solving the American option valuation problem under stochastic volatility and interest rate
+models.
+ We account for the smooth pasting and value matching conditions in the form of a Robin
+boundary condition term in the loss function which is one of the major challenge when solving
+high dimensional American options pricing models [6]. The simplicity with which we account for
+these conditions in our proposed neural network methods makes it more ﬂexible for extension
+beyond the three dimensional American stochastic volatility and interest rate models that we
+consider in this research.
+ Our solution frameworks predict surfaces of the early exercise boundary, value function and
+Greeks from the IMNA and its partial derivatives for the considered three dimensional American
+style stochastic volatility and interest rate models.
+ Similar to our previous work [28] for the American stochastic volatility models, the far boundary
+conditions are not imposed, rather, we allow these boundaries to be learned from the loss function
+during training.
+The remaining sections of this work are organized as follows. In Section 1, we present the trans-
+formed systems of coupled stochastic volatility and interest rate SDE models with the associated
+three-dimensional free boundary American stochastic volatility and interest rate PDE model. In
+Section 2, we present some transformation and normalization procedures for the considered three-
+dimensional free boundary American stochastic volatility and interest rate models. Sections 3-6,
+present a suite of proposed modular based deep learning conﬁgurations and network architectures. In
+Section 7, we present the input strategy and optimization procedure. Section 8, presents some numer-
+ical experiments with discussions. In Section 9, we consider parametrized one dimensional American
+options and conclude in Section 10.
+2 Model Transformation and Normalization
+In this subsection, we ﬁx the early exercise boundary curve using a logarithmic transformation and
+further normalize the asset price, value function, and time domain for eﬃcient neural network imple-
+Deep learning and American pricing models 5
+mentation. To this end, we deﬁne
+x := ln
+( S
+ˆsf (t, υ, r)
+)
+, τ := T − t T , U (τ, x, υ, r) := 1 K V (t, S, υ, r); (2.1)
+sf (τ, υ, r) := ˆsf (t, υ, r) K , χ(τ, υ, r) := ln 1 sf (t, υ, r) . (2.2)
+For both the Heston-HW and Heston-CIR models, the transformed ﬁxed-free boundary American
+stochastic volatility and interest rate pricing models can be represented as follows:
+1
+T
+∂U
+∂τ + rU = β1
+∂2U
+∂x2 + β2
+∂2U
+∂υ2 + β3
+∂2U
+∂r2 + β4
+∂U
+∂x∂υ + β5
+∂U
+∂x∂r + β6
+∂U
+∂υ∂r + β7
+∂U
+∂x + β8
+∂U
+∂r + β9
+∂U
+∂υ ,
+(2.3)
+τ ∈ (0, T ], x > 0, υ > 0, r > 0,
+(2.4)
+where, for i = 1, . . . , 9, βi = βi(τ, υ, r), and will be deﬁned for speciﬁc settings below.
+Common to all settings we have the boundary conditions
+U (τ, 0, υ, r) = 1 − e−χ(τ,υ,r), ∂U ∂x (τ, 0, υ, r) = −e−χ(τ,υ,r) τ > 0, υ > 0, r > 0, (2.5)
+together with
+U (0, x, υ, r) = 1 − ex−χ(τ,υ,r). (2.6)
+Thus, the coeﬃcients for the Heston-HW model are as follows:
+β1(τ, υ, r) = ρ1,2χυσ1υ + ρ1,3χrσ2
+√υ + υ 2 + υ 2 χ2 υσ2 1 + χ2 r σ2 2 2 + χυχrρ2,3σ1σ2 √υ, (2.7)
+β2(τ, υ, r) = − σ2 2 υ 2 , β3(τ, υ, r) = − σ2 1 2 , β4(τ, υ, r) = χrρ2,3σ1σ2 √υ + ρ1,2σ1υ + χυσ2 1 υ, (2.8)
+β5(τ, υ, r) = χυρ2,3σ1σ2
+√υ + ρ1,3σ2 √υ + χrσ2 2 , β6(τ, υ, r) = ρ2,3σ1σ2 √υ, (2.9)
+β7(τ, υ, r) = − υ 2 + σ2 1 υ 2 χυυ + σ2 2 2 χrr − ρ2,3σ1σ2 √υχυr − χτ T + r − δ + χυκ(θ − υ) + χrb(a − r),
+(2.10)
+β8(τ, υ, r) = b(a − r), β9(τ, υ, r) = κ(θ − υ), (2.11)
+where subscripts on χ denote partial derivatives with respect to the corresponding variables. On the
+other hand, the coeﬃcients for the Heston-CIR model are as follows:
+β1(τ, υ, r) = ρ1,2χυσ1υ + ρ1,3χrσ2
+√υr + υ 2 + υ 2 χ2 υσ2 1 + χ2 r σ2 2 r 2 + χυχrρ2,3σ1σ2 √υr, (2.12)
+β2(τ, υ, r) = − σ2 2 υ 2 , β3(τ, υ, r) = − σ2 1 r 2 , β4(τ, υ, r) = χrρ2,3σ1σ2 √υr + ρ1,2σ1υ + χυσ2 1 υ, (2.13)
+β5(τ, υ, r) = χυρ2,3σ1σ2
+√υr + ρ1,3σ2 √υr + χrσ2 2 r, β6(τ, υ, r) = ρ2,3σ1σ2 √υr, (2.14)
+β7(τ, υ, r) = − υ 2 + σ2 1 υ 2 χυυ + σ2 2 2 rχrr − ρ2,3σ1σ2 √υrχυr − χτ T + r − δ + χυκ(θ − υ) + χrb(a − r),
+(2.15)
+β8(τ, υ, r) = b(a − r), β9(τ, υ, r) = κ(θ − υ). (2.16)
+Deep learning and American pricing models 6
+2.1 Short note on extreme conditions
+We present the terminal conditions as follows:
+U (0, x, υ, r) = 0, sf (0, υ, r) = 1, x > 0. (2.17)
+Moreover, some authors [6, 10] have considered the following boundaries when r = 0 and υ = 0:
+∂2U (τ, x, 0, r)
+∂υ2 = 0, ∂2U (τ, x, υ, 0) ∂r2 = 0. (2.18)
+Chiarella [10] mentioned that according to the explanation of Meyer [23], the Fichera theory for de-
+generate parabolic equation suggests that the complete model equation in (2.3) holds when r = 0
+and υ = 0. Our choice in this research follows the Fichera theory as we did not impose boundary
+conditions for the variance and interest rate. We rather allow the boundary to be learned from the
+PDE loss function during training. Moreover, when r = 0 and υ = 0, (2.3) reduces to a lower-order
+PDE. Similarly, we did not deﬁne far right boundary conditions. Rather, we allow these boundaries
+to be learned from the PDE loss during training of the proposed neural network method.
+In the next section, we present and discuss the considered modular deep neural network conﬁguration
+for solving the free boundary American stochastic volatility and interest rate models which approx-
+imate the early exercise boundary curve simultaneously with the surfaces of the value function and
+the Greeks.
+3 Deep Learning Solution Frameworks for IMNA and IMNA-D
+In this section, we present deep learning solution frameworks denoted as IMNA and IMNA-D. Here, we
+focus on IMNA because IMNA-D is an extension of the former and it involves a domain decomposition
+strategy. The proposed IMNA is an interactive, adaptive and modular approximant that solves the
+three-dimensional ﬁxed-free boundary American stochastic volatility and interest rate models. The
+interactive formulation with ensemble conﬁguration ensures that DNN output used to design IMNA
+has an exact imposition of some of the extreme conditions. In the following subsection, we present
+description from feature vector to the network architectures used to design IMNA and IMNA-D.
+3.1 Feature vector
+In this research, for the stochastic volatility and interest rate models, all considered models are in
+three-dimensional space. Because the models are time-dependent, the space of model parameter is as
+follows:
+ϑ = (τ, x, υ, r). (3.1)
+Furthermore, it is worth mentioning that for the Heston-HW (and its variant including Heston-OU
+and Heston-Vasicek), the interest rate lies in the domain −∞ < r < +∞. We may refer the reader to
+the work of Haentjens and Hout [15]. Hence, for the Heston-HW model, the domain for the parameter
+is
+ϑ ∈ ((0, 1], [0, xmax], [0, υmax], [rmin, rmax]). (3.2)
+In this research, we consider rmin = 0. For the Heston-CIR, interest rate is considered only in the
+positive domain, i.e., 0 ≤ r < +∞. In such scenario, the domain for the parameter is
+ϑ ∈ ((0, 1], [0, xmax], [0, υmax], [0, rmax]). (3.3)
+In our network network design, two network architectures are considered with diﬀerent input and
+multiplicative output ensembling. For the vectored input in the ﬁrst sub-architecture, we simply
+consider non-interactive feature such that
+z1 = τ. (3.4)
+Deep learning and American pricing models 7
+For the second sub-architecture, we consider another non-interactive feature as follows:
+z2 = (τ, x, υ, r). (3.5)
+Before presenting explanation for the choice of input features in the two sub-architectures, we present
+some comments based on functional expansion of input variable known as functional link neural
+network (FLNN). It might be pertinent to understand how the neural network and its derivative
+respond to the boundary conditions when FLNN is implemented. FLNN considers functional expansion
+of input variables and in pricing PDE models where Greeks (derivatives of the value function) might
+be sought from the neural network output(s), it is important to ensure that this expansion does not
+impose a false or true boundary condition on the output of the function’s derivatives by chance. Even
+such scenario can impact on mixed (Robin) boundary conditions. For instance, we may assume a one
+hidden layer network output
+F(x, y; ¯ν) =
+m∑
+i=1
+¯ζig ( wi,1xy + wi,2x2) , (3.6)
+approximating a function f (x, y) that involves a PDE with the following boundary condition:
+f (0, y) − ∂f (0, y) ∂y = k. (3.7)
+Let us further consider g(·) = tanh(·) and PINN implementation where we feed the Robin boundary
+condition ||F(0, y; ¯ν) − Fy(0, y; ¯ν) − k||2 in the loss function with the hope that the boundary condition
+will be learned during training. Taking derivative of F with respect to y, we obtain
+∂F(x, y; ¯ν)
+∂y =
+m∑
+i=1
+¯ζi ( wi,1x + wi,2x2) ∂g(¯y) ∂y , ¯y = wi,1xy + wi,2x2. (3.8)
+It is observable that
+F(0, y; ¯ν) = 0, ∂F(x, y; ¯ν) ∂x = 0. (3.9)
+Though the Robin boundary term is fed into the loss function, the boundary condition when x = 0
+might not be learned during training. Though it has been mentioned in literature that a soft bound-
+ary imposition based on PINN method of Raissi et al. [32] does not always lead to satisfaction of the
+extreme condition, one of the reason might be the scenario presented above.
+In simple function approximation from data or PDE with Dirichlet boundary, this scenario might
+not be present. But in the case of PDE with a Neumann or Robin boundary condition where the
+derivatives of the function are sought like in options pricing models, care must be taken in the choice
+of interactive term to be included in the feature vector.
+Our network design as presented in the following subsection can be seen as a neural additive model
+involving two networks with a bivariate interaction whose coeﬃcients are weighted for which 1 is as-
+signed to their interactive output and 0 to other outputs. The purpose of this interactive coupling
+based on the two input features presented in (3.4) and (3.5) is to satisfy some of the terminal condi-
+tions. It is worth mentioning that the output of the second input feature involves a shallow network
+and satisﬁes the terminal boundary after network adjustment with customized activation function.
+Moreover, no interaction is considered in the input feature (based on FLNN) which ensures that
+we do not factor out a linear combination of some input variables and weights from the composite
+network output when we diﬀerentiate the latter similar to (3.8). It avoids possible unwanted boundary
+conditions on the derivatives of the network model output as these derivatives will predict the Greek
+parameters after training. This is pertinent because we impose only the essential boundary condition
+in our network solution framework and allow other boundary conditions to be learned from the loss
+function during training. Moreover, we also couple a Robin boundary term in the loss function similar
+to the one presented in (3.7).
+Deep learning and American pricing models 8
+Remark. Further studies on the roles that input feature (interactive or non-interactive), activation
+functions, network structure (removing or using constant bias terms), modularization, and network
+output (interactive or non-interactive) could present more variety of choices regarding extreme impo-
+sitions. We mention that some of these phenomena have been exploited in our previous work [30].
+3.2 Deep learning solution framework with IMNA
+We now introduce and discuss IMNA that predicts the surfaces of the value function and Greeks for
+the free boundary American stochastic volatility and interest rate models. To this end, we present
+IMNA as given below:
+M(τ, x, υ, r; νM ) = e
+−x2q(υ;γ)
+2τ T N (τ, x, υ, r; ν), (3.10)
+under the value matching condition (in approximate form)
+¯sf (τ, υ, r; νs) = 1 − N (τ, 0, υ, r; ν), (3.11)
+where the choice of q(υ; γ) will be discussed below. It can be observed from (3.11) that
+∂m1+m2 ¯sf (τ, υ, r; νs)
+∂wm1 1 wm2 2 = − ∂m1+m2N (τ, 0, υ, r; ν) ∂wm1 1 wm2 2 = − ∂m1+m2M(τ, 0, υ, r; νM ) ∂wm1 1 wm2 2 ; (3.12)
+∀τ, υ, r, m1, m2 ∈ {υ, r}, m1, m2 ∈ {0, 1, 2}, m1 + m2 ̸= 0. (3.13)
+The only remaining DNN approximation is the smooth pasting condition based on delta sensitivity.
+The approximation is described as
+¯sf (τ, υ, r; νs) = − ∂M(τ, 0, υ, r; νM ) ∂x , ∂¯sf (τ, υ, r; νs) ∂τ = − ∂M(τ, 0, υ, r; νM ) ∂τ . (3.14)
+The DNN output N (τ, x, υ, r; ν) ∈ C1,2,2,2(ϑ) is obtained from a deep learning network with a modular
+conﬁguration. We will elaborate further on this DNN architecture in the following subsection. The
+collections of all the weights is represented as νM . It is worth mentioning again that we completely
+omit the biases from our DNN architecture to enable ﬂexibility when imposing extreme conditions.
+We also refer the readers to the DNN implementation in our previous works [27, 30]. Furthermore,
+¯sf (τ, υ, r; νs) will represent the DNN approximation of the early exercise boundary curve after training.
+Generalizing for the interest rate, we obtain:
+∂m1+m2M(τ, x, υ, ri; νM )
+∂wm1 1 wm2 2 = e
+−x2q(υ;γ)
+2τ T
+∂m1+m2N (τ, x, υ, ri; ν)
+∂wm1 1 wm2 2 , ri ∈ {rmin, rmax}. (3.15)
+∀τ, x, υ, r, w1, w2 ∈ {τ, x, υ, r}, m1, m2 ∈ {0, 1, 2}. (3.16)
+For the terminal conditions, the neural network is generally designed to ensure:
+M(0, x, υ, r; νM ) = 0, ∀x > 0, ∀υ < υmax, ∀r; (3.17)
+¯sf (0, υ, r; νs) = 1. (3.18)
+Moreover as we will present further details in subsequent section,
+lim
+x→0
+N (0, x, υ, r; ν) = 0, lim
+ri→0
+N (0, x, υ, r; ν) = 0; (3.19)
+lim
+υ→0
+N (0, x, υ, r; ν) = 0, lim
+υ→0
+N (0, x, υ, r; ν) = 0; (3.20)
+implying that
+lim
+x→0
+M(0, x, υ, r; νM ) = 0, lim ri→0 M(0, x, υ, r; νM ) = 0; (3.21)
+Deep learning and American pricing models 9
+lim
+υ→0
+M(0, x, υ, r; νM ) = 0, lim υ→0 M(0, x, υ, r; νM ) = 0; (3.22)
+For the transformed asset price, we also obtain:
+M(τ, 0, υ, r; νM ) = N (τ, 0, υ, r; ν), M(τ, xmax, υ, r; νM ) = e
+−x2maxq(υ;γ)
+2τ T N (τ, xmax, υ, r; ν). (3.23)
+Here, we cannot make an assumption that
+M(τ, xmax, υ, r; νM ) ∼= 0. (3.24)
+This is because for a ﬁxed τ, T ≫ 0 and xmax and very small positive value for q(υ; γ) the expression
+in the exponential term will be very small. The observation is that the choice of q(υ; γ) will greatly
+impact on the far boundary behaviour and corner points for x and υ. We refer the reader to our
+previous work where we solve the American stochastic volatility model with ensemble deep learning
+[30].
+In this research, special care is taken when formulating extreme conditions for the variance with focus
+on q(υ; γ). For υ = 0 and υ = υmax,
+M(τ, x, 0, r; νM ) = e
+−x2q(0;γ)
+2τ T N (τ, x, 0, r; ν), (3.25)
+M(τ, x, υmax, r; νM ) = e
+−x2q(υmax;γ)
+2τ T N (τ, x, υmax, r; ν). (3.26)
+Here, q(υ; γ) > 0 is strict. Let us assume that q(υ; γ) is continuous, bounded but not necessary
+monotone. This is to consider wide variety of functions’ class which include linear, constant, and
+polynomial function. We ﬁrst consider the function used in [30]:
+q(υ; γ) = (υmax − υ)2. (3.27)
+This is an interesting choice because q(υ; γ) moves against x in the exponential term associated with
+IMNA, i.e, as υ → υmax , q(υ; γ) → 0 and force exponential term to 1 no matter how reasonably large
+the value of xmax. Though we can no longer guarantee
+lim
+υ→υmax
+M(τ, xmax, υ, r; νM ) ∼= 0, (3.28)
+we still retain
+M(τ, xmax, υmax, r; νM ) = N (τ, xmax, υmax, r; ν). (3.29)
+which learns the corner boundary condition during training. Another options is to consider q(υ; γ) =
+(ˆkυmax−υ)2 with ˆk1 > 1 such that we retain some information on the exponential term when υ → υmax.
+Such choice of ˆk1 could be trainable. One could also consider a function such that when υ = 0, q(0; γ)
+is either 0 or 1 and vanishes slowly (fat tail) or rapidly. Such functions include
+q(υ; γ) = 1 ˆk2υ + 1 , q(υ; γ) = 1 ˆk3υ2 + 1 , q(υ; γ) = υ ˆk4υ2 + 1 . (3.30)
+This is because in exact form
+lim
+υ→∞
+U (τ, x, υ, r) = 1. (3.31)
+Hence, naturally, if we assume that N (τ, x, υ, r; ν) = 1, as υ increases, q(υ; γ) will vanish (either
+rapidly or slowly depending on the value ˆki which is trainable) and the exponential term increases to
+1 and resembles closely the limiting value in (3.31).
+In this research, we focus on two choices for q(υ; γ). The ﬁrst choice is based on the implementation in
+our previous work [30] where we solved the American stochastic volatility model and is given below:
+q(υ; γ) = γopt(υmax − υ)2. (3.32)
+Deep learning and American pricing models 10
+and we consider it on IMNA and IMNA-D. Here, γopt > 0 is trainable. It is observable that with
+q(υ; γ) presented in (3.32), the expression in the exponential term in (3.15) does not include the in-
+terest rate. In this instance, we try to keep the exponential term simple because of the limiting values
+of IMNA (especially for the second-order derivative terms) and assume that the discount factor has
+been factored in the neural network output N (τ, x, υ, r; ν). The second formulation is time and space
+dependent and the description will be given in the subsequent subsection when presenting a mixture
+of DNN solutions framework.
+For the ﬁrst-order derivatives of IMNA with respect to the interest rate and variance, we obtain as
+given below:
+∂M(τ, x, υ, r; νM )
+∂υ = e
+−x2q(υ;γ)
+2τ T
+( ∂N (τ, x, υ, r; ν)
+∂υ − x2 2τ T ∂q(υ; γ) ∂υ N (τ, x, υ, r; ν) ) . (3.33)
+Here, the essential boundaries are as follows:
+∂M(τ, 0, υ, r; νM )
+∂υ = ∂N (τ, 0, υ, r; ν) ∂υ , (3.34)
+∂M(0, x, υ, r; νM )
+∂υ = 0 ∀x > 0, υ < υmax, rmin < r < rmax. (3.35)
+For the ﬁrst-order derivatives of IMNA with respect to x, we obtain as follows:
+∂M(τ, x, υ, r; νM )
+∂x = e
+−x2q(υ;γ)
+2τ T
+( ∂N (τ, x, υ, r; ν)
+∂x − xq(υ; γ) τ T N (τ, x, υ, r; ν). ) . (3.36)
+Similarly,
+∂M(τ, 0, υ, r; νM )
+∂x = ∂N (τ, 0, υ, r; ν) ∂x , (3.37)
+∂M(0, x, υ, r; νM )
+∂x = 0 ∀x > 0, υ < υmax, rmin < r < rmax. (3.38)
+One of the important conditions to be satisﬁed when solving the American style pricing model is
+the value matching and high contact condition (also known as the smooth pasting condition). The
+left boundary condition for IMNA with respect to the transformed asset price x need to be informed
+about these two conditions for eﬃcient and accurate learning. In our previous works [25, 26, 27, 28], we
+coupled the value matching and smooth pasting conditions together to obtain a new Robin boundary
+condition term. In the context of this research, the Robin boundary condition term is as follows:
+M(τ, 0, υ, r; νM ) − ∂M(τ, 0, υ, r; νM ) ∂x − 1 = 0. (3.39)
+We also recognize the work of Kampen [17] that implemented similar Robin boundary condition
+presented in 3.39 for the multivariate American options. Furthermore, observing (3.23) and (3.37), it
+also implies that
+N (τ, 0, υ, r; ν) − ∂N (τ, 0, υ, r; ν) ∂x − 1 = 0. (3.40)
+This Robin boundary condition in (3.39) is coupled in the loss function during training. We will
+further elaborate on this boundary term in the following subsection. For the ﬁrst-order derivatives of
+IMNA with respect to τ , we obtain as given below:
+∂M(τ, x, υ, r; νM )
+∂τ = e
+−x2q(υ;γ)
+2τ T
+( ∂N (τ, x, υ, r; ν)
+∂τ + x2q(υ; γ) 2τ 2T N (τ, x, υ, r; ν). ) . (3.41)
+Similarly,
+∂M(τ, 0, υ, r; νM )
+∂τ = ∂N (τ, 0, υ, r; ν) ∂τ , (3.42)
+∂M(0, x, υ, r; νM )
+∂τ ̸= 0 ∀x > 0, υ < υmax, r > rmin. (3.43)
+For the sake of brevity, we ignore the descriptions of the mixed and non-mixed second-order derivatives
+of IMNA and refer the reader to our previous work [28]. It is worth mentioning that these derivatives
+of IMNA will predict the second-order Greeks after training.
+Deep learning and American pricing models 11
+4 Modularized DNN output with Multiplicative Ensembling
+All the DNN outputs considered across experiments for this research are formulated based on multi-
+plicative ensembling. Here diﬀerent DNN sub architectures are ﬁrst designed and are either directly
+multiplied or involve a linear combination of their multiples. The reason for such formulation is to
+enrich the network predictive performance and to further ensure that most of the important terminal
+condition are satisﬁed in exact form. In the following subsections, we will describe these DNN outputs
+used to formulate IMNA solution frameworks.
+4.1 DNN output with multiplicative ensembling
+Unbounded DNN output (UMDN): Because we ﬁxed the free boundary, some coeﬃcients of
+the transformed model involve the ratio of the derivatives of the early exercise boundary and the early
+exercise boundary itself, with the latter residing in the denominator. Again, it is important to observe
+that
+¯sf (τ, υ, r; νs) = 1 − N (τ, 0, υ, r; ν) = 1 − M(τ, 0, υ, r; νM ). (4.1)
+Here, if N (τ, 0, υ, r; ν) = 1 during training, the loss function will be singular and such will impact
+on the overall training procedure. Hence, we want such a scenario for which N (τ, x, υ, r; ν) ∈ R\{1}.
+Here, we use tf.where in Tensorflow to remove the possibility of N (τ, 0, υ, r; ν) = 1 during train-
+ing. Furthermore, as described in (3.40), the loss function is formulated to include a Robin boundary
+term to further ensure that the value matching and smooth pasting conditions are satisﬁed by coupling.
+Moreover, the multiplicative ensembled architecture
+N (τ, x, υ, r; ν) =
+M∑
+i=1
+ζiA2(ziT (τ ; νT )), zi = wi(1)τ + wi(2)x + wi(3)υ + wi(4)r; (4.2)
+T (τ ; νT ) =
+M∑
+i=1
+piA2(qiτ ), (4.3)
+A2(z) = As(z) − 1 Nr , As(z) = softmax(z); (4.4)
+is conﬁgured to ensure that the ﬁnal network output satisﬁes in exact form some of the terminal
+conditions for the value function such that
+¯sf (0, υ, r; ν) = sf (0, υ, r) = 1, ∀υ, r, (4.5)
+which implies that
+N (0, x, υ, r; ν) = 0, M(0, x, υ, r; νM ) = 0, ∀x, υ, r, ν. (4.6)
+Here, Nr is the number of entries in the array. The satisfaction of these terminal conditions by IMNA
+in exact form is possible due to the enforcing of these conditions on the ﬁrst sub-DNN output such
+that when τ = 0,
+A2(0) = 0, ∂A2(0) ∂z ̸= 0, T (0; νT ) = 0, N (0, x, υ, r; ν) = 0. (4.7)
+Bounded DNN output (BMDN): BMDN is similar to UMDN. The only discrepancy is that we
+consider bounded DNN output for BMDN such that
+N (τ, x, υ, r; ν) = (1 − ϵb) sin
+( M∑
+i=1
+ζiA2(ziT (τ ; νT ))
+)
+, zi = wi(1)τ + wi(2)x + wi(3)υ + wi(4)r;
+(4.8)
+Deep learning and American pricing models 12
+T (τ ; νT ) =
+M∑
+i=1
+piA2(qiτ ), (4.9)
+A2(z) = As(z) − 1 Nr , As(z) = softmax(z). (4.10)
+Here, 1 − ϵb ≈ 1 represents a safety factor.
+Self Re-organizing and Adaptive DNN Output (SRA-MDN): In our previous works [31],
+trigonometry DNN outputs presented huge importance in terms of predictive performance. Here, we
+intend to further exploit this importance by presenting SRA-MDN, a self re-organizing and adaptive
+DNN output activation function that can continuously and adaptively adjust itself during training.
+To this end, if we consider one hidden layer, then the SRA-MDN is as follows:
+N (τ, x, υ, r; ν) = ˆm1
+N∑
+n=1
+sin
+(
+0.05
+∑M
+i=1 ζiA2(ziT (τ ; νT ))
+n
+)
++ ˆm2
+N∑
+n=1
+sin2
+(
+0.05
+∑M
+i=1 ζiA2(ziT (τ ; νT ))
+n
+)
++ ˆm3
+N∑
+n=1
+sin3
+(
+0.05
+∑M
+i=1 ζiA2(ziT (τ ; νT ))
+n
+)
+, ˆm1, ˆm2, ˆm3 ∈ R. (4.11)
+Here, ˆm1, ˆm2, and ˆm3 are trainable and could continuously change the local minima and maxima
+of the trigonometry activation function in (4.11). It could further present importance in terms of
+circumventing the challenges of local minima during the optimization procedure.
+5 Modular DNN Architectures for IMNA and IMNA-D
+In modular DNN conﬁguration for this research, we consider three sub architectures. The sub
+architecture-1 takes only τ as the input and it is mainly coupled multiplicatively with the sub-
+architecture-2 and 3 in ensemble format to ensure satisfaction of some boundary and terminal con-
+ditions. In the following subsection, we present the considered DNN architectures for solving the
+American stochastic volatility and interest rate models as a free boundary problem.
+5.1 Two MLP networks with multiplicative ensembling
+The output of the simplest considered multiplicative modular DNN architecture is presented in (4.2)-
+(6.13). The architecture is displayed in Figure 1. The correponding solution framework is denoted as
+IMNA which was discussed in Section 3. It is also important to mention that we have implemented
+multiplicative modular DNN architecture in our previous work [28] where we solved American options
+pricing model with stochastic volatility using ensemble deep learning method.
+For sub architecture-1 with IMNA, we consider 6 hidden layers in the experiment section. The output
+of the ﬁrst four hidden layers are formulated with softmax activation function as given below:
+Hk(τ, x, υ, r; νk) = softmax (hk) , hk = [h1,k, h2,k, · · · hnk ,k]; (5.1)
+h1,k =
+nk−1∑
+j=1
+Hk−1 j (τ, x, υ, r; νk−1)wk j,1. (5.2)
+Deep learning and American pricing models 13
+For the ﬁfth hidden layer (before the one with multiplicative ensembling), we consider no activation
+function and further concatenate its output with the one obtained from the last two previous hidden
+layer such that
+H5(τ, x, υ, r; νk) = concatenate[h3, h4, h5]. (5.3)
+One of the reason for such implementation in (5.3) is to reduce vanishing gradient eﬀect due to the
+considered deeper layer. Finally, we mention that the hidden layer with multiplicative ensembling
+is designed with adjusted softmax activation function as explained in the previous section with one
+hidden layer.
+Figure 1: Conventional multiplicative modular DNN architecture.
+5.2 Multiplicative ensembled networks with domain decomposition strategy
+In our previous works [27, 30], we solved one- and two-dimensional American options and our ob-
+servation is that as dimension grows, complexity grows in the feature vector which in turn impact
+on computational training time. For the considered three dimensional American stochastic volatility
+and interest rate models, such was also observed. Furthermore the choice of structured grid with
+meshgrid could escalate the curse of dimensionality and further increase computational training time
+if the number of hidden layers and units increases.
+Here we consider domain splitting. To this end, we formulate batches of feature vectors representing
+each sub-domains only in the x-direction such that
+Dx = Dx1 ∪ Dx2 ∪ · · · Dxn (5.4)
+and consider independent weights for each batch, for which we concatenate them before the multiplica-
+tive ensembling with the sub-architecture-1 with τ as the only input as shown in Figure 2. We also
+refer the reader to the recent work of Fu et al. [12] where the authors implemented a domain decom-
+position strategy in a neural network framework for solving partial diﬀerential equations. Moreover,
+another reason for this implementation is because the space domain is not in the interval (0, 1) and the
+options value further vanishes at a reasonable far right of the space domain. Our observation is that
+optimality is paramount here on the domain decomposition and we only consider two sub-domains in
+the x-direction such that
+Dx1 = [(0, 1, (0, 1), (0, υmax), (0, rmax)], Dx2 = [(0, 1), (xi, xmax), (0, υmax), (0, rmax)], (5.5)
+where xi > 1 and xmax is the artiﬁcial far right boundary.
+Deep learning and American pricing models 14
+Figure 2: Multiplicative ensembled network with domain splitting.
+Moreover, for sub architecture-2 and -3, the output of ﬁrst three hidden layers are formulated with
+softmax activation function as given below:
+Hk(τ, x, υ, r; νk) = softmax (hk) , hk = [h1,k, h2,k, · · · hnk ,k]; (5.6)
+h1,k =
+nk−1∑
+j=1
+Hk−1 j (τ, x, υ, r; νk−1) ¯wk j,1. (5.7)
+The last hidden layer before the layer with multiplicative emsembling is formulated without an acti-
+vation function such that
+H4(τ, x, υ, r; νk) = concatenate[h3, h4]. (5.8)
+Finally, the hidden layer with multiplicative ensembling is designed with adjusted softmax activation
+function from which we obtain the network output.
+Remark. One important feature of the proposed multiplicative modular deep neural network conﬁgu-
+rations is that the activation functions are mostly a mix of softmax activation function and adjusted
+softmax function. We refer the reader to the work of Goodfellow et al. [13]. Moreover, the authors
+mentioned in their work [13] that though softmax activation function is mainly used as DNN output
+for classiﬁcation purposes, it can also be used as the activation function in the hidden layers. We also
+refer the reader to our previous work [28] where we solved the American stochastic volatility models
+with multiplicative ensemble deep learning method.
+In our implementation, as seen in (5.1)-(5.7), it could be possible that the weights wk j,1 that contribute
+substantially is given a higher value by the successive previous hidden layer (with softmax unit) re-
+sembling some kind of classiﬁcation on the weights wk j,1. If classiﬁcation is extreme, there will be a lot
+of zero or approximately zero entries in the layer’s output. We envisage this could be another reason
+why softmax activation function outperform other activation functions in this research. Across all our
+experiments, in terms of computational speed and accuracy, for sub architecture-2, no other activation
+functions have outperformed softmax activation function in most of the hidden layers. It could be that
+this gain is model speciﬁc. We hope to further understand its limitation for which we consider no
+activation function in the layer before the one with multiplicative ensembling.
+Deep learning and American pricing models 15
+6 Deep Learning Conﬁgurations for IMNA-MoS
+Here, we consider two extensions of IMNA, designed for solving Heston-CIR and Heston-HW (Heston-
+Vasicek) models. For the Heston-CIR, we represent the solution framework as IMNA-MoS-1. For
+Heston-HW (Heston-Vasicek), we represent the solution framework as IMNA-MoS-2. The IMNA-
+MoS-1 is as follows:
+Ms(x; νM ) =
+n∑
+i=1
+gi,o(x; νg)e−¯qi(x), x = (τ, x, υ, r), n = 18; (6.1)
+go(x; νo) = [g1,o(x; νo), g2,o(x; νo), · · · gn,o(x; νo)] = gf (x; νf )Wo. (6.2)
+The IMNA-MoS-2 is similar to IMNA-MoS-1 except that we introduce weighting parameter in the
+exponential term as given below:
+Ms(x; νM ) =
+n∑
+i=1
+gi,o(x; νg)e−ˆπi ¯qi(x),
+n∑
+i=1
+ˆπi = 1, x = (τ, x, υ, r), n = 18; (6.3)
+Here, ϵ > 0 is for regularization purpose and we mention that ˆπ is only weight dependent. Moreover,
+the weight matrix Wo ensures non-negativity such that
+Wo = [A1( ¯w1) A1( ¯w2) · · · A1( ¯wn)], (6.4)
+and
+Ai( ¯wi,j ) > 0,
+m∑
+i=1
+Ai( ¯wi,j ) = 1; (6.5)
+A1( ¯wj ) = softmax( ¯wj ). (6.6)
+We note that acting softmax activation on each column vector ensures that the conditions in (6.5)
+holds. Furthermore
+gf (x; νf ) = [gf , g2 f , g3 f , · · · , gm f ], m = 6. (6.7)
+Also, the softmax activation function enforces classiﬁcation on the functions gf and its powers. It also
+presents coeﬃcients whose linear combination with gf and its powers result to a polynomial form.
+Here, to avoid rapid growth of gf , we consider a unit output for the latter such that
+gf = cm arctan
+
+0.4T (τ ; νT )
+mf −1∑
+j=1
+Gf −1 j (x; νf −1)(wf j )2
+
+
++ cm sin
+
+0.1T (τ ; νT )
+mf −1∑
+j=1
+Gf −1 j (x; νf −1)(wf j )2
+
+ , (6.8)
+Gf −1 = softmax(gf −1), cm = 1 0.5π + 1 , 0 ≤ gf ≤ 1. (6.9)
+Here, we could have simply considered the arctan function. However, to alleviate vanishing gradient
+and to further ensure that input in the positive or negative real line yields positive or negative output,
+respectively, we consider the function gf in (6.8). The constant cm is for normalization purposse.
+Moreover, for one hidden layer, we choose
+T (τ ; νT ) =
+M∑
+i=1
+piA2(qiτ ), (6.10)
+A2(z) = A1(z) − 1 Nr , A1(z) = softmax(z). (6.11)
+Deep learning and American pricing models 16
+Here, Nr is the number of entries in the vector array. Our intention was to construct a non-negative
+DNN output. However, the only possible source of negativity is T (τ ; νT ). To make the MLA-MoS
+strictly non-negative, we could simply use τ in the design instead of T (τ ; νT ) or formulate the latter
+to be strictly non-negative.
+Furthermore, we describe the formulation of gf −r as follows:
+gf −r = [g1,f −r, g2,f −r, · · · , gmf −r ,f −r]. (6.12)
+gj,f −r = −
+mf −r−1∑
+k=1
+Gf −r−1 k (x; νf −r−1)(wf −r k,j )2, Gf −r−1 = softmax(gf −r−1), r = 1, · · · , Nf . (6.13)
+Moreover, we enable optionality in the choice of qi(x) in the form of mixture of functions such that
+¯q1(x) = γopt
+x2(υmax − υ)2
+τ + ϵτ
+, ¯q1(x) = γopt
+x2(υmax − υ)2
+υτ + ϵτ
+; (6.14)
+¯q3(x) = x2(γoptυmax − υ)2 τ + ϵτ , ¯q4(x) = x2(γoptυmax − υ)2 υτ + ϵτ ; (6.15)
+¯q5(x) = γopt
+x2(r + υmax − υ)2
+τ + ϵτ
+, ¯q6(x) = γopt
+x2(r + υmax − υ)2
+υτ + ϵτ
+; (6.16)
+¯q7(x) = γopt
+x2(υmax − υ)
+τ + ϵτ
+, ¯q8(x) = γopt
+x2(υmax − υ)
+υτ + ϵτ
+; (6.17)
+¯q9(x) = γopt
+x2
+τ + ϵτ
+, ¯q10(x) = γopt
+x2
+υτ + ϵτ
+; (6.18)
+¯q11(x) = γopt
+x2r2
+τ + ϵτ
+, ¯q12(x) = γopt
+x2r2
+υτ + ϵτ
+; (6.19)
+¯q13(x) = x2(γoptυmax − υ) τ + ϵτ , ¯q14(x) = x2(γoptυmax − υ) υτ + ϵτ ; (6.20)
+¯q15(x) = γopt
+(x + r)2
+τ + ϵτ
+, ¯q16(x) = γopt
+(x + r)2
+υτ + ϵτ
+; (6.21)
+¯q17(x) = γopt
+(x + r)2(υmax − υ)2
+τ + ϵτ
+, ¯q18(x) = γopt
+(x2 + r)2(υmax − υ)2
+υτ + ϵτ
+; (6.22)
+ϵτ ∈ [10−13, 10−6]. (6.23)
+7 Sampling Strategy and Optimization
+In this research, for input sampling, we consider grid reﬁnement strategy. Extensive experiments in our
+previous works on deep and shallow learning methods [27, 30] have motivated us further to consider
+grid reﬁnement strategies for solving the three-dimensional American stochastic volatility and interest
+rate models using our proposed modularized neural network models.
+Grid Stretching Strategy: The use of mesh reﬁnement method for enhancing accuracy in numer-
+ical method is well documented in literature, especially, when the model exhibits inherent or induced
+irregularity. Here, we understand that such discontinuity exists in the terminal point and possibly
+the left boundary point of higher-order Greeks in the transformed asset price direction. In our previ-
+ous work [27, 30], we implement suite of stretching strategy. Here, we consider only grid stretching
+strategy based on the sinh function as follows
+τs = s1 sinh
+[
+arcsinh
+( τmax
+s1
+) τ
+τmax
+]
+, xs = s2 sinh
+[
+arcsinh
+( xM
+s2
+) x
+xM
+]
+, xM ∈ {1, xmax} (7.1)
+Deep learning and American pricing models 17
+υs = s3 sinh
+[
+arcsinh
+( υmax
+s3
+) υ
+υmax
+]
+, rs = s4 sinh
+[
+arcsinh
+( rmax
+s4
+) r
+rmax
+]
+. (7.2)
+Here, the critical point is at (τmin, xmin, υmin, rmin) = (0, 0, 0, 0). Figure 3 shows the representation
+of grids based on uniform and uniformly stretched sampling. For IMNA-D, we only stretched the
+x-domain in Dx1 .
+Optimization Procedure: For the optimization procedure, the cost function is formulated to in-
+corporate the Robin boundary term which couples the value matching and smooth pasting conditions
+and the PDE loss functions as given below:
+Lf (νM ) = 1 N N∑ i=1 [LiM(τi, xi, υi, ri; νM )]2
++ 1 Nb
+Nb∑
+j=1
+[
+M(τj , 0, υj , rj ; νM ) − ∂M(τj , 0, υj , rj ; νM ) ∂x − 1 ]2 , (7.3)
+where,
+Li = ∂ ∂τ + β1(τi, υi, ri; νs) ∂2 ∂x2 + β2(τi, υi, ri; νs) ∂2 ∂r2 + β3(τi, υi, ri; νs) ∂2 ∂υ2 + β4(τi, υi, ri; νs) ∂ ∂x∂r
++ β5(τi, υi, ri; νs) ∂ ∂x∂r + β6(τi, υi, ri; νs) ∂ ∂x∂υ + β7(τi, υi, ri; νs) ∂ ∂x
++ β8(τi, υi, ri; νs) ∂ ∂r + ri = 0. (7.4)
+(a) Stretched grid sampling in τ , x, and υ direc-
+tions.
+(b) Uniform grid sampling in τ , x, and υ directions.
+Figure 3: Input sampling and sample strategies in 3D representation.
+The coeﬃcients βi for the three dimensional free boundary American Heston-CIR and Heston-HW
+models are presented in (2.12)-(2.16). The weights represented as ν are optimized by solving the
+minimization problem as given below:
+arg min
+ν
+Lf (νM ) subject to ¯sf (τi, υi, ri; νs) = 1 − M(τi, 0, υi, ri; νM ). (7.5)
+Deep learning and American pricing models 18
+We further note the simplicity for which we account for the value matching and smooth pasting
+conditions in this work. Here, we revisit the comments of Boyarchenko and Levendorski˘I [6] (which we
+mentioned earlier in the introduction section) regarding the challenges in accounting for the smooth
+pasting condition in high-dimensional American options pricing models. The Robin boundary term
+for any given j in the cost function presented in (7.3) couples the smooth pasting and value matching
+conditions as described below:
+M(τj , 0, υj , rj ; νM ) = 1 − ¯sf (τj , υj , rj ; νs), ∂M(τj , 0, υj , rj ; νM ) ∂x = −¯sf (τj , υj , rj ; νs). (7.6)
+It implies that
+M(τj , 0, υj , rj ; νM ) − 1 − ∂M(τj , 0, υj , rj ; νM ) ∂x = 0, (7.7)
+from which we obtain the coupled Robin boundary term included in (7.3). This is also the PINN
+informed extreme condition method [32] (soft constraint). Finally, we comment that any of the
+outputs of IMNA, IMNA-D and IMNA-MoS and their derivatives predict the surfaces of the early
+exercise boundary, value function and the ﬁrst and second order Greeks after training.
+8 Experiments
+In this section, we conduct some experiments to verify and validate the importance and performance
+of our multiplicative modular neural network method for solving the three-dimensional free boundary
+stochastic volatility and interest rate models. Our experiments were conducted on a computer with
+an 11th Gen Intel Core i7-1165G7 processor running at 2.80 GHz on a 64-bit Windows 10 operating
+system. Our codes were written in Python with Tensorflow. In the following subsections, we aim to
+understand and possibly validate the contribution of our proposed method by comparing our results
+with some of the few existing results.
+8.1 Experiment for the American Heston-CIR
+Our ﬁrst experiment for this section considers the three dimensional free boundary American Heston-
+CIR model trained and predicted with IMNA-MoS on a single-set of parameters and multi-set of
+variables given as (T, ρ1,2, ρ1,2, ρ2,3, σ1, σ2, κ, θ, a, b) and (τ, x, υ, r), respectively. The options parame-
+ters and the hyperparameter of the considered DNN architectures are listed in Tables 1-2, respectively.
+Table 1: Options parameters for the three dimensional free boundary American style Heston-CIR
+model.
+Parameters Values
+K 90, 100, 110
+S0 100
+T 1 12 , 1 4 , 1 2
+(υmin, υmax), (rmin, rmax) (0.0, 0.5), (0.0, 0.2)
+(xmin, xmax), (τmin, τmax) (0.0, 3.5), (0.0, 1.0)
+σ1, σ2 0.20, 0.08
+ρ1,2, ρ1,3, ρ2,3 -0.26, -0.26 , 0
+κ, θ 1.58, 0.03
+b, a 0.26, 0.04
+Remark. We note that the normalization of the strike price and value function allows us to predict
+with a unit strike price. Hence, after training, for any given strike price K, we can obtain the solution
+of the early exercise boundary, the value function, and Greeks. This normalization enables us to avoid
+the computational eﬀort of re-training the model for any given strike price.
+Deep learning and American pricing models 19
+Table 2: Parameters of the modular neural network architectures based on IMNA-MoS.
+Hyperparameters Values
+IMNA-MoS-1 and IMNA-MoS-2
+Hidden layers 5, 2
+Units in the sub architecture-1 (48,32,24,16,6)
+Units in the sub architecture-2 (48,24)
+General Hyperparameters
+Training steps 20000
+Starter learning rate 0.1
+Learning rate decay Yes (exponential)
+Decay step, Decay rate 2000, 0.80
+Optimizer, β1, β2, ϵadam Adam, 0.994, 0.999, 10−8
+Stretching Yes
+Instead of implementing a uniform unit across the layers, we consider a network with units that
+decreases across hidden layers. Here, we intend to preserve some level of shallowness as the number
+of hidden layers increase. Such has been reported in existing literature [21] and our previous work
+[27, 30] where we considered unit that decreases across layers. It is also observable from Table 1 that
+our architecture admits very small number of neurons and few hidden layers in some architecture.
+In the subsequent subsections, we aim to demonstrate to a reasonable extent the performance of
+our proposed modular and interactive deep learning methods with some better performing existing
+methods.
+Table 3: Solutions of the value function with IMNA-MoS-1. Here, a stretched parameter s1 =
+0.04, s2 = 0.02, s3 = 0.04, s4 = 0.04 with T = 1 2 , υ0 = 0.04, and r0 = 0.04 are considered.
+Methods K = 90 K = 100 K = 110
+Boyarchenko and Levendorski˘I [6] 1.362 4.574 10.896
+Medvedev and Scaillet [22] 1.357 4.559 10.789
+Longstaﬀ and Schwartz [20] 1.351 4.578 10.912
+IMNA and UMDN
+(10 × 10 × 10 × 10) stretched dataset
+Value function 1.350 4.613 1.0931
+Early exercise boundary 75.141 83.490 91.334
+(14 × 14 × 14 × 14) stretched dataset
+Value function 1.354 4.601 10.962
+Early exercise boundary 74.885 83.207 91.527
+(16 × 16 × 16 × 16) stretched dataset
+Value function 1.310 4.581 10.962
+Early exercise boundary 74.850 83.167 91.483
+Deep learning and American pricing models 20
+(a) Early exercise boundary for a ﬁxed interest rate.
+ (b) Value function for ﬁxed variance and interest rate.
+(c) Early exercise boundary for a ﬁxed variance.
+ (d) Value function for ﬁxed time and interest rate.
+(e) Early exercise boundary for a ﬁxed time.
+ (f) Value function for a ﬁxed time and variance.
+Figure 4: Early exercise boundary and value function surfaces for the Heston-CIR model with IMNA-
+MoS-1 and (16 × 16 × 16 × 16) stretched dataset and T = 1 2 .
+Deep learning and American pricing models 21
+(a) Delta surface for ﬁxed variance and interest rate.
+ (b) Delta surface for ﬁxed time and interest rate.
+(c) Rho surface for ﬁxed variance and interest rate.
+ (d) Rho surface for ﬁxed time and interest rate.
+(e) Vega surface for ﬁxed variance and interest rate.
+ (f) Gamma surface for ﬁxed variance and interest rate.
+Figure 5: Greek surfaces for the Heston-CIR model with IMNA-MoS-1 and (16×16×16×16) stretched
+dataset and T = 1 2 .
+Deep learning and American pricing models 22
+Table 4: Comparison of prediction with Heston-CIR model with IMNA-MoS-1. Here, a stretched
+parameter s1 = 0.04, s2 = 0.02, s3 = 0.04, s4 = 0.04 with T = 1 2 and r0 = 0.04 are considered.
+υ = 0.09 υ = 0.16
+Methods/K 90 100 110 90 100 110
+Boyarchenko and Levendorski˘I [6] 2.852 6.717 12.773 4.667 8.986 14.972
+Medvedev and Scaillet [22] 2.822 6.654 12.680 4.575 8.840 14.781
+Longstaﬀ and Schwartz [20] 2.819 6.678 12.678 4.573 8.843 14.785
+IMNA
+(10 × 10 × 10 × 10) stretched dataset
+Value function 2.889 6.744 12.797 4.634 8.929 14.886
+Early exercise boundary 67.390 74.877 82.365 60.071 66.746 73.420
+(14 × 14 × 14 × 14) stretched dataset
+Value function 2.745 6.597 12.683 4.545 8.840 14.811
+Early exercise boundary 67.760 75.289 82.818 60.350 67.055 73.761
+(16 × 16 × 16 × 16) stretched dataset
+Value function 2.875 6.746 12.820 4.617 8.888 14.850
+Early exercise boundary 66.836 74.262 81.688 59.851 66.501 73.151
+The ﬁrst experiment for this subsection was carried out using the options parameters in the work of
+Medvedev and Scaillet [22] and Boyarchenko and Levendorski˘I [6] as presented in Table 2. To verify
+the performance of the suite of proposed deep learning solution frameworks, we compared our results
+with the ones presented in the work of Boyarchenko and Levendorski˘I [6] based on the analytical
+approach of Medvedev and Scaillet [22], Wiener-Hopf factorization method of Boyarchenko and Lev-
+endorski˘I [6], and the LSM algorithm of Longstaﬀ and Schwartz [20]. Because Medvedev and Scaillet
+[22] mentioned in their work that the approximation of their analytical method remains accurate up
+to half a year, we considered expiry time up to half a year for this particular experiment. The results
+and plot proﬁles of the DNN prediction of the early exercise boundary and value function are listed
+and displayed in Tables 3 and 5.
+The observation from Tables 3 and 5 is that, generally, the results obtained from IMNA-MoS are rea-
+sonably close to those obtained from the analytical approach of Medvedev and Scaillet [22], Wiener-
+Hopf factorization method of Boyarchenko and Levendorski˘I [6], and the LSM algorithm of Longstaﬀ
+and Schwartz [20]. Moreover, our result was obtained using very small stretched dataset. The small
+stretched dataset reduces runtime during training. It could further enable faster prediction of surfaces
+of the early exercise boundary, value functions and Greeks, from which the curves and surfaces are
+sliced out for comparison with existing methods and visualization, respectively. Having such accuracy
+and computing the early exercise boundary curve with small prediction in seconds presents some level
+of advantage based on our proposed deep learning method over the Longstaﬀ and Schwartz algorithm
+[20] and the ﬁnite diﬀerence method. We also observed that with an eﬃcient architecture, our method
+could be easily extendible to higher dimensional American options like the American basket-FX (for-
+eign exchange) options with multiple stochastic non-tradable assets due to the simplicity for which we
+accounted for the value matching and smooth pasting conditions.
+Finally, in this subsection, we present the plots of the early exercise boundary surfaces, value function,
+and Greeks. We note that we sliced the predictions of the early exercise boundary, a function of time,
+variance, and interest rate so that we can easily represent the prediction in 3D plots. Here, we sliced
+the data obtained from the prediction and presented plot proﬁle for the early exercise boundary
+as a function of two independent variables. The plots for the value function and the Greeks are
+also obtained in similar fashion. The plot proﬁles for the early exercise boundary, value function,
+and some of the Greeks are displayed in Figures 4 and 5. In general, our observation is that plots
+are reasonably smooth. The option value vanishes as we move out of the money, and the Delta
+Deep learning and American pricing models 23
+sensitivity is reasonably in the interval of [-1,0]. It is worth noting that the method of Boyarchenko
+and Levendorski˘I [6] presented the plot proﬁles of the early exercise boundary in their literature while
+the method of Medvedev and Scaillet [22] did not present the plots. Moreover, the results and plots
+of the ﬁrst and second-order Greeks were not reported in the work of Boyarchenko and Levendorski˘I
+[6].
+Table 5: Comparison of prediction with Heston-CIR model with IMNA-MoS. Here, a stretched pa-
+rameter s1 = 0.04, s2 = 0.02, s3 = 0.04, s4 = 0.04 with υ0 = 0.04, and r0 = 0.04 are considered.
+T = 1/12 T = 1/4
+Methods/K 90 100 110 90 100 110
+Boyarchenko and Levendorski˘I [6] 0.077 2.122 10.001 0.604 3.449 10.318
+Medvedev and Scaillet [22] 0.076 2.135 10.000 0.612 3.459 10.312
+Longstaﬀ and Schwartz [20] 0.075 2.150 10.018 0.621 3.462 10.308
+IMNA
+(10 × 10 × 10 × 10) stretched dataset
+Value function 0.095 2.201 10.001 0.630 3.500 10.364
+Early exercise boundary 81.527 90.586 99.644 77.467 86.074 94.682
+(12 × 12 × 12 × 12) stretched dataset
+Value function 0.068 2.138 10.001 0.596 3.474 10.348
+Early exercise boundary 81.547 90.608 99.669 77.719 86.355 94.990
+(14 × 14 × 14 × 14) stretched dataset
+Value function 0.078 2.147 10.003 0.630 3.533 10.332
+Early exercise boundary 81.401 90.446 99.490 77.893 86.547 95.202
+8.2 Experiment for the American Heston-Vasicek model
+In this subsection, we conduct a second experiment for the Heston-Vasicek model using IMNA-MoS-2.
+Here, we consider the example in the work of Samimi et al.[33] with the options parameter listed in
+Tables 1.
+Table 6: Solutions of the value function with Heston-Vasicek model and IMNA-MoS-2. Here, a
+stretched parameter s1 = 0.04, s2 = 0.02, s3 = 0.04, s2 = 0.04 with T = 1 2 , υ0 = 0.09, and r0 = 0.04
+are considered.
+Methods K = 90 K = 100 K = 110
+Samimi et al. [33] 2.7236 6.5022 12.5314
+IMNA-MoS
+(8 × 8 × 8 × 8) stretched dataset
+Value function 2.8877 6.6371 12.6968
+Early exercise boundary 67.7848 75.3164 82.8480
+(10 × 10 × 10 × 10) stretched dataset
+Value function 2.8280 6.7083 12.7899
+Early exercise boundary 67.4609 74.9565 82.4522
+(14 × 14 × 14 × 14) stretched dataset
+Value function 2.7646 6.6241 12.7004
+Early exercise boundary 67.6860 75.2067 82.7274
+(16 × 16 ×

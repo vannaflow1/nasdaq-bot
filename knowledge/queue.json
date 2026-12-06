@@ -1,1 +1,104 @@
-[]
+[
+ {
+  "id": "openalex:W2130869501",
+  "title": "Transport phenomena in nanofluidics",
+  "abstract": "The transport of fluid in and around nanometer-sized objects with at least one characteristic dimension below $100\\phantom{\\rule{0.3em}{0ex}}\\mathrm{nm}$ enables the occurrence of phenomena that are impossible at bigger length scales. This research field was only recently termed nanofluidics, but it has deep roots in science and technology. Nanofluidics has experienced considerable growth in recent years, as is confirmed by significant scientific and practical achievements. This review focuses on the physical properties and operational mechanisms of the most common structures, such as nanometer-sized openings and nanowires in solution on a chip. Since the surface-to-volume ratio increases with miniaturization, this ratio is high in nanochannels, resulting in surface-charge-governed transport, which allows ion separation and is described by a comprehensive electrokinetic theory. The charge selectivity is most pronounced if the Debye screening length is comparable to the smallest dimension of the nanochannel cross section, leading to a predominantly counterion containing nanometer-sized aperture. These unique properties contribute to the charge-based partitioning of biomolecules at the microchannel-nanochannel interface. Additionally, at this free-energy barrier, size-based partitioning can be achieved when biomolecules and nanoconstrictions have similar dimensions. Furthermore, nanopores and nanowires are rooted in interesting physical concepts, and since these structures demonstrate sensitive, label-free, and real-time electrical detection of biomolecules, the technologies hold great promise for the life sciences. The purpose of this review is to describe physical mechanisms on the nanometer scale where new phenomena occur, in order to exploit these unique properties and realize integrated sample preparation and analysis systems.",
+  "track": "prop",
+  "url": "https://link.aps.org/pdf/10.1103/RevModPhys.80.839",
+  "source": "OpenAlex (prop mission)",
+  "topic": "prop: barrier probability Brownian motion drift",
+  "score": 4,
+  "queued": "2026-12-06",
+  "text_failed": true
+ },
+ {
+  "id": "openalex:W7242018461",
+  "title": "Ito \u2014 Stochastic Volatility & Path-Dependent Pricing Engine",
+  "abstract": "Ito is an offline-first, terminal-based quantitative stochastic volatility and path-dependent derivatives pricing, risk attribution, and dynamic hedging engine written in modern C++20 for institutional derivatives desks, quantitative researchers, and volatility portfolio managers. The system models non-linear payoff convexity, stochastic variance dynamics, and abrupt market discontinuities across multi-asset option books, rejecting the classical Black\u2013Scholes\u2013Merton dogma of constant log-normal volatility and frictionless continuous replication. Rejecting both naive Gaussian diffusions and slow single-threaded script estimators\u2014which systematically misprice tail skew, barrier breach probabilities, and cross-Greek crash exposures\u2014Ito treats derivative valuation and hedging as a high-throughput, martingale-consistent stochastic control problem over coupled jump-diffusion processes: Bates & Heston Stochastic Volatility Dynamics: Solves the coupled asset-variance stochastic differential equations ($dS_t / S_{t^-} = (r - q - \\lambda_J k_J)\\,dt + \\sqrt{v_t}\\,dW_t^S + (e^J - 1)\\,dN_t$, $dv_t = \\kappa(\\theta - v_t)\\,dt + \\xi\\sqrt{v_t}\\,dW_t^v$) via Andersen's Quadratic-Exponential Martingale-Corrected (QE-M) discretization with exact drift compensation $K_0^*$, preventing negative variance and eliminating discretization bias. Sobol Quasi-Monte Carlo & Brownian Bridge Path Construction: Integrates 64-dimensional Joe & Kuo low-discrepancy Sobol sequences with digital scrambling, dyadic Brownian Bridge ordering, antithetic variates, and optimal-$\\beta$ analytical control variates, achieving deterministic convergence across millions of trajectories in sub-second wall-clock times. Semi-Analytical Fourier & Trap-Free Benchmarks (Zero Cloud Dependency): Implements pure C++20 Albrecher branch-cut-free Heston characteristic functions, Fang\u2013Oosterlee COS cosine expansions, and multi-panel Gauss\u2013Legendre Lewis integrals alongside Reiner\u2013Rubinstein continuous barrier, Kemna\u2013Vorst geometric Asian, and 800-step CRR binomial benchmarks for exact analytical verification. Key Analytical Capabilities: Multi-Instrument Exotic & Early-Exercise Valuation Suite: Prices European, American (via Structure-of-Arrays Longstaff\u2013Schwartz LSMC polynomial-variance regression), Arithmetic and Geometric Asian, Up/Down-and-In/Out Barrier (using Rao-Blackwellized Brownian Bridge survival weights $P_{\\text{surv}} = \\prod_k (1 - p_{\\text{hit},k})$), Lookback, and Cholesky-correlated Multi-Asset Baske",
+  "url": "https://doi.org/10.5281/zenodo.24714747",
+  "source": "OpenAlex",
+  "date": "2026-12-01",
+  "score": 23,
+  "queued": "2026-12-06",
+  "text_failed": true
+ },
+ {
+  "id": "openalex:W7240941291",
+  "title": "Momentum Crashes in China: Predicting Crash States with Financing Constraints, Retail Flows and Option-Implied Tail Risk",
+  "abstract": "The momentum provides positive average gains, yet may be susceptible to uncommon crashes events that have extremely negative skewness (Daniel and Moskowitz, 2016). Our research considers state-sensitive momentum risk in China as well as offers one comprehensive reproducible identification-prediction-trading model. The ex ante labeling of crash states can both be done based on a rolling-quantile method and an alternative regime-switching (HMM) approach. Crash probabilities are estimated by funding constraints, retail flows and option-implied left-tail risk, and subsequently converted into operational exposure-scaling rules. Of all rolling out-of-sample tests, option-implied tail measurements provide the greatest additional information content, whereas the combination of all signal yields better discrimination (AUC), calibration, and economic performance. Probability-based timing overlays decrease losses and negative skewness, and enhance net Sharpe ratios subject to short-sale and price-limit constraints. Our findings connect intermediary constraints, retail behavior, and derivative implied tail risk to state-dependent factor risk in an emerging market.",
+  "url": "https://system.wisacad-pub.com/index.php/ies/article/download/343/440",
+  "source": "OpenAlex",
+  "date": "2026-11-29",
+  "score": 19,
+  "queued": "2026-12-06",
+  "text_file": "knowledge/papers/openalex_W7240941291.txt"
+ },
+ {
+  "id": "arxiv:2612.05866v1",
+  "title": "The Consensus Trap: LLM-Driven Algorithmic Trading, Crowding, and Fragility in Digital Asset Markets",
+  "abstract": "Institutional traders increasingly deploy foundation large language models (LLMs) to parse real-time news and execute low-latency algorithmic strategies, yet shared model architectures risk synchronizing order flows across the market. Exploiting the public launch of GPT4 as an exogenous shock in a 24/7 digital asset market free of trading halts, we employ a triple-difference (DDD) design across 20 major digital assets, comparing news-intensive to news-sparse digital assets during acute information arrivals. We uncover a fundamental efficiency-fragility trade-off: while foundation LLMs compress effective bid-ask spreads and accelerate intraday price discovery during news shocks, they simultaneously trigger a 48.30% surge in intraday flash crash tail risk. Using explainable machine learning, including Extreme Gradient Boosting (XGBoost) and Shapley Additive Explanations (SHAP), along with non-parametric bootstrap mediation, we show that non-linear cross-asset algorithmic crowding mediates 47.22% of the tail-risk amplification, whereas granular order splitting acts as a benign liquidity-provision mechanism. At the systemic level, unsupervised regime-switching and network structure analyses reveal that AI-driven synchronization increases latent contagion-regime occupancy, intensifies cross-group return co-movement, and expands multi-asset co-crash breadth by 54.57%. These findings remain robust to macroeconomic confounders, placebo falsifications, and alternative microstructure specifications. Finally, a friction-adjusted out-of-sample backtest demonstrates that conditioning market-making exposure on real-time crowding signals substantially mitigates flash-crash drawdowns. Overall, model homogeneity in AI trading acts as a novel channel of endogenous systemic fragility, underscoring the need for crowding-aware risk controls.",
+  "url": "https://arxiv.org/abs/2612.05866v1",
+  "pdf": "https://arxiv.org/pdf/2612.05866v1",
+  "source": "arXiv",
+  "date": "2026-12-03",
+  "score": 18,
+  "queued": "2026-12-06",
+  "text_file": "knowledge/papers/arxiv_2612.05866v1.txt"
+ },
+ {
+  "id": "openalex:W7242563495",
+  "title": "A state-dependent adjustment to the Black-Scholes delta for TAIEX options under proportional transaction costs",
+  "abstract": "This paper tests whether a state-dependent hedge reduces the cost-adjusted error of daily hedging for monthly TAIEX index options. BMS-TXO 1.4.2.post1 adjusts the delta implied by each option\u2019s settlement price using a correction selected on chronologically earlier observations. The benchmarkfits one Black\u2013Merton\u2013Scholes volatility per day. Both rules hedge the same short options with same-expiry futures and pay one basis point per side on futures trades. The model outperformed flat volatility Black\u2013Merton\u2013Scholes on after-cost root mean square hedging error in all four evaluation windows. In a 2022\u20132023 historical replay spanning 7,648 contract intervals, error fell from 10.896 to 9.716 basis points of opening futures value, a 10.83% reduction. The primary October 2026 test yielded a smaller reduction of 1.47% over 11 active sessions. Its paired 95% confidence interval for the gain ranged from \u22120.713 to 0.793 basis points. Reductions were 1.19% in the previously examined April\u2013September window and 6.42% in the overlapping October\u2013November extension. The historical gain was concentrated in 2022, while evidence from the short primary test remains inconclusive.",
+  "url": "https://doi.org/10.5281/zenodo.24833268",
+  "source": "OpenAlex",
+  "date": "2026-12-04",
+  "score": 16,
+  "queued": "2026-12-06",
+  "text_failed": true
+ },
+ {
+  "id": "openalex:W7242019424",
+  "title": "A Regime-Adaptive Fractional-Order Neural Stochastic State-Space Model: A Financial Volatility Forecasting Framework Integrating Long-Term Memory, Market State Switching, and Nonlinear Learning",
+  "abstract": "Financial volatility exhibits clustering, heavy tails, long memory, and state dependence, yet GARCH-family models and purely data-driven learners capture only a subset of these features. We propose a regime-adaptive fractional-order neural stochastic state-space model that unifies latent regimes, regime-specific tempered fractional memory, spline-based nonlinear residuals, and Student-t mixture innovations within a single constrained recursion. We establish well-posedness, stability, positivity, and finite bounds on recursive errors under Lipschitz and contraction conditions. Using a Garman\u2013Klass range-based variance proxy for ten OHLC instruments and a close-to-close proxy for two FRED series, we evaluate 12 assets against nine benchmarks using a chronological 60/20/20 split. The proposed model achieves the best average ranks in RMSE (3.167) and QLIKE (2.000) and the second-best average rank in MAE (3.917). Pooled Diebold\u2013Mariano tests yield statistically significant results at the 5% level against all nine benchmarks under QLIKE, although asset-level gains over strong neural and fractional benchmarks are modest. Ablation results show that regime gating improves one-step accuracy, whereas fractional memory primarily benefits medium-to-long forecast horizons. Sensitivity and robustness checks support these findings. The gains over strong benchmarks vary by loss function and forecast horizon.",
+  "url": "https://www.mdpi.com/2227-7390/14/23/4409/pdf",
+  "source": "OpenAlex",
+  "date": "2026-12-01",
+  "score": 16,
+  "queued": "2026-12-06",
+  "text_failed": true
+ },
+ {
+  "id": "openalex:W4416897195",
+  "title": "Explainable Deep Learning for American Rate and Volatility Models",
+  "abstract": "This research presents an explainable, modular deep learning method for American option valuation under constant and stochastic volatility and interest rate models. We reformulate the resulting free boundary problem using the Landau transformation. Our neural network implementation normalizes the time domain and value function interval. We design various network architectures, leading to a range of approximants (which we term IMNA, IMNA -D, and IMNA - MoS), which predict the value function, Greeks, and early exercise boundary, as illustrated with several examples",
+  "url": "https://www.researchsquare.com/article/rs-8233569/latest.pdf",
+  "source": "OpenAlex",
+  "date": "2026-12-02",
+  "score": 15,
+  "queued": "2026-12-06",
+  "text_file": "knowledge/papers/openalex_W4416897195.txt"
+ },
+ {
+  "id": "openalex:W7241941499",
+  "title": "Integrating High-Frequency Realized Measures Into ASHARV Framework for Enhanced Volatility Forecasting",
+  "abstract": "This study aims to extend the Asymmetric Stochastic Heteroskedastic Autoregressive Volatility (ASHARV) framework by developing two novel models that fully leverage high-frequency data, addressing the limitation of existing ASHARV models that do not exploit such data. The two proposed models are ASHARV-X, which incorporates exogenous variables such as realized volatility, and ASHARV-CJ, which further decomposes these variables into continuous and jump components. In terms of methods and analysis, this study applies a Bayesian Markov Chain Monte Carlo approach with an Adaptive Random Walk Metropolis algorithm to estimate the parameters of the proposed models using Tokyo Stock Price Index data. The findings demonstrate that both extended models significantly outperform the baseline model in volatility fitting and forecasting; including exogenous variables greatly improves model fit, whereas decomposing into continuous and jump components yields only a marginal increase in forecasting accuracy. In terms of novelty and improvement over existing approaches, this research advances high-frequency data volatility modeling by integrating realized measures and their jump decomposition into the ASHARV framework, providing valuable insights for investment decision-making and risk management, and directly contributing to achieving Sustainable Development Goal 8 (Decent Work and Economic Growth) by enhancing financial market stability and supporting sustainable economic resilience.",
+  "url": "https://hightechjournal.org/index.php/HIJ/article/download/1284/413",
+  "source": "OpenAlex",
+  "date": "2026-12-01",
+  "score": 14,
+  "queued": "2026-12-06",
+  "text_file": "knowledge/papers/openalex_W7241941499.txt"
+ },
+ {
+  "id": "arxiv:2612.05357v1",
+  "title": "Mean-Reverting Neural Controlled Stochastic Differential Equations for Financial Volatility Forecasting",
+  "abstract": "Financial volatility forecasting remains challenging due to volatility persistence, nonstationarity, and abrupt market fluctuations. Existing structured neural stochastic differential equations (SDEs) incorporate observations through learned transformations rather than directly using changes in the observed path to drive latent dynamics. We propose a mean-reverting neural controlled stochastic differential equation (ReC-SDE) that decomposes the latent drift into learnable coordinate wise mean reversion and an observation path controlled neural term, while retaining multiplicative latent diffusion. This decomposition enables direct responses to observed fluctuations while counteracting excessive latent state growth. We further introduce a heteroskedastic extension (HReC-SDE) with a novel variance augmented diffusion mechanism that decouples the overall magnitude of stochastic variation from its coordinate-wise modulation. The mechanism combines a positive stochastic variance process motivated by continuous time GARCH diffusion limits with bounded state-dependent diffusion. Under stated assumptions, we establish finite horizon well-posedness, variance positivity, dissipativity, and initial-state perturbation bounds, together with almost sure exponential stability of ReC-SDE under stronger conditions. The proposed models achieve the two lowest mean squared errors across all evaluated financial volatility series and the best average performance ranks. HReC-SDE achieves the lowest QLIKE on most series. Ablation experiments demonstrate the effectiveness of the architectural components, while additional evaluations show the point-forecasting advantages of ReC-SDE across varying forecast horizons and missing observation settings.",
+  "url": "https://arxiv.org/abs/2612.05357v1",
+  "pdf": "https://arxiv.org/pdf/2612.05357v1",
+  "source": "arXiv",
+  "date": "2026-12-03",
+  "score": 13,
+  "queued": "2026-12-06",
+  "text_file": "knowledge/papers/arxiv_2612.05357v1.txt"
+ }
+]

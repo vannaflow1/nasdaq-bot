@@ -1,5 +1,35 @@
 [
 {
+"title": "VolSDEFactor: Learning Symbolic Factors for Stochastic Volatility Forecasting",
+"learned": "The paper proposes VolSDEFactor, a method that discovers symbolic mathematical formulas and uses them as factors in an Ornstein\u2011Uhlenbeck stochastic volatility model, achieving better cross\u2011sectional volatility forecasts (higher IC/ICIR, lower QLIKE) on Chinese equity universes while needing far fewer formula searches.",
+"concepts": [
+"symbolic factor discovery",
+"Ornstein\u2011Uhlenbeck volatility model",
+"Transformer\u2011based expression generator",
+"information coefficient (IC)",
+"QLIKE loss"
+],
+"relevance": 2,
+"verdict": "",
+"url": "https://arxiv.org/abs/2612.03947v1",
+"date": "2026-12-06"
+},
+{
+"title": "Macroeconomic information and gold futures volatility forecasting across market periods: A heterogeneous autoregressive\u2013machine learning comparison on COMEX",
+"learned": "A hybrid HAR-LSTM model beats standard HAR and GARCH models in forecasting gold futures volatility, while adding macro variables like VIX or oil provides no benefit.",
+"concepts": [
+"HAR model",
+"LSTM neural network",
+"volatility forecasting",
+"machine learning vs econometric",
+"macro variables"
+],
+"relevance": 2,
+"verdict": "not testable with my data yet",
+"url": "https://businessperspectives.org/images/pdf/applications/publishing/templates/article/assets/25783/IMFI_2026_04_Wareesri.pdf",
+"date": "2026-12-06"
+},
+{
 "title": "The Hidden Architecture of Price: How Dealer Flows Shape Every Intraday Move",
 "learned": "Dealer gamma exposure (as measured by SpotGamma TRACE/HIRO data) appears to drive SPX intraday moves, especially when the market is in a negative\u2011gamma regime.",
 "concepts": [
@@ -4267,36 +4297,6 @@
 "relevance": 1,
 "verdict": "not testable with my data yet",
 "url": "https://arxiv.org/pdf/2603.07600",
-"date": "2026-10-18"
-},
-{
-"title": "From Arbitrage Removal to Density Extraction: A Model-Free Framework for Short-Dated Options",
-"learned": "Very short-dated options (a few hours to a week to expiry) have tiny premiums and wide bid-ask spreads, so mid prices are unreliable and quotes can even seem to allow free-money (static arbitrage) trades. The authors first strip out quotes that would allow such arbitrage at the actual bid and ask prices (ARIES), then fit the smoothest, least-assuming price distribution that stays inside every bid-ask range (SEDEx). On a synthetic Heston test the recovered distribution matched the true one to within about 0.0001 in price, and they apply it to SPXW options from 2012-2023 (five-minute quotes, snapshot 15 minutes before the close) to build short-dated volatility smiles.",
-"concepts": [
-"risk-neutral density",
-"static arbitrage",
-"bid-ask constraints",
-"0DTE volatility smile",
-"SPXW options"
-],
-"relevance": 2,
-"verdict": "not testable with my data yet",
-"url": "https://arxiv.org/pdf/2605.22792",
-"date": "2026-10-18"
-},
-{
-"title": "The Earnings Call Risk and Confidence Analyzer (ERCA)",
-"learned": "The authors argue that retail traders buy short-dated options before company earnings calls and lose money when implied volatility collapses after the release, even when they guess the direction right (the 'volatility trap'). They build a complex system (social-media activity model, sentiment indicator, machine-learning forecasters, quarter-Kelly sizing with a 15% drawdown stop) and report on 500 S&P 500 earnings events (2020-2026) that their sentiment-divergence score correlates with the size of the earnings surprise (Spearman 0.48). Worked from the abstract only (no full text in the repo).",
-"concepts": [
-"IV crush",
-"earnings events",
-"sentiment velocity",
-"fractional Kelly sizing",
-"Hawkes process"
-],
-"relevance": 1,
-"verdict": "not testable with my data yet",
-"url": "https://doi.org/10.5281/zenodo.20044961",
 "date": "2026-10-18"
 }
 ]

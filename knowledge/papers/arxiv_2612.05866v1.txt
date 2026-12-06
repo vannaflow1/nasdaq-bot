@@ -1,0 +1,996 @@
+The Consensus Trap: 
+LLM-Driven Algorithmic Trading, Crowding, and Fragility in Digital Asset Markets 
+
+YIYAO YANG 
+YYANG058@e.ntu.edu.sg 
+0009-0001-8693-4888 
+College of Computing and Data Science, Nanyang Technological University, Singapore 
+Abstract 
+Institutional traders increasingly deploy foundation large language models (LLMs) to parse real-time 
+news and execute low-latency algorithmic strategies, yet shared model architectures risk 
+synchronizing order flows across the market. Exploiting the public launch of GPT-4 as an exogenous 
+shock in a digital asset market free of trading halts, we employ a triple-difference (DDD) 24/7
+design across 20 major digital assets, comparing news-intensive to news-sparse digital assets during 
+acute information arrivals. We uncover a fundamental efficiency–fragility trade-off: while foundation 
+LLMs compress effective bid-ask spreads and accelerate intraday price discovery during news 
+shocks, they simultaneously trigger a surge in intraday flash-crash tail risk. Using 48. 30%
+explainable machine learning, including Extreme Gradient Boosting (XGBoost) and Shapley 
+Additive Explanations (SHAP), along with non-parametric bootstrap mediation, we show that non-
+linear cross-asset algorithmic crowding mediates of the tail-risk amplification, whereas 47. 22%
+granular order splitting acts as a benign liquidity-provision mechanism. At the systemic level, 
+unsupervised regime-switching and network structure analyses reveal that AI-driven synchronization 
+increases latent contagion-regime occupancy, intensifies cross-group return co-movement, and 
+expands multi-asset co-crash breadth by . These findings remain robust to macroeconomic 54. 57%
+confounders, placebo falsifications, and alternative microstructure specifications. Finally, a friction-
+adjusted out-of-sample backtest demonstrates that conditioning market-making exposure on real-time 
+crowding signals substantially mitigates flash-crash drawdowns. Overall, model homogeneity in AI 
+trading acts as a novel channel of endogenous systemic fragility, underscoring the need for crowding-
+aware risk controls. 
+I. Introduction 
+The rapid uptake of foundational LLMs in quantitative trading is a structural change in how financial intermediation 
+works (Lopez-Lira & Tang, 2023; Hansen & Kazinnik, 2023). Instead of the traditional approach of using a bespoke 
+rule set tuned to a particular firm's historical data, institutional market participants increasingly use a narrow range 
+of general-purpose foundation models to ingest news, extract sentiment, and trigger low-latency orders (Chen et al., 
+2022). This is clearly a huge step forward in information efficiency, reducing the friction of text processing. The flip 
+side is the emergence of a new form of algorithmic monoculture in which different desks process the same public 
+information through the same model weights and architecture (Kleinberg & Raghavan, 2021). If a range of 
+institutions follows the same AI-driven trading rules, then a piece of real-time news is likely to synchronize order 
+flow across the market. It raises a fundamental question about asset pricing and financial stability. Does the use of 
+foundation AI actually improve market quality, or has it created an endogenous channel of liquidity fragility and 
+systemic tail risk? 
+Classical market microstructure theory would suggest that faster information processing by informed arbitrageurs 
+leads to narrower bid-ask spreads and faster price discovery (Kyle, 1985; Glosten & Milgrom, 1985). The prediction 
+has been borne out in the early days of algorithmic and high-frequency trading (HFT), where early waves of such 
+activity generally improved liquidity and intraday pricing efficiency under normal market conditions (Hendershott et 
+1 
+
+al., 2011; Brogaard et al., 2014). A parallel literature on endogenous liquidity dry-ups and flash crashes cautions that 
+when a large number of correlated trading strategies are simultaneously deployed, they can easily overwhelm 
+market-making capacity in the face of an acute information shock, leading to self-reinforcing order imbalances and 
+very severe price dislocations (Brunnermeier & Pedersen, 2009; Kirilenko et al., 2017; Menkveld, 2016). More 
+recent work on AI-driven pricing suggests that RL and foundation models can spontaneously coordinate on 
+correlated strategies without explicit communication, which can significantly amplify tail volatility under an out-of-
+distribution (OOD) shock (Calvano et al., 2020; Dou et al., 2023). The problem is that we still don't have any clear 
+empirical evidence of this efficiency-fragility trade-off in the live market, largely due to the lack of a sharp 
+exogenous variation in AI adoption and the fact that in the traditional equity markets we have circuit breakers, dark 
+pools, and overnight market closures to contend with. 
+We overcome these empirical difficulties by using the global crypto market as a high-frequency, natural 24/7
+laboratory and using the public release of OpenAI’s GPT-4 on March 14th, 2023, as an exogenous shock to 
+institutional LLM capability. The crypto markets are an ideal empirical setting for three reasons. First, they are 24/7 
+markets with no circuit breakers or trading halts, so price dislocations and liquidity spirals can occur in a very clean 
+way (Makarov & Schoar, 2019; Liu & Tsyvinski, 2021). Second, crypto asset prices are extremely sensitive to 
+unstructured, high-velocity narrative shocks, including regulatory news, protocol upgrades, macro releases, etc., 
+making them ideal for automated LLM news-parsing pipelines. Third, the release of GPT-4 was a very discrete, 
+unanticipated jump in zero-shot financial reasoning and real-time text processing (Bubeck et al., 2023; Lopez-Lira & 
+Tang, 2023), and it was immediately reflected in the rapid deployment of the technology by institutional crypto-
+native algorithmic funds. 
+To isolate the causal impact of foundation LLM adoption from broader market trends unfolding at the same time, we 
+built a high-frequency trade-and-order-flow panel across 20 major digital assets and ran a triple difference (DDD) 
+identification strategy. We examine the impact on intraday market quality and tail risk both pre- and post-GPT-4, 
+across news-intensive and news-sparse assets, and during periods of acute information arrival relative to calm 
+baseline hours. The approach accounts for asset-specific microstructure, common macro shocks, and baseline 
+intraday seasonality to isolate the effect of AI-driven news execution when foundation models are actively 
+processing narrative shocks. 
+Our empirical work reveals an efficiency-fragility trade-off at the heart of AI-mediated markets. On the efficiency 
+side, the adoption of foundation LLMS leads to a dramatic improvement in baseline liquidity and information 
+efficiency during periods of acute news: effective bid- ask spreads are much narrower and intraday price discovery is 
+significantly faster, with LLM- enabled traders incorporating the public information into prices much more rapidly 
+than their legacy algorithm counterparts. On the fragility side, however, this efficiency gain is at the cost of a very 
+substantial increase in tail instability. Intraday flash crash tail risk, as measured by the magnitude of extreme 
+downward price dislocations and the intensity of downside jumps, increases for news-intensive assets during 
+information shocks following the launch of GPT-4. Falsification tests using placebo shock dates, alternative liquidity 
+metrics, and non-news volume spikes confirm that the amplification of tail risk is specifically attributable to the 
+automated processing of narrative content rather than general volatility clustering. To understand the underlying 
+micro-mechanisms driving this duality, we combine explainable machine learning (XGBoost with SHAP feature 
+attributions) with entity-demeaned nonparametric bootstrap mediation analysis. Rather than treating AI trading as a 
+black box, we decompose the order flow dynamics into two distinct behavioral channels: cross- asset algorithmic 
+crowding, the presence of synchronized directional order flow imbalances across a set of correlated assets, and 
+granular order splitting, the high-frequency slicing of a parent order into several smaller child orders. Our mediation 
+framework shows that non-linear cross-asset algorithmic crowding is responsible for a large portion of the post-
+GPT-4 surge in flash crash tail risk. It works through sharp threshold effects as synchronized order imbalance 
+crosses market makers' inventory limits. Granular order splitting, by contrast, is a benign liquidity-provision 
+2 
+
+mechanism that reduces price impact, showing that systemic fragility stems from model-induced directional 
+synchronization rather than execution speed. 
+We then take our analysis from the microstructure of individual assets to systemic market stability, using 
+unsupervised Gaussian Mixture regime-switching models and dynamic correlation network topology. AI-driven 
+algorithmic synchronization fundamentally changes cross-market contagion. After foundation LLM adoption, the 
+market spends a much larger share of time in latent high-volatility crisis regimes, cross-asset return co-movement 
+during news shocks increases, and the number of simultaneous multi-asset flash crashes also rises. To establish the 
+economic significance of these findings for market participants and liquidity providers, we conduct a friction-
+adjusted out-of-sample backtest and show that conditioning automated market-making inventory exposure on real-
+time algorithmic crowding signals substantially reduces flash-crash drawdowns without losing normal-time spread 
+capture. 
+The study's novelty lies in addressing four interrelated research gaps. First, whilst the existing literature on 
+Generative AI (GenAI) in finance has been overwhelmingly concerned with return predictability and sentiment 
+extraction (Lopez- Lira & Tang, 2023; Hansen & Kazinnik, 2023; Chen et al., 2022), we offer the first causal 
+evidence of how the deployment of institutional foundation LLMS alters the intraday market microstructure, 
+identifying a state-dependent efficiency-fragility trade- off whereby spreads are compressed during periods of acute 
+information shocks but at the same time the downside tail risk is dramatically amplified. Second, we open the 
+behavioral black box of AI trading by combining an econometric mediation approach with explainable machine 
+learning (Mullainathan & Spiess, 2017; Lundberg & Lee, 2017) to show that it is non- linear cross- asset algorithmic 
+crowding rather than granular order splitting that is the primary transmission mechanism leading to endogenous 
+liquidity dry- ups and flash crashes. Third, we extend the classical theories of liquidity spirals and flash crashes 
+(Brunnermeier & Pedersen, 2009; Menkveld, 2016; Kirilenko et al., 2017) to the AI homogenised market by 
+providing the first live market empirical validation of algorithmic synchronisation models (Calvano et al., 2020; Dou 
+et al., 2023) and demonstrating how the homogeneity of foundation models leads to the propagation of information 
+shocks from news intensive hubs into a market wide contagion across the peripheral, news sparse assets. Fourth, 
+from a practical and risk management perspective, we take the econometric and machine learning findings and turn 
+them into a friction-adjusted, out-of-sample tail risk hedging rule, proving that real-time monitoring of AI crowding 
+signals allows liquidity providers to effectively hedge against the extreme adverse selection losses that they will 
+incur during periods of acute market dislocation. Altogether, these four contributions form a coherent bridge 
+between the micro mechanics of algorithmic order flow, the macro dynamics of systemic contagion, and the 
+practical application of market maker risk management in the GenAI era. 
+II. Research Question 
+Research Question 1 (High-Frequency Microstructure Shocks and Causal Identification): 
+How does the widespread adoption of Large Language Models (LLMs) and AI-driven trading algorithms affect 
+market liquidity, price discovery efficiency, and systemic fragility in modern financial markets? 
+Research Question 2 (Non-Linear Mechanism Attribution and Mediation Decomposition): 
+Does cross-asset algorithmic crowding and synchronized order-splitting mediate the impact of foundation LLM 
+adoption on intraday tail flash-crash risk during acute information shocks? 
+Research Question 3 (Cross-Asset Systemic Contagion and Network Structure Evolution): 
+Does LLM-driven algorithmic crowding amplify cross-asset return co-movement and downside contagion from 
+news-intensive assets to the broader digital asset market? 
+3 
+
+Research Question 4 (Identification Falsification, Robustness, and Economic Significance): 
+Are LLM-induced tail risks robust to concurrent macro shocks and microstructure noise, and can AI-crowding 
+signals generate economically significant hedging gains for liquidity providers? 
+III. Dataset 
+To examine how foundation LLMs reshape intraday market microstructure, we obtain granular, 1-minute high-
+frequency spot market data from the official Binance Historical Market Data repository (Binance Data Collection, 
+2024; GitHub, n.d.). Digital asset markets provide an ideal empirical laboratory because they operate continuously 
+24/7 without circuit breakers, overnight trading halts, or market-maker designation rules that could otherwise 
+obscure real-time algorithmic reactions to breaking news. Our sample covers a balanced -day event window 30
+spanning February 28, 2023, to March 29, 2023, days prior to and days following the official release of 15 15
+GPT-4 on March 14, 2023 (17:00 UTC). We select major USDT-denominated spot trading pairs and partition 20
+them into two equal-sized groups based on media coverage and institutional attention: 
+(1) News-Intensive Treatment Group (10 assets): Major Layer-1 protocols and high-media-visibility digital assets 
+(BTCUSDT, ETHUSDT, SOLUSDT, BNBUSDT, XRPUSDT, ADAUSDT, DOGEUSDT, AVAXUSDT, 
+MATICUSDT, and LINKUSDT). 
+(2) News-Sparse Control Group (10 assets): Legacy and infrastructure-oriented digital assets characterized by 
+substantially lower daily news flow (LTCUSDT, ATOMUSDT, UNIUSDT, ETCUSDT, XLMUSDT, FILUSDT, 
+TRXUSDT, ALGOUSDT, VETUSDT, and ICPUSDT). 
+From the raw 1-minute Kline archives, we obtain bar-level open, high, low, and close prices, base and quote (USDT) 
+volumes, total trade count, and buyer-initiated taker volume. After cleaning and aligning the timestamps to 
+Coordinated Universal Time (UTC), the raw high-frequency dataset comprises asset-minute observations. 862, 400
+Aggregating these minute-level microstructure metrics, effective spread proxies, Amihud illiquidity, order flow 
+imbalance, algorithmic order splitting intensity, cross-asset order flow crowding, intraday price discovery efficiency 
+, and worst minute tail crash risk, to the [Asset Hour] level gives us a final panel of asset-hour − |𝐴𝑅(1)| × 14, 360
+observations across the assets ( ). 20 𝑁 = 14, 360
+IV. Methodology 
+(IV.1) Data and Variable Construction 
+We obtain 1-minute high-frequency spot candlestick and order-flow data from Binance for major digital assets 20
+over a -day event window (February 28 to March 29, 2023) centered on the official GPT-4 release on March 14, 30
+2023, at 17:00 UTC ( ). For each asset and minute , we compute 1-minute percentage returns from closing prices ℎ0 𝑖 𝑡
+as 
+ 𝑟𝑖,𝑡 =
+(𝑃𝑖,𝑡−𝑃𝑖,𝑡−1)
+𝑃𝑖,𝑡−1
+where denotes the closing spot price of asset at the end of minute , and aggregate the minute-level 𝑃𝑖,𝑡 𝑖 𝑡 862, 400
+observations into asset-hour ( ) panel observations, defining each variable as follows: 14, 360 𝑖, ℎ
+● Effective Bid-Ask Spread Proxy ( ): 𝐻𝐿𝑆𝑝𝑟𝑒𝑎𝑑𝑖,ℎ
+Captures intraday market liquidity via the hourly mean of the high-low relative spread proxy, 
+4 
+
+, 𝐻𝐿𝑆𝑝𝑟𝑒𝑎𝑑𝑖,ℎ = 1 |𝑇𝑖,ℎ| 𝑡∈𝑇𝑖,ℎ ∑ 𝐻𝑖,𝑡−𝐿𝑖,𝑡 (𝐻𝑖,𝑡+𝐿𝑖,𝑡) 2
+where and denote the highest and lowest executed spot prices of asset during minute , 𝐻𝑖,𝑡 𝐿𝑖,𝑡 𝑖 𝑡
+respectively, and is the set of valid -minute observations in hour . 𝑇𝑖,ℎ 1 ℎ
+● Amihud Illiquidity Ratio ( ): 𝐴𝑚𝑖ℎ𝑢𝑑𝑖,ℎ
+Measures price impact per million dollars of quote volume as 
+, 𝐴𝑚𝑖ℎ𝑢𝑑𝑖,ℎ = 1 |𝑇𝑖,ℎ| 𝑡∈𝑇𝑖,ℎ ∑ |𝑟𝑖,𝑡| 𝑄𝑢𝑜𝑡𝑒𝑉𝑜𝑙𝑖,𝑡 10 6
+where denotes the dollar-denominated quote volume (in USDT) of asset in minute . 𝑄𝑢𝑜𝑡𝑒𝑉𝑜𝑙𝑖,𝑡 𝑖 𝑡
+● Price Discovery Efficiency ( ) : 𝑃𝑟𝑖𝑐𝑒𝐷𝑖𝑠𝑐𝑖,ℎ
+Measured as the negative absolute first-order return autocorrelation within each asset-hour 
+, 𝑃𝑟𝑖𝑐𝑒𝐷𝑖𝑠𝑐𝑖,ℎ =− |𝐶𝑜𝑟𝑟(𝑟𝑖,𝑡, 𝑟𝑖,𝑡−1)| =− |
+𝑡∈𝑇𝑖,ℎ
+∑ (𝑟𝑖,𝑡−𝑟‾ 𝑖,ℎ)(𝑟𝑖,𝑡−1−𝑟‾ 𝑖,ℎ)
+𝑡∈𝑇𝑖,ℎ
+∑ (𝑟𝑖,𝑡−𝑟‾ 𝑖,ℎ) 2
+|
+requiring valid 1-minute return observations with per hour, where values closer |𝑇𝑖,ℎ| ≥ 20 𝑉𝑎𝑟(𝑟𝑖,𝑡) > 0
+to zero reflect faster incorporation of new information and weaker short-horizon return predictability. 
+● Intraday Tail Flash-Crash Risk ( ): 𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖,ℎ
+Measures systemic fragility via the magnitude of the sharpest single-minute price drop within hour , ℎ
+defined as 
+. 𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖,ℎ =− 𝑡∈𝑇𝑖,ℎ min (𝑟𝑖,𝑡)
+● Realized Hourly Volatility ( ): 𝑉𝑜𝑙𝑎𝑡𝑖𝑙𝑖𝑡𝑦𝑖,ℎ
+Constructed as the within-hour sample standard deviation of -minute returns, 1
+, 𝑉𝑜𝑙𝑎𝑡𝑖𝑙𝑖𝑡𝑦𝑖,ℎ = 1 |𝑇𝑖,ℎ|−1 𝑡=1
+|𝑇𝑖,ℎ|
+∑ (𝑟𝑖,𝑡 − 𝑟‾ 𝑖,ℎ) 2
+where denotes the mean 1-minute return and is the number of valid -minute return observations 𝑟‾ 𝑖,ℎ |𝑇𝑖,ℎ| 1
+in hour ( , or in the initial trading hour of each daily file). ℎ |𝑇𝑖,ℎ| = 60 |𝑇𝑖,ℎ| = 59
+● Algorithmic Order-Splitting Intensity ( ): 𝑂𝑟𝑑𝑒𝑟𝑆𝑝𝑙𝑖𝑡𝑡𝑖𝑛𝑔𝑖,ℎ
+Defined as the hourly mean of trade count per of quote volume to capture automated order slicing $10, 000
+5 
+
+, 𝑂𝑟𝑑𝑒𝑟𝑆𝑝𝑙𝑖𝑡𝑡𝑖𝑛𝑔𝑖,ℎ = 1 |𝑇𝑖,ℎ| 𝑡∈𝑇𝑖,ℎ ∑ 𝑇𝑟𝑎𝑑𝑒𝑠𝑖,𝑡 𝑄𝑢𝑜𝑡𝑒𝑉𝑜𝑙𝑖,𝑡 10 4
+where is the number of executed spot trades and is the USDT-denominated quote 𝑇𝑟𝑎𝑑𝑒𝑠𝑖,𝑡 𝑄𝑢𝑜𝑡𝑒𝑉𝑜𝑙𝑖,𝑡
+volume for asset in minute . 𝑖 𝑡
+● Cross-Asset Algorithmic Crowding ( ): 𝐴𝑙𝑔𝑜𝐶𝑟𝑜𝑤𝑑𝑖𝑛𝑔ℎ
+Measured as the negative hourly mean of cross-sectional standard deviation in normalized order flow 
+imbalance, 
+, 𝐴𝑙𝑔𝑜𝐶𝑟𝑜𝑤𝑑𝑖𝑛𝑔ℎ =− 1 |𝑇ℎ| 𝑡∈𝑇ℎ ∑ 𝑆𝐷𝑖(𝑂𝐹𝐼𝑖,𝑡)
+where 
+ . 𝑂𝐹𝐼𝑖,𝑡 =
+2𝑇𝑎𝑘𝑒𝑟𝐵𝑢𝑦𝑉𝑜𝑙𝑖,𝑡−𝑇𝑜𝑡𝑎𝑙𝑉𝑜𝑙𝑖,𝑡
+𝑇𝑜𝑡𝑎𝑙𝑉𝑜𝑙𝑖,𝑡
+Here, is the normalized order flow imbalance for asset in minute , is 𝑂𝐹𝐼𝑖,𝑡 ∈ [− 1, 1] 𝑖 𝑡 𝑇𝑎𝑘𝑒𝑟𝐵𝑢𝑦𝑉𝑜𝑙𝑖,𝑡
+the buyer-initiated base-asset volume, is the total executed base-asset volume, denotes 𝑇𝑜𝑡𝑎𝑙𝑉𝑜𝑙𝑖,𝑡 𝑆𝐷𝑖(·)
+the cross-sectional standard deviation across the assets in minute , and is the set of valid 1-minute 20 𝑡 𝑇ℎ
+observations in hour . ℎ
+Besides, we also compute the hourly mean absolute order flow imbalance as 
+. |𝑂𝐹𝐼|𝑖,ℎ = 1 |𝑇𝑖,ℎ| 𝑡∈𝑇𝑖,ℎ ∑ |𝑂𝐹𝐼𝑖,𝑡|
+● Post-Release Indicator ( ): 𝑃𝑜𝑠𝑡ℎ
+A binary time indicator defined as 
+, 𝑃𝑜𝑠𝑡ℎ = 𝐼(ℎ ≥ ℎ0)
+where is the indicator function and denotes the official GPT-4 release timestamp (March 14, 2023, 𝐼(·) ℎ0
+17:00 UTC), taking a value of one for all hourly timestamps at or after and zero otherwise. ℎ0
+● News-Intensive Indicator ( ): 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖
+A binary cross-sectional indicator defined as 
+, 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖 = 𝐼(𝑖 ∈ 𝐼𝑁𝑒𝑤𝑠)
+where is the indicator function, taking a value of one for the high-media-coverage treatment assets 𝐼(·) 10
+), 𝐼𝑁𝑒𝑤𝑠 = {𝐵𝑇𝐶, 𝐸𝑇𝐻, 𝑆𝑂𝐿, 𝐵𝑁𝐵, 𝑋𝑅𝑃, 𝐴𝐷𝐴, 𝐷𝑂𝐺𝐸, 𝐴𝑉𝐴𝑋, 𝑀𝐴𝑇𝐼𝐶, 𝐿𝐼𝑁𝐾}
+6 
+
+and zero for the news-sparse control assets 10
+. 𝐼𝑆𝑝𝑎𝑟𝑠𝑒 = {𝐿𝑇𝐶, 𝐴𝑇𝑂𝑀, 𝑈𝑁𝐼, 𝐸𝑇𝐶, 𝑋𝐿𝑀, 𝐹𝐼𝐿, 𝑇𝑅𝑋, 𝐴𝐿𝐺𝑂, 𝑉𝐸𝑇, 𝐼𝐶𝑃}
+● Information-Arrival Shock Indicator ( ): A binary shock indicator derived asset-by-asset from 𝑆ℎ𝑜𝑐𝑘𝑖,ℎ
+realized volatility, defined as 
+, 𝑆ℎ𝑜𝑐𝑘𝑖,ℎ = 𝐼 𝑉𝑜𝑙𝑎𝑡𝑖𝑙𝑖𝑡𝑦𝑖,ℎ ≥ 𝑄0.85,𝑖( )
+where is the indicator function and denotes asset 's sample-wide th percentile of 𝐼(·) 𝑄0.85,𝑖 𝑖 85 𝑉𝑜𝑙𝑎𝑡𝑖𝑙𝑖𝑡𝑦𝑖,ℎ
+, taking a value of one during top- volatility hours ( ) and zero otherwise. 15% 𝑉𝑜𝑙𝑎𝑡𝑖𝑙𝑖𝑡𝑦𝑖,ℎ ≥ 𝑄0.85,𝑖
+● Cross-Group Return Correlation ( ): Measures intraday return comovement between news-𝐶𝑟𝑜𝑠𝑠𝐶𝑜𝑟𝑟ℎ
+intensive and news-sparse assets within hour , defined as the pairwise average of within-hour 1-minute ℎ
+return correlations across all cross-group asset pairs: 𝑁1 × 𝑁2
+, 𝐶𝑟𝑜𝑠𝑠𝐶𝑜𝑟𝑟ℎ = 1 𝑁1𝑁2 𝑖∈𝐼𝑁𝑒𝑤𝑠 ∑ 𝑗∈𝐼𝑆𝑝𝑎𝑟𝑠𝑒 ∑ 𝐶𝑜𝑟𝑟𝑡∈𝑇ℎ (𝑟𝑖,𝑡, 𝑟𝑗,𝑡)
+where and denote the number of assets in the news-intensive and 𝑁1 = |𝐼𝑁𝑒𝑤𝑠| = 10 𝑁2 = |𝐼𝑆𝑝𝑎𝑟𝑠𝑒| = 10
+news-sparse groups, respectively, and is the Pearson correlation between 1-minute returns 𝐶𝑜𝑟𝑟𝑡∈𝑇ℎ (𝑟𝑖,𝑡, 𝑟𝑗,𝑡)
+of asset and asset over the valid trading minutes in hour . 𝑖 𝑗 𝑇ℎ ℎ
+● News-Intensive Portfolio Tail Drop ( ): 𝐿𝑒𝑎𝑑𝑒𝑟𝐷𝑟𝑜𝑝ℎ
+Captures acute downward price dislocations among flagship news-sensitive assets, defined as the 
+magnitude of the sharpest single-minute equal-weighted portfolio return drop across the news-𝑁1 = 10
+intensive assets within hour : ℎ
+. 𝐿𝑒𝑎𝑑𝑒𝑟𝐷𝑟𝑜𝑝ℎ =− 𝑡∈𝑇ℎ min 1 𝑁1 𝑖∈𝐼𝑁𝑒𝑤𝑠 ∑ 𝑟𝑖,𝑡( )
+● News-Sparse Portfolio Tail Drop ( ): 𝑆𝑝𝑎𝑟𝑠𝑒𝐷𝑟𝑜𝑝ℎ
+Measures synchronous downward price shocks across low-media-coverage control assets, defined 
+analogously as the sharpest single-minute equal-weighted portfolio return drop across the news-𝑁2 = 10
+sparse assets within hour : ℎ
+. 𝑆𝑝𝑎𝑟𝑠𝑒𝐷𝑟𝑜𝑝ℎ =− 𝑡∈𝑇ℎ min 1 𝑁2 𝑗∈𝐼𝑆𝑝𝑎𝑟𝑠𝑒 ∑ 𝑟𝑗,𝑡( )
+● Cross-Market Co-Crash Breadth ( ): 𝐶𝑜𝐶𝑟𝑎𝑠ℎ𝐵𝑟𝑒𝑎𝑑𝑡ℎℎ
+Quantifies the breadth of contagion into news-sparse assets during hour , defined as the fraction of the ℎ
+7 
+
+ news-sparse assets experiencing at least one extreme single-minute downward price jump worse 𝑁2 = 10
+than basis points ( ) within hour : − 40 − 0. 004 ℎ
+, 𝐶𝑜𝐶𝑟𝑎𝑠ℎ𝐵𝑟𝑒𝑎𝑑𝑡ℎℎ = 1 𝑁2 𝑗∈𝐼𝑆𝑝𝑎𝑟𝑠𝑒 ∑ 𝐼 𝑡∈𝑇ℎ min 𝑟𝑗,𝑡 <− 0. 004( )
+where is the indicator function taking a value of one if asset 's worst 1-minute return in hour falls 𝐼(·) 𝑗 ℎ
+below , and zero otherwise. − 0. 004
+● Pseudo-Post Placebo Indicator ( ): A binary indicator equal to for hourly intervals on or after 𝐹𝑎𝑘𝑒𝑃𝑜𝑠𝑡ℎ 1
+a falsified mid-sample shock date of March 5, 2023 (17:00 UTC) and before that timestamp within the 0
+restricted, uncontaminated pre-Silicon Valley Bank (SVB) sample window (February 28 to March 9, 2023), 
+used to test the parallel-trends assumption before both the SVB collapse and the GPT-4 release. 
+(IV.2) Research Design Overview and Implementation Pipeline 
+To empirically examine the market microstructure implications, behavioral transmission channels, systemic spillover 
+dynamics, and the economic validity of adopting LLMs in financial markets, our research design is split into four 
+interlocking methodological sections (Figure 1). Section (IV.3) sets up our baseline causal identification strategy 
+using high-frequency two-way fixed effects DID and DDD regressions around the GPT-4 launch to assess 
+unconditional and information-shock-conditional changes in liquidity, price discovery efficiency, and tail fragility. 
+Section (IV.4) then augments these linear specifications with Extreme Gradient Boosting (XGBoost)-Shapley 
+Additive Explanations (SHAP) (explainable gradient-boosted decision trees), out-of-sample tail classification, and 
+non-parametric bootstrap mediation decomposition to identify the nonlinear mechanisms driving flash-crash 
+amplification. Section (IV.5) takes the analysis from the individual asset level to the market as a whole by utilizing 
+Gaussian Mixture regime-switching models, Isolation Forests for anomaly detection, and correlation network 
+topology to measure cross-asset contagion. Section (IV.6) provides internal identification and practical relevance 
+through macroeconomic confounding exclusions, Monte Carlo permutation tests, multidimensional robustness 
+checks, and an out-of-sample liquidity provider tail-hedging backtest. All of the econometric estimation, machine 
+learning models, network analysis, and empirical results in this paper are carried out in Python (Table 1). 
+Figure 1 
+Empirical Research Design for Assessing the Market Impact of LLM Adoption in Financial Markets 
+
+8 
+
+Table 1 
+Empirical Methodology Pipeline and Python Library 
+
+Section Methodology Stage Python Library 
+Research Question 1 High-Frequency Data Ingestion & Parallel Retrieval - concurrent.futures 
+- pandas 
+- tqdm 
+ Microstructure & Price Discovery Metric Construction - pandas 
+- numpy 
+ Univariate Pre and Post Comparison & Descriptive Statistics - scipy.stats 
+- pandas 
+ Two-Way Fixed-Effects DID & DDD Regressions - linearmodels. panel 
+ Intraday Event-Study Dynamics ( to ) − 24ℎ + 24ℎ - linearmodels.panel 
+- pandas 
+ Multi-Panel Econometric & Microstructure Visualization - matplotlib.pyplot 
+- seaborn 
+Research Question 2 Panel Data Reconstruction & Lagged Feature Engineering - concurrent.features 
+- pandas 
+- numpy 
+ Out-of-Sample Non-Linear Tail Risk Modeling 
+(5-Fold Asset-Grouped Cross-Validation (CV)) 
+- xgboost 
+- sklearn.model_selection 
+- sklearn.metrics 
+ Explainable AI (SHAP) Feature Attribution & Interaction Analysis - shap 
+- numpy 
+- pandas 
+ Out-of-Sample Extreme Flash-Crash Binary Classification - xgboost 
+- sklearn.model_selection 
+- sklearn.metrics 
+ Entity-Demeaned Non-Parametric Bootstrap Mediation Decomposition (1,000 Runs) - numpy 
+- pandas 
+ Multi-Panel SHAP Attribution & Non-Linear Dependence Visualization - matplotlib.pyplot 
+- seaborn 
+Research Question 3 High-Frequency Return & OFI Matrix Alignment - concurrent.futures 
+- pandas 
+- numpy 
+ Hourly Systemic Contagion & Co-Crash Feature Construction - pandas 
+- numpy 
+ Gaussian Mixture Latent Contagion Regime Clustering - sklearn.mixture 
+-sklearn.preprocessing 
+- numpy 
+ Isolation Forest Multi-Asset Tail Dislocation Anomaly Detection - sklearn.ensemble 
+- sklearn.preprocessing 
+- numpy 
+9 
+
+ Cross-Asset Correlation Graph Topology & Pre/Post Hypothesis Testing - networkx 
+- scipy.stats 
+- pandas 
+ Multi-Panel Contagion Network, Regime Evolution & Anomaly Visualization - matplotlib.pyplot 
+- seaborn 
+- networkx 
+Research Question 4 High-Frequency Panel & Multi-Horizon Bar Aggregation (1-Min & 5-Min) - concurrent.futures 
+- pandas 
+- numpy 
+ SVB Macro-Crisis Exclusion & Saturated Pre-SVB Temporal Placebo - linearmodels.panel 
+- pandas 
+ Two-Way Demeaned Monte Carlo Permutation Test (300 Runs) - numpy 
+- pandas 
+ Dynamic Lead–Lag Effects & Diffusion Sub-Period Analysis - linearmodels.panel 
+- numpy 
+- pandas 
+ Alternative Specifications, Two-Way Clustering, LPM & Asymmetry Checks - linearmodels.panel 
+- pandas 
+- numpy 
+ Friction-Adjusted Out-of-Sample Tail-Hedging Backtest & Parameter Grid - xgboost 
+-sklearn.model_selection 
+- numpy 
+- pandas 
+ Multi-Panel Falsification, Event-Study & Strategy Heatmap Visualization - matplotlib.pyplot 
+- seaborn 
+Note. Programming Tool: Python Programming Language 
+(IV.3) Methodology of High-Frequency Microstructure Shocks and Causal Identification 
+For Research Question 1 (Figure 2), to empirically assess the impact of the widespread deployment of foundation 
+LLMs and AI-powered trading algorithms on market liquidity, price discovery efficiency, and systemic fragility, we 
+conduct a high-frequency quasi-natural experiment around the public release of GPT-4 on March 14th, 2023. 
+Because crypto markets are 24/7 and have no market open and close times or centralized opening/closing auctions, 
+they provide an ideal empirical setting to isolate the market's real-time reaction to an unstructured information shock 
+on an intraday horizon. We collect -minute high-frequency OHLCV (open, high, low, close, volume) and order 1
+flow tick data from Binance Spot for of the largest digital assets over a symmetric -day event window 𝑁 = 20 30
+(February 28th 2023 to March 29th 2023), which includes days pre and days post the official launch time at 15 15
+17:00 UTC ( ), and then aggregate these intraday observations to the asset-hour ( ) level for our panel ℎ0 𝑖 × ℎ
+regressions. 
+To establish causal identification, we exploit cross-sectional heterogeneity in asset-level media coverage and 
+unstructured-text sensitivity, combined with the exogenous timing of the GPT-4 release. Formally, we define the 
+post-event regime indicator and the treatment-group assignment indicator as 
+, 𝑃𝑜𝑠𝑡ℎ = 𝐼(ℎ ≥ ℎ0)
+10 
+
+, 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖 = 𝐼(𝑖 ∈ 𝐼𝑁𝑒𝑤𝑠)
+where indicates the point at which advanced reasoning and multimodal capabilities are available via the 𝑃𝑜𝑠𝑡ℎ = 1
+GPT-4 interface and API, denotes the News-Intensive treatment group consisting of high media coverage 𝐼𝑁𝑒𝑤𝑠 10
+Layer-1 and flagship digital assets (BTC, ETH, SOL, BNB, XRP, ADA, DOGE, AVAX, MATIC and LINK) whose 
+price action is very much driven by the news flow. is the complementary group of legacy and infrastructure 𝐼𝑆𝑝𝑎𝑟𝑠𝑒
+control digital assets (LTC, ATOM, UNI, ETC, XLM, FIL, TRX, ALGO, VET, and ICP) with significantly lower 
+daily unstructured news volume. 
+We construct our core market microstructure, price discovery, and systemic fragility outcomes at the 1-minute 
+frequency ( ) before aggregating them over the set of active trading minutes within each asset-hour ( ) (𝑡 𝑇𝑖,ℎ 𝑖, ℎ
+). For market liquidity, we measure the effective bid-ask spread proxy ( ) and the Amihud |𝑇𝑖,ℎ| ≤ 60 𝐻𝐿𝑆𝑝𝑟𝑒𝑎𝑑𝑖,ℎ
+illiquidity ratio ( ) to capture transaction costs and absolute price impact per million of quote volume: 𝐴𝑚𝑖ℎ𝑢𝑑𝑖,ℎ $1
+, 𝐻𝐿𝑆𝑝𝑟𝑒𝑎𝑑𝑖,ℎ = 1 |𝑇𝑖,ℎ| τ∈𝑇𝑖,ℎ ∑ 𝐻𝑖,𝑡−𝐿𝑖,𝑡 (𝐻𝑖,𝑡+𝐿𝑖,𝑡) 2
+ , 𝐴𝑚𝑖ℎ𝑢𝑑𝑖,ℎ = 1 |𝑇𝑖,ℎ| τ∈𝑇𝑖,ℎ ∑ |𝑟𝑖,𝑡| 𝑄𝑢𝑜𝑡𝑒𝑉𝑜𝑙𝑖,𝑡 10 6
+where 
+ 𝑟𝑖,𝑡 =
+𝑃𝑖,𝑡−𝑃𝑖,𝑡−1
+𝑃𝑖,𝑡−1
+is the 1-minute close-to-close return. For intraday price discovery efficiency ( ), we compute the 𝑃𝑟𝑖𝑐𝑒𝐷𝑖𝑠𝑐𝑖,ℎ
+negative absolute first-order return autocorrelation, requiring non-missing return observations with |𝑇𝑖,ℎ| ≥ 20
+, where values closer to zero indicate faster information incorporation and lower return predictability. For σ(𝑟𝑖,𝑡) > 0
+systemic fragility, we measure intraday tail flash-crash risk ( ) as the worst 1-minute downward 𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖,ℎ
+return excursion within hour as ℎ
+. −
+τ∈𝑇𝑖,ℎ
+min (𝑟𝑖,𝑡)
+To account for underlying algorithmic execution mechanics and return turbulence, we construct three key 
+microstructure controls. First, algorithmic order-splitting intensity ( ) is defined as the hourly 𝑂𝑟𝑑𝑒𝑟𝑆𝑝𝑙𝑖𝑡𝑡𝑖𝑛𝑔𝑖,ℎ
+average number of executed trades per of quote volume, , proxying automated order-slicing $10, 000
+𝑇𝑟𝑎𝑑𝑒𝑠𝑖,𝑡
+𝑄𝑢𝑜𝑡𝑒𝑉𝑜𝑙𝑖,𝑡
+10
+4
+behavior. Second, we compute minute-level net buyer-initiated order flow imbalance as 
+, 𝑂𝐹𝐼𝑖,𝑡 =
+2×𝑇𝑎𝑘𝑒𝑟𝐵𝑢𝑦𝑉𝑜𝑙𝑖,𝑡−𝑇𝑜𝑡𝑎𝑙𝑉𝑜𝑙𝑖,𝑡
+𝑇𝑜𝑡𝑎𝑙𝑉𝑜𝑙𝑖,𝑡
+11 
+
+ and define cross-asset algorithmic crowding ( ) as the negative cross-sectional standard deviation of 𝐴𝑙𝑔𝑜𝐶𝑟𝑜𝑤𝑑𝑖𝑛𝑔ℎ
+ across all assets at minute , averaged over the valid trading minutes within hour : 𝑂𝐹𝐼𝑖,𝑡 20 𝑡 𝑇ℎ ℎ
+, 𝐴𝑙𝑔𝑜𝐶𝑟𝑜𝑤𝑑𝑖𝑛𝑔ℎ =− 1 |𝑇ℎ| 𝑡∈𝑇ℎ ∑ 𝑆𝐷𝑖(𝑂𝐹𝐼𝑖,𝑡)
+ so that higher (less negative) values reflect synchronized, one-sided cross-asset order flow. 
+Third, we measure realized hourly volatility ( ) as the within-hour standard deviation of 1-minute 𝑉𝑜𝑙𝑎𝑡𝑖𝑙𝑖𝑡𝑦𝑖,ℎ
+returns. 
+To estimate the unconditional average treatment effect of foundation LLM adoption across routine trading hours, we 
+specify a two-way fixed-effects DID regression: 
+ 𝑌𝑖,ℎ = β1(𝑃𝑜𝑠𝑡ℎ × 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖) + 𝑋'𝑖,ℎγ + α𝑖 + λℎ + ε𝑖,ℎ
+where 
+ 𝑌𝑖,ℎ ∈ {𝐻𝐿𝑆𝑝𝑟𝑒𝑎𝑑𝑖,ℎ, 𝑃𝑟𝑖𝑐𝑒𝐷𝑖𝑠𝑐𝑖,ℎ, 𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖,ℎ}
+represents each market quality outcome. The control vector includes and in the 𝑋𝑖,ℎ 𝑂𝑟𝑑𝑒𝑟𝑆𝑝𝑙𝑖𝑡𝑡𝑖𝑛𝑔𝑖,ℎ 𝑉𝑜𝑙𝑎𝑡𝑖𝑙𝑖𝑡𝑦𝑖,ℎ
+liquidity and price discovery models, and replaces with the cross-sectional interaction (𝑉𝑜𝑙𝑎𝑡𝑖𝑙𝑖𝑡𝑦𝑖,ℎ
+) in the systemic fragility model so that market-wide crowding effects are 𝐴𝑙𝑔𝑜𝐶𝑟𝑜𝑤𝑑𝑖𝑛𝑔ℎ × 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖
+identified alongside hourly time fixed effects. Asset fixed effects ( ) absorb time-invariant digital asset α𝑖
+heterogeneity, while hourly time fixed effects ( ) control for common macroeconomic and crypto-wide shocks, λℎ
+with standard errors clustered at the asset level. 
+Finally, as LLM-enabled trading algorithms are primarily active when there is breaking news and market turbulence, 
+the kind of situation which requires the rapid parsing of unstructured text, unconditional DID estimates are at risk of 
+diluting the state-dependent effects during the hours of low information. To isolate the conditional mechanism, we 
+define an acute information-arrival shock indicator ( ) equal to 1 during hours in the top of asset-𝑆ℎ𝑜𝑐𝑘𝑖,ℎ 15%
+specific realized volatility and estimate a two-way fixed-effects DDD specification: 
+ 𝑌𝑖,ℎ = β1𝐷𝐷𝐷𝑖,ℎ + β2𝐷𝐼𝐷𝑖,ℎ + β3(𝑃𝑜𝑠𝑡ℎ × 𝑆ℎ𝑜𝑐𝑘𝑖,ℎ) + β4(𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖 × 𝑆ℎ𝑜𝑐𝑘𝑖,ℎ) + 𝑋'𝑖,ℎγ + α𝑖 + δℎ + ε𝑖,ℎ
+where 
+ 𝐷𝐷𝐷𝑖,ℎ ≡ 𝑃𝑜𝑠𝑡ℎ × 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖 × 𝑆ℎ𝑜𝑐𝑘𝑖,ℎ
+denotes the DDD interaction term and 
+ 𝐷𝐼𝐷𝑖,ℎ ≡ 𝑃𝑜𝑠𝑡ℎ × 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖
+12 
+
+denotes the baseline DID interaction term. Here, captures the differential microstructure impact of LLM adoption β1
+on news-intensive assets specifically during acute information shocks. For the liquidity and price discovery 
+regressions, includes alongside the lower-order interaction terms ( , , 𝑋𝑖,ℎ 𝑂𝑟𝑑𝑒𝑟𝑆𝑝𝑙𝑖𝑡𝑡𝑖𝑛𝑔𝑖,ℎ 𝐷𝐼𝐷𝑖,ℎ 𝑃𝑜𝑠𝑡ℎ × 𝑆ℎ𝑜𝑐𝑘𝑖,ℎ
+and ). For the systemic fragility specification, controls for , 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖 × 𝑆ℎ𝑜𝑐𝑘𝑖,ℎ 𝑋𝑖,ℎ 𝐷𝐼𝐷𝑖,ℎ
+, and the cross-asset algorithmic crowding interaction ( ). In 𝑂𝑟𝑑𝑒𝑟𝑆𝑝𝑙𝑖𝑡𝑡𝑖𝑛𝑔𝑖,ℎ 𝐴𝑙𝑔𝑜𝐶𝑟𝑜𝑤𝑑𝑖𝑛𝑔ℎ × 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖
+addition, to verify parallel pre-trends and trace high-frequency adjustment dynamics around the release timestamp, 
+we estimate an intraday event-study model across -hour bins from to relative to March 14, 2023, 4 − 24ℎ + 24ℎ
+17:00 UTC. 
+Figure 2 
+Research Design and Empirical Framework for Research Question 1 
+
+(IV.4) Methodology of Non-Linear Mechanism Attribution and Mediation Decomposition 
+In the methodology for Research Question 2 (Figure 3), we identify the behavioral mechanisms through which 
+foundation LLMs amplify systemic tail risk and test whether cross-asset algorithmic crowding and algorithmic order 
+splitting drive the non-linear propagation of liquidity black holes. We augment our linear panel regressions with an 
+explainable machine learning and non-parametric structural mediation approach. Because simultaneous intraday 
+correlations among order flow, quoted spreads, and extreme downward returns risk mechanical endogeneity, we 
+construct one-hour-lagged liquidity and microstructure predictors, 
+, 𝑍𝑖,ℎ−1 = [𝐻𝐿𝑆𝑝𝑟𝑒𝑎𝑑𝑖,ℎ−1, 𝐴𝑚𝑖ℎ𝑢𝑑𝑖,ℎ−1, 𝑃𝑟𝑖𝑐𝑒𝐷𝑖𝑠𝑐𝑖,ℎ−1]'
+ alongside contemporaneous algorithmic synchronization metrics and treatment indicators across our lagged asset-
+hour panel ( observations after dropping the initial hour per asset from the asset-hour sample). 𝑁 = 14, 340 14, 360
+To capture non-linear interaction effects and threshold dynamics in intraday tail flash-crash risk 
+, 𝑦𝑖,ℎ ≡ 𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖,ℎ
+without imposing restrictive functional-form assumptions, we approximate the conditional expectation 
+13 
+
+, 𝑦𝑖,ℎ = 𝑓(𝑥𝑖,ℎ) = 𝑚=1
+𝑀
+∑ 𝑇𝑚(𝑥𝑖,ℎ)
+using gradient-boosted decision trees (XGBoost regressor, trees, max tree depth , learning rate 𝑀 = 250 𝑑 = 4
+, row and column subsampling ratios of ). Corresponding to the predictors (Table 8), the η = 0. 05 0. 80 𝑃 = 9
+feature vector is specified as 
+ 𝑥𝑖,ℎ = [𝑆ℎ𝑜𝑐𝑘𝑖,ℎ, 𝐴𝑚𝑖ℎ𝑢𝑑𝑖,ℎ−1, 𝐴𝑙𝑔𝑜𝐶𝑟𝑜𝑤𝑑𝑖𝑛𝑔ℎ, 𝐻𝐿𝑆𝑝𝑟𝑒𝑎𝑑𝑖,ℎ−1, 𝑂𝑟𝑑𝑒𝑟𝑆𝑝𝑙𝑖𝑡𝑡𝑖𝑛𝑔𝑖,ℎ, |𝑂𝐹𝐼|𝑖,ℎ, 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖, 𝑃𝑜𝑠𝑡ℎ, 𝐷𝐷𝐷𝑖,ℎ]
+'
+where 
+ |𝑂𝐹𝐼|𝑖,ℎ = 1 |𝑇𝑖,ℎ| 𝑡∈𝑇𝑖,ℎ ∑ |𝑂𝐹𝐼𝑖,𝑡|
+denotes the hourly mean absolute normalized order flow imbalance, 
+ 𝐷𝐷𝐷𝑖,ℎ = 𝑃𝑜𝑠𝑡ℎ × 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖 × 𝑆ℎ𝑜𝑐𝑘𝑖,ℎ
+is the triple-difference interaction indicator, and is excluded from the regression feature set to avoid 𝑃𝑟𝑖𝑐𝑒𝐷𝑖𝑠𝑐𝑖,ℎ−1
+collinearity with quoted spread and illiquidity controls, and retained in the tail-classification specification below. To 
+ensure rigorous out-of-sample generalization across unseen digital assets, we partition the assets into 20 𝐾 = 5
+disjoint asset folds from to and evaluate out-of-sample explanatory power by using: 𝐺1 𝐺5
+ , 𝑅𝑂𝑂𝑆
+2
+= 1 −
+𝑖,ℎ
+∑(𝑦𝑖,ℎ−𝑦
+^
+𝑖,ℎ
+(−𝑘(𝑖))
+)
+2
+𝑖,ℎ
+∑(𝑦𝑖,ℎ−𝑦‾) 2
+and 
+ , 𝑅𝑀𝑆𝐸𝑂𝑂𝑆 = 1 𝑁 𝑖,ℎ ∑(𝑦𝑖,ℎ − 𝑦 ^ 𝑖,ℎ (−𝑘(𝑖)) ) 2
+where denotes the out-of-fold prediction for asset held out in fold , and denotes the sample mean of 𝑦
+^
+𝑖,ℎ
+(−𝑘(𝑖))
+𝑖 𝑘(𝑖) 𝑦‾
+. 𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖,ℎ
+We then apply Tree-based Shapley Additive Explanations (TreeSHAP) to decompose each prediction into an 
+additive sum of exact marginal feature attributions: 
+, 𝑓(𝑥𝑖,ℎ) = ϕ0 + 𝑗=1
+𝑃
+∑ ϕ𝑗,𝑖,ℎ
+and 
+14 
+
+ , ϕ𝑗,𝑖,ℎ = 𝑠⊆𝐹\{𝑗} ∑ |𝑆|!(𝑃−|𝑆|−1)! 𝑃! [𝑓𝑆∪{𝑗}(𝑥𝑖,ℎ,𝑆∪{𝑗}) − 𝑓𝑆(𝑥𝑖,ℎ,𝑆)]
+where 
+ ϕ0 = 𝐸[𝑓(𝑥)]
+denotes the baseline expected tail risk across the sample and is the full set of predictors. From these local 𝐹 𝑃 = 9
+attributions, we compute each feature's global relative contribution ( ): 𝐼𝑗
+ 𝐼𝑗 = 100 ×
+𝑖,ℎ
+∑|ϕ𝑗,𝑖,ℎ|
+𝑘=1
+𝑃
+∑
+𝑖,ℎ
+∑|ϕ𝑘,𝑖,ℎ|
+and its directional monotonicity ( ) via the Pearson correlation between feature realizations and their SHAP values, ρ𝑗
+. ρ𝑗 = 𝐶𝑜𝑟𝑟(𝑥𝑗,𝑖,ℎ, ϕ𝑗,𝑖,ℎ)
+Furthermore, to uncover structural threshold inflections in algorithmic synchronization, we examine non-linear 
+SHAP dependence profiles ( plotted against ) conditioned on acute information-shock hours ( ) ϕ𝑗,𝑖,ℎ 𝑥𝑗,𝑖,ℎ 𝑆ℎ𝑜𝑐𝑘𝑖,ℎ = 1
+versus normal trading hours ( ). 𝑆ℎ𝑜𝑐𝑘𝑖,ℎ = 0
+To further verify whether synchronized AI trading and order-flow mechanisms contain incremental early-warning 
+information for severe market dislocations, we formulate an out-of-sample binary classification task predicting 
+extreme intraday flash crashes, defined as 
+, 𝐶𝑖,ℎ = 𝐼(𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖,ℎ ≥ 𝑄0.95)
+where represents the sample-wide 95th percentile of across asset-hours ( positive class 𝑄0.95 𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖,ℎ 5%
+prevalence). Using -fold asset-grouped cross-validation with an XGBoost classifier ( trees, , 5 𝑀 = 200 𝑑 max = 3
+learning rate ), we estimate out-of-sample crash probabilities: η = 0. 05
+ 𝑝𝑖,ℎ = 𝑃𝑟(𝐶𝑖,ℎ = 1 | 𝑤𝑖,ℎ)
+under two nested specifications: a baseline liquidity and microstructure specification (Model 1), 
+ 𝑤𝑖,ℎ
+𝐵𝑎𝑠𝑒
+= [𝑆ℎ𝑜𝑐𝑘𝑖,ℎ, 𝑃𝑜𝑠𝑡ℎ, 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖, 𝐻𝐿𝑆𝑝𝑟𝑒𝑎𝑑𝑖,ℎ−1, 𝐴𝑚𝑖ℎ𝑢𝑑𝑖,ℎ−1, 𝑃𝑟𝑖𝑐𝑒𝐷𝑖𝑠𝑐𝑖,ℎ−1]
+'
+versus an AI-augmented specification (Model 2) incorporating cross-asset algorithmic crowding, algorithmic order-
+splitting intensity, absolute order-flow imbalance, and the triple-difference interaction indicator: 
+. 𝑤𝑖,ℎ
+𝐴𝑢𝑔
+= [𝑤𝑖,ℎ
+𝐵𝑎𝑠𝑒
+', 𝐴𝑙𝑔𝑜𝐶𝑟𝑜𝑤𝑑𝑖𝑛𝑔ℎ, 𝑂𝑟𝑑𝑒𝑟𝑆𝑝𝑙𝑖𝑡𝑡𝑖𝑛𝑔𝑖,ℎ, |𝑂𝐹𝐼|𝑖,ℎ, 𝐷𝐷𝐷𝑖,ℎ]
+'
+Because extreme flash crashes represent rare tail regimes, we evaluate incremental predictive gains between Model 
+2 and Model 1, 
+15 
+
+, ∆𝐴𝑈𝐶 = 𝐴𝑈𝐶(𝑝
+^𝐴𝑢𝑔
+) − 𝐴𝑈𝐶(𝑝
+^𝐵𝑎𝑠𝑒
+)
+using both the area under the receiver operating characteristic curve ( ) and the precision-recall curve (𝑅𝑂𝐶 − 𝐴𝑈𝐶
+): 𝑃𝑅 − 𝐴𝑈𝐶
+, 𝑃𝑅 − 𝐴𝑈𝐶 =
+0
+1
+∫ 𝑃𝑟𝑒𝑐𝑖𝑠𝑖𝑜𝑛(𝑟)𝑑𝑅𝑒𝑐𝑎𝑙𝑙(𝑟)
+where 
+ 𝑝
+𝐵𝑎𝑠𝑒
+= {𝑝𝑖,ℎ
+𝐵𝑎𝑠𝑒
+}
+and 
+ 𝑝
+𝐴𝑢𝑔
+= {𝑝𝑖,ℎ
+𝐴𝑢𝑔
+}
+denote the vectors of out-of-sample predicted flash-crash probabilities generated under (Model 1) and 𝑤𝑖,ℎ
+𝐵𝑎𝑠𝑒
+𝑤𝑖,ℎ
+𝐴𝑢𝑔
+(Model 2), respectively. 
+Finally, to formally quantify the proportion of LLM-induced flash-crash amplification transmitted via each 
+algorithmic microstructure channel, we implement a non-parametric bootstrap structural mediation decomposition 
+with replications. 𝐵 = 1, 000
+Before resampling, we demean each variable within asset ( ) to absorb asset fixed effects non-𝑖 𝑣
+~
+𝑖,ℎ = 𝑣𝑖,ℎ − 𝑣‾ 𝑖
+parametrically. In each bootstrap draw sampled with replacement from the demeaned panel, we 𝑏 ∈ {1, ···, 1000}
+estimate the total treatment effect , the two first-stage channel responses (Channel : cross-asset algorithmic 𝑐
+(𝑏)
+𝑎1
+(𝑏)
+1
+crowding) and (Channel : synchronized order-splitting intensity), and the joint second-stage partial 𝑎2
+(𝑏)
+2
+sensitivities via orthogonal least-squares projections: (𝑏1
+(𝑏)
+, 𝑏2
+(𝑏)
+)
+, 𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖,ℎ = 𝑐
+(𝑏)
+𝐷𝐷𝐷𝑖,ℎ + 𝑢𝑖,ℎ
+(𝑏)
+ , 𝐴𝑙𝑔𝑜𝐶𝑟𝑜𝑤𝑑𝑖𝑛𝑔ℎ = 𝑎1
+(𝑏)
+𝐷𝐷𝐷𝑖,ℎ + 𝑒1,𝑖,ℎ
+(𝑏)
+, 𝑂𝑟𝑑𝑒𝑟𝑆𝑝𝑙𝑖𝑡𝑡𝑖𝑛𝑔𝑖,ℎ = 𝑎2
+(𝑏)
+𝐷𝐷𝐷𝑖,ℎ + 𝑒2,𝑖,ℎ
+(𝑏)
+, 𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖,ℎ = 𝑐
+'(𝑏)
+𝐷𝐷𝐷𝑖,ℎ + 𝑏1
+(𝑏)
+𝐴𝑙𝑔𝑜𝐶𝑟𝑜𝑤𝑑𝑖𝑛𝑔ℎ + 𝑏2
+(𝑏)
+𝑂𝑟𝑑𝑒𝑟𝑆𝑝𝑙𝑖𝑡𝑡𝑖𝑛𝑔𝑖,ℎ + 𝑣𝑖,ℎ
+(𝑏)
+where denotes the unmediated direct effect. The percentage mediation share transmitted through channel 𝑐'
+(𝑏)
+ and the combined AI microstructure mediation share are computed in every replication as: 𝑘 ∈ {1, 2}
+, 𝑆𝑘
+(𝑏)
+= 100 ×
+𝑎𝑘
+(𝑏)
+𝑏𝑘
+(𝑏)
+𝑐
+(𝑏)
+16 
+
+and 
+, 𝑆𝑇𝑜𝑡𝑎𝑙
+(𝑏)
+= 100 ×
+𝑎1
+(𝑏)
+𝑏1
+(𝑏)
++𝑎2
+(𝑏)
+𝑏2
+(𝑏)
+𝑐
+(𝑏)
+yielding empirical mean mediation shares 
+ , 𝑆‾ 𝑘 = 1 𝐵 𝑏=1
+𝐵
+∑ 𝑆𝑘
+(𝑏)
+, 𝑆‾ 𝑇𝑜𝑡𝑎𝑙 = 1 𝐵 𝑏=1
+𝐵
+∑ 𝑆𝑇𝑜𝑡𝑎𝑙
+(𝑏)
+alongside non-parametric confidence intervals derived from the th and th percentiles 95% [𝑆𝑘
+(0.025)
+, 𝑆𝑘
+(0.975)
+] 2. 5 97. 5
+of the bootstrap distribution. 
+Figure 3 
+Research Design and Empirical Framework for Research Question 2 
+
+(IV.5) Methodology of Cross-Asset Systemic Contagion and Network Structure Evolution 
+In the methodology for Research Question 3 (Figure 4), we examine whether LLM-driven algorithmic crowding 
+increases cross-asset return synchronization and whether it propagates downside contagion from news-intensive 
+hubs to the wider market. We construct a market-wide hourly systemic state panel across all digital assets. 𝑁 = 20
+Specifically, for every trading hour h containing at least 30 complete cross-sectional 1-minute return and order-flow 
+observations ( , ), we aggregate five high-frequency systemic coupling and tail-spillover indicators 𝑇ℎ |𝑇ℎ| ≥ 30
+capturing interactions between the News-Intensive leader group ( , ) and the News-Sparse follower 𝐼𝑁𝑒𝑤𝑠 𝑁1 = 10
+group ( , ): 𝐼𝑆𝑝𝑎𝑟𝑠𝑒 𝑁2 = 10
+, 𝐶𝑟𝑜𝑠𝑠𝐶𝑜𝑟𝑟ℎ = 1 𝑁1𝑁2 𝑖∈𝐼𝑁𝑒𝑤𝑠 ∑ 𝑗∈𝐼𝑆𝑝𝑎𝑟𝑠𝑒 ∑ ρ𝑡(𝑟𝑖,𝑡, 𝑟𝑗,𝑡)
+17 
+
+, 𝐴𝑙𝑔𝑜𝐶𝑟𝑜𝑤𝑑𝑖𝑛𝑔ℎ =− 1 |𝑇ℎ| 𝑡∈𝑇ℎ ∑ 𝑆𝐷𝑖(𝑂𝐹𝐼𝑖,𝑡)
+, 𝐿𝑒𝑎𝑑𝑒𝑟𝐷𝑟𝑜𝑝ℎ =− 𝑡∈𝑇ℎ min 1 𝑁1 𝑖∈𝐼𝑁𝑒𝑤𝑠 ∑ 𝑟𝑖,𝑡( )
+, 𝑆𝑝𝑎𝑟𝑠𝑒𝐷𝑟𝑜𝑝ℎ =− 𝑡∈𝑇ℎ min ( 1 𝑁2 𝑗∈𝐼𝑆𝑝𝑎𝑟𝑠𝑒 ∑ 𝑟𝑗,𝑡)
+, 𝐶𝑜𝐶𝑟𝑎𝑠ℎ𝐵𝑟𝑒𝑎𝑑𝑡ℎℎ = 1 𝑁2 𝑗∈𝐼𝑆𝑝𝑎𝑟𝑠𝑒 ∑ 𝐼( 𝑡∈𝑇ℎ min 𝑟𝑗,𝑡 <− 0. 004)
+where measures average cross-group -minute return co-movement within hour , 𝐶𝑟𝑜𝑠𝑠𝐶𝑜𝑟𝑟ℎ 1 ℎ 𝐴𝑙𝑔𝑜𝐶𝑟𝑜𝑤𝑑𝑖𝑛𝑔ℎ
+captures cross-asset order-flow synchronization, and measure the worst 1-minute 𝐿𝑒𝑎𝑑𝑒𝑟𝐷𝑟𝑜𝑝ℎ 𝑆𝑝𝑎𝑟𝑠𝑒𝐷𝑟𝑜𝑝ℎ
+equal-weighted portfolio drawdown in each group, and quantifies the fraction of news-sparse 𝐶𝑜𝐶𝑟𝑎𝑠ℎ𝐵𝑟𝑒𝑎𝑑𝑡ℎℎ
+assets experiencing simultaneous -minute flash drops exceeding . 1 0. 4%
+To endogenously classify market hours into tranquil versus systemic contagion states without imposing arbitrary 
+volatility cutoffs, we standardize the five-dimensional systemic state vector: 
+ 𝑠ℎ = [𝐶𝑟𝑜𝑠𝑠𝐶𝑜𝑟𝑟ℎ, 𝐴𝑙𝑔𝑜𝐶𝑟𝑜𝑤𝑑𝑖𝑛𝑔ℎ, 𝐿𝑒𝑎𝑑𝑒𝑟𝐷𝑟𝑜𝑝ℎ, 𝑆𝑝𝑎𝑟𝑠𝑒𝐷𝑟𝑜𝑝ℎ, 𝐶𝑜𝐶𝑟𝑎𝑠ℎ𝐵𝑟𝑒𝑎𝑑𝑡ℎℎ]'
+to zero mean and unit variance ( ) and estimate a two-component Gaussian Mixture Model (GMM) with full 𝑠
+~
+ℎ
+covariance matrices: 
+, 𝑝(𝑠
+~
+ℎ|θ) = 𝑘∈{0,1} ∑ π𝑘𝑁(𝑠
+~
+ℎ|µ𝑘, ω𝑘)
+where denotes the mixing weight and represents the state-specific mean vector and full covariance π𝑘 (µ𝑘, ω𝑘)
+matrix estimated via Expectation-Maximization (EM). Indexing as the high-contagion crisis regime, we 𝑘 = 1
+compute each hour’s posterior contagion probability: 
+, γℎ,1 = 𝑃𝑟(𝑍ℎ = 1|𝑠
+~
+ℎ) =
+π1𝑁(𝑠~ ℎ|µ1, ω1)
+𝑚∈{0,1}
+∑ π𝑚𝑁(𝑠~ ℎ|µ𝑚,ω𝑚)
+and define binary high-contagion regime occupancy as . 𝐼(γℎ,1 > 0. 5)
+To detect extreme multi-asset tail dislocations that lie in sparse regions of the joint feature space, we complement the 
+parametric mixture model with an unsupervised Isolation Forest anomaly detector ( isolation trees, 𝑀 = 200
+contamination rate of ) trained on . For each hour , we define the systemic dislocation anomaly score as the 0. 10 𝑠 ~ ℎ ℎ
+negated decision function: 
+18 
+
+, 𝐴𝑛𝑜𝑚𝑎𝑙𝑦𝑆𝑐𝑜𝑟𝑒ℎ =− 𝑑𝐼𝐹(𝑠
+~
+ℎ) =− 2
+−
+𝐸[𝐿(𝑠
+~
+ℎ)]
+𝑐(𝑛)
+− δ( )
+where is the average isolation path length across trees, is the average path length of an unsuccessful 𝐸[𝐿(𝑠
+~
+ℎ)] 𝑐(𝑛)
+search in a binary search tree of sample size , and is the contamination-calibrated offset. Higher scores indicate 𝑛 δ
+more severe multi-asset systemic dislocations. 
+Finally, to evaluate structural changes in cross-asset return interconnectedness before and after the GPT-4 release (
+ March 14, 2023, 17:00 UTC), we construct undirected weighted correlation networks ℎ0 =
+ , 𝐺𝑃𝑟𝑒 = (𝑉, 𝐸𝑃𝑟𝑒)
+and 
+, 𝐺𝑃𝑜𝑠𝑡 = (𝑉, 𝐸𝑃𝑜𝑠𝑡)
+over the asset nodes . An edge is formed whenever the sub-period -minute return correlation 𝑁 = 20 𝑉 (𝑖, 𝑗) 1 ρ𝑖𝑗
+satisfies , and structural network synchronization is measured via graph edge density: ρ𝑖𝑗 ≥ 0. 62
+. 𝐷(𝐺) = 2|𝐸| 𝑁(𝑁−1)
+Across all hourly regime, anomaly, and spillover metrics, we test for statistically significant structural shifts between 
+the pre-GPT-4 ( ) and post-GPT-4 ( ) periods using two-sample -tests with unequal variances. 𝑃𝑜𝑠𝑡ℎ = 0 𝑃𝑜𝑠𝑡ℎ = 1 𝑡
+Figure 4 
+Research Design and Empirical Framework for Research Question 3 
+
+(IV.6) Methodology of Identification Falsification, Robustness, and Economic Significance 
+In the methodology of Research Question 4 (Figure 5), to ensure that our baseline DDD estimates are capturing 
+genuine algorithmic herding due to the adoption of GenAI rather than spurious herding driven by confounding 
+macroeconomic shocks, mechanical volatility thresholds, or high-frequency microstructure noise, we run a full suite 
+19 
+
+of identification falsification tests, dynamic event study analyses, sensitivity checks, and out-of-sample economic 
+backtests. 
+First, to rule out confounding macro-financial turmoil, we examine the overlap between our 30-day sample window 
+(28 Feb to 29 Mar 2023) and the acute banking crisis triggered by the SVB collapse and the temporary de-pegging 
+of USDC. We re-estimate our baseline two-way fixed-effects DDD specification on a restricted subsample excluding 
+the peak SVB crisis window from March 10, 2023 (00:00 UTC) through March 13, 2023 (23:59 UTC): 
+ 𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖,ℎ = β1(𝑃𝑜𝑠𝑡ℎ × 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖 × 𝑆ℎ𝑜𝑐𝑘𝑖,ℎ) + β2(𝑃𝑜𝑠𝑡ℎ × 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖) + 𝑍'𝑖,ℎγ + µ𝑖 + λℎ + ε𝑖,ℎ
+where controls for cross-asset order-flow crowding interacted with news-intensive status (𝑍𝑖,ℎ
+) and high-frequency order splitting ( ), and absorb 𝐴𝑙𝑔𝑜𝐶𝑟𝑜𝑤𝑑𝑖𝑛𝑔ℎ × 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖 𝑂𝑟𝑑𝑒𝑟𝑆𝑝𝑙𝑖𝑡𝑡𝑖𝑛𝑔𝑖,ℎ µ𝑖 λℎ
+asset and hour fixed effects, and standard errors are clustered at the asset level. To further verify the parallel-trends 
+assumption in an environment completely uncontaminated by either the SVB shock or the GPT-4 release, we 
+conduct a saturated temporal placebo test restricted to the pre-SVB sample (February 28 to March 9, 2023), with a 
+pseudo-treatment shock assigned on March 5, 2023 (17:00 UTC). In this specification, where is an 𝐹𝑎𝑘𝑒𝑃𝑜𝑠𝑡ℎ
+indicator equal to one for hours on or after March 5, 2023 (17:00 UTC) and zero otherwise, we saturate the 
+regression with all lower-order pairwise interactions ( , , and 𝐹𝑎𝑘𝑒𝑃𝑜𝑠𝑡ℎ × 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖 𝐹𝑎𝑘𝑒𝑃𝑜𝑠𝑡ℎ × 𝑆ℎ𝑜𝑐𝑘𝑖,ℎ
+) alongside the pseudo-DDD term, verifying that the pseudo-treatment estimate is 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖 × 𝑆ℎ𝑜𝑐𝑘𝑖,ℎ
+statistically indistinguishable from zero. 
+Second, to guard against finite-sample inference bias or spurious correlation due to cross-sectional clustering, we 
+conduct a non-parametric Monte Carlo permutation test over random draws. In each iteration 𝐵 = 300
+, we randomly select 10 assets without replacement from the -cryptocurrency universe to form a 𝑏 ∈ {1, ···, 300} 20
+placebo treatment group ( ) and construct the placebo triple-interaction term: 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖
+(𝑏)
+. 𝑋𝑖,ℎ
+(𝑏)
+= 𝑃𝑜𝑠𝑡ℎ × 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖
+(𝑏)
+× 𝑆ℎ𝑜𝑐𝑘𝑖,ℎ
+Applying the Frisch–Waugh–Lovell (FWL) theorem, we two-way demean both the outcome variable (𝑌𝑖,ℎ
+) and the placebo regressor across asset and hour dimensions, after partialling out the control 𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖,ℎ
+vector , 𝑍𝑖,ℎ
+, 𝑌
+~
+𝑖,ℎ = 𝑌𝑖,ℎ − 𝑌‾ 𝑖,· − 𝑌‾ ·,ℎ + 𝑌‾ ·,·
+and 
+, 𝑋
+~
+𝑖,ℎ
+(𝑏)
+= 𝑋𝑖,ℎ
+(𝑏)
+− 𝑋‾ 𝑖,·
+(𝑏)
+− 𝑋‾ ·,ℎ
+(𝑏)
++ 𝑋‾ ·,·
+(𝑏)
+to recover the empirical distribution of placebo slopes 
+ β
+^ (𝑏)
+=
+𝐶𝑜𝑣(𝑋¨ 𝑖,ℎ (𝑏) ,𝑌¨ 𝑖,ℎ)
+𝑉𝑎𝑟(𝑋¨ 𝑖,ℎ (𝑏) )
+20 
+
+against our actual GPT-4 DDD estimate. 
+Third, we examine the temporal diffusion of tail fragility and test specification sensitivity across alternative 
+econometric and microstructure specifications. Specifically, we estimate a dynamic event-study model by grouping 
+hourly timestamps relative to the GPT-4 launch (March 14, 2023, 17:00 UTC) into consecutive -hour windows 48
+ and omitting the window immediately preceding the release ( ) as the benchmark: 𝑘 ∈ {− 7, − 6, ···, + 6} 𝑘 =− 1
+ 𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖,ℎ = 𝑘≠−1 ∑ β𝑘𝐼[𝐵𝑖𝑛ℎ = 𝑘] × 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖 × 𝑆ℎ𝑜𝑐𝑘𝑖,ℎ + θ𝐷𝐼𝐷𝑖,ℎ + 𝑍'𝑖,ℎγ + µ𝑖 + λℎ + ε𝑖,ℎ,
+where and index digital assets and hourly intervals, respectively. is the worst 1-minute 𝑖 ℎ 𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖,ℎ
+downside return drop within hour . is an indicator equal to one if hour falls within event-time ℎ 𝐼[𝐵𝑖𝑛ℎ = 𝑘] ℎ
+window . is the indicator for news-intensive treated assets. is the acute information-𝑘 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖 𝑆ℎ𝑜𝑐𝑘𝑖,ℎ
+arrival shock indicator (top realized volatility). is the baseline post-15% 𝐷𝐼𝐷𝑖,ℎ = 𝑃𝑜𝑠𝑡ℎ × 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖
+release treatment effect. is the vector of microstructure control variables ( and 𝑍𝑖,ℎ 𝐶𝑟𝑜𝑤𝑑𝑖𝑛𝑔ℎ × 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖
+). and are asset and hour fixed effects. is the idiosyncratic error term clustered at the asset 𝐴𝑙𝑔𝑜𝑆𝑝𝑙𝑖𝑡𝑡𝑖𝑛𝑔𝑖,ℎ µ𝑖 λℎ ε𝑖,ℎ
+level. 
+To complement the lead–lag pattern we observed, we split the post-treatment period into an early LLM adoption 
+phase (Days to , March 14–21) and a full API diffusion phase (Days to , March 22–29) to test + 1 + 7 + 8 + 15
+whether algorithmic herding increases as developers begin to adopt the GPT-4 API into their automated execution 
+pipelines. 
+We then check robustness across several dimensions by redefining at more stringent (top ) and wider 𝑆ℎ𝑜𝑐𝑘𝑖,ℎ 10%
+(top ) realized volatility quantiles. We apply two-way standard error clustering across asset and hour (Asset × 2 ×
+Hour) and exclude the mega-cap market leaders (BTCUSDT and ETHUSDT). We also re-aggregate the 1-minute 
+records into 5-minute execution bars to filter out the high-frequency bid–ask bounce, restrict our estimation to thin 
+liquidity off-peak hours (22:00 to 12:00 UTC), and estimate a linear probability model (LPM) for the occurrence of 
+extreme tail events 
+ 𝐼[𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖,ℎ ≥ 𝑄0.95(𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖)]
+and carry out an asymmetry falsification test by replacing the downside crash risk with the upside melt-up jump risk 
+( ). 
+𝑡∈𝑇𝑖,ℎ
+max (𝑟𝑖,𝑡)
+Finally, to quantify the economic magnitude of AI-induced liquidity evaporation for market makers, we construct a 
+friction-adjusted, out-of-sample tail-risk hedging backtest over the post-GPT-4 period for news-intensive assets: 
+, 𝑃𝑜𝑠𝑡ℎ = 1
+and 
+. 𝑁𝑒𝑤𝑠𝐼𝑛𝑡𝑒𝑛𝑠𝑖𝑣𝑒𝑖 = 1
+Using an indicator for extreme hourly crashes 
+21 
+
+, 𝑌𝑖,ℎ
+𝑐𝑟𝑎𝑠ℎ
+= 𝐼[𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖,ℎ ≥ 𝑄0.95(𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖)]
+we train a gradient-boosted decision tree classifier (XGBoost, trees, max depth of , learning rate of ) on 150 3 0. 05
+strictly lagged ( ) microstructure signals (cross-asset algorithmic crowding, order splitting, absolute order ℎ − 1
+flow imbalance, high–low spread, Amihud illiquidity, volatility) plus regime indicators. Out-of-sample crash 
+probabilities are generated via -fold cross-validation ( ), grouped strictly by asset symbol to prevent any 𝑝
+^
+𝑖,ℎ 5 𝑘 = 5
+cross-sectional data leakage. In each hour h, a baseline unhedged liquidity provider captures of the high–low 72%
+spread while suffering adverse-selection inventory losses during excess tail crashes and paying basis points per 1. 9
+hour ( ) in transaction and funding friction: 𝑏𝑝𝑠/ℎ
+. Π𝑖,ℎ
+𝑟𝑎𝑤
+= 0. 72 × 𝐻𝐿𝑆𝑝𝑟𝑒𝑎𝑑𝑖,ℎ − 1. 15 × max (𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖,ℎ − 𝑀𝑒𝑑𝑖𝑎𝑛(𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘), 0) − 0. 00019
+Under our AI-Crowding Risk-Off Strategy, whenever the out-of-sample crash probability reaches or exceeds its 𝑝
+^
+𝑖,ℎ
+80th-percentile alert threshold ( ), the liquidity provider scales down inventory exposure from τ𝑝 = 0. 80
+ to ( ). We evaluate equal-weighted hourly portfolio returns across 𝑤𝑖,ℎ = 1. 00 𝑤𝑖,ℎ = 0. 15 Π𝑖,ℎ
+ℎ𝑒𝑑𝑔𝑒𝑑
+= 𝑤𝑖,ℎΠ𝑖,ℎ
+𝑟𝑎𝑤
+Annualized Sharpe Ratio ( scaling), Maximum Drawdown, Hourly 99% Value-at-Risk ( ), and Hourly 8760 𝑉𝑎𝑅99%
+99% Expected Shortfall ( ), and verify parameter stability across a two-dimensional sensitivity grid spanning 𝐸𝑆99%
+alert thresholds 
+ τ𝑝 ∈ {0. 70, 0. 75, 0. 80, 0. 85, 0. 90}
+and risk-off exposure weights 
+. 𝑤 ∈ {0. 00, 0. 15, 0. 30}
+Figure 5 
+Research Design and Empirical Framework for Research Question 4 
+
+V. Experimental Setup 
+(V.1) Experimental Setup of High-Frequency Microstructure Shocks and Causal Identification 
+22 
+
+To empirically examine the microstructure effects of foundation LLM adoption in the continuous 24/7 digital asset 
+markets, we build a high-frequency panel dataset from the Binance Vision spot market tick and candlestick archives. 
+Our sample is a symmetric 30-day event window from February 28, 2023 to March 29, 2023, with the official public 
+release of GPT-4 on March 14, 2023, at 17:00 UTC ( ) at the center. Across major cryptocurrencies, we ℎ0 𝑁 = 20
+retrieve raw 1-minute observations, which we then aggregate into a balanced asset-by-hour panel of 862, 400
+ observations . To exploit cross-sectional variation in unstructured text sensitivity, we split the sample 14, 360 (𝑖, ℎ)
+into a treatment group ( ) of high media coverage Layer-1 and flagship digital assets (BTC, ETH, SOL, 𝐼𝑁𝑒𝑤𝑠 10
+BNB, XRP, ADA, DOGE, AVAX, MATIC and LINK) and a control group ( ) of legacy and infrastructure 𝐼𝑆𝑝𝑎𝑟𝑠𝑒 10
+digital assets (LTC, ATOM, UNI, ETC, XLM, FIL, TRX, ALGO, VET and ICP) which have very low daily news 
+intensity. 
+Within each asset-hour ( ), we aggregate underlying 1-minute trading intervals ( ) to construct 𝑖, ℎ 𝑇𝑖,ℎ |𝑇𝑖,ℎ| ≤ 60
+proxies across four microstructure dimensions. First, we capture market liquidity via the hourly mean of the high-
+low effective relative bid-ask spread proxy ( ) and the Amihud illiquidity ratio ( ) per 𝐻𝐿𝑆𝑝𝑟𝑒𝑎𝑑𝑖,ℎ 𝐴𝑚𝑖ℎ𝑢𝑑𝑖,ℎ $1
+million of quote volume ( ). Second, we measure algorithmic execution and cross-asset herding via 𝑄𝑢𝑜𝑡𝑒𝑉𝑜𝑙𝑖,𝑡
+algorithmic order-splitting intensity ( , executed trade count per of quote volume) and 𝑂𝑟𝑑𝑒𝑟𝑆𝑝𝑙𝑖𝑡𝑡𝑖𝑛𝑔𝑖,ℎ $10, 000
+hourly cross-asset algorithmic crowding ( ), defined as the negated cross-sectional standard 𝐴𝑙𝑔𝑜𝐶𝑟𝑜𝑤𝑑𝑖𝑛𝑔ℎ
+deviation of minute-level order flow imbalance ( ) averaged over valid minutes in hour : 𝑂𝐹𝐼𝑖,𝑡 𝑇ℎ ℎ
+, 𝐴𝑙𝑔𝑜𝐶𝑟𝑜𝑤𝑑𝑖𝑛𝑔ℎ =− 1 |𝑇ℎ| 𝑡∈𝑇ℎ ∑ 𝑆𝐷𝑖(𝑂𝐹𝐼𝑖,𝑡)
+and 
+. 𝑂𝐹𝐼𝑖,𝑡 =
+2𝑇𝑎𝑘𝑒𝑟𝐵𝑢𝑦𝑉𝑜𝑙𝑖,𝑡−𝑇𝑜𝑡𝑎𝑙𝑉𝑜𝑙𝑖,𝑡
+𝑇𝑜𝑡𝑎𝑙𝑉𝑜𝑙𝑖,𝑡
+Third, we evaluate intraday price discovery efficiency via the negated absolute first-order return autocorrelation, 
+, 𝑃𝑟𝑖𝑐𝑒𝐷𝑖𝑠𝑐𝑖,ℎ =− |𝐶𝑜𝑟𝑟(𝑟𝑖,𝑡, 𝑟𝑖,𝑡−1)|
+computed over asset-hours with valid 1-minute return observations and . Finally, we |𝑇𝑖,ℎ| ≥ 20 𝑉𝑎𝑟(𝑟𝑖,𝑡) > 0
+quantify systemic tail fragility via intraday tail flash-crash risk ( ), defined as the magnitude of the 𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖,ℎ
+sharpest single-minute downward return excursion within hour , ℎ
+ 𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖,ℎ =− 𝑡∈𝑇𝑖,ℎ min (𝑟𝑖,𝑡),
+alongside realized hourly volatility ( ), which defines the acute information-arrival shock regime 𝑉𝑜𝑙𝑎𝑡𝑖𝑙𝑖𝑡𝑦𝑖,ℎ
+. 𝑆ℎ𝑜𝑐𝑘𝑖,ℎ = 𝐼(𝑉𝑜𝑙𝑎𝑡𝑖𝑙𝑖𝑡𝑦𝑖,ℎ ≥ 𝑄0.85,𝑖)
+All indices and core order-flow primitives used across our empirical pipeline are defined as follows: 
+23 
+
+- : Subscript indexing an individual cryptocurrency asset ( ). 𝑖 𝑖 = 1, 2, ···, 20
+- and : Subscripts indexing 1-minute high-frequency intervals ( ) within aggregated hourly trading 𝑡 ℎ 𝑡
+windows ( ). ℎ
+- : Taker-buy base-asset volume for asset during minute , representing buyer-initiated 𝑇𝑎𝑘𝑒𝑟𝐵𝑢𝑦𝑉𝑜𝑙𝑖,𝑡 𝑖 𝑡
+trades that actively cross the spread. 
+- : Total executed base-asset volume for asset during minute , where 𝑇𝑜𝑡𝑎𝑙𝑉𝑜𝑙𝑖,𝑡 𝑖 𝑡
+ . 𝑇𝑜𝑡𝑎𝑙𝑉𝑜𝑙𝑖,𝑡 = 𝑇𝑎𝑘𝑒𝑟𝐵𝑢𝑦𝑉𝑜𝑙𝑖,𝑡 + 𝑇𝑎𝑘𝑒𝑟𝑆𝑒𝑙𝑙𝑉𝑜𝑙𝑖,𝑡
+- : Net buyer-initiated order flow imbalance for asset during minute , bounded within ( 𝑂𝐹𝐼𝑖,𝑡 𝑖 𝑡 [− 1, 1] + 1
+indicates buyer-initiated volume. indicates seller-initiated volume). 100% − 1 100%
+- : Cross-sectional standard deviation operator computed across all assets within the same 1-𝑆𝐷𝑖(·) 20 𝑖
+minute timestamp . 𝑡
+- : Hourly average of negated cross-sectional dispersion across valid minutes, where 𝐴𝑙𝑔𝑜𝐶𝑟𝑜𝑤𝑑𝑖𝑛𝑔ℎ 𝑂𝐹𝐼𝑖,𝑡
+higher values (closer to ) indicate stronger cross-asset algorithmic synchronization and crowding. 0
+(V.2) Experimental Setup for Non-Linear Mechanism Attribution and Mediation Decomposition 
+To uncover the non-linear transmission channels through which AI-driven algorithmic trading triggers extreme flash 
+crashes, we integrate explainable machine learning with non-parametric causal mediation analysis across our lagged 
+asset-hour panel, with observations after dropping the initial hour per asset. First, lagging all baseline 𝑁 = 14, 340
+liquidity and market state controls by one hour 
+ 𝑍𝑖,ℎ−1 = [𝐻𝐿𝑆𝑝𝑟𝑒𝑎𝑑𝑖,ℎ−1, 𝐴𝑚𝑖ℎ𝑢𝑑𝑖,ℎ−1, 𝑃𝑟𝑖𝑐𝑒𝐷𝑖𝑠𝑐𝑖,ℎ−1]'
+to prevent mechanical simultaneity, we train an XGBRegressor ( trees, maximum depth , learning 𝑀 = 250 𝑑 = 4
+rate , and row/column subsampling) via -fold asset-grouped cross-validation ( ) to predict η = 0. 05 0. 80 𝑘 𝑘 = 5
+hourly tail crash risk 
+. 𝑦𝑖,ℎ = 𝑇𝑎𝑖𝑙𝐶𝑟𝑎𝑠ℎ𝑅𝑖𝑠𝑘𝑖,ℎ
+We then apply TreeSHAP to decompose each model prediction into an additive sum of exact marginal 𝑓(𝑥𝑖,ℎ)
+feature attributions across the predictors: 𝑃 = 9
+. 𝑓(𝑥𝑖,ℎ) = ϕ0 + 𝑗=1
+𝑃
+∑ ϕ𝑗,𝑖,ℎ
+- : Subscript indexing an individual cryptocurrency asset ( ) 𝑖 𝑖 = 1, 2, ···, 20
+- : Subscript indexing an aggregated hourly trading interval. ℎ
+- : The input predictor vector for asset during hour , containing all features. 𝑥𝑖,ℎ 𝑖 ℎ 𝑃 = 9
+- : The trained gradient-boosted regression tree prediction function. 𝑓(·)
+- : The model's predicted intraday tail flash-crash risk for observation . 𝑓(𝑥𝑖,ℎ) (𝑖, ℎ)
+- : The baseline expected value, equal to the sample-wide average model prediction , representing ϕ0 𝐸[𝑓(𝑥)]
+the unconditional prior level of tail crash risk before conditioning on any feature values. 
+24 
+
+- : The total number of input features fed into the model, where . 𝑃 𝑃 = 9
+- : Summation index running over the input features ( ). 𝑗 𝑃 𝑗 = 1, 2, ···, 9
+- : The exact SHAP (Shapley Additive exPlanations) attribution value of feature for observation . ϕ𝑗,𝑖,ℎ 𝑗 (𝑖, ℎ)
+It quantifies the marginal non-linear contribution of predictor in pushing the predicted tail crash risk for 𝑗
+asset in hour upward ( ) or downward ( ) relative to the baseline expectation . 𝑖 ℎ ϕ𝑗,𝑖,ℎ > 0 ϕ𝑗,𝑖,ℎ < 0 ϕ0
+In economic terms, the equation guarantees local accuracy that any predicted tail flash-crash risk can be 𝑓(𝑥𝑖,ℎ)
+decomposed without loss into the sample-wide baseline risk plus the exact algebraic sum of the marginal ϕ0
+contributions from all nine microstructure and information-shock predictors. ϕ𝑗,𝑖,ℎ
+(V.3) Experimental Setup of Cross-Asset Systemic Contagion and Network Structure Evolution 
+To investigate whether algorithmic synchronization exacerbates cross-market systemic contagion, we elevate the 
+analysis from asset-level panels to a market-wide hourly systemic state panel across all digital assets. For 𝑁 = 20
+each trading hour containing at least 30 complete cross-sectional 1-minute return and order-flow observations (ℎ
+), we construct a five-dimensional systemic state vector |𝑇ℎ| ≥ 30
+, 𝑠ℎ = [𝐶𝑟𝑜𝑠𝑠𝐶𝑜𝑟𝑟ℎ, 𝐴𝑙𝑔𝑜𝐶𝑟𝑜𝑤𝑑𝑖𝑛𝑔ℎ, 𝐿𝑒𝑎𝑑𝑒𝑟𝐷𝑟𝑜𝑝ℎ, 𝑆𝑝𝑎𝑟𝑠𝑒𝐷𝑟𝑜𝑝ℎ, 𝐶𝑜𝐶𝑟𝑎𝑠ℎ𝐵𝑟𝑒𝑎𝑑𝑡ℎℎ]'
+capturing average cross-group return co-movement between the News-Intensive leader group ( , ) and 𝐼𝑁𝑒𝑤𝑠 𝑁1 = 10
+the News-Sparse follower group ( , ), market-wide algorithmic crowding, maximum 1-minute equal-𝐼𝑆𝑝𝑎𝑟𝑠𝑒 𝑁2 = 10
+weighted portfolio drawdowns for leaders and followers, and multi-asset co-crash breadth (the fraction of news-
+sparse assets experiencing a 1-minute return drop exceeding 0.4%). Using standardized state features ( ), we fit a 𝑠
+~
+ℎ
+two-component Gaussian Mixture Model (GMM) with full covariance matrices ( , ) and mixing weights (µ𝑘 Σ𝑘 π𝑘
+) to compute each hour's posterior probability of occupying the high-contagion crisis regime ( ) and 𝑘 ∈ {0, 1} 𝑘 = 1
+binary regime occupancy . 𝐼(γℎ,1 > 0. 5)
+Alongside the GMM, we train an unsupervised Isolation Forest ( trees, contamination rate of ) on 𝑀 = 200 0. 10 𝑠 ~ ℎ
+to obtain hourly systemic dislocation anomaly scores 
+. 𝐴𝑛𝑜𝑚𝑎𝑙𝑦𝑆𝑐𝑜𝑟𝑒ℎ =− 𝑑𝐼𝐹(𝑠 ~ ℎ)
+We further construct pre- and post-GPT-4 undirected correlation networks 
+ , 𝐺𝑃𝑟𝑒 = (𝑉, 𝐸𝑃𝑟𝑒)
+ , 𝐺𝑃𝑜𝑠𝑡 = (𝑉, 𝐸𝑃𝑜𝑠𝑡)
+over the asset nodes , forming an edge whenever sub-period 1-minute return correlation 𝑁 = 20 𝑉 (𝑖, 𝑗) ∈ 𝐸
+satisfies , and evaluate structural coupling via graph edge density: ρ𝑖𝑗 ≥ 0. 62
+. 𝐷(𝐺) = 2|𝐸| 𝑁( 𝑁−1)
+25 
+
+- : Denotes the constructed undirected cross-asset return correlation network, where each node represents a 𝐺
+cryptocurrency and each edge represents strong return co-movement between a pair of assets. 
+- : The graph edge density of network , measuring the overall interconnectedness and synchronization 𝐷(𝐺) 𝐺
+of the cryptocurrency market. It is bounded within , where indicates no strong correlation links exist [0, 1] 0
+between any assets, while indicates a complete graph where every pair of assets is strongly linked. 1
+- : The total number of nodes (vertices) in the network, representing the total number of cryptocurrency 𝑁
+assets in the sample. 
+- : The cardi

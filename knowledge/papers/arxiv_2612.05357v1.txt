@@ -1,0 +1,932 @@
+Mean-Reverting Neural Controlled Stochastic Differential
+Equations for Financial Volatility Forecasting
+Sayan Dhana, Aryan Bhambub and Selvaraju Natarajana,∗
+aDepartment of Mathematics, Indian Institute of Technology Guwahati, Guwahati, 781039, Assam, India
+bIITB-Citadel Securities Quantitative Research Lab, Indian Institute of Technology Bombay, Mumbai, 400076, Maharashtra, India
+ARTICLE INFO
+Keywords:
+Neural stochastic differential equa-
+tions
+Financial volatility forecasting
+Neural controlled differential equa-
+tions
+Mean reversion
+Stochastic volatility
+ABSTRACT
+Accuratefinancialvolatilityforecastingisessentialforriskmanagementbutremainschallenging
+duetovolatilitypersistence,nonstationarity,andabruptmarketfluctuations.Existingstructured
+Neural SDEs incorporate observations through learned transformations rather than directly
+using changes in the observed path to drive latent dynamics. To address this limitation, we
+propose a mean-reverting neural controlled stochastic differential equation (ReC-SDE) that
+explicitlydecomposesthelatentdriftintoalearnable,coordinate-wisemean-revertingtermand
+an observation-path-controlled neural term, while retaining multiplicative latent diffusion. This
+decompositionallowsthemodeltoresponddirectlytoobservedfluctuationswhilecounteracting
+excessive latent state growth. To account for changing levels of latent variability, we further
+introduce a heteroskedastic mean-reverting neural controlled stochastic differential equation
+(HReC-SDE) with a novel variance-augmented diffusion mechanism that decouples the overall
+magnitude of stochastic variation from its coordinate-wise modulation. This mechanism com-
+bines a positive stochastic variance process motivated by continuous-time GARCH diffusion
+limitswithboundedstate-dependentdiffusion.Underthestatedassumptions,weestablishfinite-
+horizon well-posedness, variance positivity, dissipativity, and initial-state perturbation bounds,
+together with almost sure exponential stability of ReC-SDE under stronger conditions. Both
+proposed models consistently outperform all competing methods in mean squared error across
+the evaluated financial volatility series and achieve the best average performance ranks. HReC-
+SDEfurtherachievesthelowestQLIKEonmostevaluatedseries.Ablationexperimentsdemon-
+strate the effectiveness of the proposed architectural components, while additional evaluations
+establish the point-forecasting advantages of ReC-SDE across varying forecast horizons and
+missing-observation settings.
+1. Introduction
+Financial volatility measures variation in asset returns over time and is important for risk management, derivative
+pricing,portfolioallocation,andfinancialdecision-making.Accuratevolatilityforecastshelpinvestorsandfinancialin-
+stitutionsassessmarketriskandmakeinformeddecisions,whileinaccuratepredictionsmayleadtoanunderestimation
+of potential financial losses. Despite established risk management frameworks, financial institutions remain exposed
+to substantial losses during unexpected events, such as the COVID-19 pandemic, geopolitical conflicts, and other
+marketdisruptionsBhambuetal.(2025b).Volatilityiscommonlymeasuredbythestandarddeviationofassetreturns
+(Markowitz,1955).Financialmarketsoftenexhibitpersistentperiodsofhighandlowvolatility,nonstationarybehavior,
+and abrupt changes in return variability. These characteristics, together with conditional heteroskedasticity (Engle,
+1982), make accurate volatility forecasting challenging as the underlying market dynamics and levels of variability
+change over time.
+Several statistical models have been developed for financial volatility forecasting. Engle (1982) introduced the
+autoregressive conditional heteroskedasticity (ARCH) model to describe time-varying conditional variance using
+past squared return shocks. However, ARCH may require many lagged terms to represent persistent volatility. To
+address this limitation, Bollerslev (1986) proposed the generalized ARCH (GARCH) model, which incorporates
+past conditional variances to model volatility persistence with fewer parameters. Although GARCH captures time-
+varying volatility, its standard formulation treats positive and negative shocks of equal magnitude symmetrically
+and requires parameter restrictions to ensure nonnegative variance. Nelson (1991) introduced exponential GARCH
+(EGARCH), which models the logarithm of conditional variance and allows asymmetric responses to return shocks
+∗Corresponding author
+s.dhan@iitg.ac.in (S. Dhan); a.bhambu@iitg.ac.in (A. Bhambu); nselvaraju@iitg.ac.in (S. Natarajan)
+S. Dhan, A. Bhambu and S. Natarajan: Preprint submitted to Elsevier Page 1 of 24
+arXiv:2612.05357v1 [cs.LG] 3 Dec 2026
+without imposing the usual nonnegativity restrictions on the variance coefficients. However, standard GARCH-type
+modelsmaynotadequatelycapturethegradualdecayofpastshocks’effectsonvolatility.Toaddressthisissue,Baillie
+et al. (1996) developed fractionally integrated GARCH (FIGARCH) to model long memory behavior in conditional
+variance.Morerecently,AbdullaandAlwan(2022)examinedasymmetricGARCHmodels,includingAPGARCHand
+AVGARCH, for exchange rate volatility under different error distributions.
+However,traditionalvolatilitymodelsrelyonpredefinedparametricstructuresandrequireparameterconditionsfor
+stationarity in their standard formulations. These restrictions may limit their flexibility in representing nonlinear and
+changingrelationshipsinfinancialdata.Toaddresssomeoftheselimitations,researchershaveexploredneuralnetwork
+models that learn nonlinear relationships directly from observations. Multilayer perceptrons (MLPs) can approximate
+nonlinear functions (Hornik et al., 1989), but they do not explicitly maintain information from previous time steps.
+Recurrent neural networks (RNNs) address this limitation by updating a hidden state using current observations
+and information from previous time steps (Elman, 1990). However, standard RNNs may struggle to learn long-term
+dependenciesbecauseofvanishinggradients.Toaddressthisproblem,longshort-termmemory(LSTM)networksuse
+gated memory cells to retain information over longer sequences (Hochreiter and Schmidhuber, 1997). Subsequently,
+gatedrecurrentunits(GRUs)wereintroducedwithasimplergatingstructurethatusesfewerparametersthanLSTMsin
+common configurations (Cho et al., 2014). Hybrid neural architectures incorporating GARCH-based information into
+MLP and extended LSTM networks have also been developed for financial volatility forecasting and risk assessment
+(Bhambu et al., 2025a; Bera et al., 2026). Although these models can learn temporal relationships, conventional
+implementations generally require task-specific training. To reduce this dependence, Chronos was introduced as a
+pretrained probabilistic forecasting model that uses tokenized time series and language model architectures for zero-
+shotforecasting(Ansarietal.,2024).However,Chronosprimarilyfocusesonunivariateforecasting,limitingitsability
+to incorporate relationships among multiple variables and external covariates. To address this limitation, Chronos-
+2 extends zero-shot forecasting to univariate, multivariate, and covariate-informed tasks through a group attention
+mechanism (Ansari et al., 2025).
+The previously discussed forecasting models primarily operate on discrete observations. Continuous-time neural
+models provide an alternative approach by describing the evolution of the hidden state through differential equations.
+Chenetal.(2018)introducedneuralordinarydifferentialequations(NeuralODEs),whichuseneuralnetworkstolearn
+continuous-time hidden dynamics. However, standard Neural ODEs do not explicitly provide a probabilistic latent
+variableframeworkforsequentialobservations.Toaddressthis,Rubanovaetal.(2019)proposedLatentODEs,which
+use latent variable inference and continuous-time dynamics to model sequential data, including irregularly sampled
+observations.However,thelatentdynamicsdonotdirectlyincorporatetheobservedtrajectoryasacontinuouscontrol
+signal. To address this limitation, Kidger et al. (2020) introduced neural controlled differential equations (Neural
+CDEs),whichuseaninterpolatedobservationpathtocontinuouslyupdatethehiddenstate.Althoughtheseapproaches
+model continuous-time dynamics, their hidden-state evolution is deterministic given a fixed initial state and control
+path.Neuralstochasticdifferentialequations(NeuralSDEs)extendcontinuous-timeneuralmodelingbyincorporating
+Brownian-driven diffusion alongside neural drift functions, allowing stochastic variation in the latent dynamics (Tzen
+and Raginsky, 2019; Li et al., 2020).
+Recent studies have extended neural differential equations by introducing additional mechanisms to better
+representtemporaldynamics.NeuralCDEstypicallyrelyonpredefinedinterpolationmethodstoconstructcontinuous
+observation paths, which may not provide the most suitable representation for every task. To address this limitation,
+Jhin et al. (2023) proposed Learnable Path (LEAP), which learns a latent control path using neural differential
+equations. However, standard controlled differential equations do not explicitly distinguish the relative importance of
+observations.Toaddressthis,Jhinetal.(2024)introducedattentiveneuralcontrolleddifferentialequations(ANCDEs),
+which use an attention mechanism to identify informative parts of the observed sequence. In stochastic modeling,
+generalNeuralSDEsuseflexibledriftanddiffusionfunctions,butunrestrictedparameterizationsmayleadtounstable
+latentdynamics.Toaddressthisissue,Ohetal.(2024)proposedStableNeuralSDEswiththreestructuredformulations:
+Neural LSDE uses additive noise, Neural LNSDE introduces state-dependent multiplicative noise, and Neural GSDE
+uses multiplicative terms in both drift and diffusion. These formulations provide conditions for stable stochastic
+dynamics. More recently, Lee et al. (2026) introduced Continuum Dropout, which extends dropout regularisation
+to neural differential equations using alternating renewal processes to reduce overfitting. These methods address
+different aspects of continuous-time modeling, including observation path learning, attention, stochastic stability, and
+regularisation.
+S. Dhan, A. Bhambu and S. Natarajan: Preprint submitted to Elsevier Page 2 of 24
+Despitethesedevelopments,simultaneouslyincorporatingchangesinobservedtrajectoriesandregulatingstochas-
+ticlatentdynamicsremainsamodelingchallenge.GeneralNeuralSDEsemployflexibledriftanddiffusionfunctions,
+but unconstrained parameterizations may lead to unstable latent trajectories. Although Stable Neural SDEs introduce
+structured formulations to address stochastic stability, they incorporate interpolated observations through learned
+transformations of the latent state and path values (Oh et al., 2024), rather than directly using changes in the observed
+path to drive latent dynamics, as in Neural CDEs. This distinction is particularly relevant to financial volatility
+forecasting,whereabruptchangesinobservedvolatilityrequireresponsivelatentdynamics,whileinsufficientrestoring
+behavior may amplify the effects of perturbations. These considerations motivate a structured stochastic formulation
+that integrates direct observation path control with explicit mean reversion. To address these limitations, we propose
+ReC-SDE, a mean-reverting neural-controlled stochastic differential equation with a structured decomposition of the
+latent drift into a learnable, coordinate-wise mean-reverting term and an observation-path-controlled neural term.
+Unlike Stable Neural SDEs, ReC-SDE uses the derivative of the interpolated observation path to directly drive latent
+state evolution. The explicit mean-reverting term provides a restoring mechanism that counteracts excessive growth
+in the latent state, while the coordinate-wise parameterization allows different latent coordinates to exhibit different
+rates of mean reversion. Stochastic variation is introduced through multiplicative diffusion with a learned time-
+dependent scale. This formulation separates latent state regulation from observation driven dynamics and provides
+a mathematical foundation for deriving dissipativity, stochastic stability, and initial state perturbation bounds under
+appropriate conditions.
+Although ReC-SDE incorporates time-dependent and state-dependent stochastic variation, its diffusion structure
+does not explicitly represent persistent stochastic changes in the overall magnitude of latent variability. To address
+this limitation, we introduce HReC-SDE, a heteroskedastic, mean-reverting neural-controlled stochastic differential
+equation with a novel variance-augmented diffusion mechanism. Motivated by continuous-time GARCH diffusion
+limits Nelson (1990); Brockwell et al. (2006), the proposed mechanism decouples the overall magnitude of stochastic
+variationfromitscoordinate-wisemodulationbyintroducingapositivemean-revertingstochasticvarianceprocessand
+a bounded state-dependent diffusion function. This separation allows the latent diffusion scale to evolve stochastically
+rather than being determined solely by time and the current hidden state. The variance process evolves independently
+of the observation path and hidden state and is therefore interpreted as a latent stochastic scale rather than a direct
+estimate of market volatility. To evaluate the proposed models, we consider six daily financial volatility series from
+major equity indices, including the S&P 500, Dow Jones Industrial Average (DJI), and NIFTY 50, and commodity
+markets covering gold, silver, and natural gas. These markets provide different volatility patterns across equity and
+commodityassets,allowingustoexamineforecastingperformanceundervaryingmarketconditions.Theexperimental
+results demonstrate consistent improvements in forecasting accuracy over established Neural SDEs, neural controlled
+differential equations, and other competing forecasting methods. Both proposed models outperform all evaluated
+baselinesintermsofmeansquarederroracrossthesixfinancialvolatilityseriesandattainthebestaverageperformance
+ranks. HReC-SDE further demonstrates superior variance-scale forecasting performance on most of the evaluated
+series,whileReC-SDEmaintainsitspoint-forecastadvantageacrossvaryingforecasthorizonsandmissing-observation
+settings.
+The main contributions of this work are summarized as follows:
+• We propose ReC-SDE, a mean-reverting neural-controlled stochastic differential equation that integrates
+learnable coordinate-wise mean reversion with observation-driven neural dynamics to regulate the evolution
+of the latent state and capture temporal fluctuations.
+• We further propose HReC-SDE, which incorporates a novel variance-augmented diffusion mechanism that
+integrates a positive GARCH-inspired stochastic variance process with bounded, state-dependent diffusion to
+capture persistent variations in latent stochastic dynamics.
+• We establish theoretical properties of both models, including finite-horizon well-posedness, strict positivity
+of the HReC-SDE variance process, dissipativity, and initial-state perturbation bounds. We further establish
+sufficient conditions for the almost-sure exponential stability of the ReC-SDE.
+• We demonstrate consistent forecasting improvements over compared methods across six financial volatility
+series, with both proposed models achieving the lowest errors. Additional sensitivity analyses, component
+ablations, missing-observation experiments, and cross-series statistical comparisons support the effectiveness
+of the proposed formulations.
+S. Dhan, A. Bhambu and S. Natarajan: Preprint submitted to Elsevier Page 3 of 24
+2. Related Work and Preliminaries
+Notations. Let 𝐿 denote the observation window length and 𝑇𝑦 be the forecasting horizon. For sample 𝑖, let𝐗𝑖 =
+(𝐱𝑖,0,…,𝐱𝑖,𝐿−1), where𝐱𝑖,𝑗 ∈ ℝ𝑑𝑥, and let𝐘𝑖 = (𝐲𝑖,1,…,𝐲𝑖,𝑇𝑦), where𝐲𝑖,𝑘 ∈ ℝ𝑑𝑦. Here,𝑑𝑥 and𝑑𝑦 denote the input
+andoutputdimensions,respectively,and𝑑𝑧 denotesthelatentdimension.Theobservationsareindexedby𝑡0,…,𝑡𝐿−1,
+and𝑋𝑖(𝑡)∈ ℝ𝑑𝑥 denotestheircontinuousinterpolation,withderivative ̇𝑋𝑖(𝑡).Theproposedmodelsuseanaturalcubic
+splineinterpolation.Wewrite‖⋅‖fortheEuclideannorm,‖⋅‖opfortheoperatornorm,and‖⋅‖𝐹 fortheFrobeniusnorm.
+The stochastic processes are defined on a filtered probability space(Ω, ,(𝑡)𝑡≥𝑡0, ℙ) satisfying the usual conditions. Neural ODEs. Neural ordinary differential equations (Neural ODEs) describe continuous time latent evolution using
+a neural network to parameterize the derivative (Chen et al., 2018). For sample𝑖, let𝑧(ODE) 𝑖,𝑡 ∈ ℝ𝑑𝑧 denote the latent
+state. Its dynamics are given by
+𝑧(ODE) 𝑖,𝑡 =𝑧(ODE) 𝑖,𝑡0 + ∫
+𝑡
+𝑡0
+𝑎𝜃ODE
+(𝑠,𝑧(ODE) 𝑖,𝑠 )𝑑𝑠, 𝑧(ODE) 𝑖,𝑡0 = ℎ𝜃ℎ,ODE(𝐱𝑖,0), (1)
+where 𝑎𝜃ODE ∶ [𝑡0,𝑡𝐿−1]× ℝ𝑑𝑧 → ℝ𝑑𝑧 is a neural vector field parameterized by 𝜃ODE, and ℎ𝜃ℎ,ODE ∶ ℝ𝑑𝑥 → ℝ𝑑𝑧
+is an initial state encoder with parameters 𝜃ℎ,ODE. Neural ODEs model continuous latent dynamics, but this basic
+formulation does not explicitly incorporate subsequent observations into the evolving vector field. Latent ODEs
+extend this approach through latent variable inference for sequential observations, including irregularly sampled data
+(Rubanova et al., 2019).
+Neural CDEs. Neural controlled differential equations (Neural CDEs) incorporate an interpolated observation path
+intothehiddenstatedynamics(Kidgeretal.,2020).Forsample𝑖,let𝑧(CDE) 𝑖,𝑡 ∈ ℝ𝑑𝑧 denotethelatentstate.Itsevolution
+is defined by
+𝑧(CDE) 𝑖,𝑡 =𝑧(CDE) 𝑖,𝑡0 + ∫
+𝑡
+𝑡0
+𝐺𝜃CDE
+(𝑠,𝑧(CDE) 𝑖,𝑠 )𝑑𝑋𝑖(𝑠), 𝑧(CDE) 𝑖,𝑡0 = ℎ𝜃ℎ,CDE(𝐱𝑖,0), (2)
+where𝐺𝜃CDE ∶[𝑡0,𝑡𝐿−1]× ℝ𝑑𝑧 → ℝ𝑑𝑧×𝑑𝑥 isaneuralcontrolledvectorfield,andℎ𝜃ℎ,CDE ∶ ℝ𝑑𝑥 → ℝ𝑑𝑧 isaninitialstate
+encoder. The corresponding trainable parameters are𝜃CDE and𝜃ℎ,CDE, respectively. For a continuously differentiable
+control path, the dynamics can equivalently be written as
+𝑑𝑧(CDE) 𝑖,𝑡
+𝑑𝑡 =𝐺𝜃CDE
+(𝑡,𝑧(CDE) 𝑖,𝑡 ) ̇𝑋𝑖(𝑡). (3)
+Thus, Neural CDEs allow changes in the observed trajectory to influence the latent state throughout the integration
+interval. However, the dynamics remain deterministic for a fixed initial state and control path.
+Neural SDEs. Neural stochastic differential equations (Neural SDEs) extend continuous time latent dynamics by
+introducing Brownian driven stochastic variation (Tzen and Raginsky, 2019; Li et al., 2020; Kidger et al., 2021).
+For sample𝑖, let𝑧(SDE) 𝑖,𝑡 ∈ ℝ𝑑𝑧 denote the latent stochastic state. Its evolution is described by the Itô SDE
+𝑧(SDE) 𝑖,𝑡 =𝑧(SDE) 𝑖,𝑡0 + ∫
+𝑡
+𝑡0
+𝑏𝜃SDE(𝑠,𝑧(SDE) 𝑖,𝑠 )𝑑𝑠+ ∫
+𝑡
+𝑡0
+Σ𝜃SDE(𝑠,𝑧(SDE) 𝑖,𝑠 )𝑑𝑊(SDE) 𝑖,𝑠 , 𝑧(SDE) 𝑖,𝑡0 =ℎ𝜃ℎ,SDE(𝐱𝑖,0). (4)
+where 𝑏𝜃SDE ∶ [𝑡0,𝑡𝐿−1]× ℝ𝑑𝑧 → ℝ𝑑𝑧 and Σ𝜃SDE ∶ [𝑡0,𝑡𝐿−1]× ℝ𝑑𝑧 → ℝ𝑑𝑧×𝑑𝑧 are the neural drift and diffusion
+functions, respectively. Here,𝑊(SDE) 𝑖,𝑡 is a standard𝑑𝑧 dimensional Brownian motion, andℎ𝜃ℎ,SDE ∶ ℝ𝑑𝑥 → ℝ𝑑𝑧 is the
+initial state encoder. The parameters of the drift and diffusion are collected in𝜃SDE, while𝜃ℎ,SDE denotes the encoder
+parameters.Thedriftdeterminesthesystematicevolutionofthelatentstate,whilethediffusionspecifieshowstochastic
+perturbations enter the dynamics. Neural SDEs therefore represent stochastic continuous time latent evolution.
+LinearNoiseNeuralSDEs.Tointroduceadditionalstructureintostochasticlatentdynamics,Ohetal.(2024)proposed
+Neural Linear Noise SDEs (Neural LNSDEs), which use state dependent multiplicative diffusion. For sample 𝑖, let
+𝑧(LNSDE) 𝑖,𝑡 ∈ ℝ𝑑𝑧 denote the latent state. Its dynamics are given by
+𝑑𝑧(LNSDE) 𝑖,𝑡 =𝑏𝜃LN(𝑡,𝑧(LNSDE) 𝑖,𝑡 )𝑑𝑡 +diag(𝑧(LNSDE) 𝑖,𝑡 )𝜎𝜃𝜎,LN(𝑡)𝑑𝑊(LNSDE) 𝑖,𝑡 , (5)
+S. Dhan, A. Bhambu and S. Natarajan: Preprint submitted to Elsevier Page 4 of 24
+withtheinitialcondition𝑧(LNSDE) 𝑖,𝑡0 =ℎ𝜃ℎ,LN(𝐱𝑖,0).Here,𝑏𝜃LN denotestheneuraldrift,and𝜎𝜃𝜎,LN(𝑡)∈ ℝ𝑑𝑧×𝑑𝑧 isalearned timedependentdiffusioncoefficient.Theexpressionusesamatrixrepresentationoflinearmultiplicativenoise,where
+each row of the diffusion matrix is scaled by the corresponding latent state coordinate. The process 𝑊(LNSDE) 𝑖,𝑡 is a
+standard𝑑𝑧 dimensional Brownian motion, andℎ𝜃ℎ,LN is the initial state encoder.
+To incorporate sequential observations, Oh et al. (2024) further introduced a neural transformation that combines
+the current latent state with the interpolated observation path:
+̄𝑧(LNSDE) 𝑖,𝑡 =𝜁𝜃𝜁 (𝑡,𝑧(LNSDE) 𝑖,𝑡 ,𝑋𝑖(𝑡)), (6)
+where𝜁𝜃𝜁 ∶[𝑡0,𝑡𝐿−1]× ℝ𝑑𝑧 × ℝ𝑑𝑥 → ℝ𝑑𝑧 is a neural network parameterized by𝜃𝜁. The transformed state ̄𝑧(LNSDE) 𝑖,𝑡 is
+usedinthedriftbyreplacing𝑏𝜃LN(𝑡,𝑧(LNSDE) 𝑖,𝑡 )with𝑏𝜃LN(𝑡,̄𝑧(LNSDE) 𝑖,𝑡 ),whilethediffusionretainsitsstatemultiplicative form. This allows the observed trajectory to influence the drift through a nonlinear transformation of the path values.
+The same observation conditioning mechanism is also considered for Neural LSDEs and Neural GSDEs (Oh et al.,
+2024).
+GARCH Diffusion Limit. Nelson (Nelson, 1990) established that discrete time ARCH type variance models can
+admit continuous time diffusion approximations under suitable conditions. For a GARCH(1,1) model, the conditional
+variance follows
+𝑞𝑖,𝑗+1 =𝜔+𝛼𝑒2 𝑖,𝑗 +𝛽𝑞𝑖,𝑗,
+where 𝑞𝑖,𝑗 is the conditional variance, 𝑒𝑖,𝑗 is the return innovation, and 𝜔, 𝛼, and 𝛽 are model parameters. Under
+appropriate parameter scaling, a corresponding diffusion limit formulation is
+𝑑𝑆(N) 𝑖,𝑡 =𝜗N(𝛾N −𝑆(N) 𝑖,𝑡 )𝑑𝑡+𝜌N𝑆(N) 𝑖,𝑡 𝑑𝑊(N) 𝑖,𝑡 , (7)
+with𝑆(N) 𝑖,𝑡0 >0, where𝜗N >0 is the mean-reversion rate,𝛾N >0 is the long run variance level,𝜌N >0 is the diffusion
+coefficient, and𝑊(N) 𝑖,𝑡 is a scalar Brownian motion. This formulation motivates the stochastic variance process used to
+scale latent diffusion in HReC-SDE.
+3. Methodology
+3.1. Problem Formulation
+Givenanobservedfinancialvolatilitywindow𝐗𝑖,theobjectiveistopredictthesubsequent𝑇𝑦 volatilityvalues𝐘𝑖.
+The observation times are normalized to an equally spaced grid on[0,1]. Both proposed models use the natural cubic
+spline𝑋𝑖(𝑡) and its derivative ̇𝑋𝑖(𝑡) to incorporate historical observations into continuous time latent dynamics.
+Each model initializes its latent state from the first observation through a learned affine map and evolves the state
+over the observed interval[𝑡0,𝑡𝐿−1]. The final 𝑇𝑦 latent states are mapped to future volatility predictions through a
+model specific affine decoder whose parameters are shared across forecast positions. Thus, the SDE is not integrated
+beyond the observed interval. Both models incorporate coordinate wise mean reversion. Let 𝖬 ∈ {R,H} denote
+ReC-SDE and HReC-SDE, respectively. The corresponding mean-reversion vector is parameterized as
+𝜶𝖬 =softplus(̃𝜶𝖬 )+𝜀𝛼𝟏𝑑𝑧,
+where ̃𝜶𝖬 ∈ ℝ𝑑𝑧 isatrainablevector,𝟏𝑑𝑧 ∈ ℝ𝑑𝑧 denotesthevectorwhosecomponentsareallequaltoone,and𝜀𝛼 >0 ensuresstrictlypositivemean-reversioncoefficients.Thesoftplusfunctionisappliedcomponentwise.Thetwomodels
+use separate mean-reversion parameters.
+S. Dhan, A. Bhambu and S. Natarajan: Preprint submitted to Elsevier Page 5 of 24
+ReC CoreA. ReC-SDE
+HReC Core
+hidden dynamicsvariance dynamics
+B. HReC-SDE
+Observed
+History
+x ↑ · · · → t
+Hermite Cubic
+Spline X(t)
+x ↑∼→ t
+X(t0)
+position
+˙Xt
+velocity
+Initial-State
+Encoder
+Z0
+initial latent
+Zt
+latent state
+time t
+Controlled Drift
+state-time; spline input
+Negative Mean
+Reversion
+State-Multiplicative
+Diffusion
+Σ Drift b(Zt , t)
+Diffusion
+σ(Zt , t)
+Euler-
+Maruyama
+Itˆo (diagonal)
+Last Ty
+latent states
+Affine
+Decoder
+ˆY
+forecast
+Initial-State
+Setup
+h0 ||s0
+s0 = γ
+Joint
+State
+Φt
+Hidden
+State
+ht
+Variance
+Component
+st
+Controlled Field
+Negative Mean
+Reversion
+Hidden Diffusion
+bounded ϕη (ht )
+Σ
+×
+Drift
+bh (ht , t)
+Diffusion
+σh (ht , ¯st , t)
+Local Posi-
+tive Clamp
+¯st =
+max(st , 10−6 )
+Variance Drift
+µs (¯st , t)
+Variance Noise
+ρ¯st
+Euler-
+Maruyama
+Itˆo (diagonal)
+Last Ty
+hidden states
+Affine
+Decoder
+ˆY
+forecast
+Figure 1: Architectural overview of ReC-SDE and HReC-SDE.
+3.2. Mean-Reverting Neural Controlled Stochastic Differential Equation
+Financial volatility often exhibits alternating periods of high and low variability, with sudden changes in its
+magnitude. A forecasting model should therefore respond to changes in the observed volatility trajectory while
+regulating the evolution of its latent representation. To address these requirements, we introduce ReC-SDE, which
+combines observation controlled neural dynamics with explicit coordinate wise mean reversion and state dependent
+stochastic diffusion.
+Let 𝑍𝑖,𝑡 ∈ ℝ𝑑𝑧 denote the ReC-SDE latent state, initialized from the first observation through a learned affine
+encoder:
+𝑍𝑖,𝑡0 =ℎ𝜃ℎ,R(𝐱𝑖,0),
+where𝜃ℎ,R denotes the encoder parameters. The latent state evolves according to the Itô SDE
+d𝑍𝑖,𝑡 =
+[
+−𝜶R ⊙𝑍𝑖,𝑡 +𝑔𝜃R(𝑡,𝑍𝑖,𝑡) ̇𝑋𝑖(𝑡)
+]
+d𝑡+diag[𝝈𝜉(𝑡)⊙𝑍𝑖,𝑡 ]d𝑊𝑖,𝑡. (8)
+Here,𝑊𝑖,𝑡 is a standard𝑑𝑧 dimensional Brownian motion,⊙ denotes the Hadamard product, anddiag(𝑣) denotes the
+diagonal matrix formed from vector𝑣.
+The drift contains two components with distinct roles. The mean-reverting term−𝜶R ⊙𝑍𝑖,𝑡 provides a restoring
+force toward the origin of the latent space, while the controlled neural term 𝑔𝜃R(𝑡,𝑍𝑖,𝑡) ̇𝑋𝑖(𝑡) allows changes in
+the observed volatility path to influence latent state evolution. In particular, the neural map 𝑔𝜃R(𝑡,𝑧) ∈ ℝ𝑑𝑧×𝑑𝑥 is parameterizedusingLipSwishactivationsandspectralnormalizationonitslinearlayers,withtrainableparameters𝜃R.
+The explicit restoring component satisfies
+⟨−𝜶R ⊙𝑧,𝑧⟩ ≤−𝜀𝛼‖𝑧‖2, 𝑧∈ ℝ𝑑𝑧.
+This inequality describes the contribution of mean reversion; stability of the complete stochastic system additionally
+depends on the controlled drift and diffusion, as examined in the theoretical analysis.
+Besidessystematiclatentstateevolution,financialvolatilityforecastingrequiresthemodeltoaccountforstochastic
+variation. ReC-SDE introduces this variation through coordinate wise multiplicative diffusion, where the magnitude
+of each diffusion coordinate depends on both the latent state and a learned time dependent scale 𝝈𝜉(𝑡). Let𝜉 collect
+the diffusion module parameters, including the trainable scalar̃𝑎𝜉 and the network𝑞𝜉. Define
+𝑎𝜉 =softplus(̃𝑎𝜉), 𝑢𝜉(𝑡)=1−exp(−𝑎𝜉𝑡).
+The diffusion scale is parameterized as
+𝝈𝜉(𝑡)=𝑞𝜉(𝑢𝜉(𝑡))+𝜀𝜎𝟏𝑑𝑧, 𝜀𝜎 >0, (9)
+S. Dhan, A. Bhambu and S. Natarajan: Preprint submitted to Elsevier Page 6 of 24
+where𝑞𝜉 maps the scalar time feature to ℝ𝑑𝑧 through an affine time feature layer followed by a diffusion MLP.
+The network output is not constrained to be positive, so individual coordinates of 𝝈𝜉(𝑡) may have either sign. The
+corresponding instantaneous covariance rate is
+𝐂R(𝑡,𝑍𝑖,𝑡)=diag
+[
+𝝈 2 𝜉(𝑡)⊙𝑍2 𝑖,𝑡
+]
+,
+where the squares are applied componentwise. Thus, the covariance depends on the squared diffusion coefficients,
+while the multiplicative structure allows the stochastic variation to depend on the current latent state.
+Although this formulation provides time dependent and state dependent diffusion, it does not include a separately
+evolving stochastic variance factor that modulates the overall diffusion scale. This motivates the heteroskedastic
+extension introduced in the following subsection.
+3.3. Heteroskedastic Mean-Reverting Neural Controlled Stochastic Differential Equation
+Although ReC-SDE incorporates time dependent and state dependent diffusion, it does not explicitly represent
+stochastic changes in the overall latent diffusion scale through a separate variance process. Financial volatility
+frequently exhibits persistent periods of elevated or reduced variability, motivating the investigation of an additional
+stochasticmechanism forregulatinglatent variation.To examinethisfeature, weintroduce HReC-SDE,whichretains
+thecontrolledmean-revertingdriftofReC-SDEandincorporatesapositivestochasticvarianceprocessthatmodulates
+the hidden state diffusion.
+The model uses an augmented state
+Φ𝑖,𝑡 =(𝐻𝑖,𝑡,𝑆𝑖,𝑡),
+where𝐻𝑖,𝑡 ∈ ℝ𝑑𝑧 denotes the hidden state and𝑆𝑖,𝑡 is a scalar latent variance factor. The initial conditions are
+𝐻𝑖,𝑡0 =ℎ𝜃ℎ,H(𝐱𝑖,0), 𝑆𝑖,𝑡0 =𝛾, (10)
+whereℎ𝜃ℎ,H is a learned affine encoder with parameters𝜃ℎ,H. The augmented stochastic dynamics are defined by
+d𝐻𝑖,𝑡 =
+[
+−𝜶H ⊙𝐻𝑖,𝑡 +𝑓𝜃H(𝐻𝑖,𝑡) ̇𝑋𝑖(𝑡)
+]
+d𝑡+diag
+[√
+𝑆𝑖,𝑡 𝝓𝜂(𝐻𝑖,𝑡)
+]
+d𝑊(ℎ) 𝑖,𝑡 , (11)
+d𝑆𝑖,𝑡 =𝜗(𝛾−𝑆𝑖,𝑡)d𝑡+𝜌𝑆𝑖,𝑡d𝑊(𝑠) 𝑖,𝑡 . (12)
+Here,𝑊(ℎ) 𝑖,𝑡 is a standard𝑑𝑧 dimensional Brownian motion and𝑊(𝑠) 𝑖,𝑡 is a standard scalar Brownian motion. The two
+Brownian motions are independent.
+ThehiddenstatedriftfollowsthesamestructuralprincipleasReC-SDE.Thecoordinatewisemean-revertingterm
+regulates the latent state, while the controlled neural term incorporates changes in the observed volatility trajectory.
+The map𝑓𝜃H(𝐻)∈ ℝ𝑑𝑧×𝑑𝑥 is implemented as a spectrally normalized LipSwish MLP with trainable parameters𝜃H. Thevarianceprocessintroducesstochasticchangesinthelatentdiffusionscale.Itsmean-revertingdrift𝜗(𝛾−𝑆𝑖,𝑡)
+encourages the process to return toward the positive level 𝛾, while the multiplicative diffusion coefficient 𝜌𝑆𝑖,𝑡
+determines the magnitude of its stochastic fluctuations. To ensure positive parameters, we use
+𝜗=softplus(̃𝜗)+𝜀𝜗, 𝛾 =softplus(̃𝛾)+𝜀𝛾, 𝜌=softplus(̃𝜌)+𝜀𝜌,
+where ̃𝜗,̃𝛾, and ̃𝜌 are unconstrained trainable scalars, and𝜀𝜗,𝜀𝛾,𝜀𝜌 > 0 are fixed constants. This formulation allows
+the variance factor to evolve stochastically while maintaining a positive mean-reversion level.
+The stochastic variation supplied by𝑆𝑖,𝑡 is transmitted to the hidden state through the diffusion modulation map
+𝝓𝜂(𝐻)∈ ℝ𝑑𝑧.Thismapisimplementedasatwolayerspectrallynormalizednetworkwithatanhactivationaftereach
+linearlayer,soitsoutputcoordinatesliein[−1,1].Itstrainableparametersaredenotedby𝜂.Conditionalon(𝐻𝑖,𝑡,𝑆𝑖,𝑡),
+the instantaneous covariance rate of the hidden state diffusion is
+𝐂H(𝐻𝑖,𝑡,𝑆𝑖,𝑡)=𝑆𝑖,𝑡diag
+[
+𝝓 2 𝜂(𝐻𝑖,𝑡) ] .
+Thus, 𝑆𝑖,𝑡 supplies a common stochastic scale, while 𝝓𝜂(𝐻𝑖,𝑡) determines how this scale affects individual hidden
+coordinates.
+S. Dhan, A. Bhambu and S. Natarajan: Preprint submitted to Elsevier Page 7 of 24
+Unlike observation dependent GARCH recursions, the variance process in Eq. (12) evolves without direct
+dependence on the observed volatility path or hidden state. Observation dependence enters the hidden state dynamics
+through the controlled drift and the state dependent diffusion modulation. Consequently,𝑆𝑖,𝑡 is interpreted as a latent
+stochastic scale rather than a direct estimate of observed market volatility or an identified market regime.
+For the subsequent theoretical analysis,𝑟R(𝑡,𝑧) and𝚺R(𝑡,𝑧) denote the drift and diffusion coefficients in Eq. (8).
+Similarly,𝑟H(𝑡,ℎ) and𝚺H(ℎ,𝑠) denote the hidden state coefficients in Eq. (11), while𝑟S(𝑠) denotes the variance drift
+in Eq. (12). Dependence on the fixed control path is suppressed in this notation. The augmented HReC-SDE drift is
+𝑏H(𝑡,(ℎ,𝑠))= (𝑟H(𝑡,ℎ),𝑟S(𝑠))⊤.
+The two models are trained separately and do not share learned parameters.
+3.4. Forecast Decoder and Learning Objective
+After evolving the latent states over the observed interval, both models generate future volatility predictions using
+a model specific affine decoder. Let 𝖬∈{R,H} denote the selected model, and define
+𝑈(R) 𝑖,𝑡 =𝑍𝑖,𝑡, 𝑈(H) 𝑖,𝑡 =𝐻𝑖,𝑡.
+For𝑇𝑦 ≤𝐿, the final𝑇𝑦 latent states are used to predict the subsequent𝑇𝑦 volatility values. The decoder is defined as
+𝜓𝖬 (𝑢)=𝐴𝜓𝖬 𝑢+𝑐𝜓𝖬 ,
+where𝐴𝜓𝖬 ∈ ℝ𝑑𝑦×𝑑𝑧 and𝑐𝜓𝖬 ∈ ℝ𝑑𝑦 are trainable parameters, collectively denoted by𝜓𝖬. The decoder parameters aresharedacrossforecastpositionswithineachmodelbutarenotsharedbetweenReC-SDEandHReC-SDE.Defining
+𝜈𝑘 =𝐿−𝑇𝑦 +𝑘−1 for𝑘=1,…,𝑇𝑦, the forecast at position𝑘 is
+̂𝐲𝑖,𝑘 = 𝜓𝖬
+(
+𝑈(𝖬) 𝑖,𝑡𝜈𝑘
+)
+. (13)
+Thus, the forecasts are obtained directly from the encoded historical states without integrating the SDE over the
+prediction horizon. For HReC-SDE, the variance factor 𝑆𝑖,𝑡 is not supplied directly to the decoder; its influence on
+the predictions occurs through the hidden state trajectory𝐻𝑖,𝑡.
+Both models are trained by minimizing the expected trajectory mean squared error. Let Θ denote the complete
+collection of trainable parameters of the selected model, and let 𝑖 collect the Brownian paths driving its stochastic
+dynamics. The learning objective is
+(Θ)= 1 𝑁tr𝑇𝑦𝑑𝑦
+𝑁tr∑
+𝑖=1
+𝑇𝑦∑
+𝑘=1
+𝔼𝑖
+[
+‖‖̂𝐲𝑖,𝑘(𝑖)−𝐲𝑖,𝑘‖‖ 2] , (14)
+where𝑁tr denotes the number of training windows, and the expectation is taken over Brownia path randomness for
+fixed input and target observations. During training, this expectation is approximated using one Brownian realization
+per forward pass.
+Although stochastic latent dynamics generate variation in the forecasts, the MSE objective does not explicitly
+optimize the predictive distribution. For a fixed target vector 𝑦 and any square integrable random forecast ̂𝑌, the
+expected squared error satisfies
+𝔼 ‖‖‖̂𝑌 −𝑦‖‖‖ 2 = ‖‖‖𝔼[̂𝑌]−𝑦‖‖‖ 2 +Tr ( Cov(̂𝑌) ) ,
+where the expectation and covariance are taken over Brownian path randomness. Consequently, the expected MSE
+penalizes both the squared error of the mean prediction and the variability of stochastic forecasts. While Brownian
+sampling introduces stochastic variation into the latent representation, this objective does not establish calibration of
+the resulting predictive distribution.
+The latent SDEs are integrated numerically using the Euler Maruyama method. Since this discretization does not
+necessarily preserve the positivity of the HReC-SDE variance process, the implementation uses
+𝑆num 𝑖,𝑡 =max(𝑆𝑖,𝑡,𝜀num ), 𝜀num >0, (15)
+S. Dhan, A. Bhambu and S. Natarajan: Preprint submitted to Elsevier Page 8 of 24
+whenevaluatingthevariancedriftanddiffusioncoefficients,aswellasthesquarerootterminthehiddenstatediffusion.
+This safeguard is applied during numerical integration and does not modify the continuous time SDE. The positivity
+result established in Proposition 1 concerns the continuous time variance process and does not guarantee positivity of
+an unclamped Euler Maruyama approximation.
+Algorithm 1 Training Algorithm for ReC-SDE and HReC-SDE
+Follow ⧫ for ReC-SDE,▴ for HReC-SDE; unmarked lines are shared.
+1: Input: training loader tr, optional validation loader val, model 𝖬∈{ReC-SDE,HReC-SDE}, epoch budget𝐸, patience𝑃,
+and AdamW hyperparameters.
+2: Output: selected checkpoint parametersΘ∗.
+3: Initialize the model parameters and AdamW optimizer.
+4: for𝑒=1,…,𝐸 do
+5: for each minibatch(𝐗,𝐘)⊂ tr do
+6: Constructthe natural cubic spline coefficientson the normalized observationgrid and evaluate the controlpath𝑋𝑖(𝑡) and
+its derivative ̇𝑋𝑖(𝑡) as required by the SDE function.
+7: ⧫ Initialize𝑍𝑖,𝑡0 =ℎ𝜃ℎ,R(𝐱𝑖,0) and solve Eq. (8) at the observed grid points with Euler Maruyama.
+8: ⧫ Apply the ReC-SDE affine decoder to the final𝑇𝑦 latent states using Eq. (13).
+9: ▴ Initialize𝐻𝑖,𝑡0 =ℎ𝜃ℎ,H(𝐱𝑖,0) and𝑆𝑖,𝑡0 =𝛾.
+10: ▴ Jointly solve Eqs. (11)-(12) at the observed grid points with Euler Maruyama; use the numerical floor in Eq. (15)
+whenever the HReC-SDE drift or diffusion evaluates the variance coordinate.
+11: ▴ Remove the variance coordinate and apply the HReC-SDE affine decoder to the final𝑇𝑦 hidden states.
+12: Compute the single Brownian realization trajectory MSE corresponding to Eq. (14).
+13: Set gradients to zero, backpropagate, clip the gradient norm when the configured threshold is positive, and take one
+AdamW step.
+14: Project every parameter of the proposed model’s SDE function module to[−0.1,0.1]; the encoder and decoder are not
+projected.
+15: end for
+16: If a validation loader is present, evaluate validation loss and retain the checkpoint with the lowest validation loss; otherwise
+retain the checkpoint with the lowest training loss.
+17: If𝑃 >0, stop when the monitored loss has failed to improve for𝑃 consecutive epochs.
+18: end for
+19: Load the selected checkpointΘ∗.
+4. Theoretical Analysis
+This section establishes theoretical properties of ReC-SDE and HReC-SDE under stated regularity conditions.
+The results concern the continuous time formulations and provide sufficient conditions for well-posedness, positivity,
+dissipativity, and stability rather than unconditional guarantees for trained models. Detailed proofs are provided in
+Appendix ??.
+Throughout the analysis, the sample index𝑖 is suppressed, and𝑋,𝑍,𝐻,𝑆,𝑊,𝑊(ℎ), and𝑊(𝑠) refer to a fixed
+inputwindow.Theinterpolatedcontrolpath𝑋 istreatedasfixedwhentakingexpectationsoverBrownianrandomness.
+When comparing two solutions,𝜖0 ∈𝐿2(Ω; ℝ𝑑𝑧) denotes an 𝑡0 measurable perturbation of the initial latent state. ForReC-SDE,let𝑟R(𝑡,𝑧)and𝚺R(𝑡,𝑧)denotethedriftanddiffusioncoefficientsinEq.(8),respectively.Similarly,
+𝑟H(𝑡,ℎ)and𝚺H(ℎ,𝑠)denotethehiddenstatecoefficientsinEq.(11),while𝑟S(𝑠)denotesthevariancedriftinEq.(12).
+Dependence on the fixed control path is suppressed in this notation. The augmented HReC-SDE drift is defined as
+𝑏H(𝑡,(ℎ,𝑠))=
+(
+𝑟H(𝑡,ℎ)
+𝑟S(𝑠)
+)
+.
+Assumption 1 (Regularity of the data path). Fix a finite interval[𝑡0,𝑇]. The interpolated control path𝑋 ∶[𝑡0,𝑇] →
+ℝ𝑑𝑥 is continuously differentiable, and there exists a finite constant𝑀 >0 such that
+‖‖ ̇𝑋(𝑡)‖‖ ≤𝑀, 𝑡∈[𝑡0,𝑇].
+S. Dhan, A. Bhambu and S. Natarajan: Preprint submitted to Elsevier Page 9 of 24
+Assumption 2 (Regularity of the ReC-SDE coefficients). For every finite interval[𝑡0,𝑇], the map𝑔𝜃R(𝑡,⋅)∶ ℝ𝑑𝑧 →
+ℝ𝑑𝑧×𝑑𝑥 is Borel measurable in𝑡, globally Lipschitz in the latent state uniformly in𝑡, and has at most linear growth.
+Specifically, there exist finite constants𝐿R 𝑔,𝐾R 𝑔 >0 such that
+‖‖‖𝑔𝜃R(𝑡,𝑥)−𝑔𝜃R(𝑡,𝑦)‖‖‖op ≤𝐿R 𝑔 ‖𝑥−𝑦‖, ‖‖‖𝑔𝜃R(𝑡,𝑥)‖‖‖op ≤𝐾R 𝑔 (1+‖𝑥‖).
+for all𝑥,𝑦∈ ℝ𝑑𝑧 and𝑡∈[𝑡0,𝑇].
+The diffusion scale 𝝈𝜉(𝑡) in Eq. (9) is continuous in time and satisfies
+𝐾𝜎(𝑇)∶= sup
+𝑡0≤𝑡≤𝑇
+‖‖‖𝝈𝜉(𝑡)‖‖‖∞ <∞,
+where‖𝑣‖∞ =max1≤𝑗≤𝑑𝑧 |𝑣𝑗| for𝑣∈ ℝ𝑑𝑧. Every coordinate of 𝜶R is finite and strictly positive. Define
+𝛼R,min ∶= min 1≤𝑗≤𝑑𝑧 𝛼R,𝑗 >0.
+The initial state𝑍𝑡0 is 𝑡0 measurable and belongs to𝐿2(Ω; ℝ𝑑𝑧).
+Assumption 3 (Regularity of the HReC-SDE coefficients). The controlled map 𝑓𝜃H ∶ ℝ𝑑𝑧 → ℝ𝑑𝑧×𝑑𝑥 is globally
+Lipschitz and has at most linear growth. Thus, there exist finite constants𝐿H 𝑓,𝐾H 𝑓 >0 such that
+‖‖‖𝑓𝜃H(ℎ)−𝑓𝜃H(̃ℎ)‖‖‖op ≤𝐿H 𝑓 ‖‖‖ℎ−̃ℎ‖‖‖
+and
+‖‖‖𝑓𝜃H(ℎ)‖‖‖op ≤𝐾H 𝑓 (1+‖ℎ‖)
+for allℎ,̃ℎ∈ ℝ𝑑𝑧.
+The diffusion modulation 𝝓𝜂 ∶ ℝ𝑑𝑧 → ℝ𝑑𝑧 is globally Lipschitz and bounded. For finite constants𝐿𝜙,𝐾𝜙 >0,
+‖‖‖𝝓𝜂(ℎ)− 𝝓𝜂(̃ℎ)‖‖‖ ≤𝐿𝜙 ‖‖‖ℎ−̃ℎ‖‖‖, ‖‖‖𝝓𝜂(ℎ)‖‖‖ ≤𝐾𝜙.
+forallℎ,̃ℎ∈ ℝ𝑑𝑧.Sincetheimplementeddiffusionnetworkhascoordinatewisetanhoutputs,onemaytake𝐾𝜙 = √ 𝑑𝑧.
+Every coordinate of 𝜶H is finite and strictly positive. Define
+𝛼H,min ∶= min 1≤𝑗≤𝑑𝑧 𝛼H,𝑗 >0.
+ThevarianceparametersinEq.(12)satisfy𝜗>0,𝛾 >0,and𝜌>0.Thevarianceprocessisinitializedat𝑆𝑡0 =𝛾,
+whilethehiddeninitialstate𝐻𝑡0 is 𝑡0 measurableandbelongsto𝐿2(Ω; ℝ𝑑𝑧).TheBrownianmotions𝑊(ℎ) and𝑊(𝑠)
+areindependent,asspecifiedinthemodelformulation.Theirjointprocessisthereforeastandard(𝑑𝑧+1)dimensional
+Brownian motion with respect to the underlying filtration.
+Assumption 4 (Controlled dissipativity). For every finite interval[𝑡0,𝑇] considered in Assumption 1, suppose there
+exist finite nonnegative constants𝐶𝑔,R,𝐶0,R,𝐶𝑓,H, and𝐶0,H such that
+⟨
+𝑔𝜃R(𝑡,𝑧) ̇𝑋(𝑡),𝑧
+⟩
+≤𝐶𝑔,R‖𝑧‖2 +𝐶0,R, ⟨ 𝑓𝜃H(ℎ) ̇𝑋(𝑡),ℎ ⟩ ≤𝐶𝑓,H‖ℎ‖2 +𝐶0,H.
+for all𝑡∈[𝑡0,𝑇] and𝑧,ℎ∈ ℝ𝑑𝑧.
+This assumption is used to establish dissipativity and is not required for finite horizon existence and uniqueness.
+S. Dhan, A. Bhambu and S. Natarajan: Preprint submitted to Elsevier Page 10 of 24
+Proposition1(StrictpositivityoftheHReC-SDEvarianceprocess). UnderAssumption3,thescalarSDEinEq.(12)
+admits a unique strong solution satisfying
+𝑆𝑡 >0 for all finite𝑡 ≥𝑡0 simultaneously, a.s.
+Thus, strict positivity follows from the continuous time variance dynamics rather than an additional positivity
+assumption.
+For a variance path on[𝑡0,𝑇], define
+𝑆min,𝑇 ∶= min 𝑡0≤𝑢≤𝑇 𝑆𝑢, 𝑆max,𝑇 ∶= max 𝑡0≤𝑢≤𝑇 𝑆𝑢.
+By Proposition 1 and continuity of the variance process,
+0<𝑆min,𝑇 ≤𝑆max,𝑇 <∞ a.s.
+Theorem1(Finitehorizonwell-posedness). Fix𝑡0 <𝑇 <∞.UnderAssumptions1and2,ReC-SDEadmitsaunique
+strong solution on[𝑡0,𝑇] satisfying
+𝔼
+[
+sup
+𝑡0≤𝑡≤𝑇
+‖‖𝑍𝑡‖‖ 2
+]
+<∞.
+Under Assumptions 1 and 3, HReC-SDE admits a unique strong solution on[𝑡0,𝑇] satisfying
+𝑆𝑡 >0 for all𝑡∈[𝑡0,𝑇] simultaneously, a.s.,
+and
+𝔼
+[
+sup
+𝑡0≤𝑡≤𝑇
+(
+‖‖𝐻𝑡‖‖ 2 +𝑆2 𝑡 )] <∞.
+Consequently, the square root term in the continuous time HReC-SDE hidden diffusion is well defined on the positive
+variance state space.
+Property 1 (Dissipativity of the ReC-SDE drift). Under Assumptions 1, 2, and 4, the ReC-SDE drift satisfies
+⟨𝑟R(𝑡,𝑧),𝑧⟩ ≤−(𝛼R,min −𝐶𝑔,R)‖𝑧‖2 +𝐶0,R.
+Hence, the drift is dissipative whenever𝛼R,min > 𝐶𝑔,R. This bound permits an additive constant and is distinct from
+the stronger homogeneous dissipativity condition required in Proposition 2.
+Proposition2(AlmostsureexponentialstabilityofReC-SDEunderstrengthenedconditions). SupposetheReC-SDE
+coefficients are defined for all𝑡 ≥𝑡0, and Assumptions 1 and 2 hold on every finite interval. Assume additionally that
+𝑟R(𝑡,0)=0
+and that there exists𝑚>0 such that
+⟨𝑟R(𝑡,𝑧),𝑧⟩ ≤−𝑚‖𝑧‖2, 𝑡 ≥𝑡0, 𝑧∈ ℝ𝑑𝑧. (16)
+Define
+̄𝜎2(𝑡)= max
+1≤𝑗≤𝑑𝑧
+𝜎2 𝜉,𝑗(𝑡), 𝜎2(𝑡)= min 1≤𝑗≤𝑑𝑧 𝜎2 𝜉,𝑗(𝑡).
+Assume thatsup𝑡≥𝑡0 ̄𝜎2(𝑡)<∞. If
+𝑚> 1 2sup 𝑡≥𝑡0 ̄𝜎2(𝑡)− 1 𝑑𝑧 inf 𝑡≥𝑡0 𝜎2(𝑡), (17)
+thenthezerosolutionisalmostsurelyexponentiallystable.Moreprecisely,foranonzeroinitialstate,thecorresponding
+solution satisfies
+limsup
+𝑡→∞
+1
+𝑡−𝑡0
+log‖‖𝑍𝑡‖‖ ≤ 1 2sup 𝑢≥𝑡0 ̄𝜎2(𝑢)−𝑚− 1 𝑑𝑧 inf 𝑢≥𝑡0 𝜎2(𝑢)<0 a.s. (18)
+S. Dhan, A. Bhambu and S. Natarajan: Preprint submitted to Elsevier Page 11 of 24
+Proposition 3 (Initial state robustness of ReC-SDE). Under Assumptions 1 and 2, let𝑍 and ̃𝑍 solve Eq. (8) with the
+same control path and Brownian motion. Suppose their initial states satisfy
+̃𝑍(𝑡0)=𝑍(𝑡0)+𝜖0.
+Then, for every𝑡∈[𝑡0,𝑇],
+𝔼 ‖‖‖̃𝑍(𝑡)−𝑍(𝑡)‖‖‖ 2 ≤ 𝔼 ‖‖𝜖0‖‖ 2exp[−𝜆𝑇(𝑡−𝑡0)],
+𝜆𝑇 =2𝛼R,min −2𝐿R 𝑔𝑀−𝐾2 𝜎(𝑇). (19)
+If𝜆𝑇 >0, the initial state perturbation decays exponentially in mean square under this synchronous coupling.
+Proposition 4 (Hidden state perturbation bound for HReC-SDE). Under Assumptions 1 and 3, let𝐻 and ̃𝐻 denote
+two HReC-SDE hidden-state solutions driven by the same control path and hidden state Brownian motion𝑊(ℎ).
+Assume that both solutions share the same variance process 𝑆 satisfying Eq. (12), with 𝑆𝑡0 = 𝛾. The variance process evolves without direct dependence on the hidden state. Define
+𝑇 ∶=𝜎{𝑆𝑢 ∶𝑡0 ≤𝑢 ≤𝑇},
+the sigma algebra generated by the variance trajectory on[𝑡0,𝑇]. If the initial hidden states satisfy
+̃𝐻(𝑡0)=𝐻(𝑡0)+𝜖0,
+then, conditionally on the shared variance path,
+𝔼
+[
+‖‖‖ ̃𝐻(𝑡)−𝐻(𝑡)‖‖‖ 2 ∣ 𝑇
+]
+≤ 𝔼
+[
+‖‖𝜖0‖‖ 2 ∣ 𝑇 ] exp ([ −2𝛼H,min +2𝐿H 𝑓𝑀+𝑆max,𝑇𝐿2 𝜙 ] (𝑡−𝑡0) ) . (20)
+For a realized variance path satisfying
+2𝛼H,min >2𝐿H 𝑓𝑀+𝑆max,𝑇𝐿2 𝜙,
+the initial hidden state perturbation decays exponentially in conditional mean square. This result applies to solutions
+sharing the same variance trajectory and does not establish a perturbation bound for different variance paths.
+5. Experimental setup
+This section describes the experimental setup used to evaluate ReC-SDE and HReC-SDE against the comparison
+models. We first present the financial datasets, volatility target construction. We then describe the evaluation metrics,
+implementation details, and hyperparameter settings. Finally, we outline the statistical procedures used to assess
+differences in forecasting performance.
+5.1. Datasets and forecasting tasks
+The main empirical study considers six separately modelled univariate financial volatility series comprising three
+equity indices S&P 500 (ˆGSPC), DJI (ˆDJI), and NIFTY 50 (ˆNSEI) and three commodity futures gold (GC=F), silver
+(SI=F),andnaturalgas(NG=F).Thedailymarketdatacovertheperiodfrom4January2016through30June2026and
+has been obtained from Yahoo Finance.
+For a price series𝑃𝑡, the daily log return is defined as
+𝓁𝑡 =log𝑃𝑡 −log𝑃𝑡−1.
+The forecasting target is the 21 trading day rolling sample standard deviation of the log returns,
+𝑣𝑡 =
+√√√√√ 1
+20
+20∑
+𝑗=0
+(𝓁𝑡−𝑗 − ̄𝓁𝑡 )2, (21)
+where ̄𝓁𝑡 denotes the mean of the 21 log returns in the corresponding window.
+The standard forecasting configuration uses a lookback of 𝐿 = 50 observed volatility values to predict the
+subsequent𝑇𝑦 =10 values. Additional experiments examine alternative lookback lengths and forecast horizons while
+preserving the same target construction. Supplementary experiments also consider direct close price forecasting for
+the S&P 500 and DJI, where the raw daily closing price is used as the target.
+S. Dhan, A. Bhambu and S. Natarajan: Preprint submitted to Elsevier Page 12 of 24
+5.2. Evaluation metrics
+We evaluate the proposed and comparison models using mean squared error (MSE), mean absolute error (MAE),
+quasi likelihood loss (QLIKE), and continuous ranked probability score (CRPS). We also report Value at Risk (VaR).
+Let𝑣𝑖 and̂𝑣𝑖 denote the observed and predicted volatility for evaluation entry𝑖, respectively, with𝑖=1,…,𝑁ev. All
+metrics are evaluated on the original volatility scale.
+1. Mean Squared Error (MSE): MSE measures the average squared difference between observed and predicted
+volatility:
+MSE= 1 𝑁ev
+𝑁ev∑
+𝑖=1
+(𝑣𝑖 −̂𝑣𝑖)2.
+2. Mean Absolute Error (MAE): MAE measures the average absolute forecasting error:
+MAE= 1 𝑁ev
+𝑁ev∑
+𝑖=1
+|𝑣𝑖 −̂𝑣𝑖|.
+3. Quasi Likelihood Loss (QLIKE): QLIKE evaluates volatility forecasts using a Gaussian quasi likelihood
+criterion:
+QLIKE= 1 𝑁ev
+𝑁ev∑
+𝑖=1
+[
+log((̃𝑣+ 𝑖 )2)+ (𝑣+ 𝑖 )2 (̃𝑣+ 𝑖 )2 ] , (22)
+where 𝑣+ 𝑖 = max(𝑣𝑖,𝛿met) and ̃𝑣+ 𝑖 denotes the corresponding positive clamped forecast, with 𝛿met > 0 set to
+the tensor datatype’s machine epsilon. For stochastic models, QLIKE uses the mean of 16 forecast realizations,
+whereas deterministic models use a single forecast.
+4. ContinuousRankedProbabilityScore(CRPS):CRPSevaluatestheagreementbetweenapredictivedistribu-
+tion and the observed volatility. We compute a post hoc Gaussian CRPS:
+CRPS= 1 𝑁ev
+𝑁ev∑
+𝑖=1
+𝑠res
+[
+𝑧𝑖(2Φ(𝑧𝑖)−1)+2𝜙(𝑧𝑖)− 1√ 𝜋
+]
+, (23)
+where 𝑧𝑖 = (𝑣+ 𝑖 − ̂𝑣+ 𝑖 )∕𝑠res, ̂𝑣+ 𝑖 = max(̂𝑣𝑖,𝛿met), and 𝑠res > 0 is a residual scale estimated without test
+observations. Here,Φ and𝜙 are the standard normal distribution and density functions, respectively.
+5.3. Hyperparameter settings
+To ensure a consistent comparison, hyperparameter tuning is performed independently for each model and
+financialseriesusingOptunaunderacommonoptimizationbudget.Thedataaredividedchronologicallyintotraining,
+validation,andtestsetsina70/10/20ratio,withhyperparametersselectedexclusivelybasedonvalidationperformance.
+All trainable models use the AdamW optimizer. Table 1 summarizes the hyperparameter search spaces and model
+specific settings. Since the models have different architectures, some hyperparameters apply only to particular
+methods.To assess the stability of forecasting performance and ensure a fair comparison, all trainable models are
+evaluated using four random seeds under a consistent experimental protocol. The results are reported as the mean and
+populationstandarddeviationacrosstheseseeds,accountingforvariabilityduetorandominitializationandstochastic
+training.
+5.4. Comparison models
+The main volatility benchmark contains ten comparison methods: a vendored GRU-ODE forecasting wrapper
+reported as Neural ODE (Chen et al., 2018), Neural CDE (Kidger et al., 2020), Neural SDE (Tzen and Raginsky,
+2019;Lietal.,2020),thevendoredStableNeural-SDEruntimeconfigurationsdenotedNeuralLSDE,NeuralLNSDE,
+and Neural GSDE (Oh et al., 2024), ANCDE (Jhin et al., 2024), LEAP (Jhin et al., 2023), Continuum Dropout (Lee
+et al., 2026), and Chronos-2 (Ansari et al., 2025). Together with ReC-SDE and HReC-SDE this gives twelve rows.
+Chronos-2 is evaluated zero shot; the other eleven methods are trained under the common wrapper level protocol.
+Model specific adapter details are given in Table 1.
+S. Dhan, A. Bhambu and S. Natarajan: Preprint submitted to Elsevier Page 13 of 24
+Table 1
+Hyperparameter search spaces and implementation settings for the forecasting benchmark.
+Model / setting Parameter Search space or fixed value
+Common Optuna search for trainable models
+All applicable trainable models Learning rate, 𝜂
+Weight decay, 𝜆wd
+Gradient clipping, 𝑐clip
+Batch size, 𝐵
+Hidden width, 𝑑ℎ
+Latent dimension, 𝑑𝑧
+Depth, 𝐷
+Number of trials
+Selection criterion
+[10−4, 3×10−3], log scale
+[10−6, 10−3], log scale
+{0.5,1,5}
+{32,64,128}
+{32,64,128}, where applicable
+{32,64,128}, where applicable
+{2,3,4}, where applicable
+30
+Minimum validation MSE
+Model specific fixed implementation settings
+Neural ODE Integration method Euler
+Neural CDE Interpolation
+Integration method
+Natural cubic spline
+Euler
+Neural SDE Integration method Euler Maruyama
+Neural LSDE/LNSDE/GSDE SDE structure
+Integration method
+Linear / linear noise / geometric
+Euler Maruyama
+ANCDE Interpolation
+Attention slope
+Integration method
+Natural cubic spline
+1
+Euler
+LEAP Interpolation
+Auxiliary weights, (𝑐1,𝑐2)
+Integration method
+Natural cubic spline
+(1,1)
+Euler
+Continuum Dropout Interpolation
+Renewal probability, 𝑝
+Regularization, (𝜆1,𝜆2)
+Integration method
+Hermite cubic coefficients
+0.5
+(10,10)
+Euler
+Chronos-2 Checkpoint
+Mode
+Batch size
+Optimization
+amazon/chronos-2
+Zero shot, deterministic
+16
+None
+ReC-SDE Interpolation
+Integration method
+SDE function projection
+Natural cubic spline
+EulerMaruyama
+[−0.1,0.1]
+HReC-SDE Interpolation
+Integration method
+SDE function projection
+Numerical variance floor
+Natural cubic spline
+Euler Maruyama
+[−0.1,0.1]
+𝜀num =10−6
+5.5. Statistical analysis
+Toassessdifferencesinforecastingperformanceacrossthesixvolatilityseries,wedononparametricstatisticaltests
+basedondatasetlevelMSE.TheFriedmantestisfirstappliedtotheperformanceranksofthecompetingmodelsacross
+datasets(Friedman,1937).Whentheomnibustestindicatesanoveralldifference,ReC-SDEiscomparedpairwisewith
+each competing model using the exact one sided Wilcoxon signed rank test (Wilcoxon, 1945).
+For each dataset𝑖, let𝑥𝑖 and𝑦𝑖 denote the MSE values of ReC-SDE and the comparison model, respectively, and
+define
+𝑑𝑖 =𝑥𝑖 −𝑦𝑖.
+Since lower MSE indicates better forecasting performance, 𝑑𝑖 < 0 represents a win for ReC-SDE, whereas 𝑑𝑖 > 0
+represents a loss. After excluding zero differences, let𝑁𝑘 denote the number of nonzero pairs and𝑅𝑖 the rank of|𝑑𝑖|,
+S. Dhan, A. Bhambu and S. Natarajan: Preprint submitted to Elsevier Page 14 of 24
+using average ranks for tied absolute differences. The Wilcoxon positive rank statistic is defined as
+𝑊+ =
+𝑁𝑘∑
+𝑖=1
+𝟏(𝑑𝑖 >0)𝑅𝑖, (24)
+where𝟏(⋅) denotes the indicator function. Smaller values of𝑊+ favor ReC-SDE.
+Under the signed rank assumption of a symmetric distribution of paired differences, the one sided hypotheses are
+𝐻0 ∶median(𝐷) ≥0, 𝐻1 ∶median(𝐷)<0,
+where 𝐷 denotes the paired MSE difference. The test is evaluated at the zero location null, with smaller 𝑝 values
+providing evidence of lower MSE for ReC-SDE.
+Given the small number of datasets, exact signed rank 𝑝 values are used instead of the large sample normal
+approximation. Table 4 reports the average Friedman ranks, pairwise𝑝 values, and numbers of wins, ties, and losses
+for ReC-SDE. The nominal significance level is set to0.05.
+6. Results and discussion
+Wefirstcomparevolatilityforecastingaccuracyacrosssixfinancialseries.Wethenreportthecrossseriesstatistical
+comparison and evaluate sensitivity to temporal context, architectural components, hyperparameters, and missing
+observations. The main benchmark uses𝐿=50 and𝑇𝑦 =10. Unless otherwise stated, results are summarized across
+four random seeds using the mean and population standard deviation.
+6.1. Volatility forecasting performance
+Tables 2 and 3 compare the forecasting performance of ReC-SDE and HReC-SDE with the benchmark models
+across six financial volatility series. The proposed models achieve the two lowest MSE values on all six datasets.
+Compared with the strongest competing baseline on each series, the best proposed model reduces MSE by 10.31% on
+S&P500,35.31%onDJI,5.35%onNIFTY50,16.37%ongold,8.53%onsilver,and22.25%onnaturalgas.ReC-SDE
+achieves the lowest MSE on DJI, gold, and silver, whereas HReC-SDE performs best on S&P 500, NIFTY 50, and
+natural gas. The MAE results largely follow this pattern, Although ANCDE achieves the lowest MAE on silver, the
+proposed models maintain favorable point forecasting performance across all six series. Neural CDE and ANCDE
+incorporate observation path information through controlled dynamics, while Stable Neural SDEs (Oh et al., 2024)
+introduce observations into the drift through a learned transformation of the latent state and control path. In contrast,
+ReC-SDEandHReC-SDEexplicitlycouplethederivativeoftheinterpolatedobservationpathwithacoordinatewise
+mean-revertinglatentdrift,whileretainingstochasticdiffusion.TheconsistentMSEimprovementsoverthesebaselines
+demonstratetheeffectivenessofthiscontrolledmean-revertingformulationfortheevaluatedfinancialvolatilityseries.
+The consistent reductions in forecasting error demonstrate the effectiveness of the proposed formulations across the
+evaluated financial series.
+The QLIKE results show that HReC-SDE achieves the lowest loss on four of the six series, including S&P 500,
+DJI, gold, and silver. These results demonstrate the effectiveness of its stochastic variance augmented formulation for
+variancescaleforecastingontheseseries.However,NeuralLNSDEandNeuralLSDEperformbestonNIFTY50and
+naturalgas,respectively.Thesedifferencesindicatethatimprovementsinpointforecastingaccuracydonotnecessarily
+translate into lower variance scale forecasting loss. For Gaussian CRPS, the best proposed model reduces the score
+by 6.50% on S&P 500, 10.18% on DJI, 1.83% on NIFTY 50, 9.20% on gold, and 10.32% on natural gas, relative to
+the strongest competing baseline. ANCDE achieves the lowest CRPS on silver. These findings establish the strong
+empirical performance of ReC-SDE and HReC-SDE across multiple evaluation criteria, while also showing that their
+relative advantages depend on the financial series and forecasting metric.
+6.2. Lookback and forecast horizon sensitivity
+WeevaluatethesensitivityoftheproposedmodelstodifferentlookbacklengthsandforecasthorizonsonDJI.For
+each seed, the hyperparameters selected for the standard𝐿 = 50,𝑇𝑦 = 10 benchmark are retained, and the models
+are retrained without additional hyperparameter optimization. Figure 2 presents the results for𝐿 ∈ {30,40,50,60}.
+Proposed models are achieves the lowest mean MSE across all evaluated lookbacks. For Gaussian CRPS, ReC-SDE
+performs best at 𝐿 = 30, 40, and 50, whereas HReC-SDE achieves the lowest score at 𝐿 = 60. Both models
+S. Dhan, A. Bhambu and S. Natarajan: Preprint submitted to Elsevier Page 15 of 24
+Table 2
+Volatility forecasting performance in terms of MSE and MAE. Values are mean (±) population standard deviation. Lower
+values are better.
+Model S&P 500 DJI NIFTY 50 Gold Silver Natural Gas
+MSE×𝟏𝟎−𝟓
+Neural ODE 8.364±4.408 3.065±1.638 1.551±0.364 10.132±7.338 85.612±41.267 94.595±14.268
+Neural CDE 1.842±0.324 2.406±1.061 1.431±0.329 3.097±0.272 22.401±5.613 65.395±8.015
+Neural SDE 2.725±0.087 1.726±0.113 1.275±0.013 6.203±0.072 39.569±0.402 99.021±3.912
+Neural LSDE 1.763±0.121 1.546±0.411 1.086±0.253 4.937±0.475 48.239±19.897 75.986±9.197
+Neural LNSDE 1.849±0.251 1.554±0.401 1.085±0.346 4.746±0.267 38.330±15.438 80.863±7.723
+Neural GSDE 2.459±0.484 1.748±0.494 1.778±0.909 4.529±0.352 28.767±11.567 89.475±8.195
+ANCDE 1.591±0.147 1.470±0.510 1.286±0.223 3.409±0.390 19.370±4.217 71.799±20.409
+Continuum Dropout 2.221±0.094 1.513±0.195 1.124±0.166 4.584±0.161 32.077±5.774 82.470±5.145
+LEAP 2.805±0.259 1.767±0.178 1.353±0.071 6.472±0.256 57.689±12.690 144.505±36.230
+Chronos-2 4.124±0.000 2.877±0.000 2.242±0.000 8.680±0.000 37.119±0.000 124.014±0.000
+ReC-SDE 1.435±0.027 𝟎.𝟗𝟓𝟏±𝟎.𝟎𝟓𝟗 1.028±0.052 𝟐.𝟓𝟗𝟎±𝟎.𝟏𝟎𝟐 𝟏𝟕.𝟕𝟏𝟖±𝟏.𝟗𝟓𝟗 51.828±2.086
+HReC-SDE 𝟏.𝟒𝟐𝟕±𝟎.𝟎𝟓𝟗 1.041±0.154 𝟏.𝟎𝟐𝟕±𝟎.𝟎𝟓𝟕 2.661±0.187 18.010±2.974 𝟓𝟎.𝟖𝟒𝟔±𝟎.𝟕𝟔𝟗
+MAE×𝟏𝟎−𝟑
+Neural ODE 4.487±0.951 2.863±0.409 2.601±0.254 6.140±1.929 15.195±3.754 17.894±1.124
+Neural CDE 2.711±0.281 2.449±0.238 2.165±0.245 3.518±0.170 7.205±0.610 12.482±0.665
+Neural SDE 3.220±0.164 2.521±0.152 2.809±0.043 5.211±0.081 10.374±0.067 15.689±0.440
+Neural LSDE 2.749±0.145 2.565±0.452 1.997±0.142 4.630±0.171 11.759±1.197 15.349±1.163
+Neural LNSDE 2.733±0.049 2.318±0.209 2.000±0.203 4.382±0.134 10.806±2.324 15.083±0.594
+Neural GSDE 3.117±0.292 2.464±0.199 2.372±0.336 4.287±0.155 10.111±1.559 16.168±1.571
+ANCDE 2.603±0.176 2.210±0.206 2.090±0.233 3.727±0.249 𝟔.𝟖𝟗𝟕±𝟎.𝟐𝟓𝟖 12.894±1.876
+Continuum Dropout 3.021±0.093 2.324±0.088 2.132±0.087 4.295±0.087 9.376±0.866 15.157±0.249
+LEAP 3.349±0.175 2.682±0.184 2.905±0.057 5.181±0.144 11.969±0.929 18.051±0.893
+Chronos-2 5.072±0.000 4.077±0.000 3.785±0.000 6.951±0.000 12.970±0.000 24.486±0.000
+ReC-SDE 2.445±0.033 𝟏.𝟗𝟖𝟐±𝟎.𝟎𝟐𝟓 1.937±0.031 𝟑.𝟐𝟎𝟓±𝟎.𝟎𝟓𝟗 7.056±0.526 11.504±0.413
+HReC-SDE 𝟐.𝟒𝟐𝟓±𝟎.𝟎𝟔𝟔 1.995±0.034 𝟏.𝟗𝟐𝟔±𝟎.𝟎𝟕𝟎 3.236±0.091 7.238±0.560 𝟏𝟏.𝟐𝟑𝟗±𝟎.𝟎𝟔𝟑
+exhibit relatively small variations in forecasting error as the lookback length increases, while several competing
+methods, particularly Neural LNSDE, show larger performance fluctuations. These results demonstrate the consistent
+performance of the proposed models across the evaluated observation window lengths.
+Figure3compares forecastingperformancefor𝑇𝑦 ∈{10,21,42}.The forecastingerrorsofbothproposedmodels
+increasewiththepredictionhorizon,reflectingthegreaterdifficultyoflongertermvolatilityforecasting.Nevertheless,
+ReC-SDEmaintainsthelowestmeanMSEatallthreehorizons,followedcloselybyHReC-SDE.ForGaussianCRPS,
+ReC-SDE achieves the lowest score at the shortest horizon, whereas Continuum Dropout performs best at𝑇𝑦 = 21
+and 𝑇𝑦 = 42. These results show that the proposed models retain their advantage in point forecasting accuracy as
+the horizon increases, although their superiority does not extend consistently to Gaussian CRPS at longer forecast
+horizons.
+6.3. Hyperparameter sensitivity
+We conduct a one-factor-at-a-time sensitivity analysis on S&P 500. Hidden width and latent dimension are varied
+over{16,32,64,128},modelspecificdepthover{1,2,3,4},andthelearningratemultiplierover{0.25,0.5,1,2}.Each
+setting is retrained while all other seed specific selected hyperparameters remain fixed.
+Figure 5 shows comparatively moderate variation for ReC-SDE across hidden widths, latent dimensions, and
+learningratemultipliers;networkdepthhasalargereffect.HReC-SDEshowsgreatersensitivity,particularlytonetwork
+S. Dhan, A. Bhambu and S. Natarajan: Preprint submitted to Elsevier Page 16 of 24
+Table 3
+Volatility forecasting performance in terms of QLIKE and Gaussian CRPS. Values are mean (±) population standard
+deviation. Lower values are better.
+Model S&P 500 DJI NIFTY 50 Gold Silver Natural Gas
+QLIKE
+Neural ODE 0.152±8.669 −8.013±0.511 −6.417±1.604 159.578±127.530 808.930±531.291 60.212±27.710
+Neural CDE −8.392±0.034 −8.446±0.061 −0.091±9.535 −6.744±1.399 14.544±24.036 21.584±37.602
+Neural SDE −8.086±0.037 −8.269±0.052 −8.434±0.018 −6.566±0.122 −5.075±0.045 −4.397±0.050
+Neural LSDE −8.361±0.054 −8.482±0.013 −8.555±0.027 −6.848±0.293 353.840±13.803 −𝟒.𝟖𝟓𝟓±𝟎.𝟏𝟑𝟑
+Neural LNSDE −8.316±0.049 −8.415±0.059 −𝟖.𝟓𝟔𝟓±𝟎.𝟎𝟑𝟔 −6.960±0.133 296.789±407.460 −4.800±0.105
+Neural GSDE −8.250±0.098 −8.040±0.628 −8.531±0.041 −6.960±0.485 81.898±174.402 −4.701±0.100
+ANCDE −8.402±0.006 −8.493±0.018 −2.144±7.638 −7.374±0.064 −1.247±10.081 69.166±139.144
+Continuum Dropout −8.332±0.020 −8.396±0.042 −8.539±0.014 −7.086±0.031 −5.702±0.270 −4.804±0.085
+LEAP −7.854±0.462 −8.154±0.193 −8.258±0.359 −1.747±5.517 39.193±38.598 15.871±17.355
+Chronos-2 46.726±0.000 14.929±0.000 9.341±0.000 88.625±0.000 275.446±0.000 666.022±0.000
+ReC-SDE −8.387±0.035 −8.498±0.030 −8.192±0.257 −6.148±1.599 −3.551±5.401 2.873±5.260
+HReC-SDE −𝟖.𝟒𝟏𝟔±𝟎.𝟎𝟏𝟕 −𝟖.𝟓𝟏𝟐±𝟎.𝟎𝟎𝟖 −8.163±0.419 −𝟕.𝟒𝟔𝟑±𝟎.𝟏𝟏𝟖 −𝟔.𝟐𝟒𝟖±𝟎.𝟎𝟐𝟏 9.418±4.428
+Gaussian CRPS×𝟏𝟎−𝟑
+Neural ODE 3.735±0.942 2.335±0.342 1.971±0.227 4.483±0.852 10.831±2.395 13.788±0.756
+Neural CDE 2.080±0.196 1.978±0.221 1.715±0.119 2.890±0.156 6.161±0.559 10.275±0.597
+Neural SDE 2.721±0.066 2.369±0.053 2.089±0.013 4.295±0.063 8.814±0.062 12.660±0.460
+Neural LSDE 2.155±0.189 1.936±0.297 1.604±0.106 4.152±0.156 9.220±0.170 12.403±1.404
+Neural LNSDE 2.163±0.106 1.854±0.177 1.588±0.193 3.956±0.183 9.426±1.818 12.111±0.537
+Neural GSDE 2.501±0.262 1.931±0.158 1.912±0.336 3.700±0.257 8.904±1.195 13.252±1.867
+ANCDE 1.984±0.096 1.778±0.157 1.688±0.150 3.090±0.245 𝟓.𝟖𝟔𝟓±𝟎.𝟐𝟑𝟓 10.574±1.525
+Continuum Dropout 2.339±0.075 1.808±0.085 1.657±0.071 3.694±0.149 7.917±0.694 12.097±0.219
+LEAP 2.776±0.115 2.424±0.104 2.158±0.046 4.285±0.126 10.000±0.653 14.686±0.758
+Chronos-2 3.356±0.001 2.741±0.000 2.566±0.001 5.479±0.000 10.322±0.000 17.479±0.001
+ReC-SDE 1.886±0.025 𝟏.𝟓𝟗𝟕±𝟎.𝟎𝟐𝟔 1.566±0.028 𝟐.𝟔𝟐𝟒±𝟎.𝟎𝟓𝟗 6.026±0.501 9.465±0.378
+HReC-SDE 𝟏.𝟖𝟓𝟓±𝟎.𝟎𝟑𝟓 1.615±0.033 𝟏.𝟓𝟓𝟗±𝟎.𝟎𝟒𝟐 2.640±0.084 6.173±0.522 𝟗.𝟐𝟏𝟓±𝟎.𝟎𝟔𝟔
+depth and learning rate scaling, whe

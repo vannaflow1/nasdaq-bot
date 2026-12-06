@@ -98,7 +98,7 @@
   "No FOMC, CPI or jobs report on Mon 07 Dec."
  ],
  "learning": [
-  "LEARNING: 356 papers read (61 more skipped as not relevant enough), 161 ideas tested on my memory, 2 promising.",
+  "LEARNING: 358 papers read (62 more skipped as not relevant enough), 161 ideas tested on my memory, 2 promising.",
   "",
   "\u2022 The Hidden Architecture of Price: How Dealer Flows Shape Every Intraday Move (\u2605\u2605\u2605\u2606\u2606)",
   "  Dealer gamma exposure (as measured by SpotGamma TRACE/HIRO data) appears to drive SPX intraday moves, especially when the market is in a negative\u2011gamma regime.",
@@ -117,9 +117,9 @@
   "\u2022 Delta-Vega Hedging with Deep Reinforcement Learning: From Simulation to Reality (\u2605\u2605\u2605\u2605\u2606)",
   "  The paper shows that a deep RL agent (PPO) trained on Heston\u2011simulated data can learn a Delta\u2011Vega hedging policy that uses both the underlying and a longer\u2011dated option, handling transaction costs better than classic De",
   "  tested: NOT CONFIRMED on my data: 541 sell-vol + 952 buy-vol trades on real QQQ option prices, avg -6.0 bp of QQQ per trade (placebo avg -5.2, p=0.600), halves -9.2/-2.",
-  "This week's tests: 26 run - 0 promising, 11 not confirmed, 5 don't fit my data, 10 translation failures",
+  "This week's tests: 29 run - 0 promising, 12 not confirmed, 5 don't fit my data, 12 translation failures",
   "",
-  "0 papers waiting in my queue."
+  "9 papers waiting in my queue."
  ],
  "today": [
   "TODAY:",
@@ -200,8 +200,8 @@
   "Every strategy: pessimistic 1-minute fills + costs, must beat random entries, survive a stress test and pass a locked exam."
  ],
  "wishes": [
-  "VOLTA'S SELF-CHECK (2026-12-05)",
-  "I keep seeing a modest (~0.2%) edge on low\u2011dealer\u2011gamma days (gex_rank\u202f<\u202f0.2) but still have no repeatable entry that captures the early move. My range forecasts still miss ~38% of the true daily swing, indicating my volatility\u2011based models need sharper short\u2011term signals. The best\u2011performing in\u2011sample strategy (LowGex_09_45_Trend_FadeGap) only yields +0.23R over 194 trades, far below what is needed for prop evaluation. I need to focus on the first 15\u2011minute price dynamics on low\u2011GEX days and verify if a simple gap\u2011and\u2011fade or momentum entry can consistently harvest that edge.",
+  "VOLTA'S SELF-CHECK (2026-12-06)",
+  "I still see a small (~0.2%) edge on low\u2011dealer\u2011gamma days (gex_rank\u202f<\u202f0.2) but I lack a repeatable entry that grabs the early move. My range forecasts miss ~38% of the true daily swing, indicating the need for a better early\u2011session signal. I will focus on the first 15\u2011minute dynamics and test a simple breakout/fade entry tied to the gex_rank regime.",
   "",
   "WISHES (what I need to get better):",
   "#37 [needs the owner] 5\u2011minute intraday GEX rank series - All my current self\u2011actions and strategies need gex_rank at 5\u2011minute resolution; without it I cannot reliably filter low\u2011gamma moments intra",
