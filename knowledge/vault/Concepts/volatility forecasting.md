@@ -2,7 +2,7 @@
 tags: [concept]
 ---
 # volatility forecasting
-15 papers mention this:
+16 papers mention this:
 
 - [[A Comparative Analysis of Volatility Predictions via EGARCH, Transformer and Hybrid EGARCH]]
 - [[A Practical Guide to Harnessing the HAR Volatility Model]]
@@ -13,6 +13,7 @@ tags: [concept]
 - [[Forecasting volatility of Bitcoin]]
 - [[Historical Perspectives in Volatility Forecasting Methods with Machine Learning]]
 - [[Macroeconomic information and gold futures volatility forecasting across market periods A ]]
+- [[Mean-Reverting Neural Controlled Stochastic Differential Equations for Financial Volatilit]]
 - [[Measuring and Forecasting Volatility in Chinese Stock Market Using HAR-CJ-M Model]]
 - [[Modeling and Forecasting Realized Volatility]]
 - [[Neural Network–Based Financial Volatility Forecasting A Systematic Review]]

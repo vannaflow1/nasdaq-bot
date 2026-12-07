@@ -904,5 +904,17 @@
   "status": "merged",
   "votes": 1,
   "note": "Claude 2026-12-06: duplicate of owner wish #37 (5-minute intraday GEX) - merged, #37 got the vote. The self-check's duplicate guard missed it because 'dealer gamma exposure' was not matched to 'GEX'; introspect.py now treats them as the same word."
+ },
+ {
+  "id": 53,
+  "date": "2026-12-07",
+  "title": "Add first\u201115\u2011minute return column",
+  "for": "owner",
+  "type": "data",
+  "why": "Many of my diagnostic questions (e.g., early\u2011move bias on low\u2011gex days) and the proposed strategy rely on y_first15_return, which is currently missing from the dataset.",
+  "evidence": "Zero answers to questions about y_first15_return; inability to back\u2011test any strategy that targets the first 15\u202fmin.",
+  "impact": "high",
+  "status": "open",
+  "votes": 1
  }
 ]

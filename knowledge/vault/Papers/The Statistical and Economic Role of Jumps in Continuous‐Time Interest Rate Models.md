@@ -13,7 +13,7 @@ The paper examines the role of jumps in continuous-time short rate models, findi
 The paper focuses on interest rate models and jumps, which is not directly related to trading Nasdaq/S&P index futures and options.
 
 ## Concepts
-jump-diffusion model, interest rate models, continuous-time models
+jump-diffusion model, [[interest rate models]], continuous-time models
 
 
 Part of [[Research engine]]

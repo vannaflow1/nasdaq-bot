@@ -1,5 +1,50 @@
 [
 {
+"title": "Mean-Reverting Neural Controlled Stochastic Differential Equations for Financial Volatility Forecasting",
+"learned": "The paper proposes a new continuous\u2011time neural model (ReC\u2011SDE) that adds a learnable mean\u2011reversion term and directly feeds changes in the observed volatility path into a stochastic differential equation, and an extension (HReC\u2011SDE) that includes a heteroskedastic variance process inspired by continuous\u2011time GARCH.",
+"concepts": [
+"neural controlled SDE",
+"mean reversion",
+"heteroskedastic diffusion",
+"volatility forecasting",
+"continuous\u2011time model"
+],
+"relevance": 3,
+"verdict": "",
+"url": "https://arxiv.org/abs/2612.05357v1",
+"date": "2026-12-07"
+},
+{
+"title": "Integrating High-Frequency Realized Measures Into ASHARV Framework for Enhanced Volatility Forecasting",
+"learned": "The paper adds realized\u2011volatility measures (and optionally their continuous\u2011vs\u2011jump split) to the ASHARV volatility model, creating ASHARV\u2011X and ASHARV\u2011CJ. Using a Bayesian MCMC estimator, the authors show that the exogenous realized term improves fit and short\u2011term forecasts, while the jump\u2011split adds only a small extra gain.",
+"concepts": [
+"ASHARV",
+"Realized volatility (exogenous X)",
+"Jump\u2011continuous decomposition",
+"Bayesian MCMC estimation",
+"Volatility\u2011of\u2011volatility"
+],
+"relevance": 2,
+"verdict": "not testable with my data yet",
+"url": "https://hightechjournal.org/index.php/HIJ/article/download/1284/413",
+"date": "2026-12-07"
+},
+{
+"title": "Explainable Deep Learning for American Rate and Volatility Models",
+"learned": "The paper builds neural networks that directly approximate the solution (price, Greeks, early\u2011exercise boundary) of American options when volatility and interest rates follow stochastic processes like Heston\u2011HW or Heston\u2011CIR, using a transformed PDE formulation and a loss that enforces smooth\u2011pasting conditions.",
+"concepts": [
+"American option pricing",
+"stochastic volatility",
+"interest rate models",
+"deep learning PDE solver",
+"early\u2011exercise boundary"
+],
+"relevance": 1,
+"verdict": "",
+"url": "https://www.researchsquare.com/article/rs-8233569/latest.pdf",
+"date": "2026-12-07"
+},
+{
 "title": "A Regime-Adaptive Fractional-Order Neural Stochastic State-Space Model: A Financial Volatility Forecasting Framework Integrating Long-Term Memory, Market State Switching, and Nonlinear Learning",
 "learned": "The paper proposes a state\u2011space volatility model that combines hidden market regimes, fractional (long\u2011memory) dynamics, and neural\u2011network nonlinear residuals, achieving top rankings for RMSE and QLIKE versus standard GARCH and neural benchmarks.",
 "concepts": [
@@ -4252,50 +4297,5 @@
 "verdict": "NO EDGE: range-forecast miss 0.557% -> 0.557% (+0.1%), better in 5/8 unseen years",
 "url": "https://www.federalreserve.gov/econres/feds/files/2025076pap.pdf",
 "date": "2026-10-19"
-},
-{
-"title": "Profitability of selected 0DTE index options strategies",
-"learned": "This study back-tested two versions of a same-day (0DTE) Iron Condor on SPX options, using one-minute index and option prices over 12 months, and reports that both versions were profitable. The authors link this to 0DTE implied volatility being priced higher than the volatility that actually followed, so option sellers collected a premium. Only the abstract was available, so the size of the profits, costs and drawdowns is not known.",
-"concepts": [
-"0DTE options",
-"iron condor",
-"implied vs realized volatility",
-"volatility risk premium",
-"SPX"
-],
-"relevance": 2,
-"verdict": "PROMISING (stress test: survived) : power 'inside_day' (base 11%): lowest-fifth days 2% vs highest-fifth 19%, Brier skill +3.4%, better than the base rate in 8/9 unseen years",
-"url": "https://doi.org/10.2139/ssrn.7162898",
-"date": "2026-10-19"
-},
-{
-"title": "Inferring Latent Market Forces: Evaluating LLM Detection of Gamma Exposure Patterns via Obfuscation Testing",
-"learned": "Regan and Xie fed an AI language model end-of-day SPY dealer-gamma numbers for 242 trading days of 2024, with dates and tickers hidden, and asked whether it saw dealer-hedging patterns; it flagged one 71.5% of the time (100% when given hints), and they say 91.2% of flags 'materialized'. But by their own concrete test (next-day move above 0.3% or intraday range above 1%) only 41.6% materialized, every single day in the sample was classed as negative gamma, and gamma only weakly predicted volatility two days later (p=0.042 at lag 2, not significant at lags 1, 3, 4, 5). Net profit after costs faded from +16 bps in Q1 to 0 by Q4.",
-"concepts": [
-"gamma exposure (GEX)",
-"dealer hedging",
-"LLM pattern detection",
-"obfuscation testing",
-"Granger causality"
-],
-"relevance": 1,
-"verdict": "NO EDGE: range-forecast miss 0.531% -> 0.532% (-0.1%), better in 2/9 unseen years",
-"url": "https://arxiv.org/pdf/2512.17923",
-"date": "2026-10-19"
-},
-{
-"title": "Ultra-short-term volatility surfaces",
-"learned": "Options expiring within a week now make up about 70% of SPX option volume (2023), and their at-the-money implied volatility jumps around from one expiry to the next instead of forming a smooth curve, which classic pricing models cannot fit. Bandi, Fusari, Gazzani and Ren\u00f2 propose Edgeworth++, a jump model with flexible volatility plus a per-expiry shift, that prices all six shortest SPX expiries together quickly in closed form. On 247 trading days (May 2022-May 2023, sampled at 10:30, FOMC days removed) its average error was about 1.0 volatility point, against 1.9 for a two-factor Heston-jump model and 2.8 for a rough-Heston model, with roughly 37-38% of its prices inside the bid-ask spread.",
-"concepts": [
-"ultra-short-term options",
-"ATM implied-volatility term structure",
-"Edgeworth++ model",
-"jump-diffusion",
-"0DTE pricing"
-],
-"relevance": 2,
-"verdict": "not testable with my data yet",
-"url": "https://arxiv.org/pdf/2603.29430",
-"date": "2026-10-18"
 }
 ]

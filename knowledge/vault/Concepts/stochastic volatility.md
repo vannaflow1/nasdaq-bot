@@ -2,13 +2,14 @@
 tags: [concept]
 ---
 # stochastic volatility
-12 papers mention this:
+13 papers mention this:
 
 - [[A Closed-Form Solution for Options with Stochastic Volatility with Applications to Bond an]]
 - [[An Empirical Investigation of Continuous‐Time Equity Return Models]]
 - [[Delta-Hedged Gains and the Negative Market Volatility Risk Premium]]
 - [[Empirical Performance of Alternative Option Pricing Models]]
 - [[Expected Option Returns]]
+- [[Explainable Deep Learning for American Rate and Volatility Models]]
 - [[From Black-Scholes to Jump-Diffusion A Narrative Review of Option pricing Model Evolution]]
 - [[Ito — Stochastic Volatility & Path-Dependent Pricing Engine]]
 - [[Option Pricing when the Variance Changes Randomly Theory, Estimation, and an Application]]
