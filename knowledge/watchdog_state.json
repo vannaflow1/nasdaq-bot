@@ -1,5 +1,10 @@
 {
- "open": {},
- "last_alert": "2026-12-06T13:26+00:00",
- "last_run": "2026-12-07T12:56+00:00"
+ "open": {
+  "run:families.yml:family scoring + forward tests": {
+   "msg": "family scoring + forward tests (families.yml): no successful run when one was due - last success 24 h ago.",
+   "since": "2026-12-07T14:16+00:00"
+  }
+ },
+ "last_alert": "2026-12-07T14:16+00:00",
+ "last_run": "2026-12-07T14:16+00:00"
 }
