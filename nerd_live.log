@@ -1,10 +1,19 @@
 downloading CBOE QQQ chain (can take a minute on a slow connection)...
-  got 5.7 MB via worker
-LIVE options read - Tue 08 Dec 03:55 Lux (21:55 NY), quotes ~15 min delayed, QQQ 644.24
-
-VOLATILITY: 30-day IV 28.9% -> higher than 91% of days since 2011
-  options are EXPENSIVE vs history
-  realized vol (20d) 42.9% -> premium -14.0 pts: options price LESS movement than the market is delivering (buyers favored)
-
-TERM STRUCTURE - what each expiry prices (QQQ move to expiry):
-  Tue 08 Dec (1d): ±1.44% (~383 NQ pts), ATM IV 34.3%
+  got 5.8 MB via worker
+Traceback (most recent call last):
+  File "/home/runner/work/nasdaq-bot/nasdaq-bot/nasdaq_bot.py", line 564, in <module>
+    S = q.spot_by_parity(d)
+        ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/nasdaq-bot/nasdaq-bot/qqq_gex_daily.py", line 143, in spot_by_parity
+    k = (cp.c - cp.p).abs().idxmin()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/series.py", line 2801, in idxmin
+    iloc = self.argmin(axis, skipna, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/base.py", line 943, in argmin
+    result = nanops.nanargmin(  # type: ignore[assignment]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/nanops.py", line 1636, in nanargmin
+    result = values.argmin(axis)
+             ^^^^^^^^^^^^^^^^^^^
+ValueError: attempt to get argmin of an empty sequence
