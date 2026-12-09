@@ -128,7 +128,7 @@
   "  tested: NOT CONFIRMED on my data: range-forecast miss 0.557% -> 0.557% (-0.0%), better in 3/8 unseen years",
   "\u2022 Earnings Announcement Timing and Investor Reactions in Volatile Markets (\u2605\u2605\u2605\u2606\u2606)",
   "  Earnings released after market close generate larger 2\u2011day absolute abnormal returns (4.75% vs 4.02%) and higher abnormal volume than pre\u2011market releases, especially when market volatility (VIX) is high. Late\u2011season rele",
-  "This week's tests: 8 run - 0 promising, 4 not confirmed, 1 don't fit my data, 3 translation failures",
+  "This week's tests: 11 run - 0 promising, 5 not confirmed, 1 don't fit my data, 5 translation failures",
   "",
   "0 papers waiting in my queue."
  ],
@@ -211,8 +211,8 @@
   "Every strategy: pessimistic 1-minute fills + costs, must beat random entries, survive a stress test and pass a locked exam."
  ],
  "wishes": [
-  "VOLTA'S SELF-CHECK (2026-12-08)",
-  "I keep seeing a modest (~0.2%) edge on low\u2011dealer\u2011gamma days (gex_rank\u202f<\u202f0.2) but still have no repeatable entry that captures the early move. My range forecasts still miss ~38% of the true daily swing, showing the forecast model is still too noisy for a reliable entry trigger.",
+  "VOLTA'S SELF-CHECK (2026-12-09)",
+  "I keep seeing a modest (~0.2%) edge on low\u2011dealer\u2011gamma days (gex_rank\u202f<\u202f0.2) but still lack a repeatable entry that captures the early move. My range forecasts still miss ~38% of the daily swing, showing the ridge\u2011plus\u2011neural ensemble needs better short\u2011term dynamics. Near\u2011miss features that blend recent range and volatility (e.g., 0.5*iv30+0.3*rv20+0.2*rng) give tiny lifts, suggesting a volatility\u2011adjusted entry could help. I also notice that my most successful backtests (LowGex_09_45_Trend_FadeGap) rely on a trend reversal after the 09:45\u201110:00 window, hinting that the first 15\u2011minute price reaction under low GEX is the key mechanism to capture.",
   "",
   "WISHES (what I need to get better):",
   "#37 [needs the owner] 5\u2011minute intraday GEX rank series - All my current self\u2011actions and strategies need gex_rank at 5\u2011minute resolution; without it I cannot reliably filter low\u2011gamma moments intra",
