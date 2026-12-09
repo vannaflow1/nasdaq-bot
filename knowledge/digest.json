@@ -1,5 +1,20 @@
 [
 {
+"title": "Liquidity Effects of Earnings Announcements in Stock Markets",
+"learned": "The study finds that around earnings announcements liquidity for large trades drops before the release, spikes to very low (high illiquidity) immediately after, then normalizes within about 20 minutes, while liquidity for small trades stays roughly normal before and stays slightly higher after.",
+"concepts": [
+"earnings announcement",
+"limit order book liquidity",
+"information asymmetry",
+"large trade liquidity",
+"short-term liquidity dynamics"
+],
+"relevance": 2,
+"verdict": "",
+"url": "https://trepo.tuni.fi//handle/123456789/22296",
+"date": "2026-12-09"
+},
+{
 "title": "Mean-Reverting Neural Controlled Stochastic Differential Equations for Financial Volatility Forecasting",
 "learned": "The paper proposes a new continuous\u2011time neural model (ReC\u2011SDE) that adds a learnable mean\u2011reversion term and directly feeds changes in the observed volatility path into a stochastic differential equation, and an extension (HReC\u2011SDE) that includes a heteroskedastic variance process inspired by continuous\u2011time GARCH.",
 "concepts": [
@@ -4281,21 +4296,6 @@
 "relevance": 0,
 "verdict": "not testable with my data yet",
 "url": "https://ir.lawnet.fordham.edu/jcfl/vol15/iss2/2",
-"date": "2026-10-19"
-},
-{
-"title": "Local Estimation for Option Pricing: Improving Forecasts with Market State Information",
-"learned": "Federal Reserve researchers keep standard option-pricing models (Heston-Nandi GARCH and Heston stochastic volatility) but fit them giving more weight to past days that look like today, measured by VIX, recent realized volatility or simply how recent the day is. On S&P 500 options (14-183 days to expiry, 2011-2023, tested out of sample 2015-2023), this beat the usual equal-weight fit: for the GARCH model the VIX-weighted fit had the lowest implied-volatility forecast error with a Diebold-Mariano t-stat of -5.85 against the benchmark. Gains were largest in calm periods like 2017 and small after 2019 or in high-volatility stretches.",
-"concepts": [
-"local (kernel-weighted) estimation",
-"state-dependent parameters",
-"Heston-Nandi GARCH",
-"implied volatility forecasting",
-"VIX as state variable"
-],
-"relevance": 2,
-"verdict": "NO EDGE: range-forecast miss 0.557% -> 0.557% (+0.1%), better in 5/8 unseen years",
-"url": "https://www.federalreserve.gov/econres/feds/files/2025076pap.pdf",
 "date": "2026-10-19"
 }
 ]
