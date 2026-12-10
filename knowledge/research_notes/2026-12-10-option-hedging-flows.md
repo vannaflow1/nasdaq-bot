@@ -93,3 +93,76 @@ a random-side placebo (same days, random side, 2000 reps) and power to see +0.05
 Kill rule: net edge < +0.05R per trade, or CI includes 0 -> no family proposal (a valid negative result).
 
 Total FDR family: 9 tests (5 H1 + 4 H2), Benjamini-Hochberg at q = 0.05. Every variant run is listed in Part B.
+
+## PART B - results (appended after running tools/eod_hedging_study.py; raw output in research_out/eod_hedging_2014_21.json)
+
+Sample: 1950 sessions 2014-01-03 .. 2021-12-31 (33 roll days dropped; early-close days are already absent from
+strat_bars, so the volume filter dropped 0). Gamma readings available on 1931 of them. Bootstrap/permutation: 2000 reps.
+
+### Deviations from Part A (logged, not hidden)
+1. First run's H2 permutation shuffled the product column z_ROD*S instead of the label S (wrong null, p = 0.0005);
+   fixed to shuffle S and rebuild the product. Both runs are reported; only the fixed one is used.
+2. The y-shuffle permutation for H1 ignores volatility clustering (pairs calm targets with wild predictors), so on raw
+   returns it is far too narrow (H1_ROD_raw: perm p 0.0005 vs NW t 1.71 and a bootstrap CI that includes 0).
+   Part A did not say which p feeds BH; the HAC (Newey-West) one-sided p is used, and BH on the permutation p is also
+   reported. Neither changes a verdict.
+
+### H1 - intraday momentum into the close: NOT SUPPORTED
+| variant (z-scale unless noted) | slope | NW t | 95% bootstrap CI | perm p | years > 0 of 8 | BH q (NW) |
+|---|---|---|---|---|---|---|
+| ROD -> L30 (primary) | +0.0019 | 0.19 | [-0.017, +0.021] | 0.36 | 4 | 0.55 |
+| FH (first half hour) -> L30 | -0.0136 | -1.13 | [-0.038, +0.011] | 0.96 | 2 | 0.87 |
+| OD (open -> 14:30) -> L30 | +0.0075 | 0.68 | [-0.013, +0.030] | 0.12 | 4 | 0.37 |
+| ON (overnight) -> L30 | -0.0073 | -0.53 | [-0.033, +0.020] | 0.80 | 3 | 0.79 |
+| ROD -> L30, raw returns | +0.0247 | 1.71 | [-0.003, +0.055] | 0.0005* | 4 | 0.26 |
+(*invalid null, see deviation 2.) Primary per-year slopes 2014-21: -0.002, +0.006, -0.011, +0.002, +0.070, -0.023,
++0.024, -0.051. No upward trend over years (Spearman -0.19), so no sign of a growing leveraged-ETF footprint either.
+Placebos: prev close -> 13:30 predicting 13:30-14:00: +0.0040 (CI [-0.007, +0.014]); prev close -> 12:00 predicting
+12:00-12:30: -0.0135 (NW t -2.29, CI [-0.026, -0.002]) - midday mean reversion, a side observation, not a finding.
+Reading: on a volatility-normalised basis NQ shows no end-of-day continuation in 2014-21. The raw-return slope is
+positive only because 2018 and 2020 (the biggest moves) carry it.
+
+### H2 - stronger when dealers are short gamma: NOT SUPPORTED (direction consistent, not significant)
+| variant | extra slope when short gamma (c) | NW t | 95% bootstrap CI | perm p (fixed) | BH q (NW) |
+|---|---|---|---|---|---|
+| (a) S = 1[gexn < 0] (54% of days) | +0.026 | 1.38 | [-0.011, +0.064] | 0.070 | 0.26 |
+| (b) S = 1 - gex_rank (dose) | +0.051 | 1.35 | [-0.020, +0.127] | 0.061 | 0.26 |
+| (c) S = 1[gex_near7 < 0] | +0.018 | 0.97 | [-0.017, +0.057] | 0.155 | 0.30 |
+| (d) = (a) + high-vol control | +0.020 | 1.04 | [-0.017, +0.057] | 0.157 | 0.30 |
+Slope by gex_rank quintile, lowest to highest gamma: +0.019, +0.011, -0.003, -0.008, -0.035 (Spearman -1.0; ~387
+sessions each). Split: gexn < 0 slope +0.012 (1034 sessions), gexn >= 0 slope -0.014 (897).
+Reading: every estimate has the sign the mechanism predicts and the quintile ordering is perfectly monotone, but no
+interval excludes zero and nothing survives FDR. The SE of the interaction is ~0.019 z-units: 2014-21 cannot resolve
+an effect of this size.
+
+### Exploratory (post-hoc, after seeing H2; NOT evidence, logged for the multiple-testing count)
+- X1: H2(a) on raw returns: c = +0.051, NW t 2.32, CI [+0.009, +0.093], perm p 0.025.
+- X2: X1 without 2020: c = +0.022, NW t 1.41, CI [-0.007, +0.053].
+BH over all 11 tests: smallest q = 0.11 (X1). The only "significant" version leans on 2020 and was chosen after
+looking. It is a lead for a better-powered sample, not a result.
+
+### H3 - cost realism (run for information although H1 failed): below the 0.05R bar
+Trade: sign(ROD) at the 14:30 bar open, out at the 15:00 close, 0.75 pt round-trip cost; 1R = causal sd of the last 30
+minutes (median 14.1 pts).
+| | trades | gross pts | net pts | gross R | net R (95% CI) | random-side p | power for +0.05R |
+|---|---|---|---|---|---|---|---|
+| every session | 1909 | +1.17 | +0.42 | +0.036 | -0.028 [-0.090, +0.032] | 0.10 | 49% |
+| only gexn < 0 | 1029 | +2.01 | +1.26 | +0.076 | +0.017 [-0.076, +0.120] | 0.052 | 25% |
+Per-year net R (every session): -0.05, -0.12, -0.11, -0.16, +0.18, -0.05, +0.11, -0.03 (2014..2021). Costs are
+~0.05R per trade at the median 1R, so even the short-gamma subset's gross +0.076R leaves ~+0.02R net - the same
+friction story as F10's 2014-21 years (Expert review 4). Net points are positive (+0.42 / +1.26) only because 2020's
+large points dominate the average; per unit of risk the edge is not there.
+
+### Conclusion
+- H1 NOT SUPPORTED: no vol-normalised end-of-day continuation in NQ 2014-21 (slope +0.002, CI [-0.017, +0.021]).
+- H2 NOT SUPPORTED: the short-gamma interaction has the predicted sign in all 4 variants and a monotone quintile
+  dose-response, but CI includes 0 everywhere (best BH q 0.26; post-hoc raw version q 0.11, driven by 2020).
+- H3: below the kill rule (net -0.028R, short-gamma +0.017R, both CIs include 0). No family proposal.
+- What would settle it: dollar gamma per day (to test flow / volume instead of a sign) and more sessions with large
+  short-gamma exposure. Volta has neither for 2014-21: gexn is per unit of open interest and total OI is not in the
+  repo (options_daily build log ends in a 404). Filed as a data wish. 2022+ (0DTE era) is reserved for validation.
+
+### Reusable output
+- tools/eod_flow_table.py -> session_table.csv columns y_rod_return, y_last30_return, y_eod_cont, y_last30_vol_share,
+  k_eod_beta120, k_last30_vol_share20 (p_ copies automatic); lookahead test tests/test_eod_flow_table.py.
+- tools/eod_hedging_study.py reproduces every number above (discovery window hard-coded to 2021-12-31).
