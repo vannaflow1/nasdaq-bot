@@ -318,11 +318,11 @@
  ],
  "eta": [
   "\u23f3 F10 (Nasdaq noise-band breakout) - WHAT THE COMING MONTHS WILL TELL ME (v3; a range, not a promise)",
-  "Belief now: true edge +0.029R per trade (\u00b1 0.043), P(edge > 0) 75%; 27 clean forward trades so far.",
-  "Ready for a first eval (statistically; the SIM execution check is not built yet): 3 months 11%, 6 months 25%, 12 months 41%.",
-  "Killed as dead (futility): 6 months 0%, 12 months 6%. Formally proven (O'Brien-Fleming): 12 months 1%, 24 months 10%.",
+  "Belief now: true edge +0.028R per trade (\u00b1 0.043), P(edge > 0) 74%; 29 clean forward trades so far.",
+  "Ready for a first eval (statistically; the SIM execution check is not built yet): 3 months 9%, 6 months 21%, 12 months 37%.",
+  "Killed as dead (futility): 6 months 0%, 12 months 8%. Formally proven (O'Brien-Fleming): 12 months 1%, 24 months 9%.",
   "Proof of a +0.08R edge at ~1 trade a day takes years; the forward test's real job is to kill F10 early if it is dead and to feed the frozen eval rule (max 3 evals, one at a time, never on the funded account).",
-  "F13 (same breakout, quick targets - shares F10's entries, one bet): belief +0.034R \u00b1 0.033, P(edge > 0) 85%, 51 forward trades (~1 weeks to the 60 needed); eval-ready within 6 months 70%, killed within 12 months 11%."
+  "F13 (same breakout, quick targets - shares F10's entries, one bet): belief +0.033R \u00b1 0.032, P(edge > 0) 84%, 53 forward trades (~1 weeks to the 60 needed); eval-ready within 6 months 63%, killed within 12 months 12%."
  ],
  "families": [
   "MECHANISM FAMILIES (family = mechanism + 20-50 variants; passes only as a plateau beating a placebo family, with a multiplicity-corrected p-value):",
@@ -349,9 +349,9 @@
   "The edge has to clear the costs first: a no-edge world sits at the no-information level (-0.023R), not at 0."
  ],
  "eval_rule": [
-  "\ud83c\udf9f\ufe0f EVAL RULE (frozen) - NOT YET - preconditions unmet (SIM execution path >= 20 sessions, >= 60 clean forward trades (27 so far))",
-  "Belief about F10's net edge: +0.029R \u00b1 0.043 (27 clean forward trades).",
-  "Best account: lucid_flex_50k at risk 0.08 of the buffer per trade - E[EV] +202$/eval, P(EV>0) 99%; the same account with ZERO edge +109$ -> F10 adds +94$. Median 90 sessions to pass, 126 to a first payout.",
+  "\ud83c\udf9f\ufe0f EVAL RULE (frozen) - NOT YET - preconditions unmet (SIM execution path >= 20 sessions, >= 60 clean forward trades (29 so far))",
+  "Belief about F10's net edge: +0.028R \u00b1 0.043 (29 clean forward trades).",
+  "Best account: lucid_flex_50k at risk 0.08 of the buffer per trade - E[EV] +200$/eval, P(EV>0) 99%; the same account with ZERO edge +109$ -> F10 adds +91$. Median 90 sessions to pass, 126 to a first payout.",
   "Fastest with >= 20% passing inside a month: lucid_pro_25k risk 0.20 - E[EV] -32$/eval (zero edge -43$), 22% pass within 21 sessions."
  ],
  "bias": [
