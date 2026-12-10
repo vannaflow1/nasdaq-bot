@@ -24,6 +24,10 @@ COLUMNS_HELP = {
     "l_iv30": "log 30d ATM IV", "gex_rank": "dealer gamma rank vs last year (0-1)", "next_dow": "weekday of next session",
     "gap_days": "calendar days to next session", "skew": "25d put-call IV / ATM IV", "l_rv20": "log 20d realized vol",
     "r20": "20-day QQQ return", "vanna": "dealer vanna (scale-free)",
+    "eod flow (session table)": ("y_rod_return (prev close -> 14:30 CT %), y_last30_return (14:30 -> 15:00 %), y_eod_cont "
+                                 "(sign of rest-of-day x last 30 min: close continues the day's move), y_last30_vol_share, "
+                                 "k_eod_beta120 (past-120-session continuation slope), k_last30_vol_share20 - see "
+                                 "knowledge/research_notes/2026-12-10-option-hedging-flows.md"),
     "y_rng": "OUTCOME next-day NQ range (fraction)", "y_r": "OUTCOME next-day QQQ log return",
     "options pack": ("knowledge/options_pack.csv adds per day: ATM IV at 7/30/60/90 days, term slope, risk reversal, "
                      "butterfly, 10-delta wings, put/call OI and volume, turnover, OI concentration, near/far dealer gamma, "

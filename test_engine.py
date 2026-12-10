@@ -92,6 +92,13 @@ COLS_HELP = {"r1": "today's QQQ return", "r20": "20-day QQQ return", "iv30": "30
              "y_first_hour_range": "OUTCOME first-hour range (%)", "y_first_hour_return": "OUTCOME first-hour return (%)",
              "y_first30_return": "OUTCOME first-30-min return (%)", "y_last_hour_return": "OUTCOME last-hour return (%)",
              "y_rest_after_first_hour": "OUTCOME return from end of first hour to close (%)",
+             "y_rod_return": "OUTCOME % return previous NY close -> 14:30 CT (NaN on roll days)",
+             "y_last30_return": "OUTCOME % return 14:30 -> 15:00 CT (last 30 min of the cash session)",
+             "y_eod_cont": "OUTCOME sign(y_rod_return) * y_last30_return: did the close continue the day's move (%) - "
+                           "end-of-day hedging flows (short-gamma dealers, leveraged ETFs) predict > 0; 2014-21: NOT SUPPORTED",
+             "y_last30_vol_share": "OUTCOME share of 08:30-15:00 NQ volume traded 14:30-15:00",
+             "k_eod_beta120": "slope of the last-30-min return on the rest-of-day return over the previous 120 sessions",
+             "k_last30_vol_share20": "mean share of volume in the last 30 min over the previous 20 sessions",
              "y_took_asia_high": "OUTCOME 1 if NY traded above the Asia high", "y_took_asia_low": "OUTCOME 1 if NY traded below the Asia low",
              "y_took_london_high": "OUTCOME NY above London high", "y_took_london_low": "OUTCOME NY below London low",
              "y_took_overnight_high": "OUTCOME NY above overnight high", "y_took_overnight_low": "OUTCOME NY below overnight low",
