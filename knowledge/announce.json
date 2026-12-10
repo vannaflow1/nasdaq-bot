@@ -1,6 +1,0 @@
-[
- {
-  "title": "🔬 Deep research: option-hedging flows into the close - NOT SUPPORTED in 2014-21",
-  "body": "Question: do short-gamma dealers and leveraged ETFs push NQ in the day's direction in the last 30 min (14:30-15:00 CT)? 1950 sessions 2014-21, 9 pre-registered tests + 2 post-hoc. Rest-of-day -> last-30 slope +0.002 (CI -0.017..+0.021, 4/8 years up). Short-gamma extra slope +0.026 (CI -0.011..+0.064); gex_rank quintiles monotone (+0.019 -> -0.035) but nothing survives FDR (best q 0.26). Trade 14:30 -> 15:00 in the day's direction: net -0.028R/trade (short-gamma days +0.017R), costs ~0.05R. No family. New columns: y_rod_return, y_last30_return, y_eod_cont, y_last30_vol_share, k_eod_beta120, k_last30_vol_share20. Wish #54: daily dollar gamma. Note: knowledge/research_notes/2026-12-10-option-hedging-flows.md"
- }
-]
