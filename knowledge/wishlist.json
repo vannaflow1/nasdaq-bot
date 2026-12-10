@@ -916,5 +916,17 @@
   "impact": "high",
   "status": "open",
   "votes": 1
+ },
+ {
+  "id": 54,
+  "date": "2026-12-10",
+  "title": "Daily DOLLAR dealer gamma (QQQ+NDX, $ per 1% move) for 2014-2021",
+  "for": "claude",
+  "type": "data",
+  "why": "Deep research 2026-12-10 (knowledge/research_notes/2026-12-10-option-hedging-flows.md) tested end-of-day gamma-hedging flows. The mechanism predicts flow = G$ x rest-of-day return, so the right dose variable is dollar gamma relative to last-30-minute NQ volume. Volta only has gamma per unit of open interest (gex_history gexn, options_pack gex_near7/gex_far); total OI and spot per day are not in the repo (knowledge/data/options_daily build log ends in HTTP 404 for QQQ). Needed: per day, G$ = gexn * total OI * 100 * spot / 1e4 (or rebuilt from chains), causal, as a brain_memory/options_pack column.",
+  "evidence": "2014-21: short-gamma interaction on the last-30-min continuation slope +0.026 (NW t 1.38, CI [-0.011, +0.064]); gex_rank quintile slopes +0.019 ... -0.035, perfectly monotone; sign-only gamma cannot resolve it (SE ~0.019).",
+  "impact": "medium",
+  "status": "open",
+  "votes": 1
  }
 ]
