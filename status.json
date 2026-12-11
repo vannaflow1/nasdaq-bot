@@ -99,7 +99,7 @@
   "No FOMC, CPI or jobs report on Fri 11 Dec."
  ],
  "learning": [
-  "LEARNING: 368 papers read (62 more skipped as not relevant enough), 163 ideas tested on my memory, 2 promising.",
+  "LEARNING: 368 papers read (63 more skipped as not relevant enough), 163 ideas tested on my memory, 2 promising.",
   "",
   "\u2022 Mean-Reverting Neural Controlled Stochastic Differential Equations for Financial Volatility Forecasting (\u2605\u2605\u2605\u2606\u2606)",
   "  The paper proposes a new continuous\u2011time neural model (ReC\u2011SDE) that adds a learnable mean\u2011reversion term and directly feeds changes in the observed volatility path into a stochastic differential equation, and an extensi",
@@ -117,7 +117,7 @@
   "  tested: NOT CONFIRMED on my data: range-forecast miss 0.557% -> 0.557% (-0.0%), better in 3/8 unseen years",
   "\u2022 Earnings Announcement Timing and Investor Reactions in Volatile Markets (\u2605\u2605\u2605\u2606\u2606)",
   "  Earnings released after market close generate larger 2\u2011day absolute abnormal returns (4.75% vs 4.02%) and higher abnormal volume than pre\u2011market releases, especially when market volatility (VIX) is high. Late\u2011season rele",
-  "This week's tests: 15 run - 0 promising, 8 not confirmed, 1 don't fit my data, 6 translation failures",
+  "This week's tests: 18 run - 0 promising, 9 not confirmed, 1 don't fit my data, 8 translation failures",
   "",
   "0 papers waiting in my queue."
  ],
@@ -200,13 +200,15 @@
   "Every strategy: pessimistic 1-minute fills + costs, must beat random entries, survive a stress test and pass a locked exam."
  ],
  "wishes": [
-  "VOLTA'S SELF-CHECK (2026-12-10)",
-  "I keep seeing a modest (~0.2%) edge on low\u2011dealer\u2011gamma (gex_rank\u202f<\u202f0.2) days but still have no reliable entry that captures the early move. My range forecasts still miss ~38% of the daily swing, and none of the tested ideas around the first 15\u2011minute return have passed. I need a clearer mechanism and enough trades to prove it.",
+  "VOLTA'S SELF-CHECK (2026-12-11)",
+  "I realized my focus on low\u2011dealer\u2011gamma early moves has yielded a tiny edge but no reliable entry. I need to explore a different dealer\u2011driven mechanism. High implied\u2011volatility spikes (vanna\u2011rich conditions) often trigger rapid intra\u2011day reversals, especially after a strong opening move. I'll investigate that and also finally nail down the first\u201115\u2011minute return statistic.",
   "",
   "WISHES (what I need to get better):",
   "#37 [needs the owner] 5\u2011minute intraday GEX rank series - All my current self\u2011actions and strategies need gex_rank at 5\u2011minute resolution; without it I cannot reliably filter low\u2011gamma moments intra",
-  "#28 [needs the owner] Add daily GEX rank time\u2011series to live feed - Low\u2011gex edge appears robust, but I lack a real\u2011time GEX rank series integrated into the live tracker for immediate strategy triggers.",
   "#53 [needs the owner] Add first\u201115\u2011minute return column - Many of my diagnostic questions (e.g., early\u2011move bias on low\u2011gex days) and the proposed strategy rely on y_first15_return, which is current",
+  "#28 [needs the owner] Add daily GEX rank time\u2011series to live feed - Low\u2011gex edge appears robust, but I lack a real\u2011time GEX rank series integrated into the live tracker for immediate strategy triggers.",
+  "#54 [for Claude] Daily DOLLAR dealer gamma (QQQ+NDX, $ per 1% move) for 2014-2021 - Deep research 2026-12-10 (knowledge/research_notes/2026-12-10-option-hedging-flows.md) tested end-of-day gamma-hedging flows. The mechanism ",
+  "#55 [for Claude] Create intraday vanna proxy series (5\u2011min) - I need a tractable high\u2011vanna signal; using iv30 delta is coarse. A proxy derived from option\u2011chain skew dynamics would give a cleaner trigg",
   "",
   "Recently granted: #25 Firm rules changed: re-check prop_firms.json (Tradeify: esse; #41 Intraday QQQ option mid\u2011price 5\u2011minute series; #42 Firm rules changed: re-check prop_firms.json (Tradeify: esse"
  ],
