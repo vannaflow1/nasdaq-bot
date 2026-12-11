@@ -4,6 +4,8 @@ This turns those snapshots into tidy time series for research:
   load(sym, start=None, end=None)   -> long table: one row per (quote_ts, contract) with mid, spread, rel_spread, moneyness
   atm_series(sym, ...)              -> one row per snapshot: spot, 0-DTE ATM call/put/straddle mid, ATM IV, spread
   coverage(sym)                     -> per day: snapshots, first/last quote time, median / max gap in minutes
+  vanna_series(sym, ...)            -> one row per snapshot: dealer net vanna (OI-weighted Black-Scholes), 25d risk reversal,
+                                       ATM IV and their changes, and the vanna-implied hedge flow (wish #55, 11 Dec 2026)
 Time axis = CBOE's own quote timestamp ('quote_ts'; observed to be UTC: the 09:59 NY fetch carries 14:59:16), never the
 fetch time (no lookahead from fetch lag).
 Mid is only computed for sane quotes (bid > 0, ask >= bid); otherwise NaN. Snapshots sharing a quote_ts are de-duplicated.
@@ -81,6 +83,87 @@ def coverage(sym="QQQ", d=None):
     return pd.DataFrame(rows)
 
 
+# ------------------------------------------------------------------ vanna proxy (wish #55)
+# Vanna = d(delta)/d(vol) = -phi(d1) * d2 / sigma (Black-Scholes, r = q = 0; identical for calls and puts). Per contract it is
+# computed from the snapshot's own spot, strike, IV and time to the 16:00 New York close of the expiry day, so nothing looks
+# ahead. Dealer sign follows gexn / tools/options_daily.gex_norm (calls +, puts -), so the two series are comparable.
+# Honest limits: (1) chain_snap keeps only a near-the-money subset of each chain (~200 QQQ rows), so this is the near-money
+# vanna, not the whole book; (2) open interest is yesterday's (OCC updates it overnight), so intraday changes come from spot,
+# IV and time, not new positions; (3) cadence = snapshot cadence (coverage(); ~15 min, never assume 5 min); (4) data start
+# Nov 2026 only. A proxy for research questions - nothing here is a signal or tested against NQ.
+from math import erf as _erf
+
+
+def _vanna(spot, strike, iv, T):
+    """Black-Scholes vanna per unit of vol (1.00 = 100 vol points); NaN when inputs are unusable."""
+    spot, strike, iv, T = (np.asarray(x, float) for x in (spot, strike, iv, T))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        st = iv * np.sqrt(T)
+        d1 = (np.log(spot / strike) + 0.5 * iv * iv * T) / st
+        d2 = d1 - st
+        v = -np.exp(-0.5 * d1 * d1) / np.sqrt(2 * np.pi) * d2 / iv
+    return np.where((iv > 0) & (T > 0) & (spot > 0) & (strike > 0), v, np.nan)
+
+
+def _years_left(quote_ts, expiration):
+    """Years from the (UTC) quote time to 16:00 New York on the expiry day; floored at 5 minutes."""
+    q = pd.to_datetime(pd.Series(quote_ts)).dt.tz_localize("UTC")
+    e = (pd.to_datetime(pd.Series(expiration)) + pd.Timedelta(hours=16)).dt.tz_localize("America/New_York").dt.tz_convert("UTC")
+    sec = (e.values - q.values) / np.timedelta64(1, "s")
+    return np.maximum(sec, 300.0) / (365.0 * 86400)
+
+
+def _surface_rr(sym, start=None, end=None):
+    """Per snapshot, first expiry with 7+ days left (from *_surface files): its ATM IV and 25-delta risk reversal (put25 - call25).
+    A fixed 7+ day expiry keeps 0-DTE time decay out of the IV changes."""
+    rows = []
+    for p in sorted(glob.glob(os.path.join(ROOT, sym, "*", "*_surface.csv.gz"))):
+        day = os.path.basename(os.path.dirname(p))
+        if (start and day < str(start)) or (end and day > str(end)): continue
+        try: s = pd.read_csv(p)
+        except Exception: continue
+        s = s[(s.dte >= 7) & s.put25_iv.notna() & s.call25_iv.notna()]
+        if s.empty: continue
+        r = s.sort_values("dte").iloc[0]
+        rows.append({"quote_ts": pd.to_datetime(r.quote_ts), "atm_iv": float(r.atm_iv), "rr25": float(r.put25_iv - r.call25_iv),
+                     "iv_dte": int(r.dte)})
+    cols = ["quote_ts", "atm_iv", "rr25", "iv_dte"]
+    return pd.DataFrame(rows).drop_duplicates("quote_ts") if rows else pd.DataFrame(columns=cols)
+
+
+def vanna_series(sym="QQQ", start=None, end=None, d=None):
+    """One row per snapshot:
+      net_vanna_sh   dealer delta change (shares) for +1 vol point: sum(sign * vanna * OI * 100 * 0.01)
+      net_vanna_usd  the same in dollars (x spot)
+      atm_iv, d_atm_iv   ATM IV of the first expiry with 7+ days left (iv_dte) and its change since the previous snapshot THAT DAY
+      rr25, d_rr25   25d risk reversal of that expiry and its same-day change (skew dynamics)
+      vanna_flow_usd previous snapshot's net_vanna_usd x d_atm_iv (vol points): the hedge flow the vol move implied
+      gap_min        minutes since the previous snapshot that day (NaN for the first)
+    IV of 0 (CBOE's placeholder for deep ITM 0-DTE) falls back to the other side's IV at the same strike/expiry, else dropped."""
+    d = load(sym, start, end) if d is None else d
+    if d.empty: return pd.DataFrame()
+    d = d[(d.open_interest > 0)].copy()
+    other = d.set_index(["quote_ts", "expiration", "strike", "cp"]).iv
+    alt = d.assign(cp2=np.where(d.cp == "C", "P", "C"))
+    alt_iv = other.reindex(pd.MultiIndex.from_frame(alt[["quote_ts", "expiration", "strike", "cp2"]])).values
+    d["iv_used"] = np.where(d.iv > 0, d.iv, np.where(np.nan_to_num(alt_iv) > 0, alt_iv, np.nan))
+    d["T"] = _years_left(d.quote_ts.values, d.expiration.values)
+    d["vanna"] = _vanna(d.spot.values, d.strike.values, d.iv_used.values, d["T"].values)
+    d = d[np.isfinite(d.vanna)]
+    sign = np.where(d.cp == "C", 1.0, -1.0)
+    d["vx"] = sign * d.vanna * d.open_interest * 100 * 0.01
+    v = d.groupby("quote_ts").agg(spot=("spot", "first"), n=("vx", "size"), net_vanna_sh=("vx", "sum")).reset_index()
+    v["net_vanna_usd"] = v.net_vanna_sh * v.spot
+    v = v.merge(_surface_rr(sym, start, end), on="quote_ts", how="left")
+    v = v.sort_values("quote_ts").reset_index(drop=True)
+    day = v.quote_ts.dt.date
+    v["gap_min"] = v.groupby(day).quote_ts.diff().dt.total_seconds() / 60
+    v["d_atm_iv"] = v.groupby(day).atm_iv.diff()
+    v["d_rr25"] = v.groupby(day).rr25.diff()
+    v["vanna_flow_usd"] = v.groupby(day).net_vanna_usd.shift(1) * v.d_atm_iv * 100
+    return v
+
+
 if __name__ == "__main__":
     sym = sys.argv[1] if len(sys.argv) > 1 else "QQQ"
     d = load(sym)
@@ -90,3 +173,6 @@ if __name__ == "__main__":
     print(coverage(sym, d).to_string(index=False))
     a = atm_series(sym, d=d)
     print(a.tail(8).to_string(index=False))
+    v = vanna_series(sym, d=d)
+    print(f"vanna proxy: {len(v)} snapshots, net_vanna_usd median {v.net_vanna_usd.median():,.0f}")
+    print(v.tail(8).to_string(index=False))

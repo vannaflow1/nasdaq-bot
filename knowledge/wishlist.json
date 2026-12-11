@@ -926,8 +926,9 @@
   "why": "Deep research 2026-12-10 (knowledge/research_notes/2026-12-10-option-hedging-flows.md) tested end-of-day gamma-hedging flows. The mechanism predicts flow = G$ x rest-of-day return, so the right dose variable is dollar gamma relative to last-30-minute NQ volume. Volta only has gamma per unit of open interest (gex_history gexn, options_pack gex_near7/gex_far); total OI and spot per day are not in the repo (knowledge/data/options_daily build log ends in HTTP 404 for QQQ). Needed: per day, G$ = gexn * total OI * 100 * spot / 1e4 (or rebuilt from chains), causal, as a brain_memory/options_pack column.",
   "evidence": "2014-21: short-gamma interaction on the last-30-min continuation slope +0.026 (NW t 1.38, CI [-0.011, +0.064]); gex_rank quintile slopes +0.019 ... -0.035, perfectly monotone; sign-only gamma cannot resolve it (SE ~0.019).",
   "impact": "medium",
-  "status": "open",
-  "votes": 1
+  "status": "blocked",
+  "votes": 1,
+  "note": "Blocked (2026-12-11, Claude): needs daily total OI + spot for 2014-2021. The only free historical chain source in the repo (philippdubach options-data via tools/options_daily.py) returned HTTP 404 for QQQ (knowledge/data/options_daily/build_log.txt), so no options_daily CSV exists; NDX is not in that dataset at all, and gex_history.csv holds only per-OI gexn. The nightly CBOE snapshots (knowledge/data/chains) have OI but start Nov 2026. Unblock: a working free source of historical QQQ chains with OI (owner/Claude chat to locate; this session may not browse), then options_daily.py adds G$ = gex_norm * (oi_calls+oi_puts) * 100 * spot / 1e4."
  },
  {
   "id": 55,
@@ -938,7 +939,8 @@
   "why": "I need a tractable high\u2011vanna signal; using iv30 delta is coarse. A proxy derived from option\u2011chain skew dynamics would give a cleaner trigger.",
   "evidence": "No existing column captures vanna; my new question uses iv30 change as a rough proxy, limiting power.",
   "impact": "medium",
-  "status": "open",
-  "votes": 1
+  "status": "done",
+  "votes": 1,
+  "note": "Done (2026-12-11, Claude): tools/chain_series.vanna_series(sym) - one row per chain snapshot (QQQ, NDX): dealer net vanna (Black-Scholes d(delta)/d(vol), r=q=0, OI-weighted, calls + / puts - like gexn) in shares and $ per +1 vol point, ATM IV and 25d risk reversal of the first 7+ day expiry (keeps 0-DTE decay out) with same-day changes, and vanna_flow_usd = previous net vanna x IV change. All inputs from the snapshot itself (no lookahead). Honest limits: cadence is the snapshot cadence (~15 min, NOT 5 min - CBOE snapshots are what exists), near-the-money subset of the chain, yesterday's OI, data only since 2 Nov 2026 (254 QQQ snapshots so far), so it is for descriptive questions now, not a backtestable 2014+ column. Verified: tests/test_chain_vanna.py (vanna matches finite-difference delta slope to 1e-5, NY-close clock), all 69 tests + test_engine.py pass; `python tools/chain_series.py QQQ` prints the series."
  }
 ]
