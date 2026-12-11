@@ -66,16 +66,24 @@
   "  stayed inside the options-priced move: 59% of days (backtest: ~55-70%)"
  ],
  "brain_pred": {
-  "pred": 0.03549,
+  "pred": 0.03869,
   "nq": 25918.5,
   "day": "Fri 11 Dec",
   "date": "2026-12-11",
   "gex_rank": 0.13,
   "event_prem": 0.975,
-  "high_mid": 26310.25,
-  "high_far": 26841.62,
-  "low_mid": 25563.8,
-  "low_far": 24878.0
+  "high_mid": 26345.54,
+  "high_far": 26924.77,
+  "low_mid": 25531.85,
+  "low_far": 24784.27,
+  "raw": {
+   "pred": 0.03549,
+   "high_mid": 26310.25,
+   "high_far": 26841.62,
+   "low_mid": 25563.8,
+   "low_far": 24878.0
+  },
+  "spx_factor": 1.0901
  },
  "live": [
   "LIVE - Thu 10 Dec 22:11 Lux",
@@ -116,30 +124,30 @@
   "  no scheduled macro events or megacap earnings"
  ],
  "nerd": [
-  "LIVE options read - Fri 11 Dec 14:51 Lux (08:51 NY), quotes ~15 min delayed, QQQ 634.53",
+  "LIVE options read - Fri 11 Dec 15:04 Lux (09:04 NY), quotes ~15 min delayed, QQQ 633.53",
   "",
-  "VOLATILITY: 30-day IV 29.9% -> higher than 92% of days since 2011",
+  "VOLATILITY: 30-day IV 30.3% -> higher than 93% of days since 2011",
   "  options are EXPENSIVE vs history",
-  "  realized vol (20d) 41.4% -> premium -11.5 pts: options price LESS movement than the market is delivering (buyers favored)",
+  "  realized vol (20d) 41.4% -> premium -11.1 pts: options price LESS movement than the market is delivering (buyers favored)",
   "",
   "TERM STRUCTURE - what each expiry prices (QQQ move to expiry):",
-  "  Fri 11 Dec (1d): \u00b11.44% (~375 NQ pts), ATM IV 59.9%",
-  "  Mon 14 Dec (4d): \u00b12.36% (~616 NQ pts), ATM IV 30.9%",
-  "  Tue 15 Dec (5d): \u00b12.89% (~755 NQ pts), ATM IV 33.2%",
-  "  Wed 16 Dec (6d): \u00b13.30% (~861 NQ pts), ATM IV 34.2%",
-  "  Thu 17 Dec (7d): \u00b13.68% (~961 NQ pts), ATM IV 35.0%",
-  "  Fri 18 Dec (8d): \u00b14.03% (~1,051 NQ pts), ATM IV 35.5%",
-  "  INVERTED (front 33.2% > month 30.8%): market expects trouble NOW - event or stress",
+  "  Fri 11 Dec (1d): \u00b11.47% (~384 NQ pts), ATM IV 62.0%",
+  "  Mon 14 Dec (4d): \u00b12.42% (~630 NQ pts), ATM IV 31.8%",
+  "  Tue 15 Dec (5d): \u00b12.96% (~770 NQ pts), ATM IV 34.0%",
+  "  Wed 16 Dec (6d): \u00b13.37% (~878 NQ pts), ATM IV 34.9%",
+  "  Thu 17 Dec (7d): \u00b13.74% (~975 NQ pts), ATM IV 35.6%",
+  "  Fri 18 Dec (8d): \u00b14.09% (~1,065 NQ pts), ATM IV 36.1%",
+  "  INVERTED (front 34.0% > month 31.4%): market expects trouble NOW - event or stress",
   "",
-  "SKEW (~30d): 25-delta puts +9.0 vol pts vs calls; wings +0.6 pts vs ATM",
+  "SKEW (~30d): 25-delta puts +8.9 vol pts vs calls; wings +0.4 pts vs ATM",
   "  normal put skew - people always pay a bit extra for crash protection",
   "",
   "DEALER GREEKS (estimate - assumes dealers long calls / short puts):",
-  "  GAMMA: per 1% QQQ move dealers trade $5.2B WITH the move (they amplify it)",
-  "  VANNA: if IV drops 1 pt, dealers BUY ~$933M of QQQ -> falling vol supports the market (classic 'vanna rally')",
-  "  CHARM: time decay alone makes dealers BUY ~$8.8B per day overall; this week's expiries alone: BUY $7.8B/day (biggest into expiry)",
+  "  GAMMA: per 1% QQQ move dealers trade $5.4B WITH the move (they amplify it)",
+  "  VANNA: if IV drops 1 pt, dealers BUY ~$892M of QQQ -> falling vol supports the market (classic 'vanna rally')",
+  "  CHARM: time decay alone makes dealers BUY ~$8.4B per day overall; this week's expiries alone: BUY $7.4B/day (biggest into expiry)",
   "",
-  "MAX PAIN 18 Dec monthly: 660 (QQQ now 634.53) - where option buyers lose most. Weak magnet at best, mostly in expiry week.",
+  "MAX PAIN 18 Dec monthly: 660 (QQQ now 633.53) - where option buyers lose most. Weak magnet at best, mostly in expiry week.",
   "BIGGEST OI (next 5 weeks): calls 680, 700, 715 | puts 640, 620, 610",
   "PUT/CALL volume today 0.93 (call-heavy, risk-on)",
   "",
@@ -203,22 +211,22 @@
   "Recently granted: #25 Firm rules changed: re-check prop_firms.json (Tradeify: esse; #41 Intraday QQQ option mid\u2011price 5\u2011minute series; #42 Firm rules changed: re-check prop_firms.json (Tradeify: esse"
  ],
  "plan": [
-  "TRADING PLAN - 2026-12-10  |  expected move \u00b1535 pts, full-day range ~882 pts, risk ['VOLTA LEVEL 16  (9,959 XP, next level at 10,240)', 'Papers read 368 | ideas & strategies tested 293 | prop strategies searched 755,617', 'Survived unseen 2022-23: 1631 (best EV per eval 2794.1) | passed the locked exam: 1 | live winners: 0', 'Brain upgrades: 0 | self-discovered powers: 13', 'XP only for verified progress: tests passed on unseen data count far more than activity.', 'Since yesterday: +2 tests']",
-  "Size factor today: 100%  (normal conditions)",
-  "SPX DEALER CHECK (2026-12-10): dealer gamma +1.6 (avg +1.5), SPX walls 7200 / 7300 (2.1x their usual distance) -> today's range bigger (+9.8%)",
+  "TRADING PLAN - 2026-12-11  |  expected move \u00b1505 pts, full-day range ~1003 pts, risk ['VOLTA LEVEL 16  (9,963 XP, next level at 10,240)', 'Papers read 368 | ideas & strategies tested 295 | prop strategies searched 755,617', 'Survived unseen 2022-23: 1631 (best EV per eval 2794.1) | passed the locked exam: 1 | live winners: 0', 'Brain upgrades: 0 | self-discovered powers: 13', 'XP only for verified progress: tests passed on unseen data count far more than activity.', 'Since yesterday: +2 tests']",
+  "Size factor today: 50%  (very low dealer gamma (bigger, faster moves))",
+  "SPX DEALER CHECK (2026-12-11): dealer gamma -8.7 (avg +1.5), SPX walls 7000 / 7060 (1.3x their usual distance) -> today's range bigger (+9.0%)",
   "",
   "STOPS on a day like this (share of level touches where price did NOT run past the stop within 30 min):",
   "    15 pt stop -> survives ~6% of touches",
-  "    25 pt stop -> survives ~9% of touches",
-  "    40 pt stop -> survives ~15% of touches",
-  "    60 pt stop -> survives ~22% of touches",
-  "   107 pt stop -> survives ~40% of touches",
-  "   160 pt stop -> survives ~57% of touches",
-  "  Median overshoot through a level today: ~139 pts.",
+  "    25 pt stop -> survives ~10% of touches",
+  "    40 pt stop -> survives ~16% of touches",
+  "    60 pt stop -> survives ~24% of touches",
+  "   101 pt stop -> survives ~40% of touches",
+  "   152 pt stop -> survives ~57% of touches",
+  "  Median overshoot through a level today: ~131 pts.",
   "",
   "SIZE PER $1,000 OF BUFFER (distance to your max-loss limit):",
-  "  risk per trade $100, daily stop $200",
-  "  -> 15 pt stop: 3 MNQ  |  40 pt stop: 1 MNQ  |  107 pt stop: 0 MNQ",
+  "  risk per trade $50, daily stop $100",
+  "  -> 15 pt stop: 1 MNQ  |  40 pt stop: 0 MNQ  |  101 pt stop: 0 MNQ",
   "",
   "Lucid rules to respect: EOD trailing max loss; 40% consistency (no single day > 40% of the cycle's profit).",
   "Use /plan buffer:<$> stop:<pts> for your exact numbers. Sizing guidance, not trade signals or financial advice.",
@@ -226,20 +234,20 @@
   "VOLTA'S BOOK: $25,000 (buffer $1,000) - armed today: short-vol fly if dealer gamma rank > 0.7 at 15:20 NY; with the open's side of the overnight range at 08:31, no red"
  ],
  "plan_data": {
-  "date": "2026-12-10",
-  "move": 535,
-  "range": 882,
+  "date": "2026-12-11",
+  "move": 505,
+  "range": 1003,
   "level": [
-   "VOLTA LEVEL 16  (9,959 XP, next level at 10,240)",
-   "Papers read 368 | ideas & strategies tested 293 | prop strategies searched 755,617",
+   "VOLTA LEVEL 16  (9,963 XP, next level at 10,240)",
+   "Papers read 368 | ideas & strategies tested 295 | prop strategies searched 755,617",
    "Survived unseen 2022-23: 1631 (best EV per eval 2794.1) | passed the locked exam: 1 | live winners: 0",
    "Brain upgrades: 0 | self-discovered powers: 13",
    "XP only for verified progress: tests passed on unseen data count far more than activity.",
    "Since yesterday: +2 tests"
   ],
-  "mult": 1.0,
+  "mult": 0.5,
   "why": [
-   "normal conditions"
+   "very low dealer gamma (bigger, faster moves)"
   ],
   "event_day": false
  },
@@ -326,7 +334,7 @@
   "- F15 F15 (fast 3): noise-band breakout in the LONDON session (Nasdaq futures): FAILED (p=0.97835, median 2022-23 -0.0947R)"
  ],
  "spx_morning": [
-  "SPX DEALER CHECK (2026-12-10): dealer gamma +1.6 (avg +1.5), SPX walls 7200 / 7300 (2.1x their usual distance) -> today's range bigger (+9.8%)"
+  "SPX DEALER CHECK (2026-12-11): dealer gamma -8.7 (avg +1.5), SPX walls 7000 / 7060 (1.3x their usual distance) -> today's range bigger (+9.0%)"
  ],
  "power": [
   "\u26a1 POWER CURVE - THE SCOREBOARD (family F10 trades, null v3 with shared draws, 400 worlds): can my family test find a planted edge?",
