@@ -1,6 +1,0 @@
-[
- {
-  "title": "🎁 Wish granted: Create intraday vanna proxy series (wish #55)",
-  "body": "tools/chain_series.vanna_series('QQQ'|'NDX'): per chain snapshot, dealer net vanna ($ per vol point), 7+day ATM IV and 25d risk reversal with same-day changes, and the vanna-implied hedge flow. Evidence: vanna matches the finite-difference delta slope (tests/test_chain_vanna.py), 69 tests + test_engine pass, 254 QQQ snapshots since 2 Nov. Limits: ~15-min cadence (not 5), near-money subset, data only since Nov 2026. Wish #54 (2014-21 dollar gamma) blocked: historical chain source 404s. Undo: git revert $(git log --grep='Wish #55' -1 --format=%h)"
- }
-]
