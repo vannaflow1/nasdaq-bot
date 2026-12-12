@@ -28,6 +28,11 @@ COLUMNS_HELP = {
                                  "(sign of rest-of-day x last 30 min: close continues the day's move), y_last30_vol_share, "
                                  "k_eod_beta120 (past-120-session continuation slope), k_last30_vol_share20 - see "
                                  "knowledge/research_notes/2026-12-10-option-hedging-flows.md"),
+    "realized vol (session table)": ("y_rv_vol (08:30-15:00 realized vol %, 5-min), y_cv_vol (its continuous part), "
+                                     "y_jump_share / y_jump_day (bipower jump test), k_cv_vol5, k_cv_vol22 (past continuous "
+                                     "vol), k_harcj_vol (walk-forward HAR-CJ forecast of today's realized vol %), k_rvfc_vol "
+                                     "(HAR-CJ + implied move: best 2014-21 vol forecaster) - see "
+                                     "knowledge/research_notes/2026-12-12-volatility-jumps-vrp.md"),
     "y_rng": "OUTCOME next-day NQ range (fraction)", "y_r": "OUTCOME next-day QQQ log return",
     "options pack": ("knowledge/options_pack.csv adds per day: ATM IV at 7/30/60/90 days, term slope, risk reversal, "
                      "butterfly, 10-delta wings, put/call OI and volume, turnover, OI concentration, near/far dealer gamma, "
