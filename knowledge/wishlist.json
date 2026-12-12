@@ -942,5 +942,18 @@
   "status": "done",
   "votes": 1,
   "note": "Done (2026-12-11, Claude): tools/chain_series.vanna_series(sym) - one row per chain snapshot (QQQ, NDX): dealer net vanna (Black-Scholes d(delta)/d(vol), r=q=0, OI-weighted, calls + / puts - like gexn) in shares and $ per +1 vol point, ATM IV and 25d risk reversal of the first 7+ day expiry (keeps 0-DTE decay out) with same-day changes, and vanna_flow_usd = previous net vanna x IV change. All inputs from the snapshot itself (no lookahead). Honest limits: cadence is the snapshot cadence (~15 min, NOT 5 min - CBOE snapshots are what exists), near-the-money subset of the chain, yesterday's OI, data only since 2 Nov 2026 (254 QQQ snapshots so far), so it is for descriptive questions now, not a backtestable 2014+ column. Verified: tests/test_chain_vanna.py (vanna matches finite-difference delta slope to 1e-5, NY-close clock), all 69 tests + test_engine.py pass; `python tools/chain_series.py QQQ` prints the series."
+ },
+ {
+  "id": 56,
+  "date": "2026-12-12",
+  "title": "Keep the realized-vol columns current and test them as a range-forecast input (new candidate, not F10)",
+  "for": "owner",
+  "type": "code",
+  "why": "Deep research 2026-12-12 (knowledge/research_notes/2026-12-12-volatility-jumps-vrp.md). tools/realized_vol_table.py builds 5-minute realized vol, its continuous/jump split and walk-forward forecasts (k_harcj_vol, k_rvfc_vol) from strat_bars, but nothing runs it nightly, so the columns stop where strat_bars stops (2026-01-30). Two asks: (1) run it after strat_bars/session_table are rebuilt; (2) as a NEW candidate, with its own frozen rule and 2022+ validation, add the realized block (log continuous RV 1/5/22 sessions + jump term) to the brain's next-day range model. F10's frozen forward inputs (fc_frac = exp(l_bot)) must stay untouched.",
+  "evidence": "2014-21 out-of-sample (2016-21, 1442 sessions): Volta's range inputs (l_impl, l_rng, l_rng5, l_rng20) + realized block cut log-range MSE 4.2% (RMSE 0.380 -> 0.372, DM t 3.47, CI [+0.0027, +0.0093], 5/6 years, BH q 0.001). HAR-CJ + implied move beats HAR-CJ by 10.9% QLIKE (6/6 years) and implied-only by 10.3% (5/6).",
+  "impact": "medium",
+  "status": "open",
+  "votes": 1,
+  "note": ""
  }
 ]
