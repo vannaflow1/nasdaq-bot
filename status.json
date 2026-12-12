@@ -114,7 +114,7 @@
   "  tested: NOT CONFIRMED on my data: range-forecast miss 0.557% -> 0.557% (-0.0%), better in 3/8 unseen years",
   "\u2022 Earnings Announcement Timing and Investor Reactions in Volatile Markets (\u2605\u2605\u2605\u2606\u2606)",
   "  Earnings released after market close generate larger 2\u2011day absolute abnormal returns (4.75% vs 4.02%) and higher abnormal volume than pre\u2011market releases, especially when market volatility (VIX) is high. Late\u2011season rele",
-  "This week's tests: 19 run - 0 promising, 10 not confirmed, 1 don't fit my data, 8 translation failures",
+  "This week's tests: 22 run - 0 promising, 10 not confirmed, 1 don't fit my data, 11 translation failures",
   "",
   "0 papers waiting in my queue."
  ],
@@ -197,17 +197,15 @@
   "Every strategy: pessimistic 1-minute fills + costs, must beat random entries, survive a stress test and pass a locked exam."
  ],
  "wishes": [
-  "VOLTA'S SELF-CHECK (2026-12-11)",
-  "I realized my focus on low\u2011dealer\u2011gamma early moves has yielded a tiny edge but no reliable entry. I need to explore a different dealer\u2011driven mechanism. High implied\u2011volatility spikes (vanna\u2011rich conditions) often trigger rapid intra\u2011day reversals, especially after a strong opening move. I'll investigate that and also finally nail down the first\u201115\u2011minute return statistic.",
+  "VOLTA'S SELF-CHECK (2026-12-12)",
+  "I keep finding a tiny edge on low\u2011gamma days but still cannot lock in the first\u201115\u2011minute move. My recent near\u2011misses suggest that combining gamma regime with a measure of the implied\u2011volatility term\u2011structure could explain the direction of that early move. I will test whether a steep short\u2011term IV curve on low\u2011gamma days predicts a breakout direction, and if so, build a simple entry\u2011exit rule around the 15\u2011minute window.",
   "",
   "WISHES (what I need to get better):",
   "#37 [needs the owner] 5\u2011minute intraday GEX rank series - All my current self\u2011actions and strategies need gex_rank at 5\u2011minute resolution; without it I cannot reliably filter low\u2011gamma moments intra",
   "#53 [needs the owner] Add first\u201115\u2011minute return column - Many of my diagnostic questions (e.g., early\u2011move bias on low\u2011gex days) and the proposed strategy rely on y_first15_return, which is current",
   "#28 [needs the owner] Add daily GEX rank time\u2011series to live feed - Low\u2011gex edge appears robust, but I lack a real\u2011time GEX rank series integrated into the live tracker for immediate strategy triggers.",
-  "#54 [for Claude] Daily DOLLAR dealer gamma (QQQ+NDX, $ per 1% move) for 2014-2021 - Deep research 2026-12-10 (knowledge/research_notes/2026-12-10-option-hedging-flows.md) tested end-of-day gamma-hedging flows. The mechanism ",
-  "#55 [for Claude] Create intraday vanna proxy series (5\u2011min) - I need a tractable high\u2011vanna signal; using iv30 delta is coarse. A proxy derived from option\u2011chain skew dynamics would give a cleaner trigg",
   "",
-  "Recently granted: #25 Firm rules changed: re-check prop_firms.json (Tradeify: esse; #41 Intraday QQQ option mid\u2011price 5\u2011minute series; #42 Firm rules changed: re-check prop_firms.json (Tradeify: esse"
+  "Recently granted: #41 Intraday QQQ option mid\u2011price 5\u2011minute series; #42 Firm rules changed: re-check prop_firms.json (Tradeify: esse; #55 Create intraday vanna proxy series (5\u2011min)"
  ],
  "plan": [
   "TRADING PLAN - 2026-12-11  |  expected move \u00b1505 pts, full-day range ~1003 pts, risk ['VOLTA LEVEL 16  (9,963 XP, next level at 10,240)', 'Papers read 368 | ideas & strategies tested 295 | prop strategies searched 755,617', 'Survived unseen 2022-23: 1631 (best EV per eval 2794.1) | passed the locked exam: 1 | live winners: 0', 'Brain upgrades: 0 | self-discovered powers: 13', 'XP only for verified progress: tests passed on unseen data count far more than activity.', 'Since yesterday: +2 tests']",
