@@ -914,8 +914,10 @@
   "why": "Many of my diagnostic questions (e.g., early\u2011move bias on low\u2011gex days) and the proposed strategy rely on y_first15_return, which is currently missing from the dataset.",
   "evidence": "All my recent failed questions cite missing column; a dedicated column would enable 5+ new tests.",
   "impact": "high",
-  "status": "open",
-  "votes": 2
+  "status": "done",
+  "votes": 2,
+  "granted": "2026-12-13",
+  "note": "Granted by the Sunday review (needed only repo data, so no owner input). New tools/first15_table.py adds y_first15_return, y_first15_range and y_rest_after_first15 to knowledge/session_table.csv from NQ 1-min bars (2907 sessions, 2014-01-31 to 2025-12-15; same convention as y_first30_return, matches it to 1e-5 %). They are OUTCOMES: use them as question targets (e.g. abs(y_first15_return) on gex_rank < 0.2 days); the leak guard blocks them as signals, and p_first15_return / p_first15_range give yesterday's value. Re-run python tools/first15_table.py whenever session_table.csv is rebuilt."
  },
  {
   "id": 54,
@@ -954,6 +956,7 @@
   "impact": "medium",
   "status": "open",
   "votes": 1,
-  "note": ""
+  "note": "",
+  "needs": "Owner decision only for part (2): it is a live-side brain change and a new candidate, so it needs its own frozen rule and a 2022+ walk-forward win before shipping. Part (1) is blocked by data, not by Yannis: strat_bars.npz (and so the realized-vol columns) ends 2026-01-30 and no workflow refreshes 1-min NQ bars; a free source of NQ 1-minute history would be needed to keep them current."
  }
 ]
