@@ -1,0 +1,607 @@
+Proceedings of the 7th International Conference on Signal Processing and Machine Learning
+DOI: 10.54254/2755-2721/2027.39916
+© 2026 The Authors. This is an open access article distributed under the terms of the Creative Commons Attribution License 4.0
+(https://creativecommons.org/licenses/by/4.0/).
+229
+Forecasting Bitcoin Return Distributions with Hidden
+Markov Models: Assessing the Predictive Value of Gold
+Tianyou Sun
+Department of Computer Science and Engineering, The Pennsylvania State University, State
+College, USA
+alexsun976176@gmail.com
+Abstract. Whether gold, a traditional safe-haven asset, improves short-term forecasts of the
+volatile, regime-switching Bitcoin (BTC) return distribution has not been tested
+systematically. We propose a hidden Markov model (HMM) framework for forecasting this
+distribution. From 1-minute BTC and gold prices, log returns of both assets are computed
+over the same intervals between the end points of adjacent hourly gold candles, then
+deseasonalized and standardized using training-set parameters only. Multivariate Gaussian
+HMMs with BTC-only and joint BTC–gold observation channels are trained by back-
+propagation (BP) on the exact negative log-likelihood under a covariance floor. Forward
+filtering gives the full distribution of the BTC log return over the next aligned interval
+(mostly, not always, 60 minutes), evaluated out of sample with the log score and interval
+coverage. The framework effectively captures the volatility regimes of BTC returns, but its
+prediction intervals are conservative. On the main test set, the BP-trained BTC-only model
+exceeds a seasonal normal baseline in mean log score by 0.3136 nat per row but falls short
+of a GARCH(1,1) model with t-distributed innovations. In the joint Gaussian HMM, adding
+gold lowers the BTC log score (−0.0187 nat per row on the main test set). Possible
+explanations, not distinguished here, are a mismatch between the joint training objective and
+the marginal BTC score, a change in the hidden-state partition and an unsuitable joint
+Gaussian assumption. This negative result applies only to the joint Gaussian HMM studied
+here and does not show that gold has no predictive value in general.
+Keywords: hidden Markov model, Bitcoin, gold, back-propagation, probabilistic forecasting
+1. Introduction
+The GARCH volatility of daily Bitcoin (BTC) returns shows significant regime changes [1]. Gold is
+both a safe haven and a hedge for several G7 stock markets [2], whereas BTC shows correlation
+patterns different from those of gold, particularly when markets are under stress [3]. For assets
+whose volatility switches with market conditions, forecasting the full probability distribution of
+future returns conveys risk better than a point forecast and can be used directly for interval
+forecasting and risk assessment; hidden Markov models (HMMs), which describe such switches
+through unobservable discrete states, have been used to model cryptocurrency returns, as reviewed
+below.
+Proceedings of the 7th International Conference on Signal Processing and Machine Learning
+DOI: 10.54254/2755-2721/2027.39916
+230
+On state modeling of cryptocurrencies, Koki et al. [4] study the daily returns of three
+cryptocurrencies with Bayesian homogeneous and non-homogeneous HMMs, with futures prices,
+including gold futures, among the candidate predictors; they evaluate one-step predictive densities
+with the continuous ranked probability score (CRPS) and find that a four-state non-homogeneous
+HMM performs best. Their out-of-sample evaluation, however, covers only 30 daily one-step
+predictive densities, and gold is not a joint observation. Pennoni et al. [5] jointly model the daily log
+returns of five major cryptocurrencies with a multivariate Gaussian HMM whose within-state
+covariances vary across states, estimated with the expectation–maximization (EM) algorithm, but
+their study is confined to the cryptocurrencies themselves. Giudici and Abu Hashish [6] describe
+BTC prices on several exchanges with an HMM and find that a parsimonious diagonal-covariance
+model forecasts better. Pakštaitė et al. [7] embed Bayesian Markov chain Monte Carlo (MCMC)
+covariate selection in an HMM; their forecasting target is the daily price, and gold futures enter only
+as a lagged covariate. On the relation between BTC and gold, Li and Chen [8] use a four-state
+regime-switching model and find that the correlation of gold with stocks is negative or zero in every
+state, whereas BTC is positively correlated with stocks in the state of high volatility in both markets;
+Rashid et al. [9] use Markov regime-switching regressions and find that BTC is positively correlated
+with stocks in both the bull and the bear regime; Chan et al. [10] use a Markov-switching GARCH
+(MSGARCH) model and find that the regime changes of BTC correspond to periods of high and
+low volatility rather than to halving cycles. These studies examine correlations and safe-haven
+properties rather than out-of-sample evaluation of return-distribution forecasts. On training methods,
+Bacri et al. [11] treat direct numerical maximization and EM-type algorithms as the two routes to
+maximum likelihood estimation of HMMs and find in simulations that every optimizer becomes
+faster when gradients from Template Model Builder are supplied; Baucum et al. [12] compute the
+negative log-likelihood of a discrete-emission HMM with a recurrent neural network and find that,
+on synthetic data, gradient-descent and Baum–Welch estimates are statistically similar; Chen et al.
+[13] write the forward filter as a differentiable network that converges faster than Baum–Welch on
+synthetic data, but note that stochastic-gradient methods lack the monotone-improvement guarantee
+of EM. Most of these studies use discrete emissions or simulated data, and few compare the two
+approaches on real financial data.
+In summary, existing studies have used HMMs to identify market states of cryptocurrencies, but
+three gaps remain for forecasting the BTC return distribution. First, no study evaluates out-of-
+sample distribution forecasts that treat gold and BTC as joint observations on an hourly trading
+clock. Second, BTC–gold studies rarely compare BTC predictive distributions with and without
+gold directly. Third, there is little evidence comparing EM with gradient training on the same
+financial data, under the same constrained likelihood and from the same initial values.
+We therefore propose a back-propagation-trained Gaussian HMM framework for return-
+distribution forecasting. BTC and gold returns are aligned on the trading clock of gold; multivariate
+Gaussian HMMs with two observation channels, BTC univariate (BTC-only) and joint BTC–gold,
+are trained by back-propagation (BP); the framework produces the one-step predictive distribution
+of the next-interval BTC return and is compared with EM training and with static and GARCH
+baselines under a common evaluation protocol.
+The main work and contributions of this paper are as follows:
+• To address the high volatility and regime switching of Bitcoin returns, we propose a hidden
+Markov model (HMM) forecasting framework that aligns the data on the hourly trading clock of
+gold and forecasts the complete probability distribution of BTC returns.
+Proceedings of the 7th International Conference on Signal Processing and Machine Learning
+DOI: 10.54254/2755-2721/2027.39916
+231
+• We design a back-propagation training procedure based on automatic differentiation and
+gradient optimization and compare it with EM under the same constrained likelihood and from the
+same initial values; the two give almost identical forecasts: BP brings no substantive forecast
+improvement and, in our single-threaded implementation, takes longer to run, which provides
+empirical evidence for choosing a training method for HMMs.
+2. Related work
+2.1. Hidden Markov models and market states
+An HMM assumes that the observations are driven by unobservable discrete states: the hidden states
+form a first-order Markov chain, and given the current state, the observation follows the emission
+distribution of that state. In applications to financial returns the emission distribution is often
+multivariate normal, with state-specific means, volatilities and cross-asset covariances, so the hidden
+states can be read as distinct market phases. Pennoni et al. use such a model to describe the daily log
+returns of five cryptocurrencies jointly: all coins are conditioned on one finite-state latent Markov
+process, the cross-asset correlation is captured by the state-specific covariance matrices, and the
+parameters are estimated by maximum likelihood with EM.
+Another line of work builds regimes into the volatility equation. Ardia et al. apply a Markov-
+switching GARCH model to BTC and find that its one-day value-at-risk (VaR) forecasts are better
+than those of a single-regime GARCH. The persistence of the states also depends on the data and the
+model: Koki et al. estimate HMMs of daily cryptocurrency returns by Bayesian MCMC and find
+that the hidden states are not persistent but switch frequently. These studies show that discrete states
+can describe volatility switches in cryptocurrency returns, but the meaning and persistence of the
+states must be interpreted in the light of the data frequency and the model specification.
+2.2. Parameter estimation for HMMs: EM and gradient methods
+Maximum likelihood estimation of an HMM can proceed through EM-type algorithms (Baum–
+Welch) or through direct numerical maximization. EM alternates between computing the state
+posteriors and updating the parameters; with Gaussian emissions the M step has a closed form, and
+the log-likelihood never decreases. Chen et al. point out, however, that EM is computationally heavy
+and prone to local optima. Direct numerical maximization hands the likelihood to a general-purpose
+optimizer. Bacri et al. compare several optimizers in terms of convergence speed, accuracy and
+sensitivity to poor initial values; all of them become markedly faster when gradients are supplied,
+and supplying the Hessian as well reduces the number of iterations. These methods also depend on
+the initial values and may stop at a local rather than a global maximum.
+Gradient methods require a likelihood that can be differentiated automatically. Baucum et al.
+write the negative log-likelihood of a discrete-emission HMM as the output of a recurrent neural
+network, with a proof that covers categorical emissions only; Chen et al. write the forward filter as a
+structured network trained by stochastic gradients, but such optimizers (e.g., AdamW) lack the
+monotone-improvement guarantee of EM. Computationally, HMM inference can also be cast as an
+all-prefix-sums computation under an associative operator and solved in parallel, which reduces the
+span complexity of the forward–backward and Viterbi algorithms to (where is the
+sequence length) [14]. In this paper, the exact likelihood of continuous multivariate Gaussian returns
+is optimized with full-batch Adam and compared with EM.
+O(logT) T
+Proceedings of the 7th International Conference on Signal Processing and Machine Learning
+DOI: 10.54254/2755-2721/2027.39916
+232
+3. Methodology
+3.1. Overall framework
+Figure 1 shows the proposed back-propagation-trained Gaussian HMM framework for return-
+distribution forecasting, which has four stages: input, preprocessing, HMM model and output. BTC
+and gold returns over the same intervals are first aligned on the hourly trading clock of gold; the
+sample is then split in time order and the returns are transformed with parameters estimated on the
+training set; next, a multivariate Gaussian HMM is trained by back-propagation on the training set
+only; finally, with the parameters fixed, forward filtering yields the predictive distribution and the
+central prediction intervals of the next-interval BTC return. The BTC univariate model (BTC-only)
+and the BTC–gold joint model (the joint model) are two observation channels of the same
+framework: they use the same data rows and evaluation rows and differ only in that the observation
+of the joint model also contains the gold return.
+Figure 1. Flowchart of the back-propagation-trained Gaussian HMM framework for return-
+distribution forecasting
+3.2. Data and preprocessing
+Each hourly gold candle is re-aggregated from the 1-minute data. Let be the time of the last 1-
+minute candle within the -th hourly candle; for both assets, the log return between adjacent end
+points is
+(1)
+where and are the log returns of gold and BTC over the -th interval (the superscripts G
+and B denote gold and BTC), and and are the closing prices of the two assets in the
+minute . Because BTC trades around the clock, the two returns cover the same interval. The
+intervals follow the trading clock of gold and are mostly 60 minutes long (92.2% of the evaluation
+rows of the main test set); shorter intervals and intervals of about two hours occur around the daily
+trading break, so the forecasting target is the BTC log return over the next aligned interval of the
+τt
+t
+rG t = ln P G(τt) −ln P G(τt−1),   rB t = ln P B(τt) −ln P B(τt−1),
+rG t rB t t
+P G(τ) P B(τ)
+τ
+Proceedings of the 7th International Conference on Signal Processing and Machine Learning
+DOI: 10.54254/2755-2721/2027.39916
+233
+gold trading clock. Regular intervals and intervals spanning the daily break in which both returns are
+finite are called emission rows (in the test sets, these are the evaluation rows); long-gap rows, such
+as weekends and holidays, only advance the state transition; the two gold-data outages are treated as
+breaks in the sequence and are not filled in. The gold timestamps carry no time-zone label; on the
+basis of a data audit, we infer the Europe/Athens time zone and convert the timestamps to UTC.
+Hourly return volatility shows clear intraday and intraweek patterns. Let be the hour ×
+weekday cell of row ; for asset , the seasonal factor and the deseasonalized return
+ are defined as
+(2)
+where is the mean absolute return in cell and the mean absolute return over all cells,
+both computed from the emission rows of the training set only; the clock is New York local time
+(chosen on the validation set). The seasonal factors depend only on calendar time and are therefore
+known in advance at the time of forecasting. The deseasonalized returns are then standardized with
+the mean and the sample standard deviation of the emission rows of the training set:
+(3)
+where is the standardized return; in the affine relation on the right, and are the location
+and scale of row , used to map the predictive distribution back to the original return units. The
+observation is for the BTC-only model and for the joint model.
+3.3. HMM forecasting model and back-propagation training
+We use hidden states to describe the volatility regimes of the market. The hidden state
+ (where is the number of states) follows a first-order homogeneous Markov chain
+with initial distribution and transition matrix , where is the probability of moving
+from state to state ; given the state, the observation follows a state-specific multivariate normal
+distribution,
+(4)
+where and are the mean vector and covariance matrix of the observation in state , is the
+covariance floor, is the identity matrix, and means that is positive semidefinite.
+The covariance of the joint model therefore also captures the within-state correlation between BTC
+and gold, and the floor keeps the variances from collapsing to zero. A long-gap row is not an
+ordinary one-step return and only advances the state by one transition. Let indicate
+whether row is an emission row; the likelihood of the observations in one contiguous segment is
+h(t)
+t a ∈ {B, G} fa(h)
+˜ra t
+fa(h) =
+−
+|ra|h
+−
+|ra|
+,   ˜ra t = ra t fa(h(t)) ,
+−
+|ra|h h − |ra|
+ma sa
+xa t = ˜ra t −ma sa ,   rB t = 𝓁t +ct xB t ,  𝓁t = fB (h(t)) mB,  ct = fB (h(t)) sB.
+xa t 𝓁t ct
+t
+xt = xB t xt = (xB t ,xG t )⊤
+zt ∈ {1, … ,K} K
+π A = (aij) aij
+i j
+xt ∣ zt = k  ∼  N(μk, Σk),   Σk⪰ εI.
+μk Σk k ε
+I Σk⪰ εI Σk −εI
+et ∈ {0,1}
+t
+Proceedings of the 7th International Conference on Signal Processing and Machine Learning
+DOI: 10.54254/2755-2721/2027.39916
+234
+(5)
+where is the number of rows in the segment, are all observations in the segment, is a
+column vector of ones, and is the diagonal matrix of the state
+emission terms, with
+(6)
+where is the multivariate normal density evaluated at . Eqs. (4)–(6) assume
+that, given the states, the observations are independent over time; this is an approximation for
+describing volatility regimes, and its limitations are checked with the PIT diagnostics of Section 4.
+Back-propagation training writes the model parameters as functions of unconstrained parameters.
+The initial distribution and the -th row of the transition matrix are obtained from the
+unconstrained vectors and through the softmax transformation (which maps a real vector to a
+probability vector with positive elements that sum to one):
+(7)
+(8)
+The covariance is built from a lower-triangular matrix with positive diagonal elements:
+(9)
+where is an unconstrained parameter, indexes the observation dimension, and
+ keeps the diagonal elements positive, so the constraint holds
+automatically. The training loss is the exact negative log-likelihood averaged over the emission rows
+of the training set:
+(10)
+where collects all unconstrained parameters, is the set of observation sequences in the
+training set, are the observations of the -th segment, is the number of emission rows in
+the training set, and is the training loss. Eq. (5) is computed by a tree reduction based on the
+associativity of matrix multiplication: the matrices for are multiplied
+pairwise along a balanced binary tree, each partial product is rescaled at every level so that its
+p(x1:T ) = π⊤D1 AD2 AD3 ⋯ADT  1,
+T x1:T 1
+Dt = diag (bt(1), … ,bt(K))
+bt(k) = {N (xt; μk, Σk), et = 1, 1, et = 0.
+N (xt; μk, Σk) xt
+i ai⋅
+η θi
+π = softmax(η),
+ai⋅ = softmax(θi),
+Lk
+Σk = LkL⊤ k +εI,   (Lk)dd = softplus(λkd),
+λkd d
+softplus(x) = ln(1 +ex) Σk⪰ εI
+L (ϑ) = − 1 Ne ∑s∈Strain ln p(x(s)ϑ),
+ϑ Strain
+x(s) s Ne
+L (ϑ)
+Mt = ADt t = 2, … ,T
+Proceedings of the 7th International Conference on Signal Processing and Machine Learning
+DOI: 10.54254/2755-2721/2027.39916
+235
+largest element is 1, and the logarithms of the scaling factors are accumulated to avoid underflow;
+the result is then multiplied by the initial factor and the terminal vector and equals that of
+the period-by-period forward recursion. Only the likelihood of the whole sequence is reduced in this
+way; full parallel filtering and smoothing are not implemented. The gradient of Eq. (10) is obtained
+by automatic differentiation, back-propagating through this computation, and the parameters are
+updated with the full-batch Adam optimizer.
+3.4. Parameter settings and forecasting
+The main setting uses 4 states and a covariance floor 0.001. Adam uses a learning rate of
+0.02 and at most 4000 steps; training stops early if the best loss so far has improved by less than
+1.0×10⁻⁶ nat per emission row over the last 200 steps, and the parameters with the lowest loss are
+then restored. Each channel is trained from 10 random initial values constructed by k-means
+clustering; every state must have an average smoothed share of at least 1.0% in the training set, and
+among the admissible runs the one with the highest training-set log-likelihood is selected, without
+reference to the validation or test sets. This rule was fixed before the first scoring on the test sets.
+ was set in advance with the interpretability of the states in mind and was not selected by
+forecast scores.
+The parameters are kept fixed for forecasting. Forward filtering starts at the beginning of each
+contiguous segment (from for the first segment and from the stationary distribution of after
+an outage) and passes through the training and validation rows in turn, so the forecast for every test
+row uses only earlier observations. With the filtering probability ,
+the one-step-ahead state weight is
+(11)
+When forecasting the BTC return of period , the joint model does not use the gold return of
+period ; gold affects the state weights only through . The predictive distribution of the BTC
+return is a mixture of the state-specific marginal normal distributions of BTC; mapped back to the
+original return units by Eq. (3), it is
+(12)
+where is a value of the BTC return, is the standard normal density, and are the mean
+and variance of the BTC component in state , and is the Jacobian of the affine transformation.
+Central prediction intervals at any nominal level follow from the distribution function of Eq. (12).
+The joint model maximizes the joint likelihood of BTC and gold, whereas the evaluation concerns
+the marginal BTC forecast in Eq. (12), so the two objectives are not fully aligned.
+π⊤D1 1
+K = ε =
+K = 4
+π A
+αt−1(i) = P(zt−1 = i ∣ x1:t−1)
+wt(k)
+wt(k) = P(zt = k ∣ x1:t−1) = ∑iαt−1(i) aik.
+t
+t x1:t−1
+ˆpt(r) = 1 ct ∑K k=1wt(k) ϕ( (r−𝓁t)/ct−μk,B σk,B ) 1 σk,B ,
+r ϕ μk,B σ2 k,B
+k 1/ct
+Proceedings of the 7th International Conference on Signal Processing and Machine Learning
+DOI: 10.54254/2755-2721/2027.39916
+236
+4. Experimental results and comparative analysis
+4.1. Experimental setup and evaluation metrics
+The experiments were run on a computer with an Intel(R) Core(TM) Ultra 9 285H processor, using
+Python 3.14.5, PyTorch 2.14.1+cpu and arch 8.0.0, with every training process single-threaded. The
+1-minute BTC/USD and XAU/USD data are taken from public Kaggle datasets [15] (quote source:
+Bitstamp) and [16] (quote provider: OctaFX), respectively. The sample is split in time order into
+four segments (training, validation, main test and supplementary test), and the supplementary test set
+lies after the first gold-data outage. The configured intervals of the four segments (by the opening
+time of the hourly gold candle, UTC, left-closed and right-open) are [2017-01-01, 2023-01-01),
+[2023-01-01, 2024-07-01), [2024-07-01, 2025-09-12 21:00) and [2025-10-15, 2026-01-31), with
+34918, 8742, 7059 and 1552 emission rows, respectively. All models use the same evaluation rows
+within each test set. The results are a recomputation after the implementation was corrected, and the
+test results obtained before the correction had already been seen.
+Let be the predictive density of Eq. (12) and its cumulative distribution function; the main
+metric is the mean log score in the original return units,
+(13)
+where is the number of evaluation rows, is the realized return, and is the probability
+integral transform (PIT) value. LS is measured in nat per evaluation row, and larger is better.
+Calibration is checked with the PIT, namely PIT histograms, the Kolmogorov–Smirnov (KS)
+distance between the PIT values and the uniform distribution, and Ljung–Box tests; a central
+prediction interval at nominal level covers the realized return if and only if , and
+its coverage rate should be close to the nominal level. The row-wise score difference between two
+forecasts, (the superscripts (1) and (2) denote the two forecasts compared), is
+tested with the Diebold–Mariano test, using a Newey–West long-run variance with a Bartlett kernel
+(lag 24 evaluation rows). The 8 comparisons BP − EM and joint − BTC-only on the two test sets
+were specified before the first scoring on the test sets and are Holm-adjusted as one family (the
+adjustment method was chosen during the corrected recomputation); the comparisons with the
+GARCH baselines form a separate family, and the remaining comparisons report raw p-values only.
+4.2. Experimental results
+For every evaluation row, the proposed method produces the full predictive distribution of the BTC
+return over the next aligned interval, and central prediction intervals at any nominal level follow
+from Eq. (12). Figure 2 takes the first full calendar week of the main test set (2024-07-01 to 2024-
+07-07, UTC; the window was fixed by rule before plotting) as an example: the width of the 90%
+interval of the BTC-only channel varies with the state weights between 0.83% and 6.06% and
+widens markedly after large moves.
+ˆpt ˆFt
+LS = 1 n ∑n t=1 ln ˆpt(rB t ),   ut = ˆFt(rB t ),
+n rB t ut
+c |ut − 0.5| ≤ c/2
+dt = ln ˆp(1) t − ln ˆp(2) t
+Proceedings of the 7th International Conference on Signal Processing and Machine Learning
+DOI: 10.54254/2755-2721/2027.39916
+237
+Figure 2. One-step prediction intervals and realized BTC returns (first full calendar week of the
+main test set)
+Note: Vertical bars are the 50% (dark) and 90% (light) central prediction intervals (PIs); solid dots are realized returns inside the 90%
+PI, and open circles are realized returns outside the 90% PI. Evaluation rows are selected by forecast origin and plotted at the end of
+the target interval, so the last point can fall at 00:00 of the following Monday; gaps are gold-market closures. (a) BTC-only channel;
+(b) joint channel (BTC–Gold); BP denotes back-propagation training.
+Table 1. Out-of-sample forecast performance of the proposed method (BP training)
+Forecaster Rows Mean LS 50% PI cov. 90% PI cov. PIT KS LB(q) p LB(q²) p
+Main test set
+BP · BTC-only 7059 3.8880 53.8% 91.7% 0.0263 0.235 9.9e-11
+BP · BTC–Gold 7059 3.8694 57.3% 93.6% 0.0447 0.118 4.0e-29
+Supplementary test set
+BP · BTC-only 1552 3.8916 52.1% 92.1% 0.0375 0.239 0.004
+BP · BTC–Gold 1552 3.8286 62.5% 94.3% 0.0843 0.170 2.8e-04
+Note: BP = back-propagation training; BTC-only = Bitcoin-only channel; BTC–Gold = joint Bitcoin–gold channel; Rows = number
+of evaluation rows; Mean LS = mean log score (nat per evaluation row); 50% / 90% PI cov. = share of evaluation rows whose realized
+return lies inside the central prediction interval (PI) at the nominal level of 50% / 90%; PIT KS = Kolmogorov–Smirnov distance
+between the PIT values and the uniform distribution; q = Φ⁻¹(PIT); LB(q) p and LB(q²) p = p-values of Ljung–Box tests at 24
+evaluation-row lags.
+Table 1 summarizes the overall performance: the coverage of the 50% and 90% central intervals
+of both channels exceeds the nominal level on both test sets, so the intervals are slightly
+conservative; shows no significant autocorrelation, but does, indicating that the
+discrete states do not fully capture volatility clustering. The joint channel has a lower score and
+more pronounced over-coverage.
+qt = Φ−1(ut) q 2 t
+Proceedings of the 7th International Conference on Signal Processing and Machine Learning
+DOI: 10.54254/2755-2721/2027.39916
+238
+The BTC standard deviations of the four states of the BTC-only channel (deseasonalized scale,
+%) are, from low to high, 0.24, 0.57, 1.13 and 2.64; over the 356 days of the main test set, the
+Spearman correlation between the daily mean predicted probability of the two high-volatility states
+and the daily root-mean-square BTC return is 0.80 (BTC-only) and 0.71 (joint), a post hoc
+description.
+4.3. Comparative analysis
+4.3.1. Test of the predictive gain from gold information
+Table 2 shows that, for both training methods and on both test sets, the BTC log score of the joint
+channel is significantly lower than that of the BTC-only channel. On the main test set the BP
+difference is −0.0187 (95% confidence interval [−0.0268, −0.0106]), and the significance
+conclusions of the primary family are unchanged when the HAC lag is set to 6, 24, 48 and 120
+evaluation rows. Figure 3 shows that on the main test set the shortfall is concentrated after 2025-04-
+01: the cumulative BP score difference is +18.0 nat before that date and −149.8 nat after it (a post
+hoc description). Under the present joint Gaussian HMM, therefore, the gold channel brings no
+forecasting gain. This conclusion holds only for the model, protocol and gold trading hours of this
+study and cannot be generalized to a claim that gold has no predictive value; the mismatch between
+the joint likelihood and the marginal BTC evaluation, the change in the state partition, and
+misspecification of the joint Gaussian emission could each produce this result, and they cannot yet
+be told apart.
+Table 2. Log-score differences in key comparisons
+Comparison (A − B) Mean diff. 95% CI Raw p Holm p Family
+Main test set (n = 7059)
+BP · BTC–Gold − BP · BTC-only −0.0187 [−0.0268, −0.0106] 6.5e-06 2.6e-05 Primary
+EM · BTC–Gold − EM · BTC-only −0.0212 [−0.0289, −0.0135] 6.3e-08 5.1e-07 Primary
+BP · BTC-only − EM · BTC-only −0.0026 [−0.0063, 0.0012] 0.184 0.357 Primary
+BP · BTC–Gold − EM · BTC–Gold 2.4e-05 [9.9e-06, 3.8e-05] 8.9e-04 0.003 Primary
+BP · BTC-only − GARCH(1,1)-t −0.0250 [−0.0307, −0.0193] 1.4e-17 1.7e-16 GARCH
+BP · BTC-only − GARCH(1,1)-N 0.0824 [0.0678, 0.0970] 2.1e-28 3.2e-27 GARCH
+BP · BTC–Gold − GARCH(1,1)-t −0.0437 [−0.0529, −0.0345] 1.3e-20 1.8e-19 GARCH
+BP · BTC-only − Seasonal normal 0.3136 [0.2866, 0.3406] 4.1e-115 — —
+Supplementary test set (n = 1552)
+BP · BTC–Gold − BP · BTC-only −0.0631 [−0.0876, −0.0386] 4.6e-07 3.2e-06 Primary
+EM · BTC–Gold − EM · BTC-only −0.0583 [−0.0828, −0.0337] 3.3e-06 1.6e-05 Primary
+BP · BTC-only − EM · BTC-only 0.0049 [−0.0022, 0.0119] 0.179 0.357 Primary
+BP · BTC–Gold − EM · BTC–Gold 7.4e-05 [4.5e-05, 1.0e-04] 5.9e-07 3.5e-06 Primary
+BP · BTC-only − GARCH(1,1)-t 0.0056 [−0.0154, 0.0267] 0.600 1.000 GARCH
+BP · BTC-only − GARCH(1,1)-N 0.0936 [0.0644, 0.1229] 3.6e-10 2.9e-09 GARCH
+BP · BTC–Gold − GARCH(1,1)-t −0.0574 [−0.0884, −0.0264] 2.9e-04 0.002 GARCH
+BP · BTC-only − Seasonal normal 0.2912 [0.2423, 0.3400] 1.6e-31 — —
+Proceedings of the 7th International Conference on Signal Processing and Machine Learning
+DOI: 10.54254/2755-2721/2027.39916
+239
+Note: BP = back-propagation training; BTC-only = Bitcoin-only channel; BTC–Gold = joint Bitcoin–gold channel. Differences are A
+− B (former minus latter) in nat per evaluation row, so positive values favor A. Mean diff. = mean row-wise log-score difference; 95%
+CI = item-wise 95% confidence interval of the mean difference; Raw p = unadjusted p-value of the Diebold–Mariano test; EM =
+expectation–maximization (Baum–Welch) training; GARCH(1,1)-t and GARCH(1,1)-N = GARCH(1,1) with standardized-t and with
+normal innovations (GARCH-t and GARCH-N in the text); Seasonal normal = static normal baseline with seasonal mean and scale.
+Only selected rows are shown, and Holm p is adjusted within the full family; Family = the comparison family: Primary = the pre-
+specified family of 8 comparisons; GARCH = the post hoc family of 16 comparisons with the GARCH baselines; the comparison
+with the seasonal normal baseline is not adjusted for multiplicity.
+Figure 3. Cumulative log-score difference of the joint model relative to the BTC-only model
+Note: Row-wise score differences (same training method) are accumulated in the order of the evaluation rows, and a decline means
+that the joint model is worse; (a) main test set; (b) supplementary (Suppl.) test set; gray shading marks the gold-data gap. BTC–Gold
+denotes the joint channel and CI the confidence interval of the mean difference.
+4.3.2. Comparison with baseline methods
+The static baselines are the unconditional normal and the seasonal normal (with the row-wise mean
+and standard deviation taken from and in Eq. (3)). The dynamic baselines are GARCH(1,1)
+models with normal or standardized-t innovations (GARCH-N and GARCH-t), estimated on the
+training set only, with missing shocks across gaps replaced by their conditional expectations; they
+were added post hoc. Both channels are significantly better than the static normal baselines. On the
+main test set, the BTC-only channel is better than GARCH-N but worse than GARCH-t (difference
+−0.0250); on the supplementary test set, no significant difference is detected between the BTC-only
+channel and GARCH-t (which does not mean that the two are equivalent), and the joint channel
+remains significantly worse than GARCH-t.
+Figure 4 compares calibration. The central intervals of the HMMs are too wide overall, the over-
+coverage of the static baselines is more severe, and in the 90% central-interval coverage on both test
+sets GARCH-t is closest to the nominal level; of GARCH-N shows no significant autocorrelation,
+whereas that of the HMMs does.
+𝓁t ct
+q 2 t
+Proceedings of the 7th International Conference on Signal Processing and Machine Learning
+DOI: 10.54254/2755-2721/2027.39916
+240
+Figure 4. Calibration of the predictive distributions
+Note: (a)–(d) PIT histograms on the main test set (dashed line = uniform density 1); (e), (f) actual minus nominal coverage of the
+central prediction intervals (PIs), in percentage points (pp), positive values indicating intervals that are too wide; error bars are item-
+wise 95% percentile intervals from a circular block bootstrap over the order of the evaluation rows (block length 120 evaluation rows,
+2000 replications, random seed 20261028). BP = back-propagation, EM = expectation–maximization, BTC–Gold = joint channel.
+4.3.3. Comparison of BP and EM training
+EM (Baum–Welch) training uses the same model, the same constrained likelihood, the same initial
+values and the same selection rule as the proposed method (its M step truncates the eigenvalues of
+the scatter matrices). The parameterization of Eqs. (7)–(9) can only approach from the interior the
+boundaries at which a probability is 0 or a covariance eigenvalue equals , whereas EM can reach
+these boundaries. The two methods give almost identical forecasts. For the BTC-only channel, no
+significant BP − EM difference is detected on either test set, and the signs are opposite. For the joint
+channel, the mean log score with BP is slightly higher on both test sets, by about 2.4×10⁻⁵ nat per
+evaluation row on the main test set and about 7.4×10⁻⁵ on the supplementary test set; these
+differences are statistically detectable but about three orders of magnitude smaller than the joint −
+BTC-only score difference. In all 6 configuration × channel combinations estimated with both
+ε
+Proceedings of the 7th International Conference on Signal Processing and Machine Learning
+DOI: 10.54254/2755-2721/2027.39916
+241
+methods, the training likelihood of the model selected by EM is not lower than that of BP; in our
+single-threaded implementation, the median total time of a run is 35.5 s for EM and 132.3 s for BP
+in the BTC-only channel, and 17.3 s and 115.4 s in the joint channel. BP therefore brings no
+substantive improvement in the forecasts and takes longer in this implementation; these timings
+describe this implementation only and do not indicate the general speed or computational
+complexity of either algorithm.
+4.4. Ablation and parameter sensitivity
+Table 3 changes one setting at a time relative to the main setting (main test set, exploratory
+comparisons, raw p-values only). A and B test the design of Section 3: A removes deseasonalization,
+and B removes the within-state BTC–gold covariance of the joint model (EM only). C and D are
+sensitivity checks: C changes the treatment of long-gap rows (scheme b replaces the transition into
+such a row by , where is the number of hours between the opening times of adjacent
+candles, BP only; scheme c cuts the sequence at non-emission rows, EM only), and D increases the
+number of states to K = 5.
+Table 3. Ablation experiments: one setting changed at a time relative to the main setting
+Variant Training LS Single LS Joint Diff. [95% CI] Δ LS Single (p) Δ LS Joint (p)
+Main EM 3.8906 3.8694 −0.0212 [−0.0289, −0.0135] — —
+Main BP 3.8880 3.8694 −0.0187 [−0.0268, −0.0106] — —
+A No deseas. EM 3.8784 3.8698 −0.0086 [−0.0153, −0.0019] −0.0122 (6.7e- 11) 4.2e-04 (0.858)
+A No deseas. BP 3.8778 3.8698 −0.0081 [−0.0149, −0.0012] −0.0102 (4.0e- 08) 4.0e-04 (0.865)
+B Diag. cov. EM 3.8906 3.8695 −0.0211 [−0.0287, −0.0134] Same model 1.9e-04 (0.355)
+C Scheme b BP 3.8875 3.8683 −0.0191 [−0.0274, −0.0109] −5.6e-04 (0.251) −0.0010 (0.008)
+C Scheme c EM 3.8894 3.8683 −0.0210 [−0.0287, −0.0134] −0.0012 (0.029) −0.0010 (0.012)
+D K = 5 EM 3.8977 3.8750 −0.0227 [−0.0293, −0.0162] 0.0071 (2.3e- 06) 0.0056 (0.003)
+D K = 5 BP 3.8977 3.8789 −0.0188 [−0.0239, −0.0137] 0.0097 (4.6e- 06) 0.0095 (0.003)
+Note: Main test set. Training = training method: BP = back-propagation, EM = expectation–maximization (Baum–Welch). Main =
+main setting; A No deseas. = returns not deseasonalized; B Diag. cov. = diagonal within-state covariance; C Scheme b and C Scheme
+c = alternative treatments of long-gap rows (see text); D K = 5 = five hidden states. Channels: BTC-only = Bitcoin-only channel,
+BTC–Gold = joint Bitcoin–gold channel; LS Single and LS Joint = mean log score (nat per evaluation row) of the BTC-only channel
+and of the BTC–Gold channel; Diff. = LS Joint − LS Single with its 95% confidence interval (CI); Δ LS Single and Δ LS Joint =
+variant minus main setting, with the raw p-value in parentheses; Same model = with a single observed series, the diagonal- and full-
+covariance BTC-only models coincide.
+A mainly harms the BTC-only channel (BP: −0.0102, p = 4.0×10⁻⁸) and has little effect on the
+joint channel. Under B, joint − BTC-only is almost the same as with the full covariance (diagonal
+minus full: p = 0.355), so the within-state covariance cannot be regarded as a validated key
+component, nor does p > 0.05 prove equivalence. The score differences of C from the main scheme
+do not exceed 0.0012 in absolute value. D raises the scores of both channels, but joint − BTC-only
+AΔt Δt
+Proceedings of the 7th International Conference on Signal Processing and Machine Learning
+DOI: 10.54254/2755-2721/2027.39916
+242
+remains negative, and K = 4 was not changed on the basis of test results. Across all 9 saved setting ×
+training-method combinations and both test sets, joint − BTC-only is negative with raw p < 0.05.
+5. Conclusions and outlook
+We propose a back-propagation-trained Gaussian HMM framework for return-distribution
+forecasting. From 1-minute BTC and gold prices, the log returns of both assets are computed over
+the same intervals between the end points of adjacent hourly gold candles, and are deseasonalized
+and standardized with parameters estimated on the training set only; multivariate Gaussian HMMs
+are built for two observation channels, BTC-only and joint BTC–gold, and are trained by back-
+propagation with the exact negative log-likelihood under a covariance floor as the loss; forward
+filtering then yields the full probability distribution of the BTC log return over the next aligned
+interval, which is evaluated out of sample with the log score and interval coverage. The experiments
+show that the framework captures the volatility regimes of BTC returns; on the main test set, the
+mean log score of the BP-trained BTC-only model is higher than that of the seasonal normal
+baseline by 0.3136 nat per row, although its prediction intervals are conservative. In the joint
+Gaussian HMM, adding gold lowers the log score of the BTC forecast (difference of −0.0187 nat per
+row on the main test set and −0.0631 nat per row on the supplementary test set). Possible reasons are
+the mismatch between the joint likelihood and the marginal BTC evaluation, a change in the state
+partition when gold is added and departures from the joint normality assumption; this study does not
+distinguish between them. This negative result applies only to the joint Gaussian HMM studied here
+and does not support the claim that gold has no predictive value in general. In addition, on the main
+test set the BP-trained BTC-only model falls short of GARCH(1,1) with t-distributed innovations
+(difference of −0.0250 nat per row), and on the supplementary test set no significant difference
+between the two is detected, which does not mean that they are equivalent. Back-propagation and
+EM training give almost identical forecasts: BP brings no substantive improvement in the forecasts
+and, in our single-threaded implementation, takes longer to run.
+These conclusions are subject to the following limitations: each asset has only one data source,
+the time zone of the gold data is inferred, the evaluation covers only gold trading hours, the GARCH
+baselines and part of the analysis were added post hoc, and the test results obtained before the
+correction had been seen when the results were recomputed. Future work could let gold enter the
+transition probabilities as a lagged covariate to test whether the role of gold information depends on
+the modeling approach, or adopt heavy-tailed emission distributions or combine regime switching
+with GARCH to handle the remaining volatility clustering.
+References
+[1] Ardia, D., Bluteau, K., & Rüede, M. (2019). Regime changes in Bitcoin GARCH volatility dynamics. Finance
+Research Letters, 29, 266–271. https://doi.org/10.1016/j.frl.2018.08.009
+[2] Hussain Shahzad, S. J., Bouri, E., Roubaud, D., & Kristoufek, L. (2020). Safe haven, hedge and diversification for
+G7 stock markets: Gold versus bitcoin. Economic Modelling, 87, 212–224.
+https://doi.org/10.1016/j.econmod.2019.07.023
+[3] Klein, T., Pham Thu, H., & Walther, T. (2018). Bitcoin is not the new gold – A comparison of volatility, correlation,
+and portfolio performance. International Review of Financial Analysis, 59, 105–116.
+https://doi.org/10.1016/j.irfa.2018.07.010
+[4] Koki, C., Leonardos, S., & Piliouras, G. (2022). Exploring the predictability of cryptocurrencies via Bayesian
+hidden Markov models. Research in International Business and Finance, 59, 101554.
+https://doi.org/10.1016/j.ribaf.2021.101554
+Proceedings of the 7th International Conference on Signal Processing and Machine Learning
+DOI: 10.54254/2755-2721/2027.39916
+243
+[5] Pennoni, F., Bartolucci, F., Forte, G., & Ametrano, F. (2022). Exploring the dependencies among main
+cryptocurrency log‐returns: A hidden Markov model. Economic Notes, 51(1), e12193.
+https://doi.org/10.1111/ecno.12193
+[6] Giudici, P., & Abu Hashish, I. (2020). A hidden Markov model to detect regime changes in cryptoasset markets.
+Quality and Reliability Engineering International, 36(6), 2057–2065. https://doi.org/10.1002/qre.2673
+[7] Pakštaitė, V., Filatovas, E., Juodis, M., & Paulavičius, R. (2025). Bitcoin price regime shifts: A Bayesian MCMC
+and hidden Markov model analysis of macroeconomic influence. Mathematics, 13(10), 1577.
+https://doi.org/10.3390/math13101577
+[8] Li, L., & Chen, C. R. (2024). When safe-haven asset is less than a safe-haven play. Journal of Financial
+Econometrics, 22(4), 808–838. https://doi.org/10.1093/jjfinec/nbad009
+[9] Rashid, A., Bakry, W., & Al-Mohamad, S. (2023). Are cryptocurrencies a future safe haven for investors? The case
+of Bitcoin. Economic Research-Ekonomska Istraživanja, 36(2), 2140443.
+https://doi.org/10.1080/1331677x.2022.2140443
+[10] Chan, J. Y. L., Phoong, S. W., Phoong, S. Y., Cheng, W. K., & Chen, Y. L. (2023). The Bitcoin halving cycle
+volatility dynamics and safe haven-hedge properties: A MSGARCH approach. Mathematics, 11(3), 698.
+https://doi.org/10.3390/math11030698
+[11] Bacri, T., Berentsen, G. D., Bulla, J., & Støve, B. (2023). Computational issues in parameter estimation for hidden
+Markov models with template model builder. Journal of Statistical Computation and Simulation, 93(18), 3421–
+3457. https://doi.org/10.1080/00949655.2023.2226788
+[12] Baucum, M., Khojandi, A., & Papamarkou, T. (2021). Hidden Markov models as recurrent neural networks: An
+application to Alzheimer's disease. 2021 IEEE 21st International Conference on Bioinformatics and
+Bioengineering (BIBE), 1–6. https://doi.org/10.1109/bibe52308.2021.9635256
+[13] Chen, R. Z., Chang, H. S., & Mehta, P. G. (2026). Differentiable filtering for learning hidden Markov models.
+Annual Learning for Dynamics and Control Conference (L4DC 2026), PMLR vol. 331, 1035–1054.
+https://proceedings.mlr.press/v331/chen26c.html
+[14] Hassan, S., Särkkä, S., & García-Fernández, Á. F. (2021). Temporal parallelization of inference in hidden Markov
+models. IEEE Transactions on Signal Processing, 69, 4875–4887. https://doi.org/10.1109/tsp.2021.3103338
+[15] Zielak (mczielinski). (n.d.). Bitcoin historical data [Data set]. Kaggle.
+https://www.kaggle.com/datasets/mczielinski/bitcoin-historical-data (downloaded 2026-09-03; license: CC BY-SA
+4.0)
+[16] Novandra Anugrah. (n.d.). XAU/USD gold price historical data (2004-2026) [Data set]. Kaggle.
+https://www.kaggle.com/datasets/novandraanugrah/xauusd-gold-price-historical-data-2004-2024 (downloaded
+2026-09-03; license: CC0: Public Domain)

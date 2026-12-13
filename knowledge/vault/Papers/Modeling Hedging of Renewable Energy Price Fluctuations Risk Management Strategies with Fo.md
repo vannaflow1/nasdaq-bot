@@ -13,7 +13,7 @@ The paper surveys how forwards, futures, options, and swaps can be used to hedge
 The study focuses on renewable‑energy markets and does not provide quantitative results or models applicable to Nasdaq/S&P futures or options.
 
 ## Concepts
-energy forwards, renewable futures, energy options, energy swaps, basis risk
+energy forwards, renewable futures, [[energy options]], energy swaps, basis risk
 
 
 Part of [[Research engine]]

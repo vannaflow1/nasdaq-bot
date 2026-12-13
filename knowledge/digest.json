@@ -1,5 +1,50 @@
 [
 {
+"title": "Overreaction as an indicator for momentum in algorithmic trading: A Case of AAPL stocks",
+"learned": "The study finds that short\u2011term overreactions in AAPL can be predicted with machine\u2011learning models that combine volatility\u2011adjusted returns and Twitter\u2011derived emotion signals, especially fear and sadness, and that these predictions improve intraday momentum strategies.",
+"concepts": [
+"intraday momentum",
+"overreaction",
+"sentiment analysis",
+"machine learning classifiers",
+"SHAP explainability"
+],
+"relevance": 2,
+"verdict": "",
+"url": "https://arxiv.org/abs/2602.18912v1",
+"date": "2026-12-13"
+},
+{
+"title": "Volatility Patterns and Spillovers in Bund Futures",
+"learned": "The study finds that intraday volatility in Bund futures spills over between the two main exchanges only within a one\u2011minute window and shows a daily pattern of decreasing volatility after the open, bottoming in early afternoon, then rising again, with volume and trade frequency mirroring this shape but spreads staying flat.",
+"concepts": [
+"intraday volatility spillover",
+"volatility term structure",
+"time\u2011between\u2011trades",
+"bid\u2011ask spread stability",
+"daily volatility pattern"
+],
+"relevance": 1,
+"verdict": "",
+"url": "http://ageconsearch.umn.edu/record/267633",
+"date": "2026-12-13"
+},
+{
+"title": "Informational content of the term structure of forward implied volatility in oil and gas futures market",
+"learned": "Model\u2011free forward implied volatility (MF\u202fFIV) extracted from the whole option surface gives the most accurate near\u2011term forecasts of future implied volatility for crude oil (and performs well for natural gas), beating model\u2011dependent forward IV, a 250\u2011day historical volatility, and often GARCH for the nearest horizons.",
+"concepts": [
+"model\u2011free forward implied volatility",
+"volatility forecasting",
+"energy options",
+"GARCH vs IV forecasts",
+"term structure of volatility"
+],
+"relevance": 2,
+"verdict": "not testable with my data yet",
+"url": "https://ourarchive.otago.ac.nz/view/delivery/64OTAGO_INST/12396595160001891/13397038260001891",
+"date": "2026-12-13"
+},
+{
 "title": "Liquidity Effects of Earnings Announcements in Stock Markets",
 "learned": "The study finds that around earnings announcements liquidity for large trades drops before the release, spikes to very low (high illiquidity) immediately after, then normalizes within about 20 minutes, while liquidity for small trades stays roughly normal before and stays slightly higher after.",
 "concepts": [
@@ -4251,51 +4296,6 @@
 "relevance": 1,
 "verdict": "NO EDGE: 2001 days, hit 51.6% (always-long 56.6%), avg +4.2 bps/day, t=1.28, positive in 5/9 years",
 "url": "https://doi.org/10.3386/w19590",
-"date": "2026-10-19"
-},
-{
-"title": "Derivatives and Market (Il)liquidity",
-"learned": "Huang, Yueshen and Zhang (JFQA 2023) build a theory model of how options and other non-linear derivatives change liquidity in the underlying stock or index. Informed investors who expect calm markets sell derivatives, and when buyers and sellers delta-hedge, the hedging trades dilute informed trading, so each trade moves the price less (liquidity looks better). Whether prices bounce back after moves depends on the derivatives' gamma, and the model warns that usual illiquidity measures may not line up with the liquidity risk premium once derivatives trade. It is pure theory with no numbers, and only the abstract was available.",
-"concepts": [
-"market liquidity",
-"price impact",
-"delta hedging",
-"gamma and price reversal",
-"informed trading"
-],
-"relevance": 1,
-"verdict": "not testable with my data yet",
-"url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/E157483FF813393044E8FF1B77BFF789/S0022109023000224a.pdf/div-class-title-derivatives-and-market-il-liquidity-div.pdf",
-"date": "2026-10-19"
-},
-{
-"title": "Volatility Parametrizations with Random Coefficients: Analytic Flexibility for Implied Volatility Surfaces",
-"learned": "Standard curve formulas used to describe the implied-volatility smile (SABR, SVI) often cannot match very short-dated options, so the authors let one formula parameter be random, which turns the smile into a blend of two curves while staying arbitrage-free and fast to compute. On SPX options on 31 July 2024, the fitting error for the August 2024 expiry fell from 4.8e-4 (regular SABR) to 1.2e-5 (randomized SABR), and the needed randomness shrank as expiry got longer. A variant that randomizes the spot price fits the W-shaped smiles seen in near-expiry AMZN options on an earnings day (April 2018), when the market prices two possible outcomes.",
-"concepts": [
-"implied volatility smile",
-"SABR parametrization",
-"randomized parameters",
-"bimodal risk-neutral distribution",
-"earnings-day options"
-],
-"relevance": 1,
-"verdict": "not testable with my data yet",
-"url": "https://arxiv.org/pdf/2411.04041",
-"date": "2026-10-19"
-},
-{
-"title": "Risks and Hedges of Providing Liquidity in Complex Securities: The Impact of Insider Trading on Options Market Makers",
-"learned": "This 2009 law-journal article by Stanislav Dolgopolov argues that options market makers lose more from insider trading than stock market makers, because they must quote both sides, carry leveraged non-linear positions and hedge their greeks (delta, gamma, vega), so a trader with secret news can pick them off before a big price jump. It reviews US court cases on whether options traders can claim damages and sketches how such losses could be calculated. It is a legal analysis with no market data or numbers.",
-"concepts": [
-"insider trading",
-"options market makers",
-"adverse selection",
-"delta hedging",
-"fraud-on-the-market"
-],
-"relevance": 0,
-"verdict": "not testable with my data yet",
-"url": "https://ir.lawnet.fordham.edu/jcfl/vol15/iss2/2",
 "date": "2026-10-19"
 }
 ]

@@ -1,1 +1,136 @@
-[]
+[
+ {
+  "id": "arxiv:2612.05866v2",
+  "title": "The Consensus Trap: LLM-Driven Algorithmic Trading, Crowding, and Fragility in Digital Asset Markets",
+  "abstract": "Institutional traders increasingly deploy foundation large language models (LLMs) to parse real-time news and execute low-latency algorithmic strategies, yet shared model architectures risk synchronizing order flows across the market. Exploiting the public launch of GPT4 as an exogenous shock in a 24/7 digital asset market free of trading halts, we employ a triple-difference (DDD) design across 20 major digital assets, comparing news-intensive to news-sparse digital assets during acute information arrivals. We uncover a fundamental efficiency-fragility trade-off: while foundation LLMs compress effective bid-ask spreads and accelerate intraday price discovery during news shocks, they simultaneously trigger a 48.30% surge in intraday flash crash tail risk. Using explainable machine learning, including Extreme Gradient Boosting (XGBoost) and Shapley Additive Explanations (SHAP), along with non-parametric bootstrap mediation, we show that non-linear cross-asset algorithmic crowding mediates 47.22% of the tail-risk amplification, whereas granular order splitting acts as a benign liquidity-provision mechanism. At the systemic level, unsupervised regime-switching and network structure analyses reveal that AI-driven synchronization increases latent contagion-regime occupancy, intensifies cross-group return co-movement, and expands multi-asset co-crash breadth by 54.57%. These findings remain robust to macroeconomic confounders, placebo falsifications, and alternative microstructure specifications. Finally, a friction-adjusted out-of-sample backtest demonstrates that conditioning market-making exposure on real-time crowding signals substantially mitigates flash-crash drawdowns. Overall, model homogeneity in AI trading acts as a novel channel of endogenous systemic fragility, underscoring the need for crowding-aware risk controls.",
+  "url": "https://arxiv.org/abs/2612.05866v2",
+  "pdf": "https://arxiv.org/pdf/2612.05866v2",
+  "date": "2026-12-03",
+  "score": 18,
+  "source": "Frontier (arXiv, last 45 days)",
+  "track": "frontier",
+  "queued": "2026-12-13"
+ },
+ {
+  "id": "openalex:W2143775898",
+  "title": "Decentralization of Governance and Development",
+  "abstract": "In this paper we note that the institutional context (and therefore the structure of incentives and organization) in developing and transition economies is quite different from those in advanced industrial economies, and this necessitates the literature on decentralization in the context of development to go beyond the traditional fiscal federalism literature. We review some of the existing theoretical work and empirical case studies of decentralization from the point of view of delivery of public services and of conditions for local business development, and point to ways of going forward in research.",
+  "track": "prop",
+  "url": "https://www.aeaweb.org/articles/pdf/doi/10.1257/089533002320951037",
+  "source": "OpenAlex (prop mission)",
+  "topic": "prop: high water mark incentive fees",
+  "score": 4,
+  "queued": "2026-12-13",
+  "text_failed": true
+ },
+ {
+  "id": "openalex:W7248864654",
+  "title": "Steretic Logic as a Risk Filter for Trend-Following Trading Systems: Gains over Classical Rules and Limits of the Theory",
+  "abstract": "Can a general theory of development improve trading systems that already work? This report translates the laws of Steretic Logic (SL) \u2014 structured absences (voids), dormant structures that awaken, internal clocks and asymmetry \u2014 into explicit trading rules and measures what they add to classical strategies after transaction costs. Main result: adding one SL rule, \"a dormant structure that awakens moves further\", implemented as a volatility-dormancy filter on Turtle breakouts, to a classical portfolio of time-series momentum and breakouts on Bitcoin, Ether, gold, the S&P 500 and WTI crude oil cut the maximum drawdown by about 40% in both test periods (from 31.4% to 18.8% in 2000\u20132017 and from 22.8% to 14.1% in 2018\u20132026). It raised the mean result per breakout trade from 0.36R to 1.80R and from 1.26R to 2.79R. In 2000\u20132017 it also raised the annual return from 5.8% to 8.7% and the Sharpe ratio from 0.41 to 0.64; in 2018\u20132026 it exchanged part of the return (23.1% instead of 29.7%) for markedly lower risk at an unchanged Sharpe ratio. The per-trade gain held in 35 of 36 alternative settings of the filter. Further results: two SL rules reduced the losses of false-breakout fading by 15\u201345% in both periods. SL also led to a robust finding of direct practical value: price voids are rarely filled completely (betting on complete filling lost \u22120.32R per trade after costs, t = \u221213.4, on ten cryptocurrencies), contrary to the common belief that gaps always fill. Limits of the theory: other SL rules \u2014 structure clocks, asymmetry filters on supply\u2013demand zones, voids before structures, the law of rings and intraday filters \u2014 added no robust value. SL's dynamic core, the transition from dormancy to activity, transfers to markets; its laws about the structure of time do not. Eighteen rules were examined and the predictions were fixed privately rather than in a public registry, so the study is exploratory. This report is not investment advice.",
+  "url": "https://zenodo.org/records/24969584/files/sl_markets.pdf",
+  "source": "OpenAlex",
+  "date": "2026-12-08",
+  "score": 18,
+  "queued": "2026-12-13",
+  "text_failed": true
+ },
+ {
+  "id": "openalex:W7248763616",
+  "title": "Option Pricing and Market Calibration of Merton-Garman Stochastic Volatility via Feynman Path Integrals and Neural Surrogates",
+  "abstract": "We develop a hybrid path-integral and neural-surrogate framework for option pricing and market calibration under the Merton-Garman stochastic volatility model. Building on a Hamiltonian formulation and Feynman path integrals, we derive a semi-analytical pricing method that analytically integrates over the asset-price path, reducing the original path integral to a lower-dimensional numerical problem involving only the stochastic volatility process. We benchmark this approach against standard Monte Carlo simulation and show that, for comparable statistical accuracy, it delivers a 3.7- to 15-fold speedup while reducing memory usage by approximately 50%, with the largest gains for deep out-of-the-money options and long maturities. A systematic sensitivity analysis further reveals how the model parameters shape the implied volatility surface. To accelerate market calibration, we train neural-network surrogates that emulate the pricing operator, replacing computationally expensive forward evaluations with a single network inference while providing closed-form Greeks through automatic differentiation. Applying this framework to sixteen trading days of S&P 500 index option data, we compare four calibration objectives reflecting the priorities of market makers, risk managers, structurers, and exotics desks. We show that the choice of calibration objective materially influences which regions of the implied volatility surface are fitted most accurately. Together, these results demonstrate that combining semi-analytical path-integral pricing with neural surrogates provides a scalable framework for fast option valuation, real-time market calibration, and application-aware fitting of stochastic volatility models.",
+  "url": "https://arxiv.org/pdf/2612.09638",
+  "source": "OpenAlex",
+  "date": "2026-12-06",
+  "score": 17,
+  "queued": "2026-12-13",
+  "text_file": "knowledge/papers/openalex_W7248763616.txt"
+ },
+ {
+  "id": "openalex:W7250602342",
+  "title": "Evaluating Relative Strength Index and Bollinger Bands Across Multiple Timeframes with Regime-Specific Risk Adaptation for Bitcoin Trading",
+  "abstract": "The paper presents 6 technical trading strategies applied to Bitcoin (BTC/USDT) for 9 different periods from 15 minutes to 1 day. Each strategy has 16 different parameter settings, totaling 864 different combinations. The research compares three different strategies: only RSI, only Bollinger bands, and the combined RSI+BB. In addition, three optimized variants are compared to the average directional index-based regime filter and average true range adaptive stop-loss of 0.30% per round-trip transaction cost. For all setups, the RSI+BB baseline has the best performance with a cumulative return of 243.91% and a Sharpe ratio of 2.82. But the Calmar ratio of the optimized BB-Only strategy with daily data is 0.94 with a profit factor of 3.17 and a win rate of 62.5%, which is the best risk-adjusted result. In the out-of-sample walk-forward validation, 4 of the 6 strategies performed well. Small sample sizes and bull market bias likely inflate the reported Sharpe ratios, particularly for strategies with fewer than 30 trades. Therefore, think of the above Sharpe ratios as optimistic upper bounds. In practice, the minimum for mean-reversion trading is 6-hour bars. Transaction costs eat up shorter time frames. Information Science and Informatics The research contributes to the fields of informatics and computer science by providing a reproducible algorithmic trading framework based on regime-aware filtering and adaptive risk management for building automated trading systems.",
+  "url": "https://jutif.if.unsoed.ac.id/index.php/jurnal/article/download/5927/1493",
+  "source": "OpenAlex",
+  "date": "2026-12-10",
+  "score": 13,
+  "queued": "2026-12-13",
+  "text_file": "knowledge/papers/openalex_W7250602342.txt"
+ },
+ {
+  "id": "openalex:W7248849462",
+  "title": "Forecasting Bitcoin Return Distributions with Hidden Markov Models: Assessing the Predictive Value of Gold",
+  "abstract": "Whether gold, a traditional safe-haven asset, improves short-term forecasts of the volatile, regime-switching Bitcoin (BTC) return distribution has not been tested systematically. We propose a hidden Markov model (HMM) framework for forecasting this distribution. From 1-minute BTC and gold prices, log returns of both assets are computed over the same intervals between the end points of adjacent hourly gold candles, then deseasonalized and standardized using training-set parameters only. Multivariate Gaussian HMMs with BTC-only and joint BTC\u2013gold observation channels are trained by back-propagation (BP) on the exact negative log-likelihood under a covariance floor. Forward filtering gives the full distribution of the BTC log return over the next aligned interval (mostly, not always, 60 minutes), evaluated out of sample with the log score and interval coverage. The framework effectively captures the volatility regimes of BTC returns, but its prediction intervals are conservative. On the main test set, the BP-trained BTC-only model exceeds a seasonal normal baseline in mean log score by 0.3136 nat per row but falls short of a GARCH(1,1) model with t-distributed innovations. In the joint Gaussian HMM, adding gold lowers the BTC log score (\u22120.0187 nat per row on the main test set). Possible explanations, not distinguished here, are a mismatch between the joint training objective and the marginal BTC score, a change in the hidden-state partition and an unsuitable joint Gaussian assumption. This negative result applies only to the joint Gaussian HMM studied here and does not show that gold has no predictive value in general.",
+  "url": "https://ace.ewaoa.com/article/view/39916.pdf",
+  "source": "OpenAlex",
+  "date": "2026-12-08",
+  "score": 12,
+  "queued": "2026-12-13",
+  "text_file": "knowledge/papers/openalex_W7248849462.txt"
+ },
+ {
+  "id": "openalex:W7248789260",
+  "title": "Regime-switching seasonal stochastic volatility for commodity futures options",
+  "abstract": "This paper develops a regime-switching seasonal stochastic volatility model to price commodity futures options. The futures price dynamics are specified directly, while the variance follows a square-root process with a long-run mean that is both seasonal and regime-dependent. Furthermore, the transition intensities of the latent Markov chain are allowed to vary over calendar time. This allows the model to capture not only smooth seasonal fluctuations in volatility but also seasonal shifts in the probability of entering high-volatility regimes. Under the risk-neutral measure, a semi-analytical pricing formula is derived using characteristic functions. Notably, the standard Heston-type Riccati equation is preserved, while the seasonal regime adjustment is governed by a finite-dimensional linear system. The proposed specification is highly flexible, nesting standard non-seasonal, seasonal, and regime-switching stochastic volatility models. Finally, using a panel of commodity futures options, our empirical analysis examines whether regime switching yields additional pricing information beyond deterministic seasonality, evaluated through implied-volatility errors and statistical tests across various maturity and moneyness groups.",
+  "url": "https://www.researchsquare.com/article/rs-10099868/v1.pdf?c=1796786199000",
+  "source": "OpenAlex",
+  "date": "2026-12-08",
+  "score": 11,
+  "queued": "2026-12-13",
+  "text_file": "knowledge/papers/openalex_W7248789260.txt"
+ },
+ {
+  "id": "openalex:W7247661314",
+  "title": "Option-Implied Risk Premia and Cryptocurrency Market Regimes",
+  "abstract": "We analyze first- and second-moment risk premia in the Bitcoin market using options and realized returns, and decompose them across regions of the return state space. We find that positive returns matter to both the return and variance risk premia. Whereas most of the S&P 500 equity premium comes from negative returns, the Bitcoin premium (BP) attributable to positive returns is large and significant, and the contribution of upside returns to the Bitcoin variance risk premium (BVRP) is large in magnitude and negative. Further, by applying a novel clustering algorithm to a collection of estimated Bitcoin option-implied risk-neutral densities, we find that risk premia vary over time across two distinct market volatility regimes. The low-volatility regime is associated with lower BP and BVRP. Relative to the unconditional decomposition, however, in the low-volatility regime, the share of BP attributable to positive returns typically rises, and both the positive share of BVRP attributable to negative returns and the negative share attributable to positive returns increase.",
+  "url": "https://doi.org/10.6084/m9.figshare.35240251",
+  "source": "OpenAlex",
+  "date": "2026-12-07",
+  "score": 11,
+  "queued": "2026-12-13",
+  "text_file": "knowledge/papers/openalex_W7247661314.txt"
+ },
+ {
+  "id": "openalex:W4404401067",
+  "title": "Return and Volatility Forecasting Using On\u2010Chain Flows in Cryptocurrency Markets",
+  "abstract": "We empirically examine the intraday return and volatility associations of on\u2010chain exchange flows for Bitcoin (BTC), Ethereum (ETH), and Tether (USDT), and their incremental forecasting information at 1\u2010, 2\u2010, 3\u2010, 4\u2010, and 6\u2010h horizons. Original\u2010sample return specifications show positive USDT associations at 1 and 2 h for both assets and negative own ETH associations at 1\u20134 h. With current return, volatility, and trading\u2010activity controls, none of the 40 primary completed\u2010interval flow coefficients is significant at 5%; a realized\u2010volatility alternative yields the same conclusion for its 20 augmented coefficients. Calendar\u2010regime tests reveal selected slope differences. In expanding\u2010window forecasts for January 2021\u2013January 2023, only one of 40 flow models reduces mean squared forecast error relative to an AR(1) benchmark, without a significant Clark\u2013West improvement. ETH option summaries and case studies illustrate economic outcomes. The evidence distinguishes original\u2010sample associations from limited incremental value in forecasting.",
+  "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/fut.70158",
+  "source": "OpenAlex",
+  "date": "2026-12-10",
+  "score": 11,
+  "queued": "2026-12-13",
+  "text_failed": true
+ },
+ {
+  "id": "openalex:W7248803551",
+  "title": "Stochastic Volatility Models with Long Memory: A Comprehensive Review of Theory, Inference and Applications",
+  "abstract": "Stochastic volatility models play a central role in modelling time-varying volatility in financial and economic time series. This review provides a concise overview of the development of SV models, from standard formulations to modern extensions incorporating heavy tails, leverage effects, long memory, realized volatility, and Gegenbauer cyclical dependence structures. Particular attention is given to Long Memory Stochastic Volatility and Gegenbauer stochastic volatility models that capture persistent and cyclical volatility dynamics commonly observed in financial markets. The paper surveys major estimation and inference approaches, including likelihood-based, Bayesian, simulation-based, and spectral-domain methods.",
+  "url": "https://arxiv.org/pdf/2612.10246",
+  "source": "OpenAlex",
+  "date": "2026-12-07",
+  "score": 11,
+  "queued": "2026-12-13",
+  "text_file": "knowledge/papers/openalex_W7248803551.txt"
+ },
+ {
+  "id": "openalex:W7247758651",
+  "title": "Transmission of US employment surprises to international implied volatility: Evidence from developed and emerging markets",
+  "abstract": "US labour-market reports are the most market-moving scheduled macroeconomic releases, but how they affect expected risk outside the United States, and through which channel, is not well understood. We study the response of option-implied volatility in ten developed and emerging markets to surprises in US nonfarm payrolls and the unemployment rate from April 2010 to May 2025. We use an Exponential GARCH (EGARCH) model in which both daily implied-volatility changes and their conditional volatility depend on the announcements, with controls for release-day, weekday and US implied-volatility (VIX) effects. We find that implied volatility falls by 1.2\u20131.8% on announcement days in the UK, Switzerland, Japan and South Korea, consistent with the resolution of uncertainty, and that worse-than-expected payrolls raise it by 0.5\u20130.8% per standard deviation of surprise in the UK, Italy, Switzerland and Japan. These effects are transmitted mainly through US risk sentiment. Foreign implied volatility moves closely with the VIX, and once VIX changes are controlled for, the direct effect of the news is close to zero. Strong labour reports raise US two-year yields and the dollar, but these movements do not raise implied volatility in any market, so the taper-tantrum channel finds no support. After weak US labour news, the Swiss franc and the euro strengthen against the dollar, while the yen does not.",
+  "url": "https://www.sciencedirect.com/science/article/pii/S305070062600112X/pdf",
+  "source": "OpenAlex",
+  "date": "2026-12-07",
+  "score": 9,
+  "queued": "2026-12-13",
+  "text_failed": true
+ },
+ {
+  "id": "openalex:W7248779595",
+  "title": "Spectral pricing of Parisian options under piecewise-constant local volatility",
+  "abstract": "We develop spectral methods for pricing cumulative and consecutive European Parisian options under local volatility that is piecewise constant in price and time. Exploiting the layered structure of the diffusion, we propose two constructions. For cumulative contracts, Fourier transformation in occupation time combined with multidomain Chebyshev approximation reduces the pricing problem to a family of one-dimensional problems with banded spatial systems. For consecutive contracts, spectral representations of first-passage probabilities yield a scalar Volterra equation for the barrier value. We establish a comparison principle and, for zero drift, prove well-posedness of the equation and identify its unique solution with the probabilistic barrier value. We characterize the leading square-root term at the onset of possible knockout and establish regularity of the residual. A numerical scheme treating the weakly singular kernel exhibits approximately second-order temporal convergence. Both pricing constructions accommodate nonzero drift and permit computational reuse across strikes, Parisian durations and maturities. Comparisons with finite-difference and continuous-time Markov chain implementations demonstrate the competitiveness of the cumulative method and substantial computational advantages for consecutive contracts at comparable accuracy.",
+  "url": "https://arxiv.org/pdf/2612.09863",
+  "source": "OpenAlex",
+  "date": "2026-12-06",
+  "score": 9,
+  "queued": "2026-12-13",
+  "text_file": "knowledge/papers/openalex_W7248779595.txt"
+ }
+]

@@ -13,7 +13,7 @@ The paper discusses 'alternative data' in finance, which includes non-standard d
 The paper is more focused on the concept and implications of alternative data rather than providing specific trading strategies or models.
 
 ## Concepts
-alternative data, sentiment analysis, [[machine learning]]
+alternative data, [[sentiment analysis]], [[machine learning]]
 
 
 Part of [[Research engine]]
