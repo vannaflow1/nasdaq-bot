@@ -355,7 +355,7 @@
   "Scoreboard: 35/71 graded checks right (49%) over 22 days; history says ~54-58%. (Still counted while paused.)"
  ],
  "scoreboard": [
-  "\ud83d\udccb VOLTA WEEKLY SCOREBOARD - week to Sat 12 Dec 2026",
+  "\ud83d\udccb VOLTA WEEKLY SCOREBOARD - week to Sun 13 Dec 2026",
   "Every live claim next to what actually happened. No forecasts, no spin.",
   "1) Hourly bias (PAUSED - still graded silently): 35/71 checks right (49%) over 22 days; this week 6/11. The backtest said 54-58%.",
   "   Verdict: worse than a coin flip live - not usable.",
@@ -364,7 +364,7 @@
   "3) London breakout tracker: 22/45 breaks reversed before the NY open (49%); in 12 years of history 52-55% did. Volta makes no London call from this.",
   "4) Forward tests on real futures bars (the only candidates for a prop edge; F10, F12 and F13 share entries = ONE bet):",
   "   F10: 33 trades, average +0.12R per trade so far (mostly luck at this count). Belief about the true edge: +0.029R \u00b1 0.043, P(edge > 0) 75%. Status CONTINUE; 27 more trades before the eval rule can be asked.",
-  "   F12: 32 trades, average +0.16R per trade so far (mostly luck at this count). Belief about the true edge: +0.030R \u00b1 0.046, P(edge > 0) 74%. Status CONTINUE; 28 more trades before the eval rule can be asked.",
+  "   F12: 32 trades, average +0.15R per trade so far (mostly luck at this count). Belief about the true edge: +0.030R \u00b1 0.046, P(edge > 0) 74%. Status CONTINUE; 28 more trades before the eval rule can be asked.",
   "   F13: 59 trades, average +0.23R per trade so far (mostly luck at this count). Belief about the true edge: +0.034R \u00b1 0.032, P(edge > 0) 85%. Status CONTINUE; 1 more trades before the eval rule can be asked.",
   "   Scale (Lucid simulation of 13 Nov 2026): a true edge of +0.03R is worth roughly $30 a month per prop account, first payout after ~5 months, 18% of accounts reach one.",
   "5) Short-vol paper trade: no trade opened yet (needs a high-gamma day).",
