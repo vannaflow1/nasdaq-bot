@@ -632,6 +632,8 @@ def evaluate(spec, X, source="engine", name=None):
     out = {"date": datetime.now(timezone.utc).date().isoformat(), "name": label, "spec": spec, "source": source, "insample": m}
     head_prop, prop_ok = "", False
     try:                                                      # the mission metric: payouts minus fee per prop evaluation
+        if not len(T):                                        # zero trades: nothing to simulate (an empty run used to raise TypeError)
+            raise LookupError("no trades")
         PS = prop_score(T, M, spec); best = PS[0]; out["prop"] = PS
         half = [prop_score(T[T.session.str[:4].astype(int) <= 2018], M, spec, best["plan"])[0],
                 prop_score(T[T.session.str[:4].astype(int) >= 2019], M, spec, best["plan"])[0]]
@@ -640,6 +642,8 @@ def evaluate(spec, X, source="engine", name=None):
         head_prop = (f" | PROP SIM best plan {best['plan']}: pass {best['pass_rate']:.0%}, ${best['avg_payout_per_eval']:.0f} paid out "
                      f"per eval, EV after the ${best['fee']} fee {best['ev_per_eval']:+.0f} (2014-18 {half[0]['ev_per_eval']:+.0f}, "
                      f"2019-23 {half[1]['ev_per_eval']:+.0f})")
+    except LookupError as e:
+        head_prop = f" | prop sim skipped: {e}" if str(e) == "no trades" else f" | prop sim failed: {type(e).__name__}"
     except Exception as e:
         head_prop = f" | prop sim failed: {type(e).__name__}"
     def done(verdict):
