@@ -1,6 +1,22 @@
 [
  {
-  "title": "\ud83d\udd0e Volta's prop search",
+  "title": "🔎 Volta's prop search",
   "body": "PROP STRATEGY SEARCH - run 96 (job 1/2): 0 new strategies this run, 755,617 tested in total (728,062 with the edge metric; grid 985,824 + mutations, markets NQ)\nRanked on EDGE (mean net R per trade, bootstrap 10th percentile > 0), prop EV only prices it. Stage A (2014-21, edge > 0 with 90% confidence): 12717 | Stage B (edge still > 0 on unseen 2022-23): 1291 | exams taken: 2\nLUCK BAR (best 2022-23 edge that many no-edge random-entry twins reach, 95%): NQ +1.146R at 11952 validated tries (47808 placebos, avg +0.002R) -> 0 beat it\n\nLEADERBOARD (edge on unseen 2022-23 above the luck bar; 'luck-level' = not above it):\n- break r1 08:30-10:00, big expected range (top third), breakeven at 1.0 | 2014-21 +0.162R (t 1.6, 161 trades) | 2022-23 +0.732R (t 2.5) | luck-level | priced: lucid_flex_50k EV +85$/eval\n- with the open's side of the overnight range at 08:45, tail-day risk hi | 2014-21 +0.173R (t 1.2, 164 trades) | 2022-23 +0.631R (t 2.4) | luck-level | priced: lucid_pro_25k EV +87$/eval\n- mutant: break r1 08:30-10:00, no red-folder news | 2014-21 +0.094R (t 1.3, 229 trades) | 2022-23 +0.577R (t 2.7) | luck-level | priced: tradeify_select_daily_50k EV +179$/eval\n- mutant: break r1 08:30-10:00, no red-folder news | 2014-21 +0.094R (t 1.3, 229 trades) | 2022-23 +0.577R (t 2.7) | luck-level | priced: tradeify_select_daily_50k EV +179$/eval\n- mutant: break r1 08:30-10:00, no red-folder news | 2014-21 +0.111R (t 1.4, 229 trades) | 2022-23 +0.569R (t 2.3) | luck-level | priced: lucid_flex_50k EV +62$/eval\n- mutant: break r1 08:30-10:00, no red-folder news, half off at 1.0R | 2014-21 +0.111R (t 1.4, 229 trades) | 2022-23 +0.569R (t 2.3) | luck-level | priced: lucid_flex_50k EV +62$/eval\n\nPORTFOLIOS (2-4 low-correlation strategies in ONE account; chosen on 2014-21, validated on 2022-"
+ },
+ {
+  "title": "Review: weekly queue (13 Dec)",
+  "body": "Nothing to judge this week: review_queue.json is empty and the strategy lab flagged no PROMISING STRATEGY. All 5 lab runs from 7-13 Dec were NOT CONFIRMED (4 had too few trades, 0-3 in 2014-2023; VannaMomentum_45min had 1254 trades but averaged -0.00R)."
+ },
+ {
+  "title": "🎁 Wish granted: Add first-15-minute return column (#53)",
+  "body": "New tools/first15_table.py adds y_first15_return, y_first15_range and y_rest_after_first15 to the session table from NQ 1-minute bars (2907 sessions, Jan 2014 - Dec 2025). Same convention as y_first30_return (matches it to 1e-5 %). They are outcomes: ask questions like abs(y_first15_return) on gex_rank < 0.2 days; the leak guard blocks them as signals, and p_first15_return gives yesterday's value. The questions that failed with \"unknown column 'y_first15_return'\" can now be asked again."
+ },
+ {
+  "title": "🎁 Lab fix: zero-trade strategies no longer report 'prop sim failed: TypeError'",
+  "body": "When a strategy made no trades, the prop simulator crashed on the empty list and the verdict ended in 'prop sim failed: TypeError' (5 of the 12 lab runs since 29 Nov). It now says 'prop sim skipped: no trades'. Verdicts are unchanged - those strategies were already rejected for too few trades. The repeated zero-trade LowGex designs suggest the designer is stacking filters too tightly."
+ },
+ {
+  "title": "🪞 Weekly reflection (7-13 Dec)",
+  "body": "The engine tested 25 ideas in week 50, its lowest count since tracking began (179 in week 43): 13 not confirmed, 1 didn't fit the data, 11 failed to translate, and 0 promising - the second week running with none. Seven papers entered the library, four of them from paper hunts (one from h50, three from h53 on 13 Dec), but none produced an idea that could be tested: the few with a verdict were marked 'not testable with my data yet'. The 44% translation-failure rate is now as large as the not-confirmed share, so a lot of the week's testing capacity is lost before any test runs. Last week's reading also let an off-topic physics paper (nanofluidics, relevance 1) into the prop-mission track, a sign the OpenAlex prop queries are too loose. Two small fixes shipped today: first-15-minute outcome columns for the question engine (wish #53) and a cleaner message for zero-trade strategies."
  }
 ]
