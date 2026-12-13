@@ -1,40 +1,5 @@
 [
  {
-  "id": "arxiv:2612.05866v2",
-  "title": "The Consensus Trap: LLM-Driven Algorithmic Trading, Crowding, and Fragility in Digital Asset Markets",
-  "abstract": "Institutional traders increasingly deploy foundation large language models (LLMs) to parse real-time news and execute low-latency algorithmic strategies, yet shared model architectures risk synchronizing order flows across the market. Exploiting the public launch of GPT4 as an exogenous shock in a 24/7 digital asset market free of trading halts, we employ a triple-difference (DDD) design across 20 major digital assets, comparing news-intensive to news-sparse digital assets during acute information arrivals. We uncover a fundamental efficiency-fragility trade-off: while foundation LLMs compress effective bid-ask spreads and accelerate intraday price discovery during news shocks, they simultaneously trigger a 48.30% surge in intraday flash crash tail risk. Using explainable machine learning, including Extreme Gradient Boosting (XGBoost) and Shapley Additive Explanations (SHAP), along with non-parametric bootstrap mediation, we show that non-linear cross-asset algorithmic crowding mediates 47.22% of the tail-risk amplification, whereas granular order splitting acts as a benign liquidity-provision mechanism. At the systemic level, unsupervised regime-switching and network structure analyses reveal that AI-driven synchronization increases latent contagion-regime occupancy, intensifies cross-group return co-movement, and expands multi-asset co-crash breadth by 54.57%. These findings remain robust to macroeconomic confounders, placebo falsifications, and alternative microstructure specifications. Finally, a friction-adjusted out-of-sample backtest demonstrates that conditioning market-making exposure on real-time crowding signals substantially mitigates flash-crash drawdowns. Overall, model homogeneity in AI trading acts as a novel channel of endogenous systemic fragility, underscoring the need for crowding-aware risk controls.",
-  "url": "https://arxiv.org/abs/2612.05866v2",
-  "pdf": "https://arxiv.org/pdf/2612.05866v2",
-  "date": "2026-12-03",
-  "score": 18,
-  "source": "Frontier (arXiv, last 45 days)",
-  "track": "frontier",
-  "queued": "2026-12-13"
- },
- {
-  "id": "openalex:W2143775898",
-  "title": "Decentralization of Governance and Development",
-  "abstract": "In this paper we note that the institutional context (and therefore the structure of incentives and organization) in developing and transition economies is quite different from those in advanced industrial economies, and this necessitates the literature on decentralization in the context of development to go beyond the traditional fiscal federalism literature. We review some of the existing theoretical work and empirical case studies of decentralization from the point of view of delivery of public services and of conditions for local business development, and point to ways of going forward in research.",
-  "track": "prop",
-  "url": "https://www.aeaweb.org/articles/pdf/doi/10.1257/089533002320951037",
-  "source": "OpenAlex (prop mission)",
-  "topic": "prop: high water mark incentive fees",
-  "score": 4,
-  "queued": "2026-12-13",
-  "text_failed": true
- },
- {
-  "id": "openalex:W7248864654",
-  "title": "Steretic Logic as a Risk Filter for Trend-Following Trading Systems: Gains over Classical Rules and Limits of the Theory",
-  "abstract": "Can a general theory of development improve trading systems that already work? This report translates the laws of Steretic Logic (SL) \u2014 structured absences (voids), dormant structures that awaken, internal clocks and asymmetry \u2014 into explicit trading rules and measures what they add to classical strategies after transaction costs. Main result: adding one SL rule, \"a dormant structure that awakens moves further\", implemented as a volatility-dormancy filter on Turtle breakouts, to a classical portfolio of time-series momentum and breakouts on Bitcoin, Ether, gold, the S&P 500 and WTI crude oil cut the maximum drawdown by about 40% in both test periods (from 31.4% to 18.8% in 2000\u20132017 and from 22.8% to 14.1% in 2018\u20132026). It raised the mean result per breakout trade from 0.36R to 1.80R and from 1.26R to 2.79R. In 2000\u20132017 it also raised the annual return from 5.8% to 8.7% and the Sharpe ratio from 0.41 to 0.64; in 2018\u20132026 it exchanged part of the return (23.1% instead of 29.7%) for markedly lower risk at an unchanged Sharpe ratio. The per-trade gain held in 35 of 36 alternative settings of the filter. Further results: two SL rules reduced the losses of false-breakout fading by 15\u201345% in both periods. SL also led to a robust finding of direct practical value: price voids are rarely filled completely (betting on complete filling lost \u22120.32R per trade after costs, t = \u221213.4, on ten cryptocurrencies), contrary to the common belief that gaps always fill. Limits of the theory: other SL rules \u2014 structure clocks, asymmetry filters on supply\u2013demand zones, voids before structures, the law of rings and intraday filters \u2014 added no robust value. SL's dynamic core, the transition from dormancy to activity, transfers to markets; its laws about the structure of time do not. Eighteen rules were examined and the predictions were fixed privately rather than in a public registry, so the study is exploratory. This report is not investment advice.",
-  "url": "https://zenodo.org/records/24969584/files/sl_markets.pdf",
-  "source": "OpenAlex",
-  "date": "2026-12-08",
-  "score": 18,
-  "queued": "2026-12-13",
-  "text_failed": true
- },
- {
   "id": "openalex:W7248763616",
   "title": "Option Pricing and Market Calibration of Merton-Garman Stochastic Volatility via Feynman Path Integrals and Neural Surrogates",
   "abstract": "We develop a hybrid path-integral and neural-surrogate framework for option pricing and market calibration under the Merton-Garman stochastic volatility model. Building on a Hamiltonian formulation and Feynman path integrals, we derive a semi-analytical pricing method that analytically integrates over the asset-price path, reducing the original path integral to a lower-dimensional numerical problem involving only the stochastic volatility process. We benchmark this approach against standard Monte Carlo simulation and show that, for comparable statistical accuracy, it delivers a 3.7- to 15-fold speedup while reducing memory usage by approximately 50%, with the largest gains for deep out-of-the-money options and long maturities. A systematic sensitivity analysis further reveals how the model parameters shape the implied volatility surface. To accelerate market calibration, we train neural-network surrogates that emulate the pricing operator, replacing computationally expensive forward evaluations with a single network inference while providing closed-form Greeks through automatic differentiation. Applying this framework to sixteen trading days of S&P 500 index option data, we compare four calibration objectives reflecting the priorities of market makers, risk managers, structurers, and exotics desks. We show that the choice of calibration objective materially influences which regions of the implied volatility surface are fitted most accurately. Together, these results demonstrate that combining semi-analytical path-integral pricing with neural surrogates provides a scalable framework for fast option valuation, real-time market calibration, and application-aware fitting of stochastic volatility models.",
