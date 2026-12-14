@@ -1,0 +1,22 @@
+{
+  "name": "RV1 - realized-vol block in the next-day range forecast (wish #56 part 2)",
+  "registered": "2026-12-14",
+  "approved_by": "Yannis (owner), 2026-12-14, in the self-upgrade session chat",
+  "kind": "forecast feature (risk scaling only, no direction); NOT a family, uses no alpha slot",
+  "frozen_before_outcome": "Written and pushed BEFORE any 2022+ outcome of model B vs model A was computed. Discovery result (2016-21 OOS, H2d): knowledge/research_notes/2026-12-12-volatility-jumps-vrp.md",
+  "target": "log y_rng (brain_memory.csv next-session range), rows where the brain's next date is the next NQ session in strat_sessions.csv (same alignment as tools/vol_jump_vrp_study.build)",
+  "model_A": "OLS: const + l_impl + l_rng + l_rng5 + l_rng20",
+  "model_B": "model A + lc1 + lc5 + lc22 + lj (realized_vol_table.har_design: log continuous RV 1/5/22 sessions + jump term)",
+  "fit": "expanding-window OLS refit every session using all aligned rows since 2014 before the forecast row (vol_jump_vrp_study.walk_forward)",
+  "validation_window": "forecast rows with session >= 2022-01-03 and next session <= last session in strat_bars (2026-01-30 at registration); rows where both models and the target are finite",
+  "primary_test": "Diebold-Mariano on squared log-range errors d = eA - eB, Newey-West 5 lags, one-sided p (B better)",
+  "pass_rule": [
+    "one-sided DM p < 0.05",
+    "stationary block bootstrap 95% CI of mean d (mean block 10, 2000 reps, seed 20261214) excludes 0",
+    "mean d > 0 in at least 3 of the 4 full years 2022, 2023, 2024, 2025 (Jan 2026 reported only)",
+    "placebo: same test with the realized block lagged 22 sessions (stale) must give a smaller mean d than the real block"
+  ],
+  "if_pass": "candidate may be wired into the brain's range model as a NEW, separately labelled forecast; F10's frozen forward inputs (fc_frac = exp(l_bot), knowledge/frozen/F10_forward_inputs.json) stay untouched and F10 keeps using the old forecast",
+  "if_fail": "wish #56 part 2 closed as not validated; no live change; do not retest on the same window",
+  "script": "tools/rv1_range_validation.py (output knowledge/research_out/rv1_range_validation.json)"
+}
