@@ -1,0 +1,51 @@
+{
+ "design": "knowledge/frozen/RV1_range_design.json",
+ "n": 963,
+ "first": "2022-01-03",
+ "last": "2025-12-12",
+ "rmse_log_range": {
+  "A_volta_inputs": 0.3401565878257178,
+  "B_plus_realized": 0.3323991958227546,
+  "placebo_stale_block": 0.34080843081691764
+ },
+ "test": {
+  "mean_gain": 0.0052172788576213,
+  "t": 3.0542407939564358,
+  "p": 0.001128154500809189,
+  "ci": [
+   0.002139334546487466,
+   0.008355171893940331
+  ],
+  "rel_gain_pct": 4.509062728871188
+ },
+ "placebo": {
+  "mean_gain": -0.00044388227465446344,
+  "t": -1.5210861140169214
+ },
+ "per_year": {
+  "2022": {
+   "mean_gain": 0.0043441771836833995,
+   "n": 248
+  },
+  "2023": {
+   "mean_gain": 0.004720908988243544,
+   "n": 245
+  },
+  "2024": {
+   "mean_gain": 0.007551230640397426,
+   "n": 243
+  },
+  "2025": {
+   "mean_gain": 0.004208422249337382,
+   "n": 227
+  }
+ },
+ "full_years_right_sign": 4,
+ "checks": {
+  "dm_p_lt_0.05": true,
+  "ci_excludes_0": true,
+  "years_3_of_4": true,
+  "beats_stale_placebo": true
+ },
+ "verdict": "PASS"
+}

@@ -954,9 +954,9 @@
   "why": "Deep research 2026-12-12 (knowledge/research_notes/2026-12-12-volatility-jumps-vrp.md). tools/realized_vol_table.py builds 5-minute realized vol, its continuous/jump split and walk-forward forecasts (k_harcj_vol, k_rvfc_vol) from strat_bars, but nothing runs it nightly, so the columns stop where strat_bars stops (2026-01-30). Two asks: (1) run it after strat_bars/session_table are rebuilt; (2) as a NEW candidate, with its own frozen rule and 2022+ validation, add the realized block (log continuous RV 1/5/22 sessions + jump term) to the brain's next-day range model. F10's frozen forward inputs (fc_frac = exp(l_bot)) must stay untouched.",
   "evidence": "2014-21 out-of-sample (2016-21, 1442 sessions): Volta's range inputs (l_impl, l_rng, l_rng5, l_rng20) + realized block cut log-range MSE 4.2% (RMSE 0.380 -> 0.372, DM t 3.47, CI [+0.0027, +0.0093], 5/6 years, BH q 0.001). HAR-CJ + implied move beats HAR-CJ by 10.9% QLIKE (6/6 years) and implied-only by 10.3% (5/6).",
   "impact": "medium",
-  "status": "open",
+  "status": "needs",
   "votes": 1,
-  "note": "",
+  "note": "Owner approved part 2 on 2026-12-14. Rule pre-registered BEFORE the run (knowledge/frozen/RV1_range_design.json, commit a79788c). 2022+ validation PASSED (tools/rv1_range_validation.py -> knowledge/research_out/rv1_range_validation.json): 963 sessions 2022-01-03..2025-12-12, log-range RMSE 0.340 -> 0.332 (-4.5% MSE), DM t 3.05, p 0.001, bootstrap CI [+0.0021, +0.0084], 4 of 4 years better, stale-block placebo -0.0004 (no gain). Next: wire it into the brain's range model as a separately labelled forecast (F10 inputs untouched) - waiting for owner's go on the live change. Part 1 still blocked by 1-min NQ data ending 2026-01-30.",
   "needs": "Owner decision only for part (2): it is a live-side brain change and a new candidate, so it needs its own frozen rule and a 2022+ walk-forward win before shipping. Part (1) is blocked by data, not by Yannis: strat_bars.npz (and so the realized-vol columns) ends 2026-01-30 and no workflow refreshes 1-min NQ bars; a free source of NQ 1-minute history would be needed to keep them current."
  },
  {
