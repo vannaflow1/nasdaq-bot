@@ -1,38 +1,5 @@
 [
  {
-  "id": "openalex:W7248763616",
-  "title": "Option Pricing and Market Calibration of Merton-Garman Stochastic Volatility via Feynman Path Integrals and Neural Surrogates",
-  "abstract": "We develop a hybrid path-integral and neural-surrogate framework for option pricing and market calibration under the Merton-Garman stochastic volatility model. Building on a Hamiltonian formulation and Feynman path integrals, we derive a semi-analytical pricing method that analytically integrates over the asset-price path, reducing the original path integral to a lower-dimensional numerical problem involving only the stochastic volatility process. We benchmark this approach against standard Monte Carlo simulation and show that, for comparable statistical accuracy, it delivers a 3.7- to 15-fold speedup while reducing memory usage by approximately 50%, with the largest gains for deep out-of-the-money options and long maturities. A systematic sensitivity analysis further reveals how the model parameters shape the implied volatility surface. To accelerate market calibration, we train neural-network surrogates that emulate the pricing operator, replacing computationally expensive forward evaluations with a single network inference while providing closed-form Greeks through automatic differentiation. Applying this framework to sixteen trading days of S&P 500 index option data, we compare four calibration objectives reflecting the priorities of market makers, risk managers, structurers, and exotics desks. We show that the choice of calibration objective materially influences which regions of the implied volatility surface are fitted most accurately. Together, these results demonstrate that combining semi-analytical path-integral pricing with neural surrogates provides a scalable framework for fast option valuation, real-time market calibration, and application-aware fitting of stochastic volatility models.",
-  "url": "https://arxiv.org/pdf/2612.09638",
-  "source": "OpenAlex",
-  "date": "2026-12-06",
-  "score": 17,
-  "queued": "2026-12-13",
-  "text_file": "knowledge/papers/openalex_W7248763616.txt"
- },
- {
-  "id": "openalex:W7250602342",
-  "title": "Evaluating Relative Strength Index and Bollinger Bands Across Multiple Timeframes with Regime-Specific Risk Adaptation for Bitcoin Trading",
-  "abstract": "The paper presents 6 technical trading strategies applied to Bitcoin (BTC/USDT) for 9 different periods from 15 minutes to 1 day. Each strategy has 16 different parameter settings, totaling 864 different combinations. The research compares three different strategies: only RSI, only Bollinger bands, and the combined RSI+BB. In addition, three optimized variants are compared to the average directional index-based regime filter and average true range adaptive stop-loss of 0.30% per round-trip transaction cost. For all setups, the RSI+BB baseline has the best performance with a cumulative return of 243.91% and a Sharpe ratio of 2.82. But the Calmar ratio of the optimized BB-Only strategy with daily data is 0.94 with a profit factor of 3.17 and a win rate of 62.5%, which is the best risk-adjusted result. In the out-of-sample walk-forward validation, 4 of the 6 strategies performed well. Small sample sizes and bull market bias likely inflate the reported Sharpe ratios, particularly for strategies with fewer than 30 trades. Therefore, think of the above Sharpe ratios as optimistic upper bounds. In practice, the minimum for mean-reversion trading is 6-hour bars. Transaction costs eat up shorter time frames. Information Science and Informatics The research contributes to the fields of informatics and computer science by providing a reproducible algorithmic trading framework based on regime-aware filtering and adaptive risk management for building automated trading systems.",
-  "url": "https://jutif.if.unsoed.ac.id/index.php/jurnal/article/download/5927/1493",
-  "source": "OpenAlex",
-  "date": "2026-12-10",
-  "score": 13,
-  "queued": "2026-12-13",
-  "text_file": "knowledge/papers/openalex_W7250602342.txt"
- },
- {
-  "id": "openalex:W7248849462",
-  "title": "Forecasting Bitcoin Return Distributions with Hidden Markov Models: Assessing the Predictive Value of Gold",
-  "abstract": "Whether gold, a traditional safe-haven asset, improves short-term forecasts of the volatile, regime-switching Bitcoin (BTC) return distribution has not been tested systematically. We propose a hidden Markov model (HMM) framework for forecasting this distribution. From 1-minute BTC and gold prices, log returns of both assets are computed over the same intervals between the end points of adjacent hourly gold candles, then deseasonalized and standardized using training-set parameters only. Multivariate Gaussian HMMs with BTC-only and joint BTC\u2013gold observation channels are trained by back-propagation (BP) on the exact negative log-likelihood under a covariance floor. Forward filtering gives the full distribution of the BTC log return over the next aligned interval (mostly, not always, 60 minutes), evaluated out of sample with the log score and interval coverage. The framework effectively captures the volatility regimes of BTC returns, but its prediction intervals are conservative. On the main test set, the BP-trained BTC-only model exceeds a seasonal normal baseline in mean log score by 0.3136 nat per row but falls short of a GARCH(1,1) model with t-distributed innovations. In the joint Gaussian HMM, adding gold lowers the BTC log score (\u22120.0187 nat per row on the main test set). Possible explanations, not distinguished here, are a mismatch between the joint training objective and the marginal BTC score, a change in the hidden-state partition and an unsuitable joint Gaussian assumption. This negative result applies only to the joint Gaussian HMM studied here and does not show that gold has no predictive value in general.",
-  "url": "https://ace.ewaoa.com/article/view/39916.pdf",
-  "source": "OpenAlex",
-  "date": "2026-12-08",
-  "score": 12,
-  "queued": "2026-12-13",
-  "text_file": "knowledge/papers/openalex_W7248849462.txt"
- },
- {
   "id": "openalex:W7248789260",
   "title": "Regime-switching seasonal stochastic volatility for commodity futures options",
   "abstract": "This paper develops a regime-switching seasonal stochastic volatility model to price commodity futures options. The futures price dynamics are specified directly, while the variance follows a square-root process with a long-run mean that is both seasonal and regime-dependent. Furthermore, the transition intensities of the latent Markov chain are allowed to vary over calendar time. This allows the model to capture not only smooth seasonal fluctuations in volatility but also seasonal shifts in the probability of entering high-volatility regimes. Under the risk-neutral measure, a semi-analytical pricing formula is derived using characteristic functions. Notably, the standard Heston-type Riccati equation is preserved, while the seasonal regime adjustment is governed by a finite-dimensional linear system. The proposed specification is highly flexible, nesting standard non-seasonal, seasonal, and regime-switching stochastic volatility models. Finally, using a panel of commodity futures options, our empirical analysis examines whether regime switching yields additional pricing information beyond deterministic seasonality, evaluated through implied-volatility errors and statistical tests across various maturity and moneyness groups.",

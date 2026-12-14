@@ -172,7 +172,7 @@
   "evidence": "Self\u2011action #2 cannot be evaluated without intraday IV term\u2011structure; failure limits edge discovery.",
   "impact": "high",
   "status": "needs",
-  "votes": 2,
+  "votes": 3,
   "gemini": {
    "status": "error",
    "date": "2026-10-24",
@@ -958,5 +958,17 @@
   "votes": 1,
   "note": "",
   "needs": "Owner decision only for part (2): it is a live-side brain change and a new candidate, so it needs its own frozen rule and a 2022+ walk-forward win before shipping. Part (1) is blocked by data, not by Yannis: strat_bars.npz (and so the realized-vol columns) ends 2026-01-30 and no workflow refreshes 1-min NQ bars; a free source of NQ 1-minute history would be needed to keep them current."
+ },
+ {
+  "id": 57,
+  "date": "2026-12-14",
+  "title": "Add intraday 5\u2011minute vanna proxy series (vanna_5min) for full history",
+  "for": "claude",
+  "type": "data",
+  "why": "My self\u2011action questions and the new strategy require a reliable 5\u2011minute vanna column, which is currently missing for the historic backtests.",
+  "evidence": "No column named vanna_5min appears in the listed feature set; without it I cannot test the reversal hypothesis.",
+  "impact": "high",
+  "status": "open",
+  "votes": 1
  }
 ]

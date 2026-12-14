@@ -1,5 +1,50 @@
 [
 {
+"title": "Forecasting Bitcoin Return Distributions with Hidden Markov Models: Assessing the Predictive Value of Gold",
+"learned": "The paper builds hidden Markov models (HMMs) to predict Bitcoin\u2019s short\u2011term return distribution and tests whether adding gold returns improves the forecasts. Using 1\u2011minute data aligned to hourly gold candles, a Gaussian HMM trained by back\u2011propagation (BP) slightly outperforms a seasonal normal baseline but is worse than a GARCH(1,1) with t\u2011innovations. Adding gold actually reduces the Bitcoin log\u2011score, suggesting no benefit from gold in this joint Gaussian HMM setup.",
+"concepts": [
+"Hidden Markov Model",
+"Gaussian emissions",
+"Back\u2011propagation training vs EM",
+"Distribution forecasting",
+"Bitcoin\u2011gold joint modeling"
+],
+"relevance": 1,
+"verdict": "",
+"url": "https://ace.ewaoa.com/article/view/39916.pdf",
+"date": "2026-12-14"
+},
+{
+"title": "Evaluating Relative Strength Index and Bollinger Bands Across Multiple Timeframes with Regime-Specific Risk Adaptation for Bitcoin Trading",
+"learned": "The authors backtested many RSI, Bollinger\u2011Band and combined RSI+BB strategies on Bitcoin across 15\u2011minute to daily bars. The combined RSI+BB gave the highest cumulative return (\u2248244%) but the best risk\u2011adjusted result was the BB\u2011only daily strategy with a 0.30% ATR stop, achieving a profit factor of 3.17, a 62.5% win rate and a Calmar ratio of 0.94. Results are likely overstated because of few trades and a bull\u2011market bias; they recommend at least 6\u2011hour bars for mean\u2011reversion approaches.",
+"concepts": [
+"RSI",
+"Bollinger Bands",
+"ADX regime filter",
+"ATR adaptive stop\u2011loss",
+"walk\u2011forward validation"
+],
+"relevance": 1,
+"verdict": "",
+"url": "https://jutif.if.unsoed.ac.id/index.php/jurnal/article/download/5927/1493",
+"date": "2026-12-14"
+},
+{
+"title": "Option Pricing and Market Calibration of Merton-Garman Stochastic Volatility via Feynman Path Integrals and Neural Surrogates",
+"learned": "The authors create a semi\u2011analytical path\u2011integral method for the Merton\u2011Garman stochastic\u2011volatility model that integrates out the price path, leaving only the volatility path to simulate. This \u2018Propagator\u2019 approach is 3.7\u201315\u00d7 faster than a standard Monte\u2011Carlo simulation, especially for deep OTM and long\u2011dated options, and they further speed up calibration by training neural\u2011network surrogates that reproduce the pricing operator and give Greeks via automatic differentiation. Different calibration loss functions (market\u2011maker, risk\u2011manager, structurer, exotic) prioritize different regions of the IV surface.",
+"concepts": [
+"Merton\u2011Garman stochastic volatility",
+"path\u2011integral Propagator",
+"neural\u2011surrogate pricing",
+"calibration loss functions",
+"IV surface fitting"
+],
+"relevance": 2,
+"verdict": "not testable with my data yet",
+"url": "https://arxiv.org/pdf/2612.09638",
+"date": "2026-12-14"
+},
+{
 "title": "Steretic Logic as a Risk Filter for Trend-Following Trading Systems: Gains over Classical Rules and Limits of the Theory",
 "learned": "The paper reports that adding a \"volatility\u2011dormancy\" filter (a Steretic Logic rule that a dormant structure that awakens tends to move further) to classic Turtle\u2011breakout and time\u2011series\u2011momentum strategies cuts max drawdown ~40% and raises average profit per breakout trade (e.g., from 0.36R to 1.80R) on a basket including S&P 500 futures. Other Steretic Logic rules did not show robust benefit.",
 "concepts": [
@@ -4252,51 +4297,6 @@
 "relevance": 0,
 "verdict": "not testable with my data yet",
 "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/for.2543",
-"date": "2026-10-19"
-},
-{
-"title": "Two are better than one: Volatility forecasting using multiplicative component GARCH\u2010MIDAS models",
-"learned": "This paper (Conrad and Kleen) studies GARCH-MIDAS models, which split market volatility into a fast-moving short-term part and a slow long-term part driven by an economic series, and works out their statistical properties. On S&P 500 data, the version whose long-term part is driven by US housing starts beat many rival models (HAR, realized GARCH, HEAVY, regime-switching GARCH) when forecasting volatility 2 and 3 months ahead. Only the abstract was available, so the size of the improvement is not known.",
-"concepts": [
-"GARCH-MIDAS",
-"long- and short-term volatility components",
-"macro-driven volatility",
-"volatility forecasting",
-"S&P 500"
-],
-"relevance": 1,
-"verdict": "NO EDGE: range-forecast miss 0.530% -> 0.531% (-0.2%), better in 4/9 unseen years",
-"url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/jae.2742",
-"date": "2026-10-19"
-},
-{
-"title": "Profitability of technical stock trading: Has it moved from daily to intraday data?",
-"learned": "Stephan Schulmeister (WIFO, 2008) ran 2,580 moving-average and momentum trading rules on the S&P 500. On daily prices their average yearly gross return fell from 8.6% (1960-71) to about zero in 1983-91 and -5.1% in 1992-2000, so daily chart rules stopped working. The same rules on 30-minute S&P futures prices still made about 7.2% a year gross from 1983 to 2007 (contrarian rules 9.1%, trend rules 4.8%), with roughly 0.01% cost per trade assumed, though results weakened in 2001-07.",
-"concepts": [
-"technical trading rules",
-"moving averages",
-"intraday momentum and reversal",
-"S&P 500 futures",
-"declining profitability"
-],
-"relevance": 2,
-"verdict": "NOT CONFIRMED on my data: 2227 signal days, hit 53.1% (always-long 56.5%), strategy +4.5 bps/day vs +2.8 for the same average exposure held constantly -> timing adds +1.7 bps/day, t=0.49, positive in 5/10 years",
-"url": "https://www.econstor.eu/bitstream/10419/128874/1/wp_323.pdf",
-"date": "2026-10-19"
-},
-{
-"title": "The Time\u2013Target Trade-off in Expiry-Day Call Option Buying: Evidence from a Rule-Based Intraday Strategy in the Indian Index Derivatives Market",
-"learned": "Two Indian researchers logged 24 expiry-day trades buying index call options around 2:00 PM and selling later that afternoon: 14 made money, 9 lost and 1 was flat, with a median gain of about 3.7% but a range from -95% to +77% of the premium paid. The average trade lasted about 25 minutes, and longer holds tended to do worse (correlation about -0.55 between holding time and return), while higher India VIX did not help (correlation about -0.31). The authors suggest smaller profit targets and short holds, but admit the sample is tiny.",
-"concepts": [
-"expiry-day option buying",
-"holding period",
-"profit targets",
-"India VIX",
-"time decay"
-],
-"relevance": 1,
-"verdict": "not testable with my data yet",
-"url": "https://rsisinternational.org/journals/ijrsi/uploads/vol13-iss8-pg4203-4207-202609_pdf.pdf",
 "date": "2026-10-19"
 }
 ]

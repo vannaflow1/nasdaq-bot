@@ -98,7 +98,7 @@
   "No FOMC, CPI or jobs report on Mon 14 Dec."
  ],
  "learning": [
-  "LEARNING: 374 papers read (63 more skipped as not relevant enough), 164 ideas tested on my memory, 2 promising.",
+  "LEARNING: 377 papers read (63 more skipped as not relevant enough), 164 ideas tested on my memory, 2 promising.",
   "",
   "\u2022 Steretic Logic as a Risk Filter for Trend-Following Trading Systems: Gains over Classical Rules and Limits of  (\u2605\u2605\u2605\u2606\u2606)",
   "  The paper reports that adding a \"volatility\u2011dormancy\" filter (a Steretic Logic rule that a dormant structure that awakens tends to move further) to classic Turtle\u2011breakout and time\u2011series\u2011momentum strategies cuts max dra",
@@ -117,9 +117,9 @@
   "\u2022 \u505a\u5e02\u5546\u4f3d\u9a6c\u655e\u53e3\u3001\u96f6\u65e5\u5230\u671f\u671f\u6743\u4e0e\u6ce2\u52a8\u7387\u6536\u5272\u52a8\u529b\u5b66:Delta \u5bf9\u51b2\u53cd\u9988\u73af\u3001\u884c\u6743\u4ef7\u9489\u6b7b\u3001\u94c1\u9e70\u5c3e\u90e8\u7834\u4ea7\u4e0e\u65b9\u5dee\u4e92\u6362\u590d\u5236 | Dealer Gamma Exposure, Zero-Day Options and Volatili (\u2605\u2605\u2605\u2605\u2606)",
   "  Dealer gamma from 0\u2011day options spikes near expiry and can cause feedback loops that dampen or amplify price moves, but the sign of gamma exposure is hard to infer from open interest, leading to weak correlation with nex",
   "  tested: NOT CONFIRMED on my data: range-forecast miss 0.557% -> 0.557% (-0.0%), better in 3/8 unseen years",
-  "This week's tests: 27 run - 0 promising, 13 not confirmed, 2 don't fit my data, 12 translation failures",
+  "This week's tests: 3 run - 0 promising, 1 not confirmed, 0 don't fit my data, 2 translation failures",
   "",
-  "9 papers waiting in my queue."
+  "6 papers waiting in my queue."
  ],
  "today": [
   "TODAY:",
@@ -200,16 +200,16 @@
   "Every strategy: pessimistic 1-minute fills + costs, must beat random entries, survive a stress test and pass a locked exam."
  ],
  "wishes": [
-  "VOLTA'S SELF-CHECK (2026-12-13)",
-  "I confirmed that low\u2011gamma (gex_rank\u202f<\u202f0.2) still yields a tiny edge but I still cannot capture the early\u2011session move, so persisting with that mechanism is diminishing returns. My near\u2011misses show that days with a sharp spike in the short\u2011term vanna exposure (vanna\u202f>\u202f0.8\u202f\u00d7\u202fmedian) often see a pronounced 30\u2011 to 60\u2011minute directional drift before a reversal, suggesting a dealer\u2011driven push\u2011pull effect not captured by gamma alone. I will shift focus to this vanna\u2011momentum mechanism and test a simple entry that rides the initial drift and exits before the anticipated reversal.",
+  "VOLTA'S SELF-CHECK (2026-12-14)",
+  "I saw that low\u2011gamma early\u2011session ideas keep giving me a marginal edge but still miss the direction. My recent reads suggest that high vanna spikes may cause a short\u2011term reversal after the first 15\u202fminutes, a mechanism I haven't quantified yet. I'll probe that relationship and sketch a simple reversal strategy to test if the edge improves.",
   "",
   "WISHES (what I need to get better):",
   "#37 [needs the owner] 5\u2011minute intraday GEX rank series - All my current self\u2011actions and strategies need gex_rank at 5\u2011minute resolution; without it I cannot reliably filter low\u2011gamma moments intra",
-  "#53 [needs the owner] Add first\u201115\u2011minute return column - Many of my diagnostic questions (e.g., early\u2011move bias on low\u2011gex days) and the proposed strategy rely on y_first15_return, which is current",
   "#28 [needs the owner] Add daily GEX rank time\u2011series to live feed - Low\u2011gex edge appears robust, but I lack a real\u2011time GEX rank series integrated into the live tracker for immediate strategy triggers.",
   "#56 [needs the owner] Keep the realized-vol columns current and test them as a range-forecast input (new candidate, not F10) - Deep research 2026-12-12 (knowledge/research_notes/2026-12-12-volatility-jumps-vrp.md). tools/realized_vol_table.py builds 5-minute realized",
+  "#57 [for Claude] Add intraday 5\u2011minute vanna proxy series (vanna_5min) for full history - My self\u2011action questions and the new strategy require a reliable 5\u2011minute vanna column, which is currently missing for the historic backtest",
   "",
-  "Recently granted: #41 Intraday QQQ option mid\u2011price 5\u2011minute series; #42 Firm rules changed: re-check prop_firms.json (Tradeify: esse; #55 Create intraday vanna proxy series (5\u2011min)"
+  "Recently granted: #42 Firm rules changed: re-check prop_firms.json (Tradeify: esse; #53 Add first\u201115\u2011minute return column; #55 Create intraday vanna proxy series (5\u2011min)"
  ],
  "plan": [
   "TRADING PLAN - 2026-12-11  |  expected move \u00b1505 pts, full-day range ~1003 pts, risk ['VOLTA LEVEL 16  (9,963 XP, next level at 10,240)', 'Papers read 368 | ideas & strategies tested 295 | prop strategies searched 755,617', 'Survived unseen 2022-23: 1631 (best EV per eval 2794.1) | passed the locked exam: 1 | live winners: 0', 'Brain upgrades: 0 | self-discovered powers: 13', 'XP only for verified progress: tests passed on unseen data count far more than activity.', 'Since yesterday: +2 tests']",
