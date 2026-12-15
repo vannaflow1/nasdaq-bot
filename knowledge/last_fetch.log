@@ -1,4 +1,4 @@
-scanned 0 papers, queued 0, queue size 9 []
+scanned 0 papers, queued 0, queue size 6 []
 /home/runner/work/nasdaq-bot/nasdaq-bot/test_engine.py:39: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
   Q["p_" + c[2:]] = Q[c].shift(1)                     # yesterday's outcome = known today
 /home/runner/work/nasdaq-bot/nasdaq-bot/test_engine.py:39: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
@@ -102,15 +102,15 @@ scanned 0 papers, queued 0, queue size 9 []
 /home/runner/work/nasdaq-bot/nasdaq-bot/test_engine.py:39: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
   Q["p_" + c[2:]] = Q[c].shift(1)                     # yesterday's outcome = known today
 model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
-read (2*): Option Pricing and Market Calibration of Merton-Garman Stochastic Vola
+read (2*): Regime-switching seasonal stochastic volatility for commodity futures 
 model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
-read (1*): Evaluating Relative Strength Index and Bollinger Bands Across Multiple
+read (1*): Option-Implied Risk Premia and Cryptocurrency Market Regimes
 model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
-read (1*): Forecasting Bitcoin Return Distributions with Hidden Markov Models: As
-read 3, AI units today 540/7000
-self-check: I saw that low‑gamma early‑session ideas keep giving me a marginal edge but still miss the direction. My recent reads suggest that high vanna spikes may cause a short‑term reversal after the first 15  | queued 2 | new wishes 1
-curiosity asked: On days when the pre‑open red‑folder economic surprise is strongly positive (k_red_surprise > 1), does the Nasdaq‑100 achieve a larger proportion of its first‑hour range on the upside (i.e., does the high‑minus‑open move make up a bigger share of the first‑hour range) compared to other days?
-tested: On days when the intraday vanna proxy (vanna_5min) is in the -> TRANSLATION FAILED - unknown column 'vanna_5min'
-tested: Strategy: VannaSpike_15min_Reversal -> TRANSLATION FAILED - stop must be {points: 2-200}, {range: 0.03-1.5} or (oco only) {other_
-tested: On days when the pre‑open red‑folder economic surprise is st -> NOT CONFIRMED on my data: FACT: average 0.915, median 0.826 over 2907 sessions (2014-19: 0
-testing used 871 AI units
+skip (2*): Return and Volatility Forecasting Using On‐Chain Flows in Cryptocurren
+read 3, AI units today 246/7000
+self-check: I realized my low‑gamma early‑session edge stalls because I lack a directional trigger – the models tell me a move will happen, not its sign. Near‑misses repeatedly point to vanna spikes coinciding wi | queued 2 | new wishes 0
+curiosity asked: On days when the pre‑market red‑folder economic surprise is positive (k_red_surprise > 0) but the overnight gap is negative (k_gap < 0), does Nasdaq‑100 tend to post a negative first‑hour return?
+tested: On days when the 5‑minute intraday vanna proxy (vanna_5min)  -> NOT CONFIRMED on my data: FACT: average 0.00915, median 0.0259 over 2907 sessions (2014-19
+tested: Strategy: VannaSpike_ReverseLowGex -> TRANSLATION FAILED - not allowed: Call(func=Name(id='perc', ctx=Load()), args=[Name(id='va
+tested: On days when the pre‑market red‑folder economic surprise is  -> NOT CONFIRMED on my data: FACT: average 0.00772, median 0.0202 over 2907 sessions (2014-19
+testing used 851 AI units

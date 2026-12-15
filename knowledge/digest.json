@@ -1,5 +1,34 @@
 [
 {
+"title": "Option-Implied Risk Premia and Cryptocurrency Market Regimes",
+"learned": "The paper finds that Bitcoin's return and variance risk premia are driven largely by positive returns, opposite to the S&P 500 where negatives dominate, and that these premia shift between a low\u2011volatility and high\u2011volatility regime.",
+"concepts": [
+"Bitcoin risk premium",
+"variance risk premium",
+"return state decomposition",
+"volatility regime clustering",
+"option\u2011implied density"
+],
+"relevance": 1,
+"verdict": "",
+"url": "https://doi.org/10.6084/m9.figshare.35240251",
+"date": "2026-12-15"
+},
+{
+"title": "Regime-switching seasonal stochastic volatility for commodity futures options",
+"learned": "The paper builds a commodity futures\u2011option pricing model that combines stochastic volatility (a square\u2011root variance process) with seasonal patterns and a hidden Markov regime\u2011switching structure, allowing both the long\u2011run variance level and the probability of moving between regimes to vary over the calendar year.",
+"concepts": [
+"Regime\u2011switching stochastic volatility",
+"Seasonal long\u2011run variance",
+"Time\u2011varying Markov transition intensities",
+"Semi\u2011analytical characteristic\u2011function pricing"
+],
+"relevance": 2,
+"verdict": "",
+"url": "https://www.researchsquare.com/article/rs-10099868/v1.pdf?c=1796786199000",
+"date": "2026-12-15"
+},
+{
 "title": "Forecasting Bitcoin Return Distributions with Hidden Markov Models: Assessing the Predictive Value of Gold",
 "learned": "The paper builds hidden Markov models (HMMs) to predict Bitcoin\u2019s short\u2011term return distribution and tests whether adding gold returns improves the forecasts. Using 1\u2011minute data aligned to hourly gold candles, a Gaussian HMM trained by back\u2011propagation (BP) slightly outperforms a seasonal normal baseline but is worse than a GARCH(1,1) with t\u2011innovations. Adding gold actually reduces the Bitcoin log\u2011score, suggesting no benefit from gold in this joint Gaussian HMM setup.",
 "concepts": [
@@ -4267,36 +4296,6 @@
 "relevance": 1,
 "verdict": "not testable with my data yet",
 "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jtsa.12819",
-"date": "2026-10-19"
-},
-{
-"title": "Option Volume Imbalance as a predictor for equity market returns",
-"learned": "Michael, Cucuringu and Howison (Oxford) build an 'option volume imbalance': bullish option volume (call buys plus put sells) minus bearish volume (call sells plus put buys), divided by the total, using Nasdaq Options Market and PHLX data from 2015 to 2019 split into five trader classes. Trading the sign of this imbalance predicted next overnight excess returns of mostly single stocks, with the strongest signal coming from market-maker volume, most of the information in high-implied-volatility contracts, and puts more informative than calls. The paper reports results as Sharpe ratios of hypothetical long/short portfolios rather than one headline number.",
-"concepts": [
-"option volume imbalance",
-"signed option volume",
-"market-maker flow",
-"overnight returns",
-"informed options trading"
-],
-"relevance": 2,
-"verdict": "not testable with my data yet",
-"url": "https://arxiv.org/pdf/2201.09319",
-"date": "2026-10-19"
-},
-{
-"title": "Benchmark dataset for mid\u2010price forecasting of limit order book data with machine learning methods",
-"learned": "This paper (the FI-2010 dataset by Ntakaris and co-authors) publishes a free benchmark dataset of limit order book data for five stocks on Nasdaq Nordic over 10 trading days, about 4 million samples, so machine-learning methods for predicting the next mid-price move can be compared fairly. It also sets a day-by-day cross-validation protocol and gives baseline model results. Only the abstract was available, so the baseline accuracy numbers are not known.",
-"concepts": [
-"limit order book",
-"mid-price prediction",
-"benchmark dataset",
-"high-frequency data",
-"machine learning"
-],
-"relevance": 0,
-"verdict": "not testable with my data yet",
-"url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/for.2543",
 "date": "2026-10-19"
 }
 ]

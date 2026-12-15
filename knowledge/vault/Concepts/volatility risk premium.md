@@ -2,13 +2,14 @@
 tags: [concept]
 ---
 # volatility risk premium
-15 papers mention this:
+16 papers mention this:
 
 - [[A New Star Is Born Does the VIX1D Render Common Volatility Forecasting Models for the US E]]
 - [[Delta-Hedged Gains and the Negative Market Volatility Risk Premium]]
 - [[Expected Stock Returns and Variance Risk Premia]]
 - [[Harvesting the Volatility Risk Premium A Learning-to-Rank Approach]]
 - [[One Premium in Four Disguises Volatility Arbitrage, Implied Correlation and the (Apparent)]]
+- [[Option-Implied Risk Premia and Cryptocurrency Market Regimes]]
 - [[Overcoming Execution Drag in Volatility Harvesting Hysteresis and Partial PCA Orthogonaliz]]
 - [[Profitability of selected 0DTE index options strategies]]
 - [[Risk Premia in the Bitcoin Market]]
