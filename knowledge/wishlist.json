@@ -968,7 +968,7 @@
   "why": "My self‑action questions and the new strategy require a reliable 5‑minute vanna column, which is currently missing for the historic backtests.",
   "evidence": "No column named vanna_5min appears in the listed feature set; without it I cannot test the reversal hypothesis.",
   "impact": "high",
-  "status": "open",
+  "status": "blocked",
   "votes": 1,
   "gemini": {
    "status": "error",
@@ -977,6 +977,7 @@
    "branch": null,
    "summary": "daily Gemini budget used up (120 calls)",
    "guard": null
-  }
+  },
+  "note": "Blocked (2026-12-15, Claude): duplicate of #55 for what exists - tools/chain_series.vanna_series(sym) already gives the intraday vanna proxy from 2 Nov 2026 at the real snapshot cadence (coverage() reports it; ~15-50 min, not 5 min). A full-history (2014+) 5-minute vanna column needs historical intraday option chains, which no free source provides (paid data = owner decision). Not backtestable now; use vanna_series for descriptive questions on the live window."
  }
 ]
