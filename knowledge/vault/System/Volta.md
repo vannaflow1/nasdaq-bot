@@ -18,4 +18,4 @@ Volta - the whole system. Start here.
 - [[Market data]]
 
 Papers read: 382 · concepts linking 2+ papers: 133
-Verdicts: DOESN'T FIT 29, NOT CONFIRMED 72, PROMISING 2, TRANSLATION FAILED 23, untested 256
+Verdicts: DOESN'T FIT 29, NOT CONFIRMED 73, PROMISING 2, TRANSLATION FAILED 23, untested 255

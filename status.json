@@ -91,11 +91,11 @@
   "No FOMC, CPI or jobs report on Wed 16 Dec."
  ],
  "learning": [
-  "LEARNING: 382 papers read (64 more skipped as not relevant enough), 164 ideas tested on my memory, 2 promising.",
+  "LEARNING: 382 papers read (64 more skipped as not relevant enough), 165 ideas tested on my memory, 2 promising.",
   "",
   "\u2022 Stochastic Volatility Models with Long Memory: A Comprehensive Review of Theory, Inference and Applications (\u2605\u2605\u2605\u2606\u2606)",
   "  The paper reviews stochastic volatility models that incorporate long-memory and cyclical (Gegenbauer) dynamics, describing long\u2011memory SV (LMSV) and Gegenbauer SV (GSV) extensions, their estimation methods (Bayesian, par",
-  "  tested: queued for testing",
+  "  tested: NOT CONFIRMED on my data: range-forecast miss 0.531% -> 0.531% (-0.0%), better in 4/9 unseen years",
   "\u2022 Steretic Logic as a Risk Filter for Trend-Following Trading Systems: Gains over Classical Rules and Limits of  (\u2605\u2605\u2605\u2606\u2606)",
   "  The paper reports that adding a \"volatility\u2011dormancy\" filter (a Steretic Logic rule that a dormant structure that awakens tends to move further) to classic Turtle\u2011breakout and time\u2011series\u2011momentum strategies cuts max dra",
   "  tested: DOESN'T FIT MY DATA - The dataset provides only volatility, options, and macro variables; it lacks the price series or high/low levels for S&P 500 futures requi",
@@ -110,7 +110,7 @@
   "\u2022 The Hidden Architecture of Price: How Dealer Flows Shape Every Intraday Move (\u2605\u2605\u2605\u2606\u2606)",
   "  Dealer gamma exposure (as measured by SpotGamma TRACE/HIRO data) appears to drive SPX intraday moves, especially when the market is in a negative\u2011gamma regime.",
   "  tested: NOT CONFIRMED on my data: range-forecast miss 0.531% -> 0.531% (-0.0%), better in 5/9 unseen years",
-  "This week's tests: 9 run - 0 promising, 3 not confirmed, 1 don't fit my data, 5 translation failures",
+  "This week's tests: 11 run - 0 promising, 5 not confirmed, 1 don't fit my data, 5 translation failures",
   "",
   "0 papers waiting in my queue."
  ],

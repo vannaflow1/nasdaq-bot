@@ -19,6 +19,8 @@ long‑memory sv, gegenbauer sv, bayesian / particle filter inference, realized�
 Build a forecasting model for 30‑day ATM IV using a Long‑Memory Stochastic Volatility (LMSV) framework: regress next‑day 30d IV (l_iv30) on lagged log realized volatility (l_rv20) and its fractional lagged terms (e.g., apply a fractional differencing filter with d≈0.4) plus the term slope (term) and leverage proxy (skew). Use the residuals to adjust option pricing or position sizing.
 
 ## Test
-queued for testing
+[[NOT CONFIRMED]] - NOT CONFIRMED on my data: range-forecast miss 0.531% -> 0.531% (-0.0%), better in 4/9 unseen years
+How: feature `lag(log(iv30),1) + 0.4*lag(log(rv20),1) + 0.2*term + 0.1*skew` added to the brain's range model
+Touches: [[Brain]]
 
 Part of [[Research engine]]
