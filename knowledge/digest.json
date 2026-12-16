@@ -1,5 +1,49 @@
 [
 {
+"title": "Spectral pricing of Parisian options under piecewise-constant local volatility",
+"learned": "The paper presents fast spectral methods for pricing cumulative and consecutive European Parisian barrier options when the underlying follows a piecewise\u2011constant local volatility surface. It reduces the high\u2011dimensional PDE problem to one\u2011dimensional systems using Fourier transforms (cumulative) or a Volterra integral equation (consecutive), achieving second\u2011order time convergence and significant speed gains versus finite\u2011difference or Markov\u2011chain approaches.",
+"concepts": [
+"Parisian options",
+"spectral pricing",
+"piecewise\u2011constant local volatility",
+"Volterra equation",
+"Fourier\u2011cosine method"
+],
+"relevance": 2,
+"verdict": "",
+"url": "https://arxiv.org/pdf/2612.09863",
+"date": "2026-12-16"
+},
+{
+"title": "Transmission of US employment surprises to international implied volatility: Evidence from developed and emerging markets",
+"learned": "US payroll and unemployment surprises cause modest changes in implied volatility of options in several foreign markets, mainly via the VIX (US risk sentiment) rather than through FX or yield effects.",
+"concepts": [
+"US employment surprise",
+"implied volatility",
+"VIX transmission",
+"EGARCH model",
+"cross\u2011market risk"
+],
+"relevance": 2,
+"verdict": "",
+"url": "https://www.sciencedirect.com/science/article/pii/S305070062600112X/pdf",
+"date": "2026-12-16"
+},
+{
+"title": "Stochastic Volatility Models with Long Memory: A Comprehensive Review of Theory, Inference and Applications",
+"learned": "The paper reviews stochastic volatility models that incorporate long-memory and cyclical (Gegenbauer) dynamics, describing long\u2011memory SV (LMSV) and Gegenbauer SV (GSV) extensions, their estimation methods (Bayesian, particle filtering, spectral\u2011domain), and their relevance for better volatility forecasting and risk management.",
+"concepts": [
+"Long\u2011memory SV",
+"Gegenbauer (cyclical) SV",
+"Bayesian / particle filter inference",
+"Realized\u2011volatility\u2011based forecasts"
+],
+"relevance": 3,
+"verdict": "queued for testing",
+"url": "https://arxiv.org/pdf/2612.10246",
+"date": "2026-12-16"
+},
+{
 "title": "Option-Implied Risk Premia and Cryptocurrency Market Regimes",
 "learned": "The paper finds that Bitcoin's return and variance risk premia are driven largely by positive returns, opposite to the S&P 500 where negatives dominate, and that these premia shift between a low\u2011volatility and high\u2011volatility regime.",
 "concepts": [
@@ -4251,51 +4295,6 @@
 "relevance": 0,
 "verdict": "TRANSLATION FAILED - RuntimeError: free AI daily limit reached",
 "url": "https://ijcope.org/wp-content/uploads/2026/10/AI-Adoption-and-Trading-Performance-Analysis-Study-on-Retail-Futures-and-Options-Traders-of-Karnataka-1.pdf",
-"date": "2026-10-19"
-},
-{
-"title": "The behavior and performance of major types of futures traders",
-"learned": "Changyun Wang (Journal of Futures Markets, 2003) used the CFTC's Commitments of Traders reports for 15 US futures markets (including S&P 500, T-bond and commodities) from October 1992 to March 2000, measured monthly. Large speculators tended to trade against recent price moves but with market sentiment, while hedgers chased price moves and traded against sentiment. Speculators' position changes lined up with later abnormal returns and hedgers' did not, but the author attributes this to speculators being paid for absorbing hedging pressure rather than to better forecasting.",
-"concepts": [
-"Commitments of Traders (COT)",
-"speculators vs hedgers",
-"hedging pressure",
-"positive feedback trading",
-"futures positioning"
-],
-"relevance": 1,
-"verdict": "not testable with my data yet",
-"url": "https://mpra.ub.uni-muenchen.de/36426/1/MPRA_paper_36426.pdf",
-"date": "2026-10-19"
-},
-{
-"title": "A hybrid adaptive trading strategy integrating investor sentiment for precious metal ETFs",
-"learned": "The authors combine a support-vector-regression price forecast with a reinforcement-learning trading agent (PPO) and switch between them to trade four precious-metal ETFs (GLD, SLV, PPLT, PALL), feeding in the VIX and a news-based sentiment index. They report higher cumulative returns, Sharpe ratios and win rates than buy-and-hold and a 5-day moving average, and say the sentiment data improved forecasts for gold, silver and platinum. Only the abstract was available, so the actual numbers, test period and costs are not known.",
-"concepts": [
-"support vector regression",
-"reinforcement learning (PPO)",
-"investor sentiment",
-"precious metal ETFs",
-"hybrid trading strategy"
-],
-"relevance": 0,
-"verdict": "not testable with my data yet",
-"url": "https://link.springer.com/content/pdf/10.1186/s40854-026-00911-2.pdf",
-"date": "2026-10-19"
-},
-{
-"title": "Event\u2010Day Options",
-"learned": "This paper (Jonathan Wright) uses the new options on US Treasury futures that expire every Wednesday and Friday to measure how much interest-rate uncertainty the market prices for a single Fed (FOMC) decision or jobs report. It compares the implied variance the night before those events with the same weekday when nothing is scheduled, compares that priced uncertainty with what actually happened, and builds the implied probability curves on event eves. Only the abstract was available, so the measured sizes are not known.",
-"concepts": [
-"event-day options",
-"FOMC announcements",
-"employment report",
-"implied variance",
-"Treasury futures options"
-],
-"relevance": 1,
-"verdict": "not testable with my data yet",
-"url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jtsa.12819",
 "date": "2026-10-19"
 }
 ]

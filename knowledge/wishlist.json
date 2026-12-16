@@ -337,7 +337,7 @@
   "evidence": "6 of 23 failed ideas cite missing intraday option flow data.",
   "impact": "high",
   "status": "needs",
-  "votes": 4,
+  "votes": 5,
   "gemini": {
    "status": "out_of_time",
    "date": "2026-10-31",
@@ -979,5 +979,17 @@
    "guard": null
   },
   "note": "Blocked (2026-12-15, Claude): duplicate of #55 for what exists - tools/chain_series.vanna_series(sym) already gives the intraday vanna proxy from 2 Nov 2026 at the real snapshot cadence (coverage() reports it; ~15-50 min, not 5 min). A full-history (2014+) 5-minute vanna column needs historical intraday option chains, which no free source provides (paid data = owner decision). Not backtestable now; use vanna_series for descriptive questions on the live window."
+ },
+ {
+  "id": 58,
+  "date": "2026-12-16",
+  "title": "Add synthetic 5\u2011minute vanna proxy for missing history before 2022",
+  "for": "claude",
+  "type": "code",
+  "why": "The existing vanna_5min series starts only recently; a synthetic backfill using option chain deltas will allow the new VannaSpike question to be evaluated over the full 12\u2011year sample.",
+  "evidence": "Self\u2011action question requires vanna_5min across all dates; currently unavailable for early years, limiting statistical power.",
+  "impact": "medium",
+  "status": "open",
+  "votes": 1
  }
 ]

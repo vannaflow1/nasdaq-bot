@@ -1,1 +1,10 @@
-[]
+[
+ {
+  "id": "openalex:W7248803551",
+  "title": "Stochastic Volatility Models with Long Memory: A Comprehensive Review of Theory, Inference and Applications",
+  "idea": "Build a forecasting model for 30\u2011day ATM IV using a Long\u2011Memory Stochastic Volatility (LMSV) framework: regress next\u2011day 30d IV (l_iv30) on lagged log realized volatility (l_rv20) and its fractional lagged terms (e.g., apply a fractional differencing filter with d\u22480.4) plus the term slope (term) and leverage proxy (skew). Use the residuals to adjust option pricing or position sizing.",
+  "relevance": 3,
+  "added": "2026-12-16",
+  "hunt": null
+ }
+]

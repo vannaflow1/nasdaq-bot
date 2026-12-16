@@ -2,7 +2,7 @@
 tags: [concept]
 ---
 # implied volatility
-12 papers mention this:
+13 papers mention this:
 
 - [[A Review of Methods for Predicting Stock Volatility A Comparison of Traditional Econometri]]
 - [[An International Comparison of Implied, Realized, and GARCH Volatility Forecasts]]
@@ -16,5 +16,6 @@ tags: [concept]
 - [[Informed Trading around Stock Split Announcements Evidence from the Option Market]]
 - [[Stock Market Uncertainty and the Stock-Bond Return Relation]]
 - [[The relation between implied and realized volatility]]
+- [[Transmission of US employment surprises to international implied volatility Evidence from ]]
 
 Related part of Volta: [[Brain]]

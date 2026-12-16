@@ -1,4 +1,6 @@
-scanned 0 papers, queued 0, queue size 6 []
+hunt 'vanna spike intraday reversal futures': 3 found, queued 0
+hunt 'intraday gamma regime directional bias NASDAQ futures': 15 found, queued 0
+scanned 0 papers, queued 0, queue size 3 []
 /home/runner/work/nasdaq-bot/nasdaq-bot/test_engine.py:39: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
   Q["p_" + c[2:]] = Q[c].shift(1)                     # yesterday's outcome = known today
 /home/runner/work/nasdaq-bot/nasdaq-bot/test_engine.py:39: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
@@ -102,15 +104,15 @@ scanned 0 papers, queued 0, queue size 6 []
 /home/runner/work/nasdaq-bot/nasdaq-bot/test_engine.py:39: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
   Q["p_" + c[2:]] = Q[c].shift(1)                     # yesterday's outcome = known today
 model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
-read (2*): Regime-switching seasonal stochastic volatility for commodity futures 
+read (3*): Stochastic Volatility Models with Long Memory: A Comprehensive Review 
 model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
-read (1*): Option-Implied Risk Premia and Cryptocurrency Market Regimes
+read (2*): Transmission of US employment surprises to international implied volat
 model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
-skip (2*): Return and Volatility Forecasting Using On‐Chain Flows in Cryptocurren
-read 3, AI units today 246/7000
-self-check: I realized my low‑gamma early‑session edge stalls because I lack a directional trigger – the models tell me a move will happen, not its sign. Near‑misses repeatedly point to vanna spikes coinciding wi | queued 2 | new wishes 0
-curiosity asked: On days when the pre‑market red‑folder economic surprise is positive (k_red_surprise > 0) but the overnight gap is negative (k_gap < 0), does Nasdaq‑100 tend to post a negative first‑hour return?
-tested: On days when the 5‑minute intraday vanna proxy (vanna_5min)  -> NOT CONFIRMED on my data: FACT: average 0.00915, median 0.0259 over 2907 sessions (2014-19
-tested: Strategy: VannaSpike_ReverseLowGex -> TRANSLATION FAILED - not allowed: Call(func=Name(id='perc', ctx=Load()), args=[Name(id='va
-tested: On days when the pre‑market red‑folder economic surprise is  -> NOT CONFIRMED on my data: FACT: average 0.00772, median 0.0202 over 2907 sessions (2014-19
-testing used 851 AI units
+read (2*): Spectral pricing of Parisian options under piecewise-constant local vo
+read 3, AI units today 365/7000
+self-check: I saw that low‑gamma early‑session moves still exist but I lack a reliable sign predictor. My recent reads hinted that sharp vanna spikes may trigger short‑term reversals, yet I have never quantified  | queued 2 | new wishes 1
+curiosity asked: On days when the pre‑market NFP surprise is unusually large (|k_nfp_surprise| > 1), does the Nasdaq‑100 implied next‑day move (impl) tend to be significantly larger relative to the 30‑day implied volatility (iv30) than on normal NFP days?
+tested: On days when the 5‑minute vanna proxy (vanna_5min) is in its -> DOESN'T FIT MY DATA - The idea requires intraday 5‑minute vanna proxy (vanna_5min) and the
+tested: Strategy: VannaSpike_Reversal_LowGex -> TRANSLATION FAILED - translator JSON not closed
+tested: On days when the pre‑market NFP surprise is unusually large  -> TRANSLATION FAILED - formula gives too little usable data
+testing used 1070 AI units
