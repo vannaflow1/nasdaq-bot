@@ -1,56 +1,54 @@
 {
- "for": "Thu 17 Dec",
+ "for": "Fri 18 Dec",
  "advice": [
-  "WHAT THIS MEANS FOR YOU - risk \ud83d\udfe0 ELEVATED",
-  "- Gamma on the low side: slightly bigger moves than usual. Normal plan, no extra size.",
-  "- MU report after the close: big overnight gap risk for NQ. You trade intraday, so just make sure you're flat by the close (you should be anyway).",
+  "WHAT THIS MEANS FOR YOU TOMORROW (Fri 18 Dec) - risk \ud83d\udfe0 ELEVATED",
   "- Trump posted about tariffs/China/the Fed recently. These have caused sharp, fast drops before (e.g. 10 Oct 2025, China tariff threat: Nasdaq -3.6% that day). Keep stops tight, don't add to losers, don't chase the first spike."
  ],
  "gamma": [
   "",
-  "QQQ GEX  2026-12-16   spot 639.14",
-  "  net GEX (normalised) -39.5   rank vs last 252 days: 0.33   quintile 2",
-  "  -> low-mid    - next day avg realized vol ~18.6%",
-  "  !! only 41 live days in history - rank still leans on stale 2025 data",
+  "QQQ GEX  2026-12-17   spot 664.88",
+  "  net GEX (normalised) 25.7   rank vs last 252 days: 0.62   quintile 4",
+  "  -> high-mid   - next day avg realized vol ~13.3%",
+  "  !! only 42 live days in history - rank still leans on stale 2025 data",
   "  no paper trade today (needs rank >= 0.80)"
  ],
  "range": [
-  "  Options price a \u00b1381 pt CLOSE-TO-CLOSE move in NQ futures (1.43%).",
-  "  Gamma-adjusted: \u00b1404 pts -> close likely between 26,155 and 26,963 (NQ futures prices)",
-  "  (options price moves about right on days like this; ~56% of such days closed inside). This is where the day ENDS, not how far it",
+  "  Options price a \u00b1388 pt CLOSE-TO-CLOSE move in NQ futures (1.41%).",
+  "  Gamma-adjusted: \u00b1357 pts -> close likely between 27,078 and 27,792 (NQ futures prices)",
+  "  (options price moves about right on days like this; ~58% of such days closed inside). This is where the day ENDS, not how far it",
   "  swings: the high-to-low range is usually ~1.5-2x wider - see /brain for the full-day range."
  ],
  "walls": [
-  "  NQ futures prices: Call wall 26,600 | Put wall 26,500 | Gamma flip 26,988",
-  "  (from QQQ + NDX options; in QQQ terms ~640 / 638 / 649)",
-  "  NQ is BELOW the flip (dealers amplify moves)",
+  "  NQ futures prices: Call wall 28,050 | Put wall 27,125 | Gamma flip 27,094",
+  "  (from QQQ + NDX options; in QQQ terms ~680 / 657 / 657)",
+  "  NQ is ABOVE the flip (dealers dampen moves)",
   "  Tested 2014-25: walls are NOT support/resistance (no better than random levels).",
   "  If the put wall breaks, drops tended to run a bit further. Below the flip = bigger days."
  ],
  "earnings": [
-  "  MU reports after close: options price a \u00b18.0% move (option covers 2 sessions, so a bit wider than the report alone)"
+  "  no megacap earnings tomorrow"
  ],
  "level": [
   "VOLTA LEVEL 16  (10,011 XP, next level at 10,240)",
   "Papers read 382 | ideas & strategies tested 312 | prop strategies searched 755,617",
   "Survived unseen 2022-23: 1631 (best EV per eval 2794.1) | passed the locked exam: 1 | live winners: 0",
   "Brain upgrades: 0 | self-discovered powers: 13",
-  "XP only for verified progress: tests passed on unseen data count far more than activity.",
-  "Since yesterday: +4 tests"
+  "XP only for verified progress: tests passed on unseen data count far more than activity."
  ],
- "updated": "Thu 17 Dec 16:36 Lux",
+ "updated": "Thu 17 Dec 22:59 Lux",
  "events": [
   "NEXT 5 TRADING DAYS:",
-  "  TODAY: MU earnings after close"
+  "  no scheduled macro events or megacap earnings"
  ],
  "news": [
-  "NEWS (last 16h, ranked by keywords):",
-  "- NVDA Rallies Ahead Of Lutnick Testimony \u2014 Yardeni Research Flags Unresolved Risks Around China, Chip Rentals  [Yahoo (megacaps)]\n    NVDA, export/geo",
-  "- Nvidia and other chipmaker stocks gain as investors eye Lutnick hearing, Micron earnings  [Yahoo (megacaps)]\n    NVDA, MU, earnings",
-  "- US gov\u2019t was warned of \u2018systemic, industrial-scale\u2019 smuggling of AI chips in Taiwan  [Tom's Hardware]\n    AI chips/capex, export/geo",
-  "- TSMC announces a $22.6 billion 2nm-capable fab in Texas  [Tom's Hardware]\n    TSM, AI chips/capex",
-  "- Meta\u2019s $50 Billion Hyperion Data Center Gets 7 More Gas Plants  [Yahoo (megacaps)]\n    META, AI chips/capex",
-  "- European Central Bank follows Fed with rate hike after surprise UK hold  [CNBC economy]\n    Fed/macro"
+  "NEWS (last 24h, ranked by keywords):",
+  "- Dow Jones Futures: Nasdaq, Nvidia Fly, Palantir Leads New Buys; Micron Falls Late Despite Strong Earnings  [Yahoo (megacaps)]\n    NVDA, MU, PLTR, earnings",
+  "- Foxconn fires subsidiary employees for stealing Nvidia B200 GPUs  [Tom's Hardware]\n    NVDA, AI chips/capex",
+  "- China can have our AI chip hand-me-downs when we've outgrown them, says Uncle Sam's bean counter  [The Register]\n    AI chips/capex, export/geo",
+  "- Europe\u2019s major central banks poised to follow the Fed with year-end rate hikes  [CNBC economy]\n    Fed/macro",
+  "- Micron announces $25 billion HBM packaging facility in New York state  [Tom's Hardware]\n    MU, AI chips/capex",
+  "- Micron Just Blew Past Its Forecast. Wall Street Still Wanted More.  [Yahoo (megacaps)]\n    MU, earnings",
+  "- Micron beats on earnings as revenue more than quadruples. Stock still drops  [CNBC tech]\n    MU, earnings"
  ],
  "trump": [
   "TRUMP on Truth Social (market-relevant, last 24h):",
@@ -67,35 +65,27 @@
  ],
  "recap": [
   "THIS WEEK - what the bot said vs what QQQ did next day:",
-  "  Wed 09 Dec: HIGH, gamma q2, priced \u00b11.71% -> moved -3.14% (OUTSIDE)",
   "  Thu 10 Dec: ELEVATED, gamma q1, priced \u00b11.86% -> moved +1.44% (inside)",
   "  Fri 11 Dec: NORMAL, gamma q2, priced \u00b11.61% -> moved -1.17% (inside)",
   "  Mon 14 Dec: ELEVATED, gamma q1, priced \u00b11.50% -> moved -1.04% (inside)",
   "  Tue 15 Dec: ELEVATED, gamma q1, priced \u00b11.49% -> moved +1.87% (OUTSIDE)",
+  "  Wed 16 Dec: ELEVATED, gamma q2, priced \u00b11.44% -> moved +4.03% (OUTSIDE)",
   "",
-  "LIVE TALLY since start (38 days):",
+  "LIVE TALLY since start (39 days):",
   "  need both low- and high-gamma days to compare",
-  "  stayed inside the options-priced move: 61% of days (backtest: ~55-70%)"
+  "  stayed inside the options-priced move: 59% of days (backtest: ~55-70%)"
  ],
  "brain_pred": {
-  "pred": 0.02998,
-  "nq": 26561.25,
-  "day": "Thu 17 Dec",
-  "date": "2026-12-17",
-  "gex_rank": 0.33,
-  "event_prem": 0.844,
-  "high_mid": 26909.77,
-  "high_far": 27382.51,
-  "low_mid": 26244.84,
-  "low_far": 25633.07,
-  "raw": {
-   "pred": 0.02659,
-   "high_mid": 26870.36,
-   "high_far": 27289.64,
-   "low_mid": 26280.62,
-   "low_far": 25738.03
-  },
-  "spx_factor": 1.1275
+  "pred": 0.02395,
+  "nq": 27540.25,
+  "day": "Fri 18 Dec",
+  "date": "2026-12-18",
+  "gex_rank": 0.62,
+  "event_prem": 0.943,
+  "high_mid": 27831.89,
+  "high_far": 28227.47,
+  "low_mid": 27275.22,
+  "low_far": 26762.81
  },
  "live": [
   "LIVE - Thu 17 Dec 21:31 Lux",
@@ -106,7 +96,7 @@
   "Far levels today: high 27,383 / low 25,633 (~90% of days stay inside each)"
  ],
  "playbook": [
-  "No FOMC, CPI or jobs report on Thu 17 Dec."
+  "No FOMC, CPI or jobs report on Fri 18 Dec."
  ],
  "learning": [
   "LEARNING: 382 papers read (64 more skipped as not relevant enough), 165 ideas tested on my memory, 2 promising.",
@@ -137,7 +127,7 @@
   "  TODAY: MU earnings after close"
  ],
  "nerd": [
-  "LIVE options read - Thu 17 Dec 22:55 Lux (16:55 NY), quotes ~15 min delayed, QQQ 664.88",
+  "Read from the US close (Thu 17 Dec), made 22:57 Lux. Live refresh every 30 min once the US market opens (15:30 Lux).",
   "",
   "VOLATILITY: 30-day IV 24.0% -> higher than 80% of days since 2011",
   "  options are EXPENSIVE vs history",
@@ -174,31 +164,31 @@
   "Live paper score: no closed trades yet (backtest: +8.1 bp/trade, 58% wins)."
  ],
  "brain": [
-  "\ud83e\udde0 BRAIN v1.0 - tomorrow (Thu 17 Dec) looks LIVELY",
-  "  NQ high-to-low range: ~2.66% (~706 pts)",
-  "  80% band: 1.70% to 4.20% (452-1,115 pts)",
-  "  options alone say ~2.72%",
+  "\ud83e\udde0 BRAIN v1.0 - tomorrow (Fri 18 Dec) looks LIVELY",
+  "  NQ high-to-low range: ~2.40% (~657 pts)",
+  "  80% band: 1.53% to 3.78% (421-1,038 pts)",
+  "  options alone say ~2.36%",
   "",
-  "HIGH / LOW (from today's NQ close 26,561):",
-  "  likely high ~26,870 | far high 27,290 (90% of days stay below)",
-  "  likely low  ~26,281 | far low  25,738 (90% of days stay above)",
+  "HIGH / LOW (from today's NQ close 27,540):",
+  "  likely high ~27,832 | far high 28,227 (90% of days stay below)",
+  "  likely low  ~27,275 | far low  26,763 (90% of days stay above)",
   "  'likely' = coin flip it gets there. Whole day inside both far levels ~80% of the time.",
   "",
-  "MEMORY - today looks like 20 similar past days (of 2,987 I remember):",
-  "  their next day averaged a 2.75% range; 65% were big (>2.5%)",
-  "  - 13 Nov 2018: next day range 2.67%, closed -1.23%",
-  "  - 11 Nov 2020: next day range 1.68%, closed -0.44%",
-  "  - 15 Dec 2026: next day range 3.20%, closed +1.96%",
+  "MEMORY - today looks like 20 similar past days (of 2,988 I remember):",
+  "  their next day averaged a 2.63% range; 40% were big (>2.5%)",
+  "  - 25 Apr 2025: next day range 1.87%, closed -0.33%",
+  "  - 29 Apr 2025: next day range 3.96%, closed +0.73%",
+  "  - 18 Mar 2022: next day range 1.96%, closed -0.12%",
   "  (range only - I have no edge on direction, so I don't call it)",
   "",
-  "Memories: 2,987 days",
+  "Memories: 2,988 days",
   "Backtest (2226 unseen days): brain miss 0.53% vs options-only 0.55%, 80% band held 80%",
-  "LIVE (39 days): brain miss 0.90% vs options-only 0.87% | closer on 51% of days | 80% band held 79% - early, needs 60+ days",
-  "LIVE high/low: whole day stayed inside my far levels on 77% of 39 days (backtest ~80%)"
+  "LIVE (40 days): brain miss 0.93% vs options-only 0.90% | closer on 50% of days | 80% band held 78% - early, needs 60+ days",
+  "LIVE high/low: whole day stayed inside my far levels on 75% of 40 days (backtest ~80%)"
  ],
  "brain_journal": [
-  "Wed 16 Dec: I said 2.89% (band 1.85-4.57%), NQ moved 3.20% high-to-low -> inside \u2705, beat options-only",
-  "   high 26,646 (my far level 26,843 \u2705), low 25,812 (my far level 25,199 \u2705)"
+  "Thu 17 Dec: I said 2.66% (band 1.70-4.20%), NQ moved 4.60% high-to-low -> OUTSIDE \u274c, options-only was closer",
+  "   high 27,724 (my far level 27,290 \u274c), low 26,500 (my far level 25,738 \u2705)"
  ],
  "strategies": [
   "STRATEGY LAB - 176 strategies tested (50 designed by Volta itself), 3 locked exams taken, 1 passed.",
