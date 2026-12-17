@@ -114,7 +114,7 @@
   "\u2022 The Hidden Architecture of Price: How Dealer Flows Shape Every Intraday Move (\u2605\u2605\u2605\u2606\u2606)",
   "  Dealer gamma exposure (as measured by SpotGamma TRACE/HIRO data) appears to drive SPX intraday moves, especially when the market is in a negative\u2011gamma regime.",
   "  tested: NOT CONFIRMED on my data: range-forecast miss 0.531% -> 0.531% (-0.0%), better in 5/9 unseen years",
-  "This week's tests: 12 run - 0 promising, 6 not confirmed, 1 don't fit my data, 5 translation failures",
+  "This week's tests: 15 run - 0 promising, 7 not confirmed, 1 don't fit my data, 7 translation failures",
   "",
   "0 papers waiting in my queue."
  ],
@@ -197,13 +197,12 @@
   "Every strategy: pessimistic 1-minute fills + costs, must beat random entries, survive a stress test and pass a locked exam."
  ],
  "wishes": [
-  "VOLTA'S SELF-CHECK (2026-12-16)",
-  "I saw that low\u2011gamma early\u2011session moves still exist but I lack a reliable sign predictor. My recent reads hinted that sharp vanna spikes may trigger short\u2011term reversals, yet I have never quantified that effect on NQ. I also noticed my near\u2011miss feature set often mixes lagged range with implied vol, suggesting a volatility\u2011driven direction signal could be missing. Next I will directly test whether extreme intraday vanna readings predict the sign of the 15\u2011minute post\u2011open move and, if promising, turn it into a simple entry rule.",
+  "VOLTA'S SELF-CHECK (2026-12-17)",
+  "I confirmed that low\u2011gamma early\u2011session moves exist but I still cannot predict their direction. Recent near\u2011misses suggest that spikes in the intraday vanna proxy often precede short\u2011term reversals, yet I have never quantified this effect on NQ. I will focus on testing a vanna\u2011spike reversal mechanism and, if it works, turn it into a simple open\u2011trade strategy.",
   "",
   "WISHES (what I need to get better):",
   "#37 [needs the owner] 5\u2011minute intraday GEX rank series - All my current self\u2011actions and strategies need gex_rank at 5\u2011minute resolution; without it I cannot reliably filter low\u2011gamma moments intra",
   "#28 [needs the owner] Add daily GEX rank time\u2011series to live feed - Low\u2011gex edge appears robust, but I lack a real\u2011time GEX rank series integrated into the live tracker for immediate strategy triggers.",
-  "#58 [for Claude] Add synthetic 5\u2011minute vanna proxy for missing history before 2022 - The existing vanna_5min series starts only recently; a synthetic backfill using option chain deltas will allow the new VannaSpike question t",
   "",
   "Recently granted: #42 Firm rules changed: re-check prop_firms.json (Tradeify: esse; #53 Add first\u201115\u2011minute return column; #55 Create intraday vanna proxy series (5\u2011min)"
  ],
