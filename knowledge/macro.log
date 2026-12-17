@@ -3,8 +3,8 @@ vix9d  ^VIX9D    4012 days from 2011-01-04
 vix3m  ^VIX3M    4265 days from 2010-01-04
 vvix   ^VVIX     4256 days from 2010-01-04
 vix1d  ^VIX1D    917 days from 2023-04-24
-es     ES=F      4266 days from 2010-01-04
-nq     NQ=F      4266 days from 2010-01-04
+es     ES=F      4267 days from 2010-01-04
+nq     NQ=F      4267 days from 2010-01-04
 spx    ^GSPC     4265 days from 2010-01-04
 tnx    ^TNX      4263 days from 2010-01-04
 dxy    DX-Y.NYB  4266 days from 2010-01-04
@@ -19,11 +19,11 @@ vix_term           1.025       0.978
 vix_curve          0.983       0.970
 vix_chg            3.210      -6.417
 vvix_vix           4.166       4.202
-es_ret            -1.327       2.058
-es_ret5           -4.992      -3.073
-nq_vs_es           0.408       1.109
-nq_vs_es5          1.381       1.882
+es_ret            -1.327       1.062
+es_ret5           -4.992      -4.020
+nq_vs_es           0.408       0.882
+nq_vs_es5          1.381       1.657
 spx_ret           -1.305       1.170
 us10y              4.839       4.895
 us10y_chg_bp      -2.000       5.600
-dxy_ret           -0.189       0.795
+dxy_ret           -0.189       0.000
