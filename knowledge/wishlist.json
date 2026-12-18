@@ -990,7 +990,19 @@
   "evidence": "Self\u2011action question requires vanna_5min across all dates; currently unavailable for early years, limiting statistical power.",
   "impact": "medium",
   "status": "blocked",
-  "votes": 1,
+  "votes": 2,
   "note": "Blocked (2026-12-16, Claude): duplicate of #57. A 'synthetic' 5-minute vanna for pre-2022/2014+ needs the strike-level option chain (OI, IV per strike) at each 5-min bar; option-chain deltas do not exist for those years in any free source (paid historical chains = owner decision). Synthesising it from price/VIX alone would be a made-up feature, not dealer vanna, and would mislead the VannaSpike question. Use idea_lab's daily 'vanna' column for the long sample, and tools/chain_series.vanna_series for intraday questions on the live window (since 2 Nov 2026)."
+ },
+ {
+  "id": 59,
+  "date": "2026-12-18",
+  "title": "Queue\u2011aware limit\u2011order fill model for short\u2011term reversal entries",
+  "for": "claude",
+  "type": "code",
+  "why": "The VannaSpike_RevShort strategy enters quickly after a spike; realistic P&L estimation requires modeling fill probability with order\u2011book dynamics.",
+  "evidence": "Without fill modeling, backtest assumes market orders, over\u2011estimating edge for a micro\u2011scale 15\u2011minute trade.",
+  "impact": "medium",
+  "status": "open",
+  "votes": 1
  }
 ]
