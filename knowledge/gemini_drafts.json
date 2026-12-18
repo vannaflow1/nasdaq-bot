@@ -594,5 +594,21 @@
   ],
   "calls_left_today": 0,
   "status": "error"
+ },
+ {
+  "wish": 59,
+  "title": "Queue‑aware limit‑order fill model for short‑term reversal entries",
+  "outcome": "error",
+  "summary": "daily Gemini budget used up (120 calls)",
+  "how_to_use": "",
+  "date": "2026-12-18",
+  "steps": 35,
+  "models": [
+   "gemini-3.8-flash",
+   "gemini-flash-latest",
+   "gemini-flash-lite-latest"
+  ],
+  "calls_left_today": -3,
+  "status": "error"
  }
 ]
