@@ -1025,5 +1025,17 @@
   "impact": "high",
   "status": "open",
   "votes": 1
+ },
+ {
+  "id": 61,
+  "date": "2026-12-19",
+  "title": "Archive aggressor-side (bid/ask) volume per 1-minute NQ bar going forward",
+  "for": "owner",
+  "type": "data",
+  "why": "Deep research 2026-12-19 (knowledge/research_notes/2026-12-19-microstructure-volume-reversal.md). Whether a move is liquidity pressure (reverts) or information (stays) depends on SIGNED order flow. From OHLCV bars the best proxy is return x relative volume, and that showed nothing in 2014-21. Aggressor-side volume per minute (buy-initiated vs sell-initiated contracts, as the desk's live order-flow/absorption view already computes) cannot be rebuilt for the past, so the only way to ever test signed-flow impact and absorption is to start storing it now next to the nightly bar archive (columns: minute, buy_vol, sell_vol, n_trades).",
+  "evidence": "2014-21, 1768 sessions, 21,216 30-minute bucket pairs: volume-conditioned reversal c = -0.031 (clustered t -1.21, CI [-0.075, +0.015], BH q 0.58); high-volume tercile slope +0.002; fade translation -0.10R net (CI [-0.146, -0.059]). No dose-response, placebo-like.",
+  "impact": "medium",
+  "status": "needs",
+  "votes": 1
  }
 ]
