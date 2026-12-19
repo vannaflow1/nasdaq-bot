@@ -33,6 +33,12 @@ COLUMNS_HELP = {
                                      "vol), k_harcj_vol (walk-forward HAR-CJ forecast of today's realized vol %), k_rvfc_vol "
                                      "(HAR-CJ + implied move: best 2014-21 vol forecaster) - see "
                                      "knowledge/research_notes/2026-12-12-volatility-jumps-vrp.md"),
+    "volume/liquidity (session table)": ("y_open30_relvol (log 08:30-09:00 volume vs its 20-session median, known 09:00 CT), "
+                                         "y_open30_z (08:30-09:00 return in causal sigma units), y_rth_relvol (log session "
+                                         "volume vs 20-session median), k_relvol5 (past-5-session mean of it), k_amihud20 "
+                                         "(log past-20-session Amihud illiquidity: higher = thinner). 2014-21: abnormal-volume "
+                                         "30-min moves do NOT reliably revert - see "
+                                         "knowledge/research_notes/2026-12-19-microstructure-volume-reversal.md"),
     "y_rng": "OUTCOME next-day NQ range (fraction)", "y_r": "OUTCOME next-day QQQ log return",
     "options pack": ("knowledge/options_pack.csv adds per day: ATM IV at 7/30/60/90 days, term slope, risk reversal, "
                      "butterfly, 10-delta wings, put/call OI and volume, turnover, OI concentration, near/far dealer gamma, "

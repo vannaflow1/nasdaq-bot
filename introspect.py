@@ -166,6 +166,7 @@ Then you decide how to improve yourself. You can do three things:
    Use only columns/levels that exist (k_*, p_*, y_* for targets only, pw_*, gex_rank, iv30, vix, vix_curve, nq_vs_es,
    end-of-day flow columns y_rod_return, y_last30_return, y_eod_cont, y_last30_vol_share, k_eod_beta120, k_last30_vol_share20,
    realized-vol columns y_rv_vol, y_cv_vol, y_jump_share, y_jump_day, k_cv_vol5, k_cv_vol22, k_harcj_vol, k_rvfc_vol,
+   volume/liquidity columns y_open30_relvol, y_open30_z, y_rth_relvol, k_relvol5, k_amihud20,
    levels yday_high/low, asia_high/low, london_high/low, on_high/low, or15_high/low, vwap bands, open, midnight_open).
 3. paper_hunts (max 2): when you notice a specific pattern, near-miss, failure reason or an exam result you want to
    understand better, order research on exactly that topic - it is searched within the hour and read first.
