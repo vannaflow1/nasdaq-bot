@@ -2,46 +2,46 @@
  "what": "Fractional-Kelly risk per trade (share of capital lost on a -1R trade) from each forward family's posterior edge. Report only; prop accounts are sized by the prop simulator, not by this.",
  "families": {
   "F10": {
-   "posterior_mean_R": 0.029,
+   "posterior_mean_R": 0.0305,
    "posterior_sd_R": 0.0428,
    "sigma_R": 2.07,
-   "p_edge_neg": 0.249,
-   "kelly": 0.0068,
-   "half_kelly": 0.0034,
-   "quarter_kelly": 0.0017,
+   "p_edge_neg": 0.238,
+   "kelly": 0.0071,
+   "half_kelly": 0.0036,
+   "quarter_kelly": 0.0018,
    "safe_at_90": 0.0,
-   "expected_R_per_100_trades": 2.9,
+   "expected_R_per_100_trades": 3.0,
    "sd_R_per_100_trades": 20.7,
-   "forward_trades": 33,
-   "as_of": "2026-12-12"
+   "forward_trades": 39,
+   "as_of": "2026-12-19"
   },
   "F12": {
-   "posterior_mean_R": 0.0298,
-   "posterior_sd_R": 0.0463,
+   "posterior_mean_R": 0.0301,
+   "posterior_sd_R": 0.0462,
    "sigma_R": 2.1,
-   "p_edge_neg": 0.26,
+   "p_edge_neg": 0.257,
    "kelly": 0.0068,
    "half_kelly": 0.0034,
    "quarter_kelly": 0.0017,
    "safe_at_90": 0.0,
    "expected_R_per_100_trades": 3.0,
    "sd_R_per_100_trades": 21.0,
-   "forward_trades": 32,
-   "as_of": "2026-12-12"
+   "forward_trades": 37,
+   "as_of": "2026-12-19"
   },
   "F13": {
-   "posterior_mean_R": 0.0336,
-   "posterior_sd_R": 0.0324,
+   "posterior_mean_R": 0.0319,
+   "posterior_sd_R": 0.0323,
    "sigma_R": 1.42,
-   "p_edge_neg": 0.15,
-   "kelly": 0.0167,
-   "half_kelly": 0.0083,
-   "quarter_kelly": 0.0042,
+   "p_edge_neg": 0.162,
+   "kelly": 0.0158,
+   "half_kelly": 0.0079,
+   "quarter_kelly": 0.004,
    "safe_at_90": 0.0,
-   "expected_R_per_100_trades": 3.4,
+   "expected_R_per_100_trades": 3.2,
    "sd_R_per_100_trades": 14.2,
-   "forward_trades": 59,
-   "as_of": "2026-12-12"
+   "forward_trades": 74,
+   "as_of": "2026-12-19"
   }
  }
 }
