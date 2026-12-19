@@ -1,0 +1,6 @@
+[
+ {
+  "title": "🔬 Deep research: microstructure from bars - abnormal-volume spikes do NOT revert (2014-21)",
+  "body": "Area 4 (knowledge/research_notes/2026-12-19-microstructure-volume-reversal.md). Mechanism tested: liquidity price pressure (Grossman-Miller / Campbell-Grossman-Wang / Choi-Larsen-Seppi 2020) - 30-min NQ moves on abnormal volume should partly revert. Result on 1768 sessions, 21,216 bucket pairs: interaction c = -0.031 (t -1.21, CI [-0.075, +0.015], BH q 0.58), high-volume tercile slope +0.002, 5/8 years negative, placebo-like. Opening half hour -> rest of day: +0.056 (continuation, t 1.7), volume adds nothing. Fading top-volume |z|>1 moves: 3198 trades, -0.042R gross, -0.101R net. Verdict NOT SUPPORTED for both hypotheses; no family proposed. New session_table columns: y_open30_relvol, y_open30_z, y_rth_relvol, k_relvol5, k_amihud20."
+ }
+]
