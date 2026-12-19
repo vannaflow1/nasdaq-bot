@@ -99,3 +99,73 @@ Trade translation (only reported, only meaningful if H1.1/H1.3 hold): fade bucke
 1 sigma_{k+1} (causal), exit at the end of bucket k+1; R net of 0.25 pt commission, 1 tick entry, 1 tick stop slip.
 Verdict rule: SUPPORTED if H1.1 passes BH and its placebo is null and >= 6 of 8 years have c < 0; TRADEABLE only if
 the top-tercile slope <= -0.10 AND the translated trade is >= +0.05R net with a session-bootstrap CI above 0.
+
+## PART B - results (appended after running tools/volume_reversal_study.py; raw output research_out/volume_reversal_2014_21.json)
+
+Sample: 1983 sessions 2014-01-03 .. 2021-12-31; 32 contract changes -> 160 sessions in the +-2 roll window dropped;
+the first 60 sessions are causal-sigma warm-up. Regressions use 1768 sessions, 21,216 bucket pairs (H1) and 1768
+sessions (H2; 1127 without a 07:30-09:00 CT release). Tercile cuts of u: -0.164 / +0.178. Bootstrap 2000, placebo 200.
+
+### Deviations from Part A (logged, not hidden)
+1. Placebo P2 (target taken from another session, same bucket) is NOT a fair null for the clustered estimate: shuffling
+   the target breaks the same-day volatility pairing (a wild bucket k is usually followed by a wild bucket k+1 even
+   after the 60-session scaling), so its spread (sd 0.0135) is half the clustered SE (0.026). P1 (volume shuffled
+   across sessions, target and z_k kept) keeps that pairing and has sd 0.030 = the clustered SE; P1 is the one read.
+2. H1.2 / H2.2 were pre-registered as one-sided "b < 0"; both came out positive, so their one-sided p is ~0.96.
+   Their two-sided reading (continuation, not reversal) is reported below but was not a pre-registered test.
+
+### Results (BH family of 9, q = 0.10, one-sided clustered p in the predicted direction)
+| test | estimate | clustered t | NW t | 95% block-bootstrap CI | one-sided p | BH q |
+|---|---|---|---|---|---|---|
+| H1.1 c: z_{k+1} on z_k x u_k (primary) | -0.031 | -1.21 | -1.29 | [-0.075, +0.015] | 0.114 | 0.58 |
+| H1.2 b: slope at normal volume | +0.023 | +1.87 | +1.95 | - | 0.969 | 0.97 |
+| H1.3 slope top tercile - bottom tercile | -0.012 | -0.46 | -0.42 | [-0.063, +0.044] | 0.322 | 0.58 |
+| H1.4 H1.1 without release buckets / FOMC days | -0.018 | -0.66 | -0.66 | [-0.073, +0.034] | 0.256 | 0.58 |
+| H1.5 H1.1 without the open and close pairs | -0.030 | -1.11 | -1.21 | [-0.079, +0.016] | 0.134 | 0.58 |
+| H1.6 c, target = rest of session | +0.015 | +0.46 | +0.44 | [-0.042, +0.084] | 0.676 | 0.87 |
+| H2.1 c: open 30 min x u_open -> 09:00-15:00 | -0.058 | -0.50 | -0.52 | [-0.316, +0.128] | 0.307 | 0.58 |
+| H2.2 b: open 30 min -> 09:00-15:00 | +0.056 | +1.71 | +1.83 | - | 0.956 | 0.97 |
+| H2.3 H2.1 without 07:30-09:00 releases | -0.027 | -0.20 | -0.21 | [-0.324, +0.214] | 0.421 | 0.63 |
+Nothing passes BH (smallest q 0.58).
+
+Dose-response (H1, slope of z_{k+1} on z_k by relative-volume tercile, clustered SE): low +0.013 (0.020),
+mid +0.025 (0.015), high +0.002 (0.015). No monotone fall; the high-volume tercile does not revert at all.
+Placebo P1 (shuffled volume): mean -0.004, sd 0.030; 19.5% of shuffles are <= the observed c = -0.031 (null-like).
+Per year (H1.1 c): 2014 -0.009, 2015 +0.066, 2016 -0.070, 2017 +0.061, 2018 -0.171 (t -2.4), 2019 +0.075,
+2020 -0.117 (t -2.9), 2021 -0.148 (t -2.0): 5 of 8 negative (rule needed >= 6). Top-tercile slope by year:
++0.052, +0.088, -0.079, +0.045, -0.026, +0.087, -0.037, -0.070 - never near the -0.10 tradeable threshold.
+Per bucket pair (c, clustered t): 08:30->09:00 -0.25 (t -1.9), 10:00->10:30 -0.17 (t -2.0), 13:30->14:00 -0.14
+(t -1.7); the other 9 pairs t between -1.3 and +1.2 - scattered, the kind of pattern 12 draws of noise produce.
+
+Trade translation (pre-declared; fade a top-tercile-volume 30-min move with |z| > 1 over the next 30 minutes, stop
+1 sigma): 3198 trades (~400/yr), gross -0.042R, net -0.101R, session-bootstrap CI [-0.146, -0.059]R, stop rate 47%;
+net negative in every year 2014-2020 (2021: +0.002R). It loses before costs.
+
+### Exploratory (post-hoc, after seeing the family; NOT evidence; 6 more tests for the multiple-testing count)
+- E1 slope in the top decile of u: -0.010 (t -0.45); top 5%: +0.015 (t +0.50). Extreme-volume moves do not revert.
+- E2 split: 2014-17 c +0.018 (t +0.59); 2018-21 c -0.086 (t -2.16), top-decile slope 2018-21 -0.045 (t -1.58).
+  A sub-period chosen after looking; with 15 tests in total it does not survive any correction, and even taken at
+  face value -0.045 is below the -0.10 needed to pay costs + 0.05R.
+- E3 among |z_k| > 1 moves: slope +0.059 (t 1.76) in the low-volume tercile, +0.001 (t 0.05) in the high tercile.
+  Large moves on THIN volume, if anything, continue a little; the CGW sign, but in the wrong place to trade a fade.
+
+### Verdicts
+- H1 (abnormal-volume 30-minute moves revert over the next 30 minutes / rest of day): NOT SUPPORTED. Primary c =
+  -0.031 (CI [-0.075, +0.015]), no dose-response, placebo-like, 5/8 years. The fade translation is -0.10R net.
+- H2 (Choi-Larsen-Seppi opening price pressure decays over the day): NOT SUPPORTED. The opening half hour, if
+  anything, CONTINUES (b = +0.056, t 1.7, not pre-registered in that direction), and its volume adds nothing.
+- Answer to Volta's recurring diary question ("do spikes reverse?"): at 30-minute resolution on 2014-21 NQ, no - not
+  on heavy volume, not after big moves, not at the open. A strategy that fades spikes has to find a different
+  mechanism (or a finer, order-book-level signal Volta does not have historically).
+
+### What this means for Volta (no trading change made here)
+- Stop generating "fade the spike / first-15-minute reversal" ideas without a new mechanism; this test is their
+  well-powered general case (21k pairs; |c| >= ~0.05 would have been seen) and it is flat.
+- The bar data cannot separate liquidity pressure from information beyond "return x relative volume". The signed-flow
+  version needs aggressor-side volume (bid/ask volume per bar), which Volta has only live, not historically.
+
+### Reusable output
+- tools/volume_features.py -> session_table.csv columns y_open30_relvol, y_open30_z, y_rth_relvol, k_relvol5,
+  k_amihud20 (p_ copies automatic); lookahead test tests/test_volume_features.py; described in idea_lab.COLUMNS_HELP
+  and introspect.py's column list.
+- tools/volume_reversal_study.py reproduces every number above except the exploratory block (END hard-coded to 2021-12-31).
