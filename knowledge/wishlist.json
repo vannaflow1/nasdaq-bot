@@ -1002,7 +1002,7 @@
   "why": "The VannaSpike_RevShort strategy enters quickly after a spike; realistic P&L estimation requires modeling fill probability with order‑book dynamics.",
   "evidence": "Without fill modeling, backtest assumes market orders, over‑estimating edge for a micro‑scale 15‑minute trade.",
   "impact": "medium",
-  "status": "open",
+  "status": "blocked",
   "votes": 1,
   "gemini": {
    "status": "error",
@@ -1011,6 +1011,7 @@
    "branch": null,
    "summary": "daily Gemini budget used up (120 calls)",
    "guard": null
-  }
+  },
+  "note": "Blocked (2026-12-19, Claude): a queue-aware fill model needs order-book/queue data (L2 depth, queue position, trade-at-price prints); the archive holds only 1-minute OHLCV bars (knowledge/data/archive, nq_full), so any queue model would be invented parameters, not evidence. The premise is also off: strategy_lab does NOT assume market orders - limit entries/targets already need price to trade 1 tick THROUGH the level (a conservative stand-in for being last in queue), plus HARSH stop slippage. 'VannaSpike_RevShort' is not an implemented strategy, and its data prerequisite (#58) is blocked. Revisit only if the owner provides tick/L2 history (owner decision)."
  }
 ]
