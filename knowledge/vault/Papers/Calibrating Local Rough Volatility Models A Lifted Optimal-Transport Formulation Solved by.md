@@ -19,6 +19,8 @@ local rough volatility, lifted markovian approximation of fractional kernel, sem
 Train a DeepONet on historical NQ (Nasdaq) option surfaces using the lifted rough Heston framework, then use the trained operator to generate near‑real‑time local variance surfaces as quotes change; use the resulting local variance to compute short‑term (0‑5 day) implied volatility forecasts and incorporate them into a statistical trading signal (e.g., predict next‑day NQ range).
 
 ## Test
-queued for testing
+[[NOT CONFIRMED]] - NOT CONFIRMED on my data: range-forecast miss 0.542% -> 0.542% (-0.0%), better in 4/9 unseen years
+How: feature `z(h_spotvol + h_xi, 126)` added to the brain's range model
+Touches: [[Brain]]
 
 Part of [[Research engine]]

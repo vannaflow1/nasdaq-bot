@@ -1,5 +1,48 @@
 [
 {
+"title": "Public News and the Term Structure of Option-Implied Risk",
+"learned": "Option-implied variance, skewness and kurtosis for S&P 500 options move a lot around public news, especially macro releases, and most of the squared changes (\u224865\u201176%) happen in short news windows that cover only about half of all observations. The 91\u2011day minus 30\u2011day variance slope tends to fall after news (negative directional balance).",
+"concepts": [
+"option-implied variance",
+"risk-neutral skewness",
+"news-window concentration",
+"term-structure slope",
+"macro news impact"
+],
+"relevance": 3,
+"verdict": "queued for testing",
+"url": "https://www.researchsquare.com/article/rs-12059132/v1.pdf?c=1797452455000",
+"date": "2026-12-20"
+},
+{
+"title": "An Analytical Smile-Based Approximation to Volatility Swaps under Local Volatility",
+"learned": "The paper shows that for short\u2011dated volatility swaps under a local\u2011volatility model, the fair swap strike can be approximated by the zero\u2011vanna implied volatility plus a correction that depends only on the ATM implied volatility, its slope (skew) and curvature (convexity). The correction term is analytical and removes most of the error of the na\u00efve zero\u2011vanna estimate.",
+"concepts": [
+"zero\u2011vanna implied volatility",
+"ATM implied volatility skew",
+"volatility swap fair strike",
+"local volatility approximation"
+],
+"relevance": 4,
+"verdict": "NOT CONFIRMED on my data: range-forecast miss 0.531% -> 0.530% (+0.3%), better in 4/9 unseen years",
+"url": "https://arxiv.org/pdf/2612.21867",
+"date": "2026-12-20"
+},
+{
+"title": "State Dependence of the Implied Historical Volatility Spread and SPX Call Returns under a Fixed Initial Delta One Day Hedge",
+"learned": "The paper finds that the predictive power of the spread between implied vol (IV) of a 30\u2011day SPX call and recent historical vol (20\u2011day RV) for next\u2011day call returns depends on the VIX regime: a positive slope in low\u2011VIX periods but a significantly lower (negative) slope when VIX is high, with a difference of \u20130.35 (p\u202f\u2248\u202f5e\u20115). The result holds with various IV/HRV benchmarks but disappears with RV60 or GARCH benchmarks.",
+"concepts": [
+"IV\u2011HRV spread",
+"VIX regime",
+"one\u2011day delta\u2011hedged call",
+"state\u2011dependent return predictability"
+],
+"relevance": 3,
+"verdict": "queued for testing",
+"url": "https://doi.org/10.61173/fe11502",
+"date": "2026-12-20"
+},
+{
 "title": "Quantitative Techniques for Financial Risk Management: A Survey of Value-at-Risk, Portfolio Optimization and Option Pricing Approaches",
 "learned": "The paper is a broad survey of classic risk\u2011management tools\u2014VaR, CVaR, mean\u2011variance optimization, Sharpe ratio, Black\u2011Scholes pricing, stress testing, historical simulation, and technical indicators\u2014highlighting their theories, pros/cons, and research gaps.",
 "concepts": [
@@ -25,7 +68,7 @@
 "Physics\u2011informed DeepONet for neural\u2011operator pricing"
 ],
 "relevance": 3,
-"verdict": "queued for testing",
+"verdict": "NOT CONFIRMED on my data: range-forecast miss 0.542% -> 0.542% (-0.0%), better in 4/9 unseen years",
 "url": "https://arxiv.org/abs/2612.28139v1",
 "date": "2026-12-20"
 },
@@ -4248,51 +4291,6 @@
 "relevance": 1,
 "verdict": "not testable with my data yet",
 "url": "https://doi.org/10.7916/d87p95w7",
-"date": "2026-10-19"
-},
-{
-"title": "The Price of a Smile: Hedging and Spanning in Option Markets",
-"learned": "Using daily S&P 500 index options from 1986 to 1995, the authors test whether options beyond the at-the-money one carry information that the index and ATM option alone cannot replicate. After the 1987 crash, out-of-the-money and in-the-money options (they look out to 4% from the money) clearly add information at any confidence level, while before the crash they were redundant (only 34% confidence). In plain terms, the shape of the smile prices a separate risk such as volatility shocks or jumps, so models that just bend the volatility curve to fit prices miss something.",
-"concepts": [
-"volatility smile",
-"spanning test",
-"stochastic volatility",
-"pricing kernel",
-"1987 crash"
-],
-"relevance": 2,
-"verdict": "NO EDGE: range-forecast miss 0.530% -> 0.532% (-0.3%), better in 3/9 unseen years",
-"url": "https://kops.uni-konstanz.de/server/api/core/bitstreams/c0166dca-3fd1-4a38-9478-f8e97a07692d/content",
-"date": "2026-10-19"
-},
-{
-"title": "Essays in International Finance",
-"learned": "This is a PhD thesis in international finance with three chapters on what drives exchange-rate swings: deviations from interest rate parity, extreme currency moves, and how capital flows respond to them, plus a look at stablecoins as digital currencies meant to avoid exchange-rate volatility. The abstract describes the topics and methods in general terms but reports no concrete numbers or findings.",
-"concepts": [
-"exchange rates",
-"interest rate parity",
-"capital flows",
-"stablecoins",
-"macroprudential policy"
-],
-"relevance": 0,
-"verdict": "not testable with my data yet",
-"url": "https://research.cbs.dk/files/101779241/julian_fernandez_meji_phd_series_15_2024.pdf",
-"date": "2026-10-19"
-},
-{
-"title": "Do Jumps Matter for Volatility Forecasting? Evidence from Energy Markets",
-"learned": "Using high-frequency data on four major energy futures markets from 2007 to 2012, the authors split daily realized volatility into a smooth part and a jump part, and find jumps are common. But when they add separate jump terms to standard HAR volatility forecasting models, forecasts do not get significantly better, in or out of sample, across all four markets, horizons and error measures. In plain terms, recent overall volatility already tells you most of what jumps would add.",
-"concepts": [
-"realized variance",
-"price jumps",
-"HAR model",
-"volatility forecasting",
-"energy futures"
-],
-"relevance": 2,
-"verdict": "NO EDGE: range-forecast miss 0.531% -> 0.531% (+0.0%), better in 5/9 unseen years",
-"url": "https://centaur.reading.ac.uk/48497/1/Do%20Jumps%20Matter%20for%20Volatility%20Forecasting_R1.pdf",
 "date": "2026-10-19"
 }
 ]
