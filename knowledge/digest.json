@@ -1,5 +1,49 @@
 [
 {
+"title": "Quantitative Techniques for Financial Risk Management: A Survey of Value-at-Risk, Portfolio Optimization and Option Pricing Approaches",
+"learned": "The paper is a broad survey of classic risk\u2011management tools\u2014VaR, CVaR, mean\u2011variance optimization, Sharpe ratio, Black\u2011Scholes pricing, stress testing, historical simulation, and technical indicators\u2014highlighting their theories, pros/cons, and research gaps.",
+"concepts": [
+"Value-at-Risk",
+"Conditional VaR (Expected Shortfall)",
+"Mean\u2011Variance Optimization",
+"Black\u2011Scholes Greeks",
+"Stress Testing"
+],
+"relevance": 1,
+"verdict": "",
+"url": "https://doi.org/10.48175/ijarsct-41867",
+"date": "2026-12-20"
+},
+{
+"title": "Calibrating Local Rough Volatility Models: A Lifted Optimal-Transport Formulation Solved by Neural Operators",
+"learned": "The paper proposes a fast, repeatable calibration method for local stochastic volatility models that incorporate rough volatility (e.g., rough Heston). By approximating the fractional variance kernel with a small number of exponential factors, the calibration becomes a finite\u2011dimensional optimal\u2011transport problem whose dual is a Hamilton\u2011Jacobi\u2011Bellman (HJB) PDE. Instead of solving this PDE each time market quotes change, the authors train a physics\u2011informed DeepONet (a neural operator) offline to approximate the whole family of HJB solutions. During live calibration the trained operator is evaluated and differentiated to get surrogate option prices, enabling sub\u2011second intraday recalibration even for 3\u2011 and 5\u2011factor lifted models.",
+"concepts": [
+"Local rough volatility (local rough Heston)",
+"Lifted Markovian approximation of fractional kernel",
+"Semimartingale optimal transport with option\u2011price constraints",
+"Dual HJB equation and explicit spot\u2011variance feedback",
+"Physics\u2011informed DeepONet for neural\u2011operator pricing"
+],
+"relevance": 3,
+"verdict": "queued for testing",
+"url": "https://arxiv.org/abs/2612.28139v1",
+"date": "2026-12-20"
+},
+{
+"title": "Option Pricing with Affine Stochastic Volatility Jump Diffusion Models",
+"learned": "The paper presents a unified affine jump\u2011diffusion framework that combines stochastic volatility (e.g., Heston) with various jump specifications (Merton Gaussian, Kou double\u2011exponential, gamma\u2011volatility, asymmetric\u2011Laplace). It derives the PIDE for pricing and shows how the characteristic function stays exponential\u2011affine, leading to Riccati ODEs that can be solved by Fourier methods or finite\u2011difference/quadrature when closed\u2011form isn\u2019t available.",
+"concepts": [
+"Affine jump\u2011diffusion",
+"Riccati equations for characteristic function",
+"Fourier pricing vs. PIDE",
+"Separate/combined price\u2011vol jumps"
+],
+"relevance": 2,
+"verdict": "",
+"url": "https://etamaths.com/ijaa/article/24-400/ijaa-24-400.pdf",
+"date": "2026-12-20"
+},
+{
 "title": "Forecasting Realized Volatility from Option Prices: A Structural Approach",
 "learned": "Incorporating risk\u2011preferences into option\u2011implied vol (e.g., adjusting the VIX for skew and risk\u2011aversion) yields a forecast of realized S&P 500 volatility that outperforms the raw VIX and many standard time\u2011series models, especially during recessions. The resulting variance risk premium reacts instantly to market shocks and predicts future excess returns, making it a potential signal for variance\u2011swap trades.",
 "concepts": [
@@ -25,7 +69,7 @@
 "bias correction"
 ],
 "relevance": 3,
-"verdict": "queued for testing",
+"verdict": "DOESN'T FIT MY DATA - The required daily VIX1D proxy from options_pack and the l_bot realized trade profit (log next\u2011day move \u00d7 gamma ratio) are not among the available columns.",
 "url": "https://doi.org/10.5281/zenodo.25365798",
 "date": "2026-12-20"
 },
@@ -4249,50 +4293,6 @@
 "relevance": 2,
 "verdict": "NO EDGE: range-forecast miss 0.531% -> 0.531% (+0.0%), better in 5/9 unseen years",
 "url": "https://centaur.reading.ac.uk/48497/1/Do%20Jumps%20Matter%20for%20Volatility%20Forecasting_R1.pdf",
-"date": "2026-10-19"
-},
-{
-"title": "The impact of Covid-19 on G7 stock markets volatility: Evidence from a ST-HAR model",
-"learned": "Using a smooth-transition HAR volatility model, which lets volatility behave differently once the market slides into a crisis regime, the authors find that every G7 stock market and every business sector switched into a crisis regime during Covid-19, though how hard and when differed. Health Care and Consumer Services were hit worst, Technology was hit last and least (lockdowns pushed people online), and the US and UK were the most affected countries. Markets reacted to Covid more like a financial crisis than like earlier pandemics.",
-"concepts": [
-"smooth-transition HAR",
-"volatility regimes",
-"Covid-19 crisis",
-"sector volatility",
-"G7 stock markets"
-],
-"relevance": 1,
-"verdict": "NO EDGE: range-forecast miss 0.529% -> 0.531% (-0.3%), better in 1/9 unseen years",
-"url": "https://doi.org/10.1016/j.irfa.2021.101671",
-"date": "2026-10-19"
-},
-{
-"title": "Dynamics in the VIX Complex",
-"learned": "This paper models the 'VIX complex': the VIX itself, the curve of VIX futures (summarised by its level, slope and curvature), and the exchange-traded products that hold those futures. It finds evidence that buying and selling in VIX ETPs moves the VIX futures curve, but no evidence that it moves the VIX index itself. In plain terms, VIX ETP flows can distort the futures you trade, while the spot fear gauge is still driven by S&P 500 option prices.",
-"concepts": [
-"VIX futures term structure",
-"VIX ETPs",
-"level slope curvature factors",
-"volatility demand"
-],
-"relevance": 1,
-"verdict": "not testable with my data yet",
-"url": "https://doi.org/10.2139/ssrn.3723728",
-"date": "2026-10-19"
-},
-{
-"title": "Equilibrium Effects of Intraday Order-Splitting Benchmarks",
-"learned": "This is a theory paper (no market data) that models big institutions slicing their orders through the day to track TWAP or VWAP benchmarks, a style the authors note makes up roughly half of institutional trading. In the model, a net buy (sell) imbalance in these sliced orders pushes prices up (down) at the open, and that price pressure then fades over the session, so prices drift against the opening push on average. Tracking these benchmarks also makes the market less liquid and more volatile than if the same investors only cared about where they ended the day.",
-"concepts": [
-"TWAP/VWAP order splitting",
-"intraday price pressure",
-"market liquidity",
-"equilibrium model",
-"institutional execution"
-],
-"relevance": 1,
-"verdict": "TRANSLATION FAILED - RuntimeError: free AI daily limit reached",
-"url": "https://arxiv.org/pdf/1803.08336",
 "date": "2026-10-19"
 }
 ]

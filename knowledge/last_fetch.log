@@ -1,13 +1,13 @@
-scanned 0 papers, queued 0, queue size 9 []
+scanned 0 papers, queued 0, queue size 6 []
 model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
-read (3*): Empirical Audit of Intraday Signals and 0DTE Options on SPY: A Pre-Reg
+read (2*): Option Pricing with Affine Stochastic Volatility Jump Diffusion Models
 model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
-skip (2*): Date-Only Financial Headlines for End-of-Day Equity Tail Volatility Al
+read (3*): Calibrating Local Rough Volatility Models: A Lifted Optimal-Transport 
 model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
-read (4*): Forecasting Realized Volatility from Option Prices: A Structural Appro
-read 3, AI units today 1327/7000
-curiosity asked: Strategy: LowGex_VRP_Exp70Break_GapFill_Confluent
-tested: Strategy: LowGex_VRP_Exp70Break_GapFill_Confluent - Low deal -> NOT CONFIRMED on my data: too few trades (3 in 2014-2023, need 150). in-sample 2014-2023: 
-tested: Compare the variance‑reduction performance of a 1‑month vari -> DOESN'T FIT MY DATA - The dataset lacks a direct daily fair variance‑swap rate or the nece
-tested: Compute a risk‑adjusted implied variance (e.g., VIX correcte -> NOT CONFIRMED on my data: 688 signal days, hit 58.6% (always-long 58.6%), strategy +4.2 bp
-testing used 574 AI units
+read (1*): Quantitative Techniques for Financial Risk Management: A Survey of Val
+read 3, AI units today 2463/7000
+curiosity asked: Strategy: LowGex_Exp90Break_GapFill_PWTail
+tested: Strategy: LowGex_Exp90Break_GapFill_PWTail - On low‑gamma da -> NOT CONFIRMED on my data: too few trades (1 in 2014-2023, need 150). in-sample 2014-2023: 
+translation retry later: translator JSON not closed
+tested: Test whether the convexity illusion described (apparent prem -> DOESN'T FIT MY DATA - The required daily VIX1D proxy from options_pack and the l_bot reali
+testing used 591 AI units

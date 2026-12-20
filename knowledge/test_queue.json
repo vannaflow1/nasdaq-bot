@@ -1,18 +1,19 @@
 [
  {
-  "id": "openalex:W4416694506",
-  "title": "A machine learning approach to risk based asset allocation in portfolio optimization",
-  "idea": "Train an LSTM on the daily log\u2011implied\u2011move series (l_impl, l_bot) and market\u2011state features (event_prem, term, skew) to forecast next\u2011day volatility, then feed the forecast into a differentiable risk\u2011budgeting layer that caps the NQ exposure when forecast volatility exceeds a threshold, rebalancing daily.",
+  "id": "arxiv:2612.28139v1",
+  "title": "Calibrating Local Rough Volatility Models: A Lifted Optimal-Transport Formulation Solved by Neural Operators",
+  "idea": "Train a DeepONet on historical NQ (Nasdaq) option surfaces using the lifted rough Heston framework, then use the trained operator to generate near\u2011real\u2011time local variance surfaces as quotes change; use the resulting local variance to compute short\u2011term (0\u20115\u202fday) implied volatility forecasts and incorporate them into a statistical trading signal (e.g., predict next\u2011day NQ range).",
   "relevance": 3,
   "added": "2026-12-20",
   "hunt": null
  },
  {
-  "id": "openalex:W7252871790",
-  "title": "Empirical Audit of Intraday Signals and 0DTE Options on SPY: A Pre-Registered Validation Framework Against Friction, Noise, and Selection Bias",
-  "idea": "Test whether the convexity illusion described (apparent premium capture of +13\u201120% at VIX1D\u00d71.0 but negative at the observed multiplier ~1.45) can be replicated using the daily \"VIX1D\" proxy from the options_pack and the realized trade profit from l_bot (log next\u2011day move \u00d7 gamma ratio). Compare profitability assuming a fixed premium capture versus the actual multiplier derived from implied\u2011move/IV ratio.",
+  "id": "openalex:W4416694506",
+  "title": "A machine learning approach to risk based asset allocation in portfolio optimization",
+  "idea": "Train an LSTM on the daily log\u2011implied\u2011move series (l_impl, l_bot) and market\u2011state features (event_prem, term, skew) to forecast next\u2011day volatility, then feed the forecast into a differentiable risk\u2011budgeting layer that caps the NQ exposure when forecast volatility exceeds a threshold, rebalancing daily.",
   "relevance": 3,
   "added": "2026-12-20",
-  "hunt": null
+  "hunt": null,
+  "attempts": 1
  }
 ]

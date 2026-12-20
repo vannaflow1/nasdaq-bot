@@ -13,7 +13,7 @@ The authors backtest a simple 1-day Value-at-Risk (the loss size you expect to e
 Useful reminder that a 1-day implied move beats a 30-day IV for sizing next-day risk, which matches how Volta already prices the next-day move; preliminary evidence and abstract only.
 
 ## Concepts
-value-at-risk, [[vix1d]], implied vs historical volatility, [[tail risk]], [[0DTE options]]
+[[value-at-risk]], [[vix1d]], implied vs historical volatility, [[tail risk]], [[0DTE options]]
 
 ## Idea
 Short-dated implied vol as a risk forecaster: add the raw options-priced next-day move (straddle) to the next-day NQ range forecast on top of the existing inputs.

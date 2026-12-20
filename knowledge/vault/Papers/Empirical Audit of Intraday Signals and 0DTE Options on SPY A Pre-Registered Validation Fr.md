@@ -19,6 +19,6 @@ The paper directly evaluates SPY 0‑DTE option strategies, which is core to our
 Test whether the convexity illusion described (apparent premium capture of +13‑20% at VIX1D×1.0 but negative at the observed multiplier ~1.45) can be replicated using the daily "VIX1D" proxy from the options_pack and the realized trade profit from l_bot (log next‑day move × gamma ratio). Compare profitability assuming a fixed premium capture versus the actual multiplier derived from implied‑move/IV ratio.
 
 ## Test
-queued for testing
+[[DOESN'T FIT]] - DOESN'T FIT MY DATA - The required daily VIX1D proxy from options_pack and the l_bot realized trade profit (log next‑day move × gamma ratio) are not among the available columns.
 
 Part of [[Research engine]]

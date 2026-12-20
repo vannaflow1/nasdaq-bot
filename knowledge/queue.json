@@ -1,39 +1,5 @@
 [
  {
-  "id": "openalex:W7252477828",
-  "title": "Option Pricing with Affine Stochastic Volatility Jump Diffusion Models",
-  "abstract": "Affine stochastic volatility jump diffusion models price European claims while allowing stochastic volatility, discontinuous returns, skewness, and simultaneous jumps in prices and volatility. We formulate the risk-neutral model, derive the infinitesimal generator and the pricing partial integro-differential equation, and prove the exponential-affine transform formula. The transform is specialised to Merton, Kou double-exponential, Duffie\u2013Pan\u2013Singleton, gamma-volatility, and asymmetric-Laplace jumps. Finite-difference and quadrature schemes are given when the Riccati system or Fourier inversion is not closed form, with stability conditions under monotonicity and consistency. Numerical comparisons cover European, barrier, and Asian calls.",
-  "url": "https://etamaths.com/ijaa/article/24-400/ijaa-24-400.pdf",
-  "source": "OpenAlex",
-  "date": "2026-12-15",
-  "score": 14,
-  "queued": "2026-12-20",
-  "text_file": "knowledge/papers/openalex_W7252477828.txt"
- },
- {
-  "id": "arxiv:2612.28139v1",
-  "title": "Calibrating Local Rough Volatility Models: A Lifted Optimal-Transport Formulation Solved by Neural Operators",
-  "abstract": "We develop a method for repeatedly calibrating local stochastic volatility models to European option prices using rough Heston as a reference model. A finite-factor Markovian approximation of the rough variance dynamics leads to a semimartingale optimal transport problem with option prices as equality constraints and deviations from the reference characteristics as a cost. We derive the dual Hamilton-Jacobi-Bellman equation and an explicit feedback formula for the optimal spot variance. A physics-informed DeepONet learns the family of dual solutions offline. Differentiating the learned operator with respect to the dual variables gives a pricing map that can be reused as quotes change. We test the method on model-generated quotes for local Heston and three- and five-factor local lifted Heston models. Independent simulations of the recovered models indicate good agreement with target option prices across a range of parameter regimes.",
-  "url": "https://arxiv.org/abs/2612.28139v1",
-  "pdf": "https://arxiv.org/pdf/2612.28139v1",
-  "source": "arXiv",
-  "date": "2026-12-17",
-  "score": 13,
-  "queued": "2026-12-20",
-  "text_file": "knowledge/papers/arxiv_2612.28139v1.txt"
- },
- {
-  "id": "openalex:W7251697500",
-  "title": "Quantitative Techniques for Financial Risk Management: A Survey of Value-at-Risk, Portfolio Optimization and Option Pricing Approaches",
-  "abstract": "Quantitative financial risk management has grown over roughly seven decades into a broad collection of methods for measuring, pricing and controlling the uncertainty attached to investment portfolios. This paper surveys the core methods on which present-day quantitative risk analysis rests: Value-at-Risk (VaR) and Conditional Value-at-Risk (CVaR) for downside exposure, Markowitz mean\u2013variance optimization, the Sharpe ratio for risk-adjusted evaluation, the Black\u2013Scholes\u2013Merton model for option valuation, regulatory stress testing and scenario analysis, historical simulation, and technical indicators such as moving averages and the Relative Strength Index (RSI) for short-horizon monitoring. For every method we outline the underlying theory, summarise what published studies report about its strengths and weaknesses, and compare the methods by purpose, input data, procedure and typical use. We then identify open problems: the absence of a universally best VaR estimator, the sensitivity of portfolio optimization to estimation error, the lack of a shared framework for building stress scenarios, the weak formal link between technical indicators and loss measurement, and the scarcity of work on combining these tools inside a transparent, auditable software platform. The paper reports no new experiments; it is intended as a single critical reference for students and practitioners who design or evaluate risk-analysis systems.",
-  "url": "https://doi.org/10.48175/ijarsct-41867",
-  "source": "OpenAlex",
-  "date": "2026-12-14",
-  "score": 13,
-  "queued": "2026-12-20",
-  "text_file": "knowledge/papers/openalex_W7251697500.txt"
- },
- {
   "id": "openalex:W7252898777",
   "title": "State Dependence of the Implied Historical Volatility Spread and SPX Call Returns under a Fixed Initial Delta One Day Hedge",
   "abstract": "This paper uses 2,767 daily observations from 2014 to 2024 to examine the relationship between the difference between implied volatility and historical volatility and the next-day return of SPX call options, as well as whether this relationship changes with the VIX state. For each day, a call option with a remaining term of approximately 30 days is selected, and it is held from the closing price of the current day until the closing price of the next trading day. During the holding period, the initial Delta is fixed and no rebalancing is performed. The benchmark spread is the implied volatility of the call option minus the historical volatility calculated based on the returns of the previous 20 trading days on the selected date. The mixed regression coefficient is not statistically significant. The slope in the low VIX state is positive, while the difference between the high VIX and low VIX states is -0.350550 (p = 0.000057). Adding the difference between the implied volatility of the call and put options as an indicator still makes this difference significant. The historical VIX threshold, sample selection test, and EWMA benchmark also maintain the significance of this difference. The slope difference under the RV60 and GARCH benchmarks did not reach the statistical significance level, indicating that the results would vary depending on the choice of volatility benchmark. The current findings are limited to the within-sample correlations, and the causal mechanism and actual trading profitability still need to be verified.",
