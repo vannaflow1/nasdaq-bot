@@ -19,6 +19,8 @@ iv‑hrv spread, vix regime, one‑day delta‑hedged call, state‑dependent re
 Construct a daily signal = (IV_30d_call – RV_20d) * I(VIX < threshold) – (IV_30d_call – RV_20d) * I(VIX ≥ threshold) and go long the delta‑neutral, one‑day‑held SPX call when the signal is positive, short when negative; evaluate profitability and Sharpe using the Volta daily dataset.
 
 ## Test
-queued for testing
+[[NOT CONFIRMED]] - NOT CONFIRMED on my data: 2267 signal days, hit 49.2% (always-long 56.4%), strategy -5.7 bps/day vs +1.4 for the same average exposure held constantly -> timing adds -7.0 bps/day, t=-2.28, positive in 2/10 years
+How: long/short on `(iv30 - rv20) * where(vix < 20, 1, -1)` (positive = signal on)
+Touches: [[Options nerd]]
 
 Part of [[Research engine]]
