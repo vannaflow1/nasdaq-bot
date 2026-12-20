@@ -1,0 +1,1258 @@
+Calibrating Local Rough Volatility Models:
+A Lifted Optimal-Transport Formulation Solved by Neural Operators
+Liexin Cheng1,2 Xue Cheng2 Shuaiqiang Liu1
+1Mathematical Institute, Utrecht University 2School of Mathematical Sciences, Peking University
+Abstract
+We develop a method for repeatedly calibrating local stochastic volatility models to European
+option prices using rough Heston as a reference model. A finite-factor Markovian approximation
+of the rough variance dynamics leads to a semimartingale optimal transport problem with option
+prices as equality constraints and deviations from the reference characteristics as a cost. We
+derive the dual Hamilton–Jacobi–Bellman equation and an explicit feedback formula for the
+optimal spot variance. A physics-informed DeepONet learns the family of dual solutions offline.
+Differentiating the learned operator with respect to the dual variables gives a pricing map that
+can be reused as quotes change. We test the method on model-generated quotes for local Heston
+and three- and five-factor local lifted Heston models. Independent simulations of the recovered
+models indicate good agreement with target option prices across a range of parameter regimes.
+Contents
+1 Introduction 2
+2 Local rough Heston and its Markovian lift 3
+2.1 Local rough Heston dynamics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+2.2 Lifted approximation of rough Heston model . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+3 Calibration of local lifted Heston model 5
+3.1 Primal formulation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+3.2 Dual formulation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+3.3 Reduction to the local Heston case . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+4 Neural operator solution of the lifted HJB 8
+4.1 Offline training of DeepONet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+4.2 Online calibration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+4.3 Error analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+5 Numerical experiments 13
+5.1 Experiment settings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+5.2 Calibration of local Heston model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+5.3 Calibration of local lifted Heston model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+5.4 Online calibration cost . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+6 Conclusions 18
+A Heston dual variables and calibrated surfaces 19
+1
+arXiv:2612.28139v1 [q-fin.CP] 17 Dec 2026
+1 Introduction
+Option-pricing models should reconcile observed market prices with a consistent specification of
+future dynamics. Calibration errors affect valuation, hedging, and risk measurement, while changing
+quotes require repeated recalibration. A practical intraday calibration method should therefore
+balance price consistency, modeling flexibility, and computational cost.
+Local volatility models fit the option smile through a spot volatility that depends on time and
+the underlying price. Dupire (1994) recovers this coefficient from a smooth European option price
+surface, and Derman and Kani (1994) construct an implied tree from option prices. Stochastic
+volatility models such as Heston and SABR give volatility its own dynamics (Heston, 1993; Hagan
+et al., 2002). Local stochastic volatility (LSV) models use a local multiplier to fit the vanilla smile
+while retaining a stochastic volatility factor. In an early example, Jex et al. (1999) multiply Heston
+volatility by a function of spot and time to price exotic options consistently with the vanilla smile.
+Ren et al. (2007) extend Dupire’s local volatility model with a stochastic volatility factor in their
+embedded local volatility model. Later, Guyon and Henry-Labord`ere (2012) develop a particle
+method for multifactor LSV calibration, including models with stochastic interest rates.
+Meanwhile, another line of work uses rough volatility models to capture the behavior of mar-
+ket implied volatility at short maturities (Livieri et al., 2018). Gatheral et al. (2018) document
+roughness in log-volatility and find that a rough fractional stochastic volatility model improves
+forecasts of realized volatility. Bayer et al. (2016) introduce rough Bergomi, in which a fractional
+kernel drives the forward variance dynamics. Rough Heston incorporates a fractional kernel into
+the square-root variance dynamics and arises as a scaling limit of a Hawkes-based market model
+(El Euch et al., 2018; El Euch and Rosenbaum, 2019).
+Option prices constrain the dynamics of a local model without uniquely determining them. A
+reference model guides the choice among models that match market option prices. Avellaneda et al.
+(1997) select a calibrated pricing law by minimizing relative entropy to a reference law. Tan and
+Touzi (2013) develop the framework of optimal transport under controlled stochastic dynamics. For
+LSV calibration, Guo et al. (2022b) penalize deviations of the drift and covariance from their values
+under the reference dynamics and impose observed option prices as equality constraints. Related
+applications include joint SPX and VIX calibration, with a Heston reference in the numerical
+examples (Guo et al., 2022a), and local volatility calibration with stochastic rates (Joseph et al.,
+2026). Benamou et al. (2024) develop an entropic time discretization that uses a multimarginal
+Sinkhorn algorithm.
+Specifically, in the formulation of Guo et al. (2022b), exact LSV calibration relative to a stochas-
+tic volatility reference model leads to a dual problem governed by a nonlinear Hamilton–Jacobi–
+Bellman (HJB) equation. At each dual-gradient evaluation, their numerical implementation uses
+alternating-direction implicit finite differences to solve this partial differential equation (PDE) and
+the associated linear pricing equations.
+In these transport methods, updating the option quotes changes the price constraints and
+requires another calibration solve. Repeating the PDE solves or transport iterations at each update
+can make intraday recalibration costly. Calibrating an LSV model with rough volatility poses a
+separate difficulty because its variance depends on its history. Approximating that dependence
+with several Markov factors adds state variables to the calibration problem. At a fixed resolution
+per coordinate, the number of points on a full spatial grid grows exponentially with the state
+dimension. This makes a direct extension of the finite-difference solvers impractical for lifts with
+several factors.
+Brigo and Lucic (2026) transform the conditional spot-density equation for local stochastic
+rough volatility into a pathwise Fokker–Planck equation and use it to formulate a Rao–Blackwellized
+2
+leverage update from a smooth option-price surface. Our transport formulation takes a finite set
+of option prices as equality constraints.
+In this paper, we take rough Heston as the reference model and develop a neural-operator
+method for calibrating the resulting LSV model, which we call local rough Heston. To facilitate
+intraday recalibration, we train a physics-informed DeepONet (Lu et al., 2021; Wang et al., 2021b)
+to approximate the family of HJB solutions indexed by the dual vector. Differentiating the trained
+operator with respect to the dual inputs gives surrogate option prices. For a fixed reference model
+and instrument grid, we reuse this operator to fit new quotes by updating the dual vector within
+the training domain.
+To formulate local rough Heston calibration as a finite-dimensional Markovian problem, we
+approximate the Volterra kernel in the rough Heston variance equation by a finite sum of expo-
+nentials (Abi Jaber, 2019). Each variance factor in this lift adds a state variable to the dual HJB
+equation. We train DeepONet at sampled space–time points and thus avoid a full spatial grid. In
+our experiments, we use up to five variance factors, giving a six-dimensional spatial state including
+log-price.
+Our contributions are as follows:
+1. A lifted formulation for local rough Heston calibration. At a fixed factor count,
+we derive the finite-dimensional dual HJB and obtain an explicit feedback formula for the
+optimal spot variance. The calibrated model retains the reference variance-factor dynamics
+and spot–factor covariances.
+2. An offline operator-learning framework for recalibration. We train DeepONet to
+approximate the family of HJB solutions over dual inputs and reuse the trained operator to
+fit new quotes. We use temporal masking and a jump term in the training loss to handle
+discontinuities in the HJB solution at option maturities. The timing experiment demonstrates
+fast recalibration using neural prices, with mean calibration times of 0.551 s for local Heston
+and 0.993 s for local lifted Heston.
+3. Calibration results for local Heston and local lifted Heston. We evaluate local Heston
+and three- and five-factor local lifted Heston models under multiple target scenarios. We
+report neural-price fitting errors and assess the recovered models by independent simulation
+on the same option grid. For the lifted full-change targets, the recovered models give mean
+absolute implied-volatility errors of 118.88 and 136.08 basis points for three and five factors,
+respectively.
+The paper is organized as follows. Section 2 introduces the local rough Heston dynamics and
+their Markovian lift. Section 3 derives the calibration dual, and Section 4 develops the neural
+operator and analyzes its pricing errors. Section 5 presents the numerical results and fitting times.
+Section 6 summarizes the findings.
+2 Local rough Heston and its Markovian lift
+2.1 Local rough Heston dynamics
+Let (Ω,F, Q) be a risk-neutral probability space with a filtration {Ft}0≤t≤T satisfying the usual
+conditions. The normalized log-price Zt = log(St/S0) and variance Vt satisfy
+dZt =
+(︁
+r − q − 1 2σ2 t )︁ dt + σt dW Z t ,
+Vt = V0 +
+∫︂ t
+0
+K(t − s) κ(θ − Vs) ds +
+∫︂ t
+0
+K(t − s) ν
+√︁
+Vs dW V s . (1)
+Here r and q are the constant interest rate and dividend yield, and σt = σ(t, Zt, Vt) for a nonnega-
+tive, deterministic, measurable function σ. The Brownian motions W Z and W V drive the log-price
+3
+and variance, respectively, and satisfy
+dW Z t = ρt dW V t +
+√︂
+1 − ρ2 t dW ⊥ t ,
+where W V and W ⊥ are independent Brownian motions with respect to {Ft} and (ρt)0≤t≤T is a
+progressively measurable process with values in [−1, 1].
+The variance equation follows El Euch and Rosenbaum (2019). The fractional kernel is K(t) =
+tH−1/2/Γ(H + 1/2), with Hurst parameter H ∈ (0, 1/2). The positive parameters κ, θ, and ν are
+the mean-reversion speed, long-run variance level, and volatility of volatility, respectively. We take
+V0 > 0 and assume that V is continuous, nonnegative, and adapted to the completed filtration
+generated by W V .
+For K ≡ 1, the Volterra equation reduces to the Cox–Ingersoll–Ross variance dynamics of
+Heston (1993),
+dVt = κ(θ − Vt) dt + ν
+√︁
+Vt dW V t . (2)
+2.2 Lifted approximation of rough Heston model
+Following Abi Jaber (2019), we construct a finite-dimensional Markovian approximation of (1)
+using an exponential-kernel representation. With a = H + 1 2 ∈ ( 1 2, 1), its Laplace representation is
+K(t) =
+∫︂ ∞
+0
+e−xt µ( dx), µ( dx) = x−a
+Γ(a)Γ(1 − a) dx.
+Replacing the positive measure µ by n weighted atoms gives
+K(t) ≈ Kn(t) =
+n∑︂
+i=1
+wi e−xit,
+where wi > 0 are weights and xi > 0 are decay rates. For the fractional kernel, the geometric-
+partition rule with rn = 1 + 10 n−0.9 gives
+wi = (r1−a n − 1) r(1−a)(i−1−n/2) n Γ(a) Γ(2 − a) , xi = (1 − a)(r2−a n − 1) ri−1−n/2 n (2 − a)(r1−an − 1) ,
+for i = 1, . . . , n.
+Let Vt = (V 1 t , . . . , V n t ) collect the variance factors and set Xt = (Zt, Vt). The aggregate variance
+Vt = V (t, Vt) is the affine functional
+V (t, Vt) = gn 0 (t) +
+n∑︂
+i=1
+wi V i t ,
+with deterministic input curve
+gn 0 (t) = V0 + κθ
+n∑︂
+i=1
+wi
+1 − e−xit
+xi
+,
+The corresponding variance-factor dynamics are
+dV i t = (︁ −xiV i t − κV (t, Vt) )︁ dt + ν √︁ V (t, Vt) dW V t , i = 1, . . . , n, V i 0 = 0.
+The factors share the Brownian driver W V and have distinct decay rates. Their joint state gives
+a finite-dimensional Markov representation of the approximated Volterra dynamics.
+4
+With spot variance V (t, Vt) and constant correlation ¯ρ, this is the affine lifted Heston model.
+Replacing its spot variance by the calibrated feedback gives a local lifted Heston model. At finite
+n, both are diffusion models rather than exact rough Heston dynamics.
+For the geometric partition above, Abi Jaber (2019, Theorem A.2) shows that the lifted variance
+processes V (t, Vt) converge weakly to the variance process in (1) on C([0, T ]) with the uniform
+topology as n → ∞ through even integers.
+3 Calibration of local lifted Heston model
+At a fixed factor count, we calibrate the local spot variance while retaining the reference variance-
+factor dynamics. We first formulate the primal calibration problem, derive its dual HJB and explicit
+feedback, and then specialize the formulation to local Heston.
+3.1 Primal formulation
+Fix a horizon T > 0 and use the n-factor lifted Heston model of Section 2.2 to approximate the
+rough Heston variance dynamics. The lifted state Xt = (Zt, Vt) has dimension d = n+1 and initial
+point x0 = (0, 0). This lifted Heston reference model has spot variance V (t, Vt) and constant
+correlation ¯ρ ∈ (−1, 1).
+We retain the lifted variance-factor dynamics and spot–factor covariances while calibrating the
+spot variance as a function of the lifted state. At x = (z, v), write v = V (t, v) > 0, b = σ2(t, x) ≥
+¯ρ2v, and 1 = (1, . . . , 1)⊤ ∈ Rn. The drift vector and diffusion matrix are
+α(t, v; b) =
+⎛
+⎜⎜⎜⎝
+r − q − b/2
+−x1v1 − κv
+...
+−xnvn − κv
+⎞
+⎟⎟⎟⎠ , Σ(t, v; b) = (︃ ¯ρ√v √︁ b − ¯ρ2v ν√v 1 0 )︃ .
+With bt = σ2 t , the controlled lifted dynamics are
+dXt = α(t, Vt; bt) dt + Σ(t, Vt; bt)
+(︃ dW V t
+dW ⊥ t
+)︃
+.
+For σt > 0, the correlation takes the form ρt = ¯ρ
+√︁
+V (t, Vt)/σt. The instantaneous covariance
+matrix is
+β(t, v; b) = Σ(t, v; b)Σ(t, v; b)⊤ =
+(︃ b ¯ρνv 1⊤
+¯ρνv 1 ν2v 11⊤
+)︃
+.
+The admissible drift–covariance pairs form the set
+Γ(t, v) :=
+{︁
+(α(t, v; b), β(t, v; b)) : b ≥ ¯ρ2v }︁ .
+Only β11 is free; it also determines the spot drift. Let P denote the laws of these lifted dynamics
+with integrable drift and covariance. Under P ∈ P, write their characteristics as αP t and βP t .
+For m European claims with maturities τi ∈ (0, T ], where T = maxi τi, let Gi : Rd → R be their
+payoff functions with discounting included, and let ci = cmkt i be their market prices. The theoretical
+duality argument uses the bounded-continuous-payoff setting of Guo et al. (2022b); the call-option
+computations use a truncated spatial domain. Write c = (ci)m i=1, τ = (τi)m i=1, G = (Gi)m i=1, and
+µ0 = δx0. The calibration-consistent laws form the set
+P(µ0, τ, c, G) :=
+{︂
+P ∈ P : P ◦ X−1 0 = µ0, EP[Gi(Xτi)] = ci, i = 1, . . . , m }︂ .
+5
+Following Guo et al. (2022b), fix p > 1 and set Ap = 1/(p + 1), Bp = 1/(p − 1), and Cp =
+−2p/(p2 − 1). Define the penalty
+H(x, ¯x, s) =
+⎧
+⎨
+⎩
+Ap
+(︂x − s
+¯x − s
+)︂1+p
++ Bp
+(︂x − s
+¯x − s
+)︂1−p
++ Cp x > s, ¯x > s,
++∞ otherwise
+,
+For fixed ¯x > s, the penalty H(·, ¯x, s) is nonnegative and strictly convex on (s,∞), attaining its
+unique global minimum of zero at x = ¯x. For a penalty scale cs > 0, the running cost is
+F (t, x, α, β) =
+{︄
+cs · H(β11, v, ¯ρ2v) (α, β) ∈ Γ(t, v),
++∞ otherwise .
+With this cost and the observed-price constraints, the primal problem is
+V = inf
+P∈P(µ0,τ,c,G)
+EP
+∫︂ T
+0
+F (t, Xt, αP t , βP t ) dt. (3)
+We call (3) feasible if P(µ0, τ, c, G) is nonempty and V < ∞. Let Ploc(µ0, τ, c, G) be the subset
+of P(µ0, τ, c, G) under which X is a Markov diffusion with characteristics αP(t, Xt) and βP(t, Xt).
+Under the assumptions of Guo et al. (2022b, Proposition 3.5), restricting the calibrated laws to the
+Markovian class leaves the primal value unchanged. Thus
+V = inf
+P∈Ploc(µ0,τ,c,G)
+EP
+∫︂ T
+0
+F
+(︁
+t, Xt, αP(t, Xt), βP(t, Xt) )︁ dt.
+3.2 Dual formulation
+We use the semimartingale duality framework of Guo et al. (2022b) for the local lifted Heston
+calibration problem. Let λ = (λi)m i=1 ∈ Rm be the dual vector associated with the market-price
+constraints, and let δτi denote the Dirac measure in time at τi. The subscript in ϕλ records the
+dependence of the HJB solution on λ through the equation below.
+Proposition 3.1. Under the regularity conditions of Guo et al. (2022b, Proposition 3.7) and
+assuming feasibility of (3), the dual and primal values coincide:
+V = sup
+λ∈Rm
+{︄ m∑︂
+i=1
+λici −
+∫︂
+Rd
+ϕλ(x, 0) µ0( dx)
+}︄
+, (4)
+where ϕλ is the viscosity solution of the HJB equation
+∂tϕλ +
+m∑︂
+j=1
+λjGjδτj + (r − q)∂zϕλ +
+n∑︂
+i=1
+(−xivi − κv)∂viϕλ
++ ¯ρνv
+n∑︂
+i=1
+∂zviϕλ + ν2v 2
+n∑︂
+i,j=1
+∂vivjϕλ
++ sup
+b>¯ρ2v
+{︁ b
+2(∂zzϕλ − ∂zϕλ) − csH(b, v, ¯ρ2v) }︁ = 0, (5)
+6
+for v = V (t, v) > 0, with terminal right trace ϕλ(·, T +) = 0. Where the required spatial derivatives
+exist, the supremum in (5) is attained at
+β∗ 11 = v
+⎡
+⎣¯ρ2 + (1 − ¯ρ2)
+(︄
+Dσ +
+√︁
+D2σ + 4
+2
+)︄1/p⎤
+⎦ ,
+Dσ = (1 − ¯ρ2)v(∂zzϕλ − ∂zϕλ) 2cs .
+(6)
+Proof. By Guo et al. (2022b, Proposition 3.7), the dual value has the representation (4), where ϕλ
+is the viscosity solution of
+∂tϕλ +
+m∑︂
+i=1
+λiGiδτi + F ∗(︁ t, x,∇xϕλ, 1 2∇2 xϕλ )︁ = 0, 0 < t < T. (7)
+Here F ∗ denotes the convex conjugate of F with respect to the drift and covariance variables (α, β).
+Its arguments are a vector a = (a1, . . . , ad) ∈ Rd paired with α, and a matrix M = (Mij) ∈ Sd
+paired with β through tr(βM). The space Sd consists of real symmetric d × d matrices. In (7),
+these arguments are a = ∇xϕλ and M = 1 2∇2 xϕλ, respectively.
+For x = (z, v1, . . . , vn), define the conjugate by the supremum below. The affine constraints Γ
+give its scalar reduction:
+F ∗(t, x, a, M) := sup
+(α,β)∈Γ(t,v)
+{α · a + tr(βM) − F (t, x, α, β)} (8)
+= (r − q)a1 +
+n∑︂
+i=1
+(−xivi − κv)ai+1
++ 2¯ρνv
+n∑︂
+i=1
+M1,i+1 + ν2v
+n∑︂
+i,j=1
+Mi+1,j+1
++ sup
+b>¯ρ2v
+{(M11 − a1/2)b − csH(b, v, ¯ρ2v)}.
+To evaluate the remaining scalar supremum, set ℓ = M11 − a1/2 and ∆ = (1 − ¯ρ2)v > 0. The
+change of variable b = ¯ρ2v + ∆y, y > 0, gives the scalar objective
+g(y) = ¯ρ2vℓ + ∆ℓy − cs
+[︃ y1+p
+p + 1 + y1−p p − 1 − 2p p2 − 1 ]︃ .
+Strict concavity gives a unique maximizer y∗ > 0, determined by yp ∗ − y−p ∗ = ∆ℓ/cs. Substituting
+b∗ = ¯ρ2v + ∆y∗ gives the explicit conjugate value
+F ∗(t, x, a, M) = (r − q)a1 +
+n∑︂
+i=1
+(−xivi − κv)ai+1
++ 2¯ρνv
+n∑︂
+i=1
+M1,i+1 + ν2v
+n∑︂
+i,j=1
+Mi+1,j+1 + ¯ρ2vℓ
++ cs
+[︃ p
+p + 1y1+p ∗ − p p − 1y1−p ∗ + 2p p2 − 1 ]︃ .
+For the HJB arguments a = ∇xϕλ and M = 1 2∇2 xϕλ, we have ℓ = (∂zzϕλ − ∂zϕλ)/2, yielding (6).
+Substitution of the conjugate into (7) gives (5).
+7
+Where the feedback (6) is defined, the corresponding maximizing drift and covariance are
+α∗(t, x) =
+(︃ r − q − β∗ 11/2
+(−xivi − κv)n i=1
+)︃
+, β∗(t, x) =
+(︃ β∗ 11 ¯ρνv 1⊤
+¯ρνv 1 ν2v 11⊤
+)︃
+, (9)
+Here v = V (t, v) and 1 ∈ Rn is the vector of ones; dependence on λ is through β∗ 11.
+For the dual objective J(λ) in (4), differentiation of the HJB and the Feynman–Kac formula
+give the following pricing identity when differentiation with respect to λ is justified; see Guo et al.
+(2022b, Lemma 4.5):
+∂ϕλ
+∂λi
+(x0, 0) = EPλ[Gi(Xτi)], i = 1, . . . , m, (10)
+where Pλ is an admissible law generated by the maximizing lifted characteristics for that dual
+vector. Consequently, ∂λiJ = ci − ∂λiϕλ(x0, 0), so a differentiable interior dual maximizer satisfies
+the price constraints. At λ = 0, ϕ0 = 0 and (6) reduces to β∗ 11 = v, recovering the lifted Heston
+reference model.
+3.3 Reduction to the local Heston case
+For the local Heston case, take n = 1, w1 = 1, and x1 = 0, so that K1(t) = 1. Interpret
+(1 − e−x1t)/x1 as t by continuous extension at x1 = 0. Then Vt = V0 + κθt + V 1 t satisfies (2).
+The state reduces to Xt = (Zt, Vt), with x0 = (0, V0). Retaining these variance dynamics and
+imposing ρt = ¯ρ√Vt/σt leaves the spot variance β11 = σ2(t, z, v) as the only free characteristic.
+The admissible set becomes
+ΓH(v) =
+{︁
+(α, β) ∈ R2 × S2 + : α1 = r − q − β11/2, α2 = κ(θ − v),
+β12 = ¯ρνv, β22 = ν2v }︁ .
+The local Heston primal problem is (3) with initial law µ0 = δ(0,V0). Here P(µ0, τ, c, G) consists
+of laws of X = (Z, V ) satisfying the market-price constraints and having characteristics in ΓH(Vt).
+The running cost is F (t, (z, v), α, β) = csH(β11, v, ¯ρ2v) on ΓH(v) and +∞ otherwise.
+Under the hypotheses of Proposition 3.1, feasibility gives the dual representation (4), with the
+local Heston HJB between maturities taking the form of Guo et al. (2022b):
+∂tϕλ + (r − q)∂zϕλ + κ(θ − v)∂vϕλ + ¯ρνv ∂zvϕλ
++ ν2v 2 ∂vvϕλ + sup b>¯ρ2v {︁ b 2(∂zzϕλ − ∂zϕλ) − csH(b, v, ¯ρ2v) }︁ = 0.
+The supremum is attained at β∗ 11 in (6), with v the CIR variance coordinate and ϕλ the local Heston
+HJB solution. In these coordinates, (9) becomes
+α∗ =
+(︃r − q − β∗ 11/2
+κ(θ − v)
+)︃
+, β∗ =
+(︃β∗ 11 ¯ρνv
+¯ρνv ν2v
+)︃
+.
+This establishes the local Heston primal calibration problem and its dual HJB as the constant-kernel
+specialization of the local rough Heston framework.
+4 Neural operator solution of the lifted HJB
+The dual problem (4) is usually solved by gradient-based optimization. At each iterate λ, one solves
+the HJB backward in time, evaluates J(λ), and computes model prices to obtain the gradient from
+the price residuals through (10). The dual vector is then updated, and the procedure is repeated
+until the residuals meet a prescribed tolerance. To avoid these repeated HJB solves, we learn the
+solution operator λ ↦→ ϕλ.
+8
+Our framework separates offline learning from online calibration. For a fixed reference model
+and instrument grid, a physics-informed DeepONet Gϑ learns the family of HJB solutions across
+dual inputs. Once trained, its weights remain fixed, and differentiation with respect to the dual
+input gives surrogate prices ˆci(λ) = ∂λiGϑ(λ)(x0, 0), motivated by (10). Calibration to new market
+prices on the same grid then updates only λ within the training domain, reusing the learned
+operator without further HJB solves or network retraining.
+4.1 Offline training of DeepONet
+4.1.1 Temporal masking and HJB losses
+The temporally masked physics-informed DeepONet Gϑ is a parameterized approximation to the
+solution operator G : λ ↦→ ϕλ: Gϑ(λ)(x, t) ≈ ϕλ(x, t) (Lu et al., 2021; Wang et al., 2021b).
+Group the instruments by their NT distinct maturities, written henceforth as τ1 < ··· < τNT =
+T . Here Gi,j(x) is the discounted payoff of the jth instrument at τi, j = 1, . . . , NK,i; this is the
+maturity-grouped notation for the payoff functions in Section 3.1. The corresponding dual vector
+is
+λ = (λi,j) ∈ Rm, m =
+NT∑︂
+i=1
+NK,i.
+In the training step, we sample λ from the dual box [−Λ, Λ]m, with half-width Λ > 0. The trunk
+receives (x, t) in a truncated domain D ⊂ Dx × [0, T ], with Dx = [zmin, zmax]×∏︁n k=1[vk,min, vk,max].
+Here zmin and zmax are the lower and upper truncation bounds for the normalized log-price z =
+log(S/S0).
+The HJB solution at time t depends only on instruments with τi ≥ t. We encode this dependence
+with a temporal mask at the branch input:
+˜λi,j(t) = λi,j · 1{t≤τi}, i = 1, . . . , NT , j = 1, . . . , NK,i.
+Let b = (bk)df k=1 : Rm → Rdf and f = (fk)df k=1 : Rd+1 → Rdf be the branch and trunk networks,
+with common output dimension df. Centering the branch outputs at zero dual input gives
+Gϑ(λ)(x, t) =
+df∑︂
+k=1
+[︁
+bk(˜λ(t)) − bk(0) ]︁ fk(x, t),
+Both networks use independently parameterized modified multilayer perceptrons (MLPs) intro-
+duced by Wang et al. (2021a) and used in physics-informed DeepONet by Wang et al. (2021b).
+The branch b acts directly on ˜λ(t), while the full trunk mapping f(x, t) incorporates the random
+Fourier map (Rahimi and Recht, 2007)
+γ(y) =
+[︃cos(2πBy)
+sin(2πBy)
+]︃
+, y = (x⊤, t)⊤, B ∈ RnF ×(d+1).
+The frequency matrix B is sampled once and held fixed; nF is the number of frequencies.
+To train this approximation between maturities, we use the conjugate F ∗ in (8) to form the
+HJB residual
+N [Gϑ(λ)](x, t) := ∂tGϑ(λ)(x, t)
++ F ∗(︁ t, x,∇xGϑ(λ)(x, t), 1 2∇2 xGϑ(λ)(x, t) )︁ .
+9
+The pricing identity (10) also motivates training the neural pricing functions Gϑ,i,j(λ)(x, t) :=
+∂λi,jGϑ(λ)(x, t). Differentiating the HJB residual in λi,j gives
+N0[Gϑ,i,j(λ)](x, t) := ∂tGϑ,i,j(λ)(x, t) + α∗ · ∇xGϑ,i,j(λ)(x, t)
++ 1 2 tr (︁ β∗∇2 xGϑ,i,j(λ)(x, t) )︁ .
+Here α∗ and β∗ are the characteristics in (9), with the feedback (6) evaluated from spatial derivatives
+of Gϑ(λ) rather than the exact solution ϕλ.
+We evaluate the interior equation residuals at sampled space–time points. Specifically, sample
+N dual vectors λ(s), s = 1, . . . , N, and Qs sites (x(s) j , t(s) j ), j = 1, . . . , Qs, for each vector: there
+are ∑︁N s=1 Qs samples (NQ when Qs = Q). Write ˆ︁Eint for the average over these interior samples.
+With nonnegative sample weights wHJB and w∂λ, the primary loss is
+LHJB(ϑ) = ˆ︁Eint
+[︂
+wHJB(λ)
+⃓⃓N [Gϑ(λ)](x, t) ⃓⃓2]︂ .
+Each pair comprises a lifted state x(s) j ∈ Rd and a time t(s) j between consecutive maturities. Spatial
+points may be shared across dual samples, x(s) j = xj. Samples at λ = 0 may receive higher weights
+to improve pricing at the reference model.
+We also penalize the pricing-PDE residuals to train the dual derivatives. The weight w∂λ(λ)
+controls their emphasis relative to the primary HJB loss at each dual input:
+L∂λ(ϑ) = ˆ︁Eint
+⎡
+⎣w∂λ(λ)
+NT∑︂
+i=1
+NK,i∑︂
+j=1
+1{t≤τi} |N0[Gϑ,i,j(λ)](x, t)|2
+⎤
+⎦ .
+Including derivative information targets the quantities used in calibration and may aid convergence
+of the pricing approximation. This adapts the supervised-training principle of learning function
+values and derivatives jointly; Czarnecki et al. (2017) report improved accuracy and data efficiency
+in supervised settings.
+4.1.2 Maturity, boundary, and anchor losses
+The maturity conditions supply the payoff data for the interior equations. At each τk, the target
+for the network solution’s jump is the dual-weighted sum ∑︁NK,k j=1 λk,jGk,j(x) of the payoffs expiring
+there. The left and right traces use the same state and time query, with the expiring dual inputs
+retained on the left and masked out on the right. Let Rk(λ, x) denote the error in this jump
+condition. Write ˆ︁Ejmp for the average over samples at maturities. With a nonnegative sample
+weight wjmp, the value-jump penalty is
+Rk(λ, x) := Gϑ(λ)(x, τ − k ) − Gϑ(λ)(x, τ + k ) −
+NK,k∑︂
+j=1
+λk,jGk,j(x),
+Ljmp(ϑ) = ˆ︁Ejmp
+[︄
+wjmp(λ)
+NT
+NT∑︂
+k=1
+|Rk(λ, x)|2
+]︄
+.
+At T = τNT the right trace is zero because all inputs are masked out and the branch is centered;
+thus the same loss includes the terminal payoff condition.
+Spatial boundary conditions close the equations on the truncated domain. For example, consider
+European calls or puts with normalized strike Ki,j, with prices expressed in units of S0. Since Gi,j
+10
+includes discounting to time zero, the asymptotic spot-boundary targets for an active instrument
+(t < τi) are
+Gϑ,i,j(λ)(zmin, v, t) =
+{︄
+0, call,
+Ki,je−rτi − ezmin−rt−q(τi−t), put,
+Gϑ,i,j(λ)(zmax, v, t) =
+{︄
+ezmax−rt−q(τi−t) − Ki,je−rτi, call,
+0, put.
+We impose zero curvature at the chosen upper-factor boundary v+. At the zero-variance boundary,
+V (t, v) = gn 0 (t) + ∑︁n k=1 wkvk = 0, it is the aggregate variance that vanishes, not each factor vk.
+The limiting operator of the local lifted Heston model gives:
+∂vkvkGϑ,i,j(λ)(z, v+, t) = 0, k = 1, . . . , n,[︄
+∂t + (r − q)∂z −
+n∑︂
+k=1
+xkvk∂vk
+]︄
+Gϑ(λ)(z, v, t) = 0, V (t, v) = 0.
+The empirical squared deviations from these spot targets and factor closures form the boundary
+loss Lbd.
+For the local Heston model, the constant-kernel specialization gives the closures
+[∂t + (r − q)∂z + κθ∂v]Gϑ(λ)(z, v, t) = 0, v = 0,
+∂vvGϑ,i,j(λ)(z, v, t) = 0 at the upper variance boundary.
+Together, the preceding losses train the network from PDE and payoff information. We supple-
+ment these constraints with a direct pricing signal at λ = 0, where (10) identifies the exact dual
+derivatives with reference prices cref i,j . The supervised anchor is
+Lanc(ϑ) = ωs · 1 m ∑︂ i,j
+(︄
+∂λi,jGϑ(0)(x0, 0) − cref i,j
+Vi,j
+)︄2
+, (11)
+where Vi,j is the Black–Scholes vega at the strike–maturity pair (Ki,j, τi), evaluated at the implied
+volatility of cref i,j , and ωs ≥ 0 is the full supervised-loss weight at training update s.
+4.1.3 Two-stage training procedure
+Offline training proceeds in two stages. We first train the network using only the physics and
+maturity constraints (Stage A), minimizing
+L(A) = LHJB + L∂λ + Ljmp + Lbd,
+with the components defined in Sections 4.1.1–4.1.2. Starting from the resulting weights, we then
+fine-tune the network with the reference-price anchor (Stage B), retaining the same constraints:
+L(B) = L(A) + Lanc,
+with the anchor weight already included in (11). Both pricing accuracy and physics residuals are
+monitored during fine-tuning.
+4.2 Online calibration
+After offline training, we freeze the network weights and calibrate to a new target vector cmkt by
+varying only the dual input. The pricing derivatives supply the surrogate prices
+ˆci,j(λ) = Gϑ,i,j(λ)(x0, 0) = ∂λi,jGϑ(λ)(x0, 0).
+11
+The online fitting objective is the vega-adjusted mean-squared pricing error:
+min
+λ∈[−Λ,Λ]m
+Lcalib(λ) = 1 m
+NT∑︂
+i=1
+NK,i∑︂
+j=1
+(︄
+ˆci,j(λ) − cmkt i,j
+Vi,j
+)︄2
+. (12)
+Here Vi,j is the Black–Scholes vega at the target price, held fixed during fitting. Denote the selected
+fitted dual vector by ˆλ. We generate candidate fits for (12) using multistart L-BFGS-B (Zhu et al.,
+1997) and trust-region least squares, with gradients and residual Jacobians supplied by automatic
+differentiation. This procedure seeks price consistency through the dual pricing identity; it does
+not directly maximize the exact dual objective or certify its global optimum.
+The fitted prices remain subject to the neural approximation errors discussed in Section 4.3.
+To recover the local model, we evaluate the feedback (6) using Gϑ(ˆλ) in place of ϕˆλ. Substituting
+this spot variance into (9) gives the recovered model’s drift α∗ and covariance matrix β∗, with the
+reference variance-factor dynamics unchanged.
+Algorithm 1 Online calibration and model recovery with a trained operator
+Require: Trained operator Gϑ with fixed weights, lifted Heston reference model, instrument grid,
+and dual box [−Λ, Λ]m.
+1: for each new target price vector cmkt do
+2: Evaluate surrogate prices ˆci,j(λ) = ∂λi,jGϑ(λ)(x0, 0) as functions of the dual input.
+3: Generate candidate dual vectors in [−Λ, Λ]m by minimizing the vega-adjusted pricing ob-
+jective (12) from multiple initial points.
+4: Select the candidate ˆλ with the smallest value of (12).
+5: For state–time queries (x, t), compute ∂zGϑ(ˆλ)(x, t) and ∂zzGϑ(ˆλ)(x, t).
+6: Substitute these derivatives into (6) to recover the spot-variance function β∗ 11(t, x).
+7: Insert β∗ 11 into (9) to obtain the drift α∗ and covariance β∗, retaining the reference variance-
+factor dynamics.
+8: Output ˆλ and the recovered local model with drift α∗ and covariance matrix β∗ from (9).
+9: end for
+4.3 Error analysis
+We first examine the neural price used in calibration. At a dual input λ, distinguish it from the
+price associated with the exact HJB solution:
+cNN i,j (λ) := ∂λi,jGϑ(λ)(x0, 0),
+cexact i,j (λ) := ∂λi,jϕλ(x0, 0).
+We measure price discrepancies using the vega-weighted RMS norm on the instrument grid,
+∥a∥V,2 = [m−1 ∑︁ i,j(ai,j/Vi,j)2]1/2, with fixed positive target vegas. This discrete L2 norm averages
+over the m instruments, not over dual inputs, states, or time. At the fitted input ˆλ, the triangle
+inequality gives
+∥cNN(ˆλ) − cmkt∥V,2 ≤ ∥cNN(ˆλ) − cexact(ˆλ)∥V,2⏞ ⏟⏟ ⏞
+network approximation error
++ ∥cexact(ˆλ) − cmkt∥V,2⏞ ⏟⏟ ⏞
+exact-model target mismatch
+.
+The first term motivates training the dual pricing derivatives through the pricing-PDE, ma-
+turity, boundary, and anchor losses. Residual-based PDE estimates relate solution errors to PDE
+and trace residuals under suitable stability assumptions (Zeinhofer et al., 2025), while derivative-
+informed operator learning supports explicitly training sensitivities (O’Leary-Roseberry et al., 2024;
+12
+Cho et al., 2025). These results motivate reducing the residuals and improving collocation coverage,
+but do not supply a certified error bound for the nonlinear, degenerate HJB and its learned dual
+derivatives considered here. Such a bound would require stability and sampling estimates for this
+particular system.
+The second term is the remaining market mismatch of the exact model at the selected dual input.
+Its size depends on the attainable prices within [−Λ, Λ]m and on the optimization procedure.
+The surrogate-fitting step minimizes the neural-to-market residual, not these two contributions
+separately. The underlying signed pricing errors can partially cancel when the network is inaccurate.
+The numerical tables call this observed neural fitting discrepancy the optimization error; a small
+value therefore does not establish that either contribution above is small.
+We next examine prices under the recovered model. Let crec i,j (ˆλ) be the price generated by the
+drift and covariance recovered using (9). Its market discrepancy, called the calibration error in the
+tables, satisfies
+∥crec(ˆλ) − cmkt∥V,2 ≤ ∥crec(ˆλ) − cNN(ˆλ)∥V,2⏞ ⏟⏟ ⏞
+pricing inconsistency
++∥cNN(ˆλ) − cmkt∥V,2⏞ ⏟⏟ ⏞
+optimization error
+.
+Offline training targets the first term by jointly reducing the HJB, pricing-PDE, maturity, and
+boundary residuals, aiming to improve consistency between the recovered dynamics and neural
+prices. The surrogate fit minimizes the error between neural and target prices. We assess the
+calibrated model by simulating its dynamics and comparing its option prices with the same tar-
+gets. Simulation-assisted dual refinement supplements the surrogate fit, with both price sources
+used in candidate selection. The reported Monte Carlo estimates also contain sampling and time-
+discretization errors and are not exact continuous-time prices.
+5 Numerical experiments
+We calibrate local Heston and local lifted Heston models to option quotes generated by standard
+Heston and affine lifted Heston models, respectively; the lifted experiments use n = 3 and n = 5.
+Each experiment compares neural prices with independently simulated recovered-model prices.
+5.1 Experiment settings
+All experiments use European call options. We set Z0 = 0 (S0 = 1), r = q = 0, and T = 0.5. The
+penalty parameters entering (6) are p = 4 and cs = 0.1. The Heston and lifted Heston reference
+parameters are
+Heston: (V0, κ, θ, ν, ¯ρ) = (0.04, 0.5, 0.04, 0.16,−0.4),
+Lifted Heston (n = 3, 5): (V0, κ, θ, ν, ¯ρ, H) = (0.02, 0.3, 0.02, 0.3,−0.7, 0.1).
+The option grid has NT = 5 equally spaced maturities τi = iT/NT and NK = 5 strikes per
+maturity, placed at log-strikes
+log Kj(τk) =
+(︂
+−kr + (j − 1) 2kr NK−1
+)︂√︁
+V0τk, j = 1, . . . , NK,
+with kr = 1.5, giving m = NT × NK = 25 instruments. The interior sampling pool contains 40,000
+uniform dual vectors in [−2, 2]25 and 400 space–time sites per vector. Log-price and time are
+sampled uniformly, with |z| ≤ 4√V0T and local Heston variance in [0, 0.5]. For the n-factor local
+lifted Heston model, write W = ∑︁n i=1 wi, using the kernel weights wi defined in Section 2.2. Factor
+samples lie in [−V0/W, (0.2 − V0)/W ]n with uniform marginals, combining 75% Gaussian-copula
+samples (latent equicorrelation 0.6) and 25% independent samples. We weight training samples
+equally, with larger weights assigned to samples at λ = 0.
+13
+For strike Ki,j, the payoff is Gi,j(x) = (ez − Ki,j)+. The spot-boundary targets are 0 at
+zmin and ezmax − Ki,j at zmax. The local Heston model uses variance-boundary samples at v = 0
+and v = 0.5. For the local lifted Heston models, zero-variance samples satisfy vi = −gn 0 (t)/W ,
+and upper-factor samples satisfy vi = 0.2 for all factor coordinates. The corresponding boundary
+conditions, including the local Heston closures, are specified in Section 4.1.2.
+Both branch and trunk use tanh activation, width dh = 128, and df = 128 outputs; the trunk
+has nF = 64 fixed Fourier frequencies. Each branch takes m = 25 dual inputs. We use L = 5 layers
+for local Heston and L = 7 for the local lifted Heston models.
+Online fitting combines multistart L-BFGS-B with trust-region reflective least squares, applied
+to the vega-scaled price residuals in (12). The residual Jacobian is computed by automatic differ-
+entiation. The reproducibility records document the candidate selection and simulation procedures
+used for the reported fits.
+After calibration, we recover each local model and estimate its option prices by Monte Carlo sim-
+ulation. The default evaluation uses 215 paths and time step ∆t = T/3200; case-specific exceptions
+are stated with the results.
+5.2 Calibration of local Heston model
+Using the reference model in Section 5.1, we generate the reference and shifted-target quotes from
+standard Heston models by the Fourier-cosine (COS) method of Fang and Oosterlee (2008).
+Table 1 reports the loss components after Stage A, which uses physics constraints, and Stage B,
+which adds the benchmark-price anchor. The root mean squared benchmark-price error, scaled by
+benchmark vegas and evaluated at zero dual input, decreases from 9.71×10−4 to 9.33×10−6. The
+common held-out total diagnostic changes only from 6.25×10−4 to 6.24×10−4: benchmark pricing
+improves substantially, while the aggregate physics error remains nearly unchanged.
+Table 1: Local Heston loss components after Stage A and Stage B. PDE combines the primary HJB and
+pricing-PDE losses; maturity is the payoff-jump loss. Both include the weighted samples at λ = 0. Boundary
+includes the closure at V = 0. Total sums the PDE, maturity and boundary losses, together with the weighted
+price anchor in Stage B.
+Stage Total PDE Maturity Boundary Price anchor
+Stage A 6.25×10−4 1.43×10−4 4.68×10−4 1.43×10−5 —
+Stage B 6.24×10−4 1.42×10−4 4.67×10−4 1.43×10−5 8.70×10−9
+Entries average fixed-validation evaluations over the domain and pricing region after each training stage. Stage A
+excludes the price anchor.
+The anchor case fits the reference model’s own prices; shifted-target cases use modified param-
+eters in the target-generating Heston model. The recovered local model retains the reference CIR
+dynamics and spot–variance covariance; only its fitted spot-variance feedback changes. Full change
+uses (κ, θ, ν, ¯ρ) = (2.0, 0.09, 0.10,−0.6) from Guo et al. (2022b, Table 1). At κ = 0.5, LV-slow uses
+θ = 0.01 and HV-slow uses θ = 0.10; LV-fast and HV-fast use the same respective variance levels
+with κ = 1.5.
+Table 2 compares optimization and calibration errors on the 25-instrument grid at the same
+fitted dual vectors. Panel A uses neural prices ceval i = cNN i (ˆλ), while Panel B uses recovered-model
+prices ceval i = crec i (ˆλ). MAE uses raw price errors, whereas MAVE and RMSE use errors divided
+by the target-price Black–Scholes vegas Vi. The surrogate-fitting objective in (12) is the squared
+RMSE. IV MAE averages absolute differences between the Black–Scholes implied volatilities of
+evaluated and target prices, expressed in basis points. In all results tables, the fitted dual vector is
+summarized by |ˆλ| = 1 m ∑︁m i=1 |ˆλi|, the mean absolute value of its components.
+14
+Table 2: Local Heston errors on 25 quotes. Panel A gives neural-price optimization errors; Panel B gives
+independently simulated recovered-model calibration errors at the same fitted dual vectors. MAE is the mean
+absolute price error; MAVE and RMSE are the mean absolute and root mean square errors after division by
+target vegas. IV MAE is the mean absolute Black–Scholes implied-volatility difference, in basis points. |ˆλ|
+is the mean absolute fitted dual component. Anchor uses the benchmark’s own prices; Full change modifies
+(κ, θ, ξ, ¯ρ) jointly as specified in Section 5.2. LV and HV use θ = 0.01 and 0.10; slow and fast use κ = 0.5
+and 1.5, respectively.
+Panel A: optimization errors
+Scenario |ˆλ| MAVE MAE RMSE IV MAE (bp)
+Anchor 1.01e−2 1.44e−15 1.68e−16 1.93e−15 0.000
+Full change 1.465 1.24e−3 2.26e−4 1.87e−3 12.430
+LV-slow 0.953 3.16e−4 5.33e−5 4.48e−4 3.155
+HV-slow 1.019 4.72e−4 7.93e−5 6.10e−4 4.721
+LV-fast 1.018 2.79e−3 4.33e−4 3.65e−3 28.016
+HV-fast 1.432 1.00e−3 1.69e−4 1.44e−3 10.009
+Panel B: calibration errors
+Scenario |ˆλ| MAVE MAE RMSE IV MAE (bp)
+Anchor 1.01e−2 2.24e−5 3.10e−6 2.63e−5 0.224
+Full change 1.465 7.34e−3 1.11e−3 9.10e−3 74.956
+LV-slow 0.953 5.66e−3 7.29e−4 6.20e−3 57.380
+HV-slow 1.019 4.65e−3 5.34e−4 5.63e−3 46.012
+LV-fast 1.018 4.65e−3 5.26e−4 5.42e−3 47.160
+HV-fast 1.432 7.33e−3 1.12e−3 9.13e−3 75.325
+Table 2 shows smaller neural-price than recovered-price errors throughout this illustrative
+regime. Across the shifted targets, optimization IV MAE ranges from 3.16 to 28.02 basis points,
+whereas calibration IV MAE ranges from 46.01 to 75.32. Both remain below the 100-basis-point
+selection threshold. The anchor is substantially more accurate: its neural fit is at numerical preci-
+sion and its recovered-price IV MAE is 0.224 basis points. Thus the benchmark fit transfers well
+to simulation, while the shifted targets expose a gap between the learned pricing map and the
+recovered feedback dynamics.
+The effect of faster target mean reversion depends on the variance level. For the low-variance
+targets, increasing κ from 0.5 to 1.5 changes optimization IV MAE from 3.16 to 28.02 basis points,
+but calibration IV MAE changes from 57.38 to 47.16. For the high-variance targets, the correspond-
+ing calibration errors are 46.01 and 75.32 basis points. A larger optimization residual therefore need
+not imply a larger recovered-price error across scenarios. The full-change target gives optimization
+and calibration IV MAEs of 12.43 and 74.96 basis points, respectively, despite changing several pa-
+rameters jointly. These changes do not uniformly enlarge every generator coefficient: the coefficient
+¯ρξ in the spot–variance covariance is −0.060, close to the benchmark value −0.064. The number
+of changed parameters alone is therefore not a measure of calibration difficulty.
+The grid-average errors also conceal maturity dependence. For the full-change target, recovered-
+price IV MAE is 76.02 basis points at the shortest maturity, 24.90 at the middle maturity and 164.52
+at the longest maturity. Meeting the average-error threshold therefore does not imply equally
+accurate fits across the surface, and the longer-dated full-change quotes remain a particular source
+of calibration error.
+5.3 Calibration of local lifted Heston model
+We evaluate the local lifted Heston model separately for three and five factors. For each factor count,
+the reference and shifted-target quotes are generated for affine lifted Heston models by applying
+Carr–Madan Fourier inversion to the characteristic function obtained from the finite-dimensional
+Riccati equations (Carr and Madan, 1999). The calibrated local lifted model retains the reference
+15
+factor dynamics; its recovered prices are evaluated by Monte Carlo. The two factor counts therefore
+define different reference and target models, rather than a matched-target convergence experiment.
+Alongside the anchor, we test three single-parameter shifts, θ = 0.1, ν = 0.5, and H = 0.3,
+and the full change (κ, θ, ν, ¯ρ, H) = (1, 0.1, 0.5,−0.7, 0.3). These shifts apply only to the target-
+generating affine models, with V0 and ¯ρ unchanged; the calibrated local model retains all reference
+variance-factor parameters and kernel coefficients.
+Table 3 reports the Stage A and Stage B loss components on fixed validation samples, using
+the grouping in Table 1. Stage A minimizes the physics losses, whereas Stage B also activates
+the benchmark-price anchor; their displayed totals therefore represent different training objectives.
+For n = 3, Stage B reduces the zero-dual vega-adjusted benchmark-price RMSE from 7.00×10−3
+to 4.30×10−5, while the total diagnostic increases from 2.51×10−4 to 2.78×10−4. The maturity
+component remains largest, but its reduction is outweighed by increases in the PDE and boundary
+components. Better benchmark pricing therefore does not imply a uniform reduction in the physics
+residuals.
+For n = 5, benchmark-price RMSE falls from 4.06×10−2 to 2.54× 10−5, whereas the total
+diagnostic increases from 5.48×10−4 to 5.79×10−4. The combined PDE component dominates in
+both stages; its growth outweighs the smaller maturity and boundary losses. The two factor counts
+thus show a similar improvement in anchor pricing, but different balances among the weighted
+physics components.
+Table 3: Local lifted Heston loss components, grouped as in Table 1. PDE and maturity both include the
+weighted samples at λ = 0. Boundary includes the closure at V = 0; Total adds the weighted price anchor
+in Stage B.
+Panel A: n = 3
+Stage Total PDE Maturity Boundary Price anchor
+Stage A 2.51×10−4 7.25×10−5 1.57×10−4 2.20×10−5 —
+Stage B 2.78×10−4 1.08×10−4 1.44×10−4 2.56×10−5 1.85×10−7
+Panel B: n = 5
+Stage Total PDE Maturity Boundary Price anchor
+Stage A 5.48×10−4 3.55×10−4 1.38×10−4 5.55×10−5 —
+Stage B 5.79×10−4 4.00×10−4 1.33×10−4 4.62×10−5 6.45×10−8
+Entries average fixed-validation evaluations over the domain and pricing region. Stage A excludes the price anchor.
+Table 4 reports the three-factor results. As in Table 2, Panel A uses neural prices and Panel B
+uses recovered-model prices ceval i = crec i (ˆλ) on the same 25 quotes. The price-error and implied-
+volatility metrics retain the definitions introduced in Section 5.2. For the anchor case, recovered-
+price simulation uses approximately 62,000 paths and ∆t = T/1600. For the θ = 0.1 target,
+recovered-price simulation uses 214 paths and ∆t = T/1600.
+For the three-factor model, the shifted-target optimization IV MAEs range from 14.18 to 99.47
+basis points; the recovered-price errors range from 62.56 to 118.88. The anchor remains the most
+accurate case, with optimization and calibration IV MAEs of 0.011 and 0.309 basis points. All
+shifted-target neural IV MAEs are below 100 basis points, but the recovered-price errors exceed
+that level for the full-change target. A small surrogate-fitting residual therefore does not ensure
+agreement of the recovered prices.
+The smallest neural-price error occurs for θ = 0.1, rather than H = 0.3, which gives the smallest
+recovered-price error. The scenario ranking therefore changes when the recovered dynamics are
+evaluated. The roughness-only and full-change targets give calibration IV MAEs of 62.56 and
+118.88 basis points, compared with 95.48 for the variance-level shift and 75.07 for the volatility-of-
+16
+Table 4: Local lifted Heston errors for n = 3 on 25 quotes. Panel A gives neural-price optimization errors;
+Panel B gives independently simulated recovered-model calibration errors at the same fitted dual vectors.
+MAE, MAVE, RMSE, mean absolute dual magnitude and exact IV MAE (in basis points) have the definitions
+in Table 2. Anchor uses the benchmark prices; the other scenarios change the parameters specified in
+Section 5.3.
+Panel A: optimization errors
+Scenario |ˆλ| MAVE MAE RMSE IV MAE (bp)
+Anchor 7.01e−2 1.07e−6 1.94e−7 1.62e−6 0.011
+θ = 0.1 1.311 1.42e−3 2.31e−4 1.83e−3 14.180
+ν = 0.5 0.984 5.73e−3 8.07e−4 6.95e−3 56.539
+H = 0.3 0.755 7.77e−3 9.84e−4 8.67e−3 76.698
+Full change 1.363 9.98e−3 1.50e−3 1.57e−2 99.473
+Panel B: calibration errors
+Scenario |ˆλ| MAVE MAE RMSE IV MAE (bp)
+Anchor 7.01e−2 3.09e−5 4.03e−6 3.38e−5 0.309
+θ = 0.1 1.311 9.13e−3 1.47e−3 1.02e−2 95.475
+ν = 0.5 0.984 7.60e−3 1.04e−3 9.14e−3 75.066
+H = 0.3 0.755 6.26e−3 7.86e−4 7.16e−3 62.556
+Full change 1.363 1.14e−2 2.08e−3 1.40e−2 118.876
+variance shift. For H = 0.3, recovered IV MAE is below the neural-price IV MAE of 76.70 basis
+points. The surrogate discrepancy can therefore overstate, as well as understate, the remaining
+model-price error. The full-change neural IV MAE is 99.47 basis points, close to the imposed 100-
+basis-point ceiling; selection therefore balances this constrained neural fit against recovered-price
+accuracy.
+The largest-error scenario is not equally difficult at all maturities. For the full-change target,
+expiry-wise IV MAE ranges from 26.47 basis points at T = 0.1 to 232.28 at T = 0.5. Recovered
+implied volatilities lie below their targets for 20 of the 25 quotes, indicating a predominantly one-
+sided discrepancy.
+Table 5 reports the five-factor results, with the same two-panel format, metrics and calibration
+procedure. Recovered prices use the default simulation size and time step.
+Table 5: Local lifted Heston errors for n = 5 on 25 quotes. Panel A gives neural-price optimization errors;
+Panel B gives independently simulated recovered-model calibration errors at the same fitted dual vectors.
+MAE, MAVE, RMSE, mean absolute dual magnitude and exact IV MAE (in basis points) have the definitions
+in Table 2. Anchor uses the benchmark prices; the other scenarios change the parameters specified in
+Section 5.3.
+Panel A: optimization errors
+Scenario |ˆλ| MAVE MAE RMSE IV MAE (bp)
+Anchor 0.225 2.44e−6 4.54e−7 3.96e−6 0.024
+θ = 0.1 1.323 1.46e−3 2.46e−4 1.91e−3 14.549
+ν = 0.5 0.855 2.07e−3 3.51e−4 2.87e−3 20.844
+H = 0.3 0.844 7.23e−3 8.00e−4 8.70e−3 69.493
+Full change 1.418 1.02e−2 1.57e−3 1.59e−2 99.478
+Panel B: calibration errors
+Scenario |ˆλ| MAVE MAE RMSE IV MAE (bp)
+Anchor 0.225 1.06e−4 1.16e−5 1.48e−4 1.066
+θ = 0.1 1.323 8.37e−3 1.40e−3 9.80e−3 87.239
+ν = 0.5 0.855 7.58e−3 1.02e−3 9.16e−3 75.167
+H = 0.3 0.844 6.00e−3 8.15e−4 7.39e−3 59.932
+Full change 1.418 1.31e−2 2.41e−3 1.61e−2 136.081
+For the five-factor model, the shifted-target optimization IV MAEs range from 14.55 to 99.48
+basis points; the recovered-price errors range from 59.93 to 136.08. The anchor remains the most
+17
+accurate case, with optimization and calibration IV MAEs of 0.024 and 1.066 basis points. All
+shifted-target neural IV MAEs are below 100 basis points, but the recovered-price errors exceed
+that level for the full-change target. A small surrogate-fitting residual therefore does not ensure
+agreement of the recovered prices.
+The variance-level and volatility-of-variance shifts give neural IV MAEs of 14.55 and 20.84
+basis points, compared with recovered-price errors of 87.24 and 75.17. Their different gaps between
+price sources show that surrogate accuracy does not uniquely determine recovered-model accuracy
+across parameter shifts. The roughness-only and full-change targets give calibration IV MAEs of
+59.93 and 136.08 basis points, compared with 87.24 for the variance-level shift and 75.17 for the
+volatility-of-variance shift. For H = 0.3, recovered IV MAE is below the neural-price IV MAE
+of 69.49 basis points. The surrogate discrepancy can therefore overstate, as well as understate,
+the remaining model-price error. The full-change neural IV MAE is 99.48 basis points, close to
+the imposed 100-basis-point ceiling; selection therefore balances this constrained neural fit against
+recovered-price accuracy.
+The largest-error scenario is not equally difficult at all maturities. For the full-change target,
+expiry-wise IV MAE ranges from 43.53 basis points at T = 0.1 to 261.38 at T = 0.5. Recovered
+implied volatilities lie below their targets for 21 of the 25 quotes, indicating a predominantly one-
+sided discrepancy.
+5.4 Online calibration cost
+Table 6 characterizes the cost of single-start neural-price fitting in a separate timing experiment
+for the full-change targets. For each model, the experiment comprises 50 independent L-BFGS-B
+fits from random initial guesses, using one CPU thread. The measurements include neural-price
+evaluation and automatic differentiation. This timing configuration is distinct from the multistart,
+simulation-assisted procedure used for the calibration results; the table does not measure the full
+cost of obtaining and validating those fits.
+Table 6: CPU time per single-start online calibration for the full-change targets in the separate timing
+experiment. Statistics are computed over 50 independent runs on one CPU thread. These are neural-price
+fitting times, not end-to-end costs for the calibration results in Tables 2, 4 and 5.
+Case Mean (s) Std (s) Max (s) Min (s)
+Local Heston 0.551 0.327 2.239 0.096
+Local lifted Heston 0.993 0.477 2.315 0.345
+The mean fitting times are 0.551 s for local Heston and 0.993 s for local lifted Heston, ex-
+cluding offline training and reference-price computation. Both means are below one second in this
+single-start experiment. Multistart search, simulation-assisted refinement and recovered-model con-
+firmation incur additional costs not included here. Independent starts can be run in parallel, but
+the single-thread results do not quantify the resulting reduction in wall-clock time.
+6 Conclusions
+This paper addresses the need to balance price consistency, modeling flexibility and repeated-
+calibration cost through a lifted formulation based on a reference model. A finite-factor approx-
+imation of rough Heston yields a Markovian dual HJB equation and an explicit spot-variance
+feedback. The formulation retains the reference variance dynamics while selecting a local spot
+coefficient through the cost of departure from that model. The constant-kernel reduction recovers
+local Heston, placing the classical and lifted rough-volatility models within the same calibration
+framework.
+18
+Operator learning makes this formulation reusable across target price vectors. The physics-
+informed DeepONet represents the family of HJB solutions over dual inputs, with temporal masks
+and jump losses accommodating multiple option maturities. Automatic differentiation then supplies
+the price map used for calibration without a new HJB solve at each dual iterate. The two-, four-
+and six-dimensional experiments use sampled collocation points and fit multiple targets with fixed
+network weights. Table 6 reports mean single-start fitting times below one second for both models
+in the timing experiment, excluding offline training and independent recovered-model simulation.
+The numerical study assesses both the flexibility of the local coefficient and the accuracy of
+the calibrated model. Local Heston and the three- and five-factor local lifted Heston models are
+fitted to quotes from their affine reference and shifted-target models. In each case, only the dual
+input is calibrated; the reference variance dynamics remain fixed, and both price sources use the
+same fitted dual vector. For the local Heston shifted targets, independently simulated prices yield
+IV MAEs of 46.0 to 75.3 basis points. For the lifted models, the recovered-price IV MAEs across
+single-parameter shifts range from 59.93 to 95.48 basis points. The full-change targets give the
+largest recovered-price errors, at 118.88 basis points for three factors and 136.08 for five factors,
+with corresponding neural-price fitting errors of 99.47 and 99.48 basis points. These gaps show why
+the calibrated model’s prices need to be checked by simulation.
+These accuracy results apply to the stated model-generated targets and option grids. The
+three- and five-factor studies use factor-specific reference and target prices. Further validation
+should examine off-grid and path-dependent claims, alongside refinements of the learned pricing
+sensitivities and spot-variance feedback.
+A Heston dual variables and calibrated surfaces
+The visualizations use the local Heston operator and the six fitted targets in Table 2.
+The anchor and full-change dual vectors in Figures 1a and 1b have mean absolute component
+values 1.01×10−2 and 1.465, with component ranges [−0.053, 0.035] and [−2.000, 2.000], respectively.
+The nonzero anchor fit corrects the learned pricing map and need not coincide with the ideal zero-
+dual solution.
+−2.0 −1.5 −1.0 −0.5 0.0 0.5 1.0 1.5 2.0
+̂λi
+0
+2
+4
+6
+8
+10
+12Count
+(a) Anchor case.
+−2.0 −1.5 −1.0 −0.5 0.0 0.5 1.0 1.5 2.0
+̂λi
+0
+1
+2
+3
+4
+5
+6
+7
+8Count (b) Full-change target parameters from Guo et al.
+(2022b, Table 1).
+Figure 1: Optimized dual variables ˆλi (i = 1, . . . , 25) for the local Heston case. Both panels use the same
+operator and the dual box [−2, 2]25; dotted lines mark its bounds.
+Figures 2 and 3 show feedback surfaces and neural-price errors for the anchor and full-change
+targets. Time averages use 20 midpoint samples over [0, 0.5], and the t = T = 0.5 surface is evalu-
+19
+ated immediately before the options expire. The surfaces represent the network-implied feedback;
+recovered-price accuracy is reported separately in Panel B of Table 2.
+Anchor case
+−0.4
+0.0
+0.4z 0.00
+0.05
+0.10
+0.15
+v
+0.00
+0.04
+0.08
+0.12
+β * 11
+(a) Calibrated β∗ 11(z, v).
+−0.4
+0.0
+0.4z 0.00
+0.05
+0.10
+0.15
+v
+0.9990
+0.9995
+1.0000
+1.0005
+β * 11/v (b) Ratio β∗ 11/V .
+Full-change scenario
+−0.4
+0.0
+0.4z 0.00
+0.05
+0.10
+0.15
+v
+0.00
+0.06
+0.12
+0.18
+0.24
+β * 11
+(c) Calibrated β∗ 11(z, v).
+−0.4
+0.0
+0.4z 0.00
+0.05
+0.10
+0.15
+v
+1.0
+1.2
+1.4
+β * 11/v (d) Ratio β∗ 11/V .
+Figure 2: Recovered local Heston spot variance β∗ 11(z, v) (left) and ratio β∗ 11/V (right), t-averaged, for the
+anchor case (top) and full-change (bottom) scenarios. Surfaces are evaluated on a common (z, v) grid with
+v ∈ [0.001, 0.15].
+The full-change feedback has a pronounced central ridge, whereas the anchor ratio remains
+close to one. The ridge follows the learned curvature ∂zzGϑ − ∂zGϑ, which enters the feedback
+nonlinearly in (6). At positive variance and between maturities, the smooth network and feedback
+transformation produce continuous spatial variations.
+20
+0.90
+1.05
+1.20K 0.1
+0.2
+0.3
+0.4
+0.5
+τ
+0.0
+1.5
+3.0
+4.5
+×10−15
+|Δc|/
+(a) Anchor case: vega-adjusted optimization error.
+0.90
+1.05
+1.20K 0.1
+0.2
+0.3
+0.4
+0.5
+τ
+0.0
+1.5
+3.0
+4.5
+×10−3
+|Δc|/ (b) Full-change: vega-adjusted optimization error.
+Figure 3: Vega-adjusted optimization error |(ˆci(ˆλ)−cmkt i )/Vi| on the (K, τ) grid for the anchor case (left) and
+full-change (right) scenarios. Smooth surfaces use shape-preserving interpolation through the 25 evaluated
+quote errors for visualization only; no additional prices are evaluated between quotes. The panels use different
+vertical scales.
+LV-slow: θ = 0.01, κ = 0.5
+−0.4
+0.0
+0.4z 0.00
+0.05
+0.10
+0.15
+v
+0.8
+0.9
+1.0
+β * 11/v
+(a) t-averaged.
+−0.4
+0.0
+0.4z 0.00
+0.05
+0.10
+0.15
+v
+0.80
+0.88
+0.96
+1.04
+β * 11/v (b) t = 0.25.
+−0.4
+0.0
+0.4z 0.00
+0.05
+0.10
+0.15
+v
+0.75
+1.00
+1.25
+β * 11/v (c) t = 0.5.
+HV-slow: θ = 0.10, κ = 0.5
+−0.4
+0.0
+0.4z 0.00
+0.05
+0.10
+0.15
+v
+1.0
+1.1
+1.2
+1.3
+β * 11/v
+(d) t-averaged.
+−0.4
+0.0
+0.4z 0.00
+0.05
+0.10
+0.15
+v
+1.0
+1.1
+1.2
+β * 11/v (e) t = 0.25.
+−0.4
+0.0
+0.4z 0.00
+0.05
+0.10
+0.15
+v
+1.00
+1.25
+1.50
+β * 11/v (f) t = 0.5.
+Figure 4: Ratio β∗ 11/V for LV-slow (top) and HV-slow (bottom), illustrating the effect of the long-run
+variance level with κ = 0.5. Left: t-averaged surface over (z, v). Center and right: cross-sections at t = 0.25
+and t = 0.5. The reference parameters remain fixed across both targets.
+21
+LV-fast: θ = 0.01, κ = 1.5
+−0.4
+0.0
+0.4z 0.00
+0.05
+0.10
+0.15
+v
+0.75
+0.90
+1.05
+β * 11/v
+(a) t-averaged.
+−0.4
+0.0
+0.4z 0.00
+0.05
+0.10
+0.15
+v
+0.75
+0.90
+1.05
+β * 11/v (b) t = 0.25.
+−0.4
+0.0
+0.4z 0.00
+0.05
+0.10
+0.15
+v
+0.60
+0.75
+0.90
+1.05
+β * 11/v (c) t = 0.5.
+HV-fast: θ = 0.10, κ = 1.5
+−0.4
+0.0
+0.4z 0.00
+0.05
+0.10
+0.15
+v
+1.05
+1.20
+1.35
+1.50
+β * 11/v
+(d) t-averaged.
+−0.4
+0.0
+0.4z 0.00
+0.05
+0.10
+0.15
+v
+1.0
+1.2
+1.4
+1.6
+β * 11/v (e) t = 0.25.
+−0.4
+0.0
+0.4z 0.00
+0.05
+0.10
+0.15
+v
+0.9
+1.2
+1.5
+β * 11/v (f) t = 0.5.
+Figure 5: Ratio β∗ 11/V for LV-fast (top) and HV-fast (bottom), illustrating the effect of faster mean-reversion
+(κ = 1.5). Left: t-averaged surface over (z, v). Center and right: cross-sections at t = 0.25 and t = 0.5. The
+reference parameters remain fixed; only the fitted dual vector changes between targets.
+Figure 3 displays vega-adjusted neural-price residuals on the 25-quote grid. Figure 4 compares
+the slow-reversion targets, with κ = 0.5 and θ = 0.01 or 0.10. Their target variance means,
+E[Vt | V0] = θ + (V0 − θ)e−κt, move from V0 = 0.04 in opposite directions at the same mean-
+reversion rate. Each row shows the fitted variance ratio as a time average and at two

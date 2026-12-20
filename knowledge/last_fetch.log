@@ -1,4 +1,4 @@
-scanned 0 papers, queued 0, queue size 0 []
+scanned 78 papers, queued 12, queue size 12 []
 /home/runner/work/nasdaq-bot/nasdaq-bot/test_engine.py:39: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
   Q["p_" + c[2:]] = Q[c].shift(1)                     # yesterday's outcome = known today
 /home/runner/work/nasdaq-bot/nasdaq-bot/test_engine.py:39: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
@@ -107,7 +107,16 @@ scanned 0 papers, queued 0, queue size 0 []
   Q["p_" + c[2:]] = Q[c].shift(1)                     # yesterday's outcome = known today
 /home/runner/work/nasdaq-bot/nasdaq-bot/test_engine.py:39: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
   Q["p_" + c[2:]] = Q[c].shift(1)                     # yesterday's outcome = known today
-read 0, AI units today 1395/7000
-curiosity asked: On days when implied skew is high while recent realized volatility is low (a potential volatility‑regime shift), does Nasdaq‑100 produce a larger first‑hour return?
-tested: On days when implied skew is high while recent realized vola -> NOT CONFIRMED on my data: FACT: average 0.00772, median 0.0202 over 2907 sessions (2014-19
-testing used 166 AI units
+model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
+read (3*): A machine learning approach to risk based asset allocation in portfoli
+model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
+read (2*): End-to-end large portfolio optimization for variance minimization with
+model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
+read (4*): How does the variance reduction effectiveness of variance swaps compar
+read 3, AI units today 323/7000
+self-check: I still can’t turn low‑gamma days into directional bets – the magnitude is clear but the sign is random. Near‑misses keep pointing at sharp spikes in the 5‑minute vanna proxy as possible short‑term re | queued 2 | new wishes 0
+curiosity asked: On days when the walk‑forward HAR‑CJ forecast of today’s realized volatility (k_harcj_vol) is unusually high, does Nasdaq‑100 tend to generate a larger absolute first‑hour return?
+tested: Do extreme changes in the 5‑minute vanna proxy predict the s -> NOT CONFIRMED on my data: FACT: happens on 52% of 2907 sessions (2014-19: 52%, 2020-25: 52
+tested: Strategy: VannaSpike_Reversal -> TRANSLATION FAILED - stop must be {points: 2-200}, {range: 0.03-1.5} or (oco only) {other_
+tested: On days when the walk‑forward HAR‑CJ forecast of today’s rea -> NOT CONFIRMED on my data: FACT: average 0.5, median 0.409 over 2659 sessions (2014-19: 0.4
+testing used 833 AI units

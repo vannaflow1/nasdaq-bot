@@ -1021,10 +1021,10 @@
   "for": "owner",
   "type": "data",
   "why": "To validate whether vanna spikes correspond to net directional option demand, which would strengthen the causal mechanism behind the reversal hypothesis.",
-  "evidence": "Current tests rely only on vanna_5min proxy; adding order flow could explain false positives and improve signal precision.",
+  "evidence": "Current backtests rely only on vanna proxy; without actual flow the signal may be spurious.",
   "impact": "high",
   "status": "open",
-  "votes": 1
+  "votes": 2
  },
  {
   "id": 61,

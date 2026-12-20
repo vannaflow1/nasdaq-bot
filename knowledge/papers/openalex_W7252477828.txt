@@ -1,0 +1,911 @@
+Int. J. Anal. Appl. (2026), 24:400
+Option Pricing with Affine Stochastic Volatility Jump Diffusion Models
+Claude Rodrigue Bambe Moutsinga∗, Molwantwa Shapa Kanyane
+Department of Mathematics and Applied Mathematics, Sefako Makgatho Health Sciences University, P.O.
+Box 94, Medunsa 0204, South Africa
+∗Corresponding author: claude.moutsinga@smu.ac.za
+Abstract. Affine stochastic volatility jump diffusion models price European claims while allowing stochastic volatility,
+discontinuous returns, skewness, and simultaneous jumps in prices and volatility. We formulate the risk-neutral model,
+derive the infinitesimal generator and the pricing partial integro-differential equation, and prove the exponential-affine
+transform formula. The transform is specialised to Merton, Kou double-exponential, Duffie–Pan–Singleton, gamma-
+volatility, and asymmetric-Laplace jumps. Finite-difference and quadrature schemes are given when the Riccati system
+or Fourier inversion is not closed form, with stability conditions under monotonicity and consistency. Numerical
+comparisons cover European, barrier, and Asian calls.
+1. Introduction
+The modelling of asset prices is a central problem in mathematical finance. The classical Black–
+Scholes model [4] remains the standard benchmark, but constant volatility and continuous sample
+paths cannot explain volatility smiles, skewness, heavy tails, volatility clustering, and sudden
+market moves. These empirical features motivate models in which volatility is stochastic, jumps
+are allowed, and risk-neutral return distributions may be asymmetric.
+The foundational models used in this paper are Merton’s jump diffusion [13], Heston’s
+stochastic-volatility model [8], Bates’ stochastic-volatility model with jumps [3], the affine trans-
+form framework of Duffie, Pan and Singleton [5], and Kou’s double-exponential jump model [10].
+Together these works show that one can move beyond Black–Scholes while retaining a useful
+degree of analytical tractability. In particular, the affine structure turns conditional characteristic
+functions into exponential-affine expressions governed by Riccati equations, which makes Fourier
+pricing and transform-based calibration feasible.
+Received: Jul. 17, 2026.
+2020 Mathematics Subject Classification. 91G20; 91G60; 60J76; 65M06; 65M12.
+Key words and phrases. affine jump diffusion; stochastic volatility; option pricing; transform methods; partial integro-
+differential equations; Kou model; Heston model.
+https://doi.org/10.28924/2291-8639-24-2026-400
+ISSN: 2291-8639
+© 2026 the author(s).
+2 Int. J. Anal. Appl. (2026), 24:400
+Recent work continues to develop this modelling line rather than replacing it. Souto Arias
+et al. [14] introduce a self-exciting Heston–Queue–Hawkes jump-diffusion model and show that
+contagion-type jump clustering can enrich volatility smiles while preserving a tractable characteris-
+tic function. Grzelak [6] studies randomized affine diffusion models, using exogenous parameter
+randomisation to improve calibration flexibility while keeping affine-style transform methods
+available. Itkin [9] develops semi-analytic pricing methods for time-dependent jump-diffusion
+models with exponential jumps. More recently, Agazzotti et al. [1] examine calibration and option
+pricing under stochastic volatility with double-exponential jumps, including exotic claims, while
+He et al. [7] extend affine stochastic-volatility ideas to function-valued forward-price settings.
+On the numerical side, Bagheri Renani and Sevcovic [2] study high-order numerical schemes for
+the two-dimensional Bates PIDE, and Mensah et al. [12] provide a recent PIDE framework with
+empirical evidence for stochastic volatility and jumps.
+This recent literature suggests two lessons that guide the present paper. First, stochastic volatility
+remains central for fitting the broad shape of option surfaces, while jumps are especially relevant
+for short maturities, tail risk, barrier events, and asymmetric smiles. Second, analytical transforms
+and numerical methods should be used together: transforms are efficient for vanilla options,
+whereas PIDE, Monte Carlo, and finite-difference sensitivity methods are often more transparent
+for path-dependent or non-standard contracts.
+The present paper is positioned within this literature by combining four elements in one frame-
+work. First, it uses the affine jump diffusion setting of Duffie, Pan and Singleton [5] to retain
+transform tractability. Second, it compares several jump specifications, including Gaussian jumps,
+double-exponential jumps, gamma volatility jumps, and asymmetric-Laplace jump structures.
+Third, it derives the pricing partial integro-differential equation and proves the exponential-affine
+transform formula in a self-contained manner. Fourth, it implements numerical comparisons for
+European calls, down-and-out barrier calls, arithmetic Asian calls, implied-volatility smiles, and
+finite-difference sensitivities. The focus is on European contingent claims with payoff Φ(ST, VT),
+but the numerical section also demonstrates how path-dependent derivatives may be approxi-
+mated by Monte Carlo simulation and finite-difference sensitivity analysis.
+Our contributions are the following. First, we state a risk-neutral affine jump diffusion model
+with correlated Brownian drivers and a marked Poisson random measure, allowing isolated price
+jumps, isolated volatility jumps, and simultaneous price-volatility jumps. Second, we derive the
+generator and the pricing partial integro-differential equation (PIDE), then prove the correspond-
+ing Feynman–Kac representation. Third, we prove the exponential-affine transform formula and
+identify the Riccati equations governing the transform. Fourth, we compute jump transforms
+for the Gaussian, double-exponential, exponential-volatility, gamma-volatility, and asymmetric-
+Laplace specifications. Finally, we give a practical numerical implementation based on simulation,
+finite-difference sensitivities, quadrature ideas, and backward PIDE discretisation principles, to-
+gether with reproducible tables and figures.
+Int. J. Anal. Appl. (2026), 24:400 3
+The paper is organised as follows. Section 2 introduces notation and the probability setting.
+Section 3 combines the model specification, generator, pricing PIDE, and affine-transform for-
+mula. Section 4 specialises the transform to important jump-size distributions. Section 5 presents
+Fourier pricing, finite-difference and quadrature ideas, calibration, and implementation guidance.
+Section 6 reports reproducible numerical experiments, model comparisons, and the analytical
+interpretation of jump effects. Section 8 concludes.
+2. Preliminaries and Market Setting
+Let (Ω,F ,Q, (Ft)t≥0) be a filtered probability space satisfying the usual conditions. All asset
+prices in this paper are expressed under a risk-neutral measure Q. The money-market account is
+Bt = exp
+(∫ t
+0
+rs ds
+)
+,
+where rt is the short rate. For most of the paper rt = r is constant, but the affine arguments extend
+to affine short-rate specifications.
+The risky asset price is denoted by St, its logarithm by Yt = log St, and its instantaneous variance
+by Vt. The state vector is
+Xt = (Yt, Vt)⊤∈ D := R× R+.
+The notation⟨u, x⟩ denotes the Euclidean inner product. If ν is a jump-size measure on R2, its
+moment generating function on its domain is
+Mν(u1, u2) =
+∫
+R2
+exp(u1z1 + u2z2)ν( dz1, dz2).
+We writeτ = T− t for time to maturity.
+An adapted Markov process Xt is called an affine jump diffusion on D if its generator has the
+form
+A f (x) =
+2∑
+i=1
+bi(x) ∂ f ∂xi (x) + 1 2 2∑ i,j=1 aij(x) ∂2 f ∂xi∂xj (x)
++
+∫
+R2
+[ f (x + z)− f (x)− 1{∥z∥<1}⟨z,∇ f (x)⟩] ν(x, dz),
+where the drift vector b(x), diffusion matrix a(x), and jump compensatorν(x, dz) depend affinely
+on x.
+The affine property matters because exponentials are eigenfunctions of first and second deriva-
+tives. If f (x) = exp(⟨u, x⟩), then∇ f = u f and D2 f = uu⊤ f . When the coefficients are affine in x,
+A f / f is also affine in x, except for the jump transform, which remains tractable when the jump
+moment generating function is known.
+Throughout the paper, the model coefficients are chosen so that Vt ≥ 0 almost surely, the state
+process has a unique weak solution, and the exponential moments used below exist on a non-
+empty strip containing the imaginary axis. For the square-root variance process we assume the
+usual Feller-type condition 2κθ≥σ2 v when strict positivity of Vt is required.
+4 Int. J. Anal. Appl. (2026), 24:400
+This assumption is standard in affine modelling. It is not merely technical: the transform
+formula can fail outside the moment domain, and numerical algorithms become unstable if the
+variance process is allowed to leave its state space.
+3. Model, Pricing Equation, and Affine Transform
+Under Q, let WY t and WV t be Brownian motions with
+d⟨WY, WV⟩t =ρ dt, −1<ρ< 1.
+Let N( dt, dz) be a Poisson random measure on R+ × R2 with compensator λν( dz) dt, where
+λ≥ 0 is the total jump intensity andν is a probability measure on jump sizes z = (zY, zV). The
+compensated measure is
+~N( dt, dz) = N( dt, dz)−λν( dz) dt.
+The log-price and variance dynamics are specified by
+dYt =
+(
+r− q− 1 2Vt −λκJ ) dt + √ Vt dWY t + ∫ R2 zYN( dt, dz), (3.1)
+dVt =κ(θ− Vt) dt +σv
+√
+Vt dWV t +
+∫
+R2
+zVN( dt, dz), (3.2)
+where q is the continuous dividend yield and
+κJ =
+∫
+R2
+(ezY − 1) ν( dz)
+is the jump compensator required to make the discounted ex-dividend price a martingale.
+The drift adjustment in (3.1) can be checked directly. Suppose Mν(1, 0) < ∞ and let κJ =
+Mν(1, 0)− 1. Then the discounted gain process e−
+∫ t
+0 (r−q) dsSt is a local martingale under (3.1).
+Since St = eYt, Itô’s formula for jump processes gives
+dSt
+St−
+= (r− q−λκJ) dt +
+√
+Vt dWY t +
+∫
+R2
+(ezY − 1)N( dt, dz).
+Writing N = ~N +λν dt, the drift becomes
+r− q−λκJ +λ
+∫
+R2
+(ezY − 1)ν( dz) = r− q.
+After discounting at rate r− q, the finite-variation drift disappears and the remaining Brownian
+and compensated-jump terms are local martingales.
+The measureν may be decomposed into separate and common jump regimes:
+λν( dz) =λsνs( dzY)δ0( dzV) +λvδ0( dzY)νv( dzV) +λcνc( dzY, dzV),
+where λ = λs +λv +λc. This decomposition is useful in empirical applications. Isolated price
+jumps capture firm-specific or market-wide return shocks; isolated volatility jumps capture sudden
+changes in uncertainty; common jumps allow large price moves and volatility spikes to occur
+together.
+Int. J. Anal. Appl. (2026), 24:400 5
+3.1. Generator and pricing PIDE. Let C(t, y, v) be the price at time t of a European claim paying
+Φ(YT, VT) at maturity T. Under no arbitrage,
+C(t, Yt, Vt) = EQ
+[
+e−
+∫ T
+t rs dsΦ(YT, VT)|Ft
+]
+.
+For constant r, this is e−r(T−t)EQ[Φ(XT)| Xt = (y, v)].
+For f∈ C2 b(D), the generator of (Yt, Vt) is
+A f (y, v) =
+(
+r− q− 1 2v−λκJ ) fy +κ(θ− v) fv + 1 2v fyy +ρσvv fyv + 1 2σ2 vv fvv
++λ
+∫
+R2
+[ f (y + zY, v + zV)− f (y, v)] ν( dzY, dzV). (3.3)
+The truncation term is omitted because the jump activity is finite. If infinite-activity jumps are
+later introduced, the compensated small-jump term must be restored.
+The pricing equation follows from the generator. If C∈ C1,2,2([0, T)× D) and the jump term is
+integrable, then C satisfies
+0 = Ct +AC− rC, (t, y, v)∈ [0, T)× D, (3.4)
+C(T, y, v) = Φ(y, v). (3.5)
+In expanded form,
+0 = Ct +
+(
+r− q− 1 2v−λκJ ) Cy +κ(θ− v)Cv + 1 2vCyy +ρσvvCyv + 1 2σ2 vvCvv
++λ
+∫
+R2
+[C(t, y + zY, v + zV)− C(t, y, v)] ν( dzY, dzV)− rC. (3.6)
+Apply Itô’s formula for jump diffusions to e−rtC(t, Yt, Vt). The drift term is
+e−rt (Ct +AC− rC) dt.
+If C is the arbitrage-free price, the discounted price process is a martingale, so its drift must vanish.
+The terminal condition follows from the definition of the payoff. Conversely, if a sufficiently regular
+solution to (3.4)–(3.5) exists and the local martingale terms are true martingales, integration from
+t to T and conditioning onFt yield the risk-neutral expectation representation.
+For a European call with strike K, the terminal condition in log-price coordinates is
+C(T, y, v) = (ey − K)+.
+The payoff does not depend directly on v, but the price does because v affects the conditional
+distribution of YT.
+3.2. Boundary behaviour. The PIDE must be accompanied by boundary conditions for numerical
+work. In log-price variables, one truncates y∈ [ymin, ymax] and v∈ [0, vmax]. For a call option,
+C(t, ymin, v)≈ 0, C(t, ymax, v)≈ eye−q(T−t) − Ke−r(T−t).
+At v = 0, the square-root diffusion degenerates and the variance dynamics are driven by mean
+reversion and volatility jumps. A consistent boundary equation is obtained by setting v = 0 in
+6 Int. J. Anal. Appl. (2026), 24:400
+(3.4). At v = vmax one may use a Neumann condition Cv = 0 when vmax is chosen sufficiently
+large.
+3.3. Affine transform formula. Transform methods are the core analytical tool for affine jump
+diffusions. For u = (u1, u2)∈ C2, define
+G(τ, y, v; u) = EQ [exp (u1YT + u2VT) | Yt = y, Vt = v] .
+The affine ansatz is
+G(τ, y, v; u) = exp (α(τ; u) +β1(τ; u)y +β2(τ; u)v) .
+Because Yt is translation invariant,β1(τ; u) = u1 is constant.
+Theorem 3.1 (Exponential-affine transform). Under the admissibility conditions above, suppose the
+jump moment generating function Mν(u1, u2) is finite on the relevant domain. Then
+EQ [ eu1YT+u2VT | Yt = y, Vt = v ] = exp (α(τ) + u1y +β(τ)v) ,
+whereτ = T− t,α(0) = 0,β(0) = u2, and
+β′(τ) = 1 2(u2 1 − u1) + (ρσvu1 −κ)β(τ) + 1 2σ2 vβ(τ)2, (3.7)
+α′(τ) = u1(r− q−λκJ) +κθβ(τ) +λ [Mν(u1,β(τ))− 1] . (3.8)
+Proof. Let
+g(τ, y, v) = exp (α(τ) + u1y +β(τ)v) .
+The backward Kolmogorov equation for G is Gτ =AG with initial condition G(0, y, v) = eu1y+u2v.
+Since
+gy = u1g, gv =βg, gyy = u2 1g, gyv = u1βg, gvv =β2g,
+substitution into the generator gives
+Ag
+g = u1(r− q−λκJ) +κθβ +λ [Mν(u1,β)− 1] + v
+[1
+2(u2 1 − u1) + (ρσvu1 −κ)β + 1 2σ2 vβ2 ] .
+On the other hand,
+gτ
+g =α′(τ) +β′(τ)v.
+Equating the constant and v coefficients gives (3.7) and (3.8). The initial conditions follow from
+τ = 0. Uniqueness of the Riccati solution on the moment domain completes the proof. □
+The Riccati equation forβ is independent of the jump-size distribution when jump intensity is
+constant and jumps do not enter the variance drift affinely through Vt. The distribution affects the
+transform throughα via Mν(u1,β). If jump intensity is allowed to be affine in Vt, then the jump
+transform also contributes to theβ equation.
+Int. J. Anal. Appl. (2026), 24:400 7
+3.4. Closed form of the variance Riccati equation. Let
+a = 1 2(u2 1 − u1), b =ρσvu1 −κ, c = 1 2σ2 v,
+so thatβ′ = a + bβ + cβ2. Define
+d =
+√
+b2 − 4ac.
+When d , 0 and u2 = 0, a standard solution is
+β(τ) = 2a(edτ− 1) (d− b)(edτ− 1) + 2d.
+This is the familiar Heston-type Riccati coefficient. The branch of the square root must be chosen
+consistently, especially for Fourier inversion where u1 is complex.
+The moment domain must be checked in applications. If β(s) remains inside the domain of
+Mν(u1,·) for every s∈ [0,τ], then the transform in Theorem 3.1 is finite up to maturity T = t +τ.
+4. Jump-Size Distributions and Model Specialisations
+This section records the jump transforms needed to implement the model. The goal is to
+separate the universal affine machinery from the distributional choices used to fit market data.
+Full derivations of the transforms, compensators, and jump contributions used below are collected
+in Appendix A.
+4.1. Merton Gaussian price jumps. In the Merton jump diffusion [13], the log-price jump ZY is
+normally distributed with meanµJ and varianceδ2 J , and there are no volatility jumps. Thus ZV = 0
+and
+Mν(u1, u2) = exp
+(
+u1µJ + 1 2u2 1δ2 J ) .
+The risk-neutral compensator is
+κJ = exp
+(
+µJ + 1 2δ2 J ) − 1.
+For Gaussian log-price jumps, substitution of the moment generating function into (3.8) gives
+α′(τ) = u1(r− q−λκJ) +κθβ(τ) +λ
+[
+exp
+(
+u1µJ + 1 2u2 1δ2 J ) − 1 ] .
+Since ZV = 0, the transform is independent ofβ in the jump term.
+The Merton specification is analytically convenient, but Gaussian jumps are symmetric after
+centering. They improve tail thickness but do not naturally generate the asymmetric smile often
+seen in equity options.
+8 Int. J. Anal. Appl. (2026), 24:400
+4.2. Kou double-exponential price jumps. Kou’s double-exponential model [10] allows upward
+and downward jumps to have different exponential rates. Let
+fZ(z) = pη1e−η1z1{z>0} + (1− p)η2eη2z1{z<0},
+where 0< p< 1,η1 > 0, andη2 > 0. The moment generating function is
+MZ(u) = pη1 η1 − u + (1− p)η2 η2 + u , −η2 < Re(u)<η1.
+Therefore
+κJ = MZ(1)− 1 = pη1 η1 − 1 + (1− p)η2 η2 + 1 − 1,
+providedη1 > 1.
+If ZY follows the double-exponential law and ZV = 0, direct integration of the two exponential
+tails gives
+α′(τ) = u1(r− q−λκJ) +κθβ(τ) +λ
+[ pη1
+η1 − u1
++ (1− p)η2
+η2 + u1
+− 1
+]
+.
+The double-exponential model has two advantages for option pricing. First, the two tails can
+be fitted separately. Second, the rational transform is simple and robust in numerical Fourier
+inversion.
+4.3. Duffie–Pan–Singleton correlated jumps. Duffie, Pan and Singleton allow price and volatility
+to jump together. A useful specification has three regimes:
+(i) isolated price jumps with ZY ∼ N(µs,σ2 s );
+(ii) isolated volatility jumps with ZV ∼ Exp(µv), whereµv is the mean;
+(iii) common jumps where ZV ∼ Exp(µvc) and, conditionally on ZV = z, ZY ∼ N(µsc + ¯ρz,σ2 sc).
+The total transform is the intensity-weighted average
+Mν(u,β) = 1 λ [λsMs(u) +λvMv(β) +λcMc(u,β)] .
+Here
+Ms(u) = exp
+(
+uµs + 1 2u2σ2 s ) , Mv(β) = 1 1−µvβ,
+and
+Mc(u,β) = exp
+(
+uµsc + 1 2u2σ2 sc ) 1 1−µvc(β + ¯ρu) .
+For the three-regime correlated jump structure above,
+λ{Mν(u,β)− 1} =λs(Ms(u)− 1) +λv(Mv(β)− 1) +λc(Mc(u,β)− 1).
+Consequently (3.8) may be written as the sum of the continuous Heston contribution and three
+economically interpretable jump premia.
+Int. J. Anal. Appl. (2026), 24:400 9
+4.4. Gamma volatility jumps. The exponential volatility jump is a special case of a gamma jump.
+If ZV ∼ Γ(k,θ) with shape k> 0 and scaleθ> 0, then
+Mv(β) = (1−θβ)−k, Re(β)<θ−1.
+With common jumps and conditional Gaussian price jumps,
+Mc(u,β) = exp
+(
+uµsc + 1 2u2σ2 sc ) (1−θc(β + ¯ρu))−kc .
+Gamma jumps allow a more flexible volatility-jump distribution than the exponential case. Larger
+k reduces skewness and changes the concentration of jump sizes without abandoning transform
+tractability.
+4.5. Asymmetric-Laplace price and volatility jumps. The asymmetric Laplace distribution is
+useful when return jumps require both skewness and heavier tails, as emphasised in financial-
+data modelling by Kozubowski and Podgorski [11]. A convenient parametrisation has transform
+MAL(u;µ,σ) = 1 1 +µu− 1 2σ2u2 ,
+on the strip where the denominator is positive in real part. A bivariate asymmetric-Laplace
+transform with dependence coefficientρJ may be written as
+MBAL(u,β) = 1 1 +µsu +µvβ− 1 2σ2 s u2 − 1 2σ2 vβ2 −ρJσsσvuβ .
+Thus, under the three-regime decomposition,
+λ{Mν(u,β)− 1} =λs
+ 1 1 +µsu− 1 2σ2 s u2 − 1 
++λv
+ 1 1 +µvβ− 1 2σ2 vβ2 − 1 
++λc
+ 1 1 +µsu +µvβ− 1 2σ2 s u2 − 1 2σ2 vβ2 −ρJσsσvuβ − 1  .
+This model is more sensitive to moment restrictions than the Gaussian case. Before using it
+in Fourier pricing, one must verify that the integration contour lies inside the common strip of
+analyticity.
+5. Pricing Methods and Implementation
+For payoff functions depending only on ST = eYT, the transform of YT can be used to compute
+option prices. Let
+φT(u) = EQ[eiuYT | Yt = y, Vt = v].
+10 Int. J. Anal. Appl. (2026), 24:400
+This is obtained from Theorem 3.1 by setting u1 = iu and u2 = 0. The Carr–Madan style damped
+transform of a call price is
+ˆC(ω) =
+∫ ∞
+−∞
+eiωkeαkC(k) dk, k = log K,
+for a damping parameterα> 0 chosen so that the integral exists. The transformed call price is
+ˆC(ω) = e−rτφT(ω− i(α + 1)) α2 +α−ω2 + i(2α + 1)ω.
+The call price is recovered by inverse Fourier integration:
+C(K) = e−αk
+2π
+∫ ∞
+−∞
+e−iωkˆC(ω) dω.
+Fourier pricing is fast when the transform is stable and the payoff is plain vanilla. For path-
+dependent claims, early-exercise features, barriers, or state-dependent jump intensities, direct
+numerical solution of the PIDE is often more robust.
+5.1. Finite difference and quadrature methods. When no convenient closed form is available, the
+PIDE (3.4) can be solved numerically. This section describes a practical backward time-stepping
+method.
+We begin by fixing spatial and temporal grids. Let yi = ymin + i∆y, i = 0,... , Ny, and vj = j∆v,
+j = 0,... , Nv. Let tn = n∆t, n = 0,... , Nt, with T = Nt∆t. Denote the numerical approximation by
+Cn i,j ≈ C(tn, yi, vj).
+Backward pricing starts from CNt i,j = Φ(yi, vj) and computes Cn from Cn+1.
+The differential part of the generator is discretised using central differences in the interior:
+Cy ≈
+Ci+1,j − Ci−1,j
+2∆y , Cyy ≈
+Ci+1,j − 2Ci,j + Ci−1,j
+∆y2 ,
+with analogous formulas in v. The mixed derivative is approximated by
+Cyv ≈
+Ci+1,j+1 − Ci+1,j−1 − Ci−1,j+1 + Ci−1,j−1
+4∆y∆v .
+Near boundaries, one-sided differences are used.
+The jump integral is
+I[C](y, v) =λ
+∫
+R2
+[C(y + zY, v + zV)− C(y, v)] ν( dz).
+Ifν has a density, a quadrature approximation is
+I[C]i,j ≈λ
+Nq∑
+ℓ=1
+wℓ
+[
+IC(yi + zY,ℓ, vj + zV,ℓ)− Ci,j
+]
+,
+whereI is interpolation on the (y, v) grid. Linear interpolation is simple and monotone. Higher-
+order interpolation improves accuracy but may create negative option values near steep payoff
+gradients.
+Int. J. Anal. Appl. (2026), 24:400 11
+The backward PIDE solver for affine jump diffusion pricing can be implemented as follows.
+1. Choose grids in y, v, and t; choose quadrature nodes and weights forν.
+2. Set terminal values CNt i,j = Φ(yi, vj).
+3. For n = Nt − 1,... , 0, apply the boundary conditions at ymin, ymax, v = 0, and vmax.
+4. Assemble the discrete differential operator Lh and the quadrature jump operator Jh.
+5. Solve
+[I− ∆tθ(Lh + Jh − rI)] Cn = [I + ∆t(1−θ)(Lh + Jh − rI)] Cn+1.
+6. Return C0 at the initial state by interpolation.
+The parameterθ∈ [0, 1] determines the time integrator. The choicesθ = 0,θ = 1/2, andθ = 1
+correspond to explicit Euler, Crank–Nicolson, and implicit Euler. For jump-diffusion PIDEs, an
+implicit or semi-implicit treatment is usually preferred.
+A practical implicit scheme should preserve positivity and remain stable under grid refinement.
+A sufficient condition is that the spatial discretisation of Lh + Jh − rI is monotone, the interpolation
+weights in Jh are non-negative and sum to one, and
+Ah = I− ∆t(Lh + Jh − rI)
+is an M-matrix, meaning that its off-diagonal entries are non-positive and A−1 h is componentwise
+non-negative. Under this condition the implicit scheme is positivity preserving and satisfies
+∥Cn∥∞≤ er(T−tn)∥CNt∥∞
+on a bounded computational domain.
+If C is smooth on the truncated domain, the finite-difference operator is consistent with order
+O(∆t + ∆y2 + ∆v2) away from boundaries, and the quadrature/interpolation error is O(hp q + ∆y +
+∆v), stability gives the grid estimate
+max
+n,i,j
+|C(tn, yi, vj)− Cn i,j|≤ K ( ∆t + ∆y + ∆v + hp q ) ,
+where K is independent of the grid sizes.
+For nonsmooth payoffs such as vanilla calls, the classical smoothness assumption fails at the
+strike. In practice one uses payoff smoothing, Rannacher time stepping, or local grid refinement
+around K to recover the expected convergence behaviour.
+5.2. Calibration and interpretation. Each parameter has an economic interpretation. The mean-
+reversion speedκ controls how quickly variance returns to its long-run levelθ. The volatility-of-
+volatility parameter σv controls the dispersion of future variance and has a strong effect on the
+curvature of the implied volatility smile. The Brownian correlationρ generates the leverage effect:
+whenρ< 0, negative price shocks tend to occur together with volatility increases. Jump intensity
+λ controls the frequency of discontinuities, while the jump-size distribution controls skewness and
+tail thickness.
+12 Int. J. Anal. Appl. (2026), 24:400
+In the decomposed jump model,λs affects return discontinuities without immediate volatility
+jumps,λv affects volatility shocks without direct price jumps, andλc controls joint crash-like events.
+The common-jump dependence parameter ¯ρ links the size of volatility jumps to the conditional
+mean of price jumps. If ¯ρ < 0, larger volatility jumps are associated with more negative price
+jumps, a structure often consistent with equity-index data.
+For calibration, let Cmkt m be observed market option prices and Cmod m (Θ) the corresponding model
+prices for parameter vector Θ. A standard calibration problem is
+min
+Θ∈P
+M∑
+m=1
+wm
+(
+Cmod m (Θ)− Cmkt m )2 ,
+whereP enforces admissibility and moment constraints. Vega-based weights are often used to
+prevent high-priced in-the-money options from dominating the objective. When bid–ask quotes
+are available, one may instead minimise a penalty based on deviations outside the bid–ask interval.
+Calibration should not be interpreted as a purely numerical exercise. If two different parameter
+sets produce similar prices on the available strike-maturity grid, the model is weakly identified.
+For example, short-maturity smiles may be fitted by increasing jump intensity or by increasing
+volatility-of-volatility. Additional maturities, time-series information, or regularisation may be
+needed to obtain stable estimates.
+For numerical experiments, the following parameter sets are useful:
+Heston baseline: r = 0.02, q = 0, κ = 1.5, θ = 0.04, σv = 0.35, ρ =−0.6, v0 = 0.04,
+Merton jumps: λ = 0.4, µJ =−0.08, δJ = 0.18,
+Kou jumps: λ = 0.5, p = 0.35, η1 = 18, η2 = 10,
+DPS jumps: λs = 0.05, λv = 0.02, λc = 0.12,
+µs =−0.05, σs = 0.12, µv = 0.04, µvc = 0.05.
+These values are not universal estimates; they are starting points for sensitivity analysis. They are
+chosen to produce moderate stochastic volatility, negative return-volatility correlation, and visible
+but not explosive jump effects.
+Compared with Black–Scholes, stochastic volatility increases the term structure and curvature
+of implied volatility. Negative ρ steepens the equity skew because downward price moves are
+associated with higher future variance. Gaussian jumps raise both tails but remain relatively
+symmetric. Double-exponential jumps permit the left and right tails to be controlled separately;
+this is particularly useful when the left tail is heavier. Volatility jumps increase option values
+at intermediate and long maturities because they increase uncertainty about future integrated
+variance. Common negative price and positive volatility jumps are especially effective in fitting
+steep short-maturity skews.
+Several diagnostics should accompany reported numerical prices:
+(a) grid convergence under refinement of ∆y, ∆v, and ∆t;
+Int. J. Anal. Appl. (2026), 24:400 13
+(b) sensitivity to the truncation boundaries ymin, ymax, and vmax;
+(c) conservation of positivity and absence of spurious oscillations near the strike;
+(d) agreement between Fourier and PIDE prices for vanilla options in cases where both methods
+apply;
+(e) verification that Fourier contours lie inside the moment domain of the jump transform.
+These checks are essential because affine models can appear analytically elegant while still pro-
+ducing unreliable numbers if moment restrictions or boundary effects are ignored.
+6. Numerical Results and Model Comparison
+The theoretical and numerical schemes above were implemented in Python to generate all
+figures and tables reported in this section. The implementation uses a common risk-neutral
+market environment with S0 = 100, r = 0.02, q = 0, T = 1, v0 = 0.04, and 60 000 Monte Carlo
+paths unless otherwise stated. The comparison includes five models: Black–Scholes, Heston
+stochastic volatility, Merton jump diffusion, Kou double-exponential jump diffusion, and a Bates-
+type stochastic volatility model with Merton jumps.
+The numerical experiments focus on three derivative classes. First, European calls are used as a
+benchmark because they can be compared across strikes and translated into Black–Scholes implied
+volatilities. Second, down-and-out barrier calls are used as a path-dependent derivative whose
+value depends on the full trajectory and not only on the terminal distribution. Third, arithmetic
+Asian calls are used to test the models on an averaging payoff. These two path-dependent
+contracts are intentionally non-trivial: they are sensitive to jump timing, volatility clustering, and
+path extrema.
+Table 1. European call prices across strikes under alternative models.
+Strike Bates Black-Scholes Heston Kou Merton
+80 23.5332 22.5178 23.0748 22.9816 23.2402
+90 15.8778 14.7933 15.0883 15.3271 15.7453
+100 9.6070 8.9096 8.5768 9.4260 9.9277
+110 5.0662 4.9474 4.0186 5.3657 5.8730
+120 2.3090 2.5582 1.4929 2.8507 3.2917
+Table 1 shows that jump and stochastic-volatility specifications produce materially different
+prices even when the initial variance and short rate are common. Merton and Bates prices are
+higher around and above the money because jump dispersion increases convex payoff values.
+Heston prices are lower for high strikes under the chosen parameters, reflecting the negative
+return-volatility correlation and the finite simulation horizon.
+14 Int. J. Anal. Appl. (2026), 24:400
+Figure 1. European call price and implied-volatility comparisons across strikes.
+Figure 1 visualises the same comparison. The implied-volatility plot is especially informative
+because it converts price differences into the market language of smiles. The jump models generate
+a more pronounced smile than the Black–Scholes benchmark, while the Bates model combines
+stochastic-volatility skew with jump-induced tail risk.
+Table 2. Monte Carlo prices for non-trivial derivative payoffs with K = 100.
+Model Derivative Strike Barrier Price Std. error
+Black-Scholes European call 100 - 8.9096 0.0564
+Black-Scholes Arithmetic Asian call 100 - 5.0262 0.0311
+Black-Scholes Down-and-out call 100 80 8.8387 0.0564
+Heston European call 100 - 8.5768 0.0451
+Heston Arithmetic Asian call 100 - 4.9086 0.0258
+Heston Down-and-out call 100 80 8.4185 0.0451
+Merton European call 100 - 9.9277 0.0638
+Merton Arithmetic Asian call 100 - 5.5895 0.0350
+Merton Down-and-out call 100 80 9.8145 0.0638
+Kou European call 100 - 9.4260 0.0592
+Kou Arithmetic Asian call 100 - 5.3415 0.0326
+Kou Down-and-out call 100 80 9.3392 0.0592
+Bates European call 100 - 9.6070 0.0534
+Bates Arithmetic Asian call 100 - 5.4691 0.0300
+Bates Down-and-out call 100 80 9.3872 0.0534
+Table 2 compares three payoff types at K = 100. The arithmetic Asian call is cheaper than
+the European call in all models because averaging reduces effective volatility. The down-and-out
+call is also cheaper than the corresponding European call because paths breaching the barrier are
+Int. J. Anal. Appl. (2026), 24:400 15
+knocked out. The difference between the European and barrier price is larger for models with
+greater downside path risk.
+Figure 2. Path-dependent derivative comparisons: barrier sensitivity and Asian
+maturity structure.
+Figure 2 shows two additional diagnostics. Barrier prices decrease as the knock-out level moves
+closer to the spot price. Asian option prices increase with maturity, but the rate of increase differs by
+model because jumps and stochastic volatility change the distribution of realised averages. These
+results indicate that fitting vanilla options alone may not be sufficient when the target portfolio
+contains path-dependent derivatives.
+Table 3. Finite-difference Greeks and variance sensitivities for the at-the-money
+European call.
+Model Delta Gamma Vega/variance sensitivity
+Black-Scholes 0.5793 0.0196 39.1043
+Heston 0.6468 0.0199 46.1567
+Merton 0.5871 0.0181 34.6954
+Kou 0.5789 0.0186 37.5973
+Bates 0.6423 0.0172 40.3047
+Table 3 reports finite-difference sensitivities for the at-the-money European call. For Black–
+Scholes the Greeks are computed analytically, while for the other models they are estimated by
+common-random-number bump-and-revalue calculations. The variance sensitivity is reported
+for the stochastic-volatility models in place of the classical volatility Vega. The Heston and Bates
+models display larger variance sensitivity because the option value reacts directly to the initial
+variance state.
+16 Int. J. Anal. Appl. (2026), 24:400
+Figure 3. Sample paths under Kou and Bates dynamics. The dashed line marks the
+barrier level used in the down-and-out call experiment.
+Figure 3 illustrates why path-dependent contracts distinguish the models more sharply than
+terminal payoffs alone. Kou paths show asymmetric discontinuities in the log-return process,
+while Bates paths combine return jumps with stochastic volatility. For a barrier option, the timing
+of a jump or volatility burst may determine whether the derivative survives to maturity.
+To clarify the role of the jump distribution, consider a call option with maturityτ and log-strike
+k. In all affine models above, the continuous stochastic volatility component contributes through
+the same Riccati coefficientβ. The difference between the jump specifications enters through
+AJ(τ; u) =λ
+∫ τ
+0
+[Mν(u,β(s))− 1− uκJ] ds.
+For Merton jumps,
+AMer J (τ; u) =λτ
+[
+exp
+(
+uµJ + 1 2u2δ2 J ) − 1− u ( exp ( µJ + 1 2δ2 J ) − 1 )] .
+For Kou jumps,
+AKou J (τ; u) =λτ
+[ pη1
+η1 − u + (1− p)η2 η2 + u − 1− uκJ
+]
+.
+The Merton expression is entire in u, while the Kou expression has poles at u = η1 and u =
+−η2. These poles encode exponential tail decay and determine which damping parameters are
+admissible in Fourier pricing.
+The convexity of the call payoff also explains why larger jump dispersion usually increases
+out-of-the-money option values. If two models share the same compensated drift and diffusive
+variance path, but one jump component is larger in convex order, the conditional expectation of
+(ST − K)+ is larger under that model. This observation is useful for interpreting the numerical
+tables: jump risk changes not only the mean adjustment but also the value of convex payoffs
+through tail dispersion.
+Int. J. Anal. Appl. (2026), 24:400 17
+This convexity effect explains why adding jump dispersion typically raises out-of-the-money
+option prices. The exact smile shape, however, depends on asymmetry: heavier negative jumps
+mainly increase the value of puts and, through put–call parity, influence calls across strikes.
+7. Discussion
+Affine jump diffusion models are attractive because they give a clear division of labour. The
+probabilistic model determines the generator. The generator determines both the PIDE and the
+Riccati transform. The transform gives fast semi-analytical vanilla option prices when the payoff
+and moment domain permit. The PIDE provides a robust fallback for more complicated payoffs
+and for distributions where numerical integration is unavoidable.
+There are also limitations. First, affine models impose a particular dependence structure. They
+are flexible, but not arbitrary. Second, the square-root variance process can be too restrictive during
+periods of extreme volatility. Third, calibration may be unstable when the option surface is sparse.
+Fourth, jumps improve tail fit but introduce additional parameters that must be constrained by
+financial reasoning and statistical evidence.
+The model class can be extended in several directions. One may allow stochastic interest rates,
+state-dependent jump intensities, regime switching, rough volatility approximations, or local-
+stochastic volatility combinations. Each extension improves some empirical feature but usually
+reduces analytical tractability. The value of the affine framework is that it shows precisely which
+extensions preserve transform methods and which ones require numerical PIDE or simulation
+methods.
+8. Conclusion
+This paper developed a self-contained treatment of affine stochastic volatility jump diffusion
+models for asset pricing. Starting from a risk-neutral probability space, we specified a log-price
+and variance process with correlated Brownian shocks and finite-activity jumps. We proved the
+martingale drift correction, derived the generator and pricing PIDE, established the Feynman–
+Kac representation, and proved the exponential-affine transform theorem. We then specialised the
+jump transform to Gaussian, double-exponential, Duffie–Pan–Singleton, gamma, and asymmetric-
+Laplace jump structures.
+The analytical results show that many apparently different models share the same Riccati back-
+bone. Their practical differences are concentrated in the jump transform and its moment domain.
+The numerical results developed here show how finite-difference and quadrature methods can
+price claims when closed forms are unavailable. Stability and convergence follow from mono-
+tonicity, M-matrix structure, consistency, and controlled quadrature error.
+The framework is suitable for further empirical work. A natural next step is to calibrate the
+competing jump specifications to an observed option surface, compare pricing errors across matu-
+rities and moneyness levels, and test whether the extra flexibility of gamma or asymmetric-Laplace
+volatility jumps is justified by the data.
+18 Int. J. Anal. Appl. (2026), 24:400
+Appendix A. Derivations for the Jump Models in Section 4
+This appendix gives the detailed mathematical derivations behind the transforms used in Section
+4. Let (ZY, ZV) denote one generic jump mark, and write
+Mν(u,β) = E
+[
+euZY+βZV
+]
+.
+In the affine transform calculation, the compound-Poisson jump contribution entering the loga-
+rithmic transform is
+λ{Mν(u,β)− 1}.
+Because the stock-price drift is corrected by the risk-neutral compensator, the α-equation also
+contains
+−uλκJ, κJ = E[eZY − 1] = Mν(1, 0)− 1,
+whenever the first exponential moment exists. Hence the jump-dependent part of the scalar Riccati
+equation may be written as
+J(u,β) =−uλκJ +λ{Mν(u,β)− 1}.
+The formulas below specify Mν,κJ, and the corresponding J(u,β) for the model classes in Section
+4.
+A.1. Gaussian price jumps. Suppose ZY ∼ N(µJ,δ2 J ) and ZV = 0. The density of ZY is
+f (z) = 1√
+2πδJ
+exp
+−(z−µJ)2 2δ2 J  .
+For complex u in the Gaussian moment domain,
+Mν(u,β) = E[euZY] = 1√ 2πδJ
+∫ ∞
+−∞
+exp
+uz− (z−µJ)2 2δ2 J  dz.
+Completing the square gives
+uz− (z−µJ)2
+2δ2 J =−
+(z−µJ − uδ2 J )2
+2δ2 J + uµJ + 1 2u2δ2 J .
+The shifted Gaussian integral is equal to one after normalisation, so
+Mν(u,β) = exp
+(
+uµJ + 1 2u2δ2 J ) .
+Taking u = 1 gives
+κJ = exp
+(
+µJ + 1 2δ2 J ) − 1.
+Therefore the jump contribution in the affine transform is
+JM(u,β) =−uλ
+[
+exp
+(
+µJ + 1 2δ2 J ) − 1 ] +λ [ exp ( uµJ + 1 2u2δ2 J ) − 1 ] .
+Substituting this expression into the general α-equation gives the Merton formula reported in
+Section 4.
+Int. J. Anal. Appl. (2026), 24:400 19
+A.2. Double-exponential price jumps. Let ZY have Kou’s double-exponential density
+fZ(z) = pη1e−η1z1{z>0} + (1− p)η2eη2z1{z<0},
+where 0< p< 1,η1 > 0, andη2 > 0. With ZV = 0,
+Mν(u,β) = E[euZY]
+= p
+∫ ∞
+0
+η1euze−η1z dz + (1− p)
+∫ 0
+−∞
+η2euzeη2z dz
+= pη1
+∫ ∞
+0
+e−(η1−u)z dz + (1− p)η2
+∫ 0
+−∞
+e(η2+u)z dz.
+The first integral is finite when Re(η1 − u)> 0, and the second is finite when Re(η2 + u)> 0. Thus
+−η2 < Re(u)<η1.
+On this strip,
+Mν(u,β) = pη1 η1 − u + (1− p)η2 η2 + u .
+The compensator follows by setting u = 1:
+κJ = pη1 η1 − 1 + (1− p)η2 η2 + 1 − 1, η1 > 1.
+Consequently
+JK(u,β) =−uλκJ +λ
+[ pη1
+η1 − u + (1− p)η2 η2 + u − 1 ] .
+This is the rational transform used for the double-exponential model.
+A.3. Correlated price-volatility jumps. In the Duffie–Pan–Singleton-type specification, jumps are
+decomposed into three independent regimes with intensitiesλs,λv, andλc. The total intensity is
+λ =λs +λv +λc.
+Conditioning on the jump regime gives
+λMν(u,β) =λsMs(u) +λvMv(β) +λcMc(u,β).
+Hence
+λ{Mν(u,β)− 1} =λs{Ms(u)− 1} +λv{Mv(β)− 1} +λc{Mc(u,β)− 1}.
+For isolated price jumps, ZY ∼ N(µs,σ2 s ) and ZV = 0, so the Gaussian calculation above gives
+Ms(u) = exp
+(
+uµs + 1 2u2σ2 s ) .
+For isolated volatility jumps, ZV ∼ Exp(µv) with mean µv, so the density is µ−1 v e−z/µv on z > 0.
+Therefore
+Mv(β) =
+∫ ∞
+0
+eβz 1 µv e−z/µv dz
+= 1 µv
+∫ ∞
+0
+e−(1/µv−β)z dz = 1 1−µvβ,
+20 Int. J. Anal. Appl. (2026), 24:400
+provided Re(β)<µ−1 v .
+For common jumps, assume ZV ∼ Exp(µvc) and
+ZY | ZV = z∼ N(µsc + ¯ρz,σ2 sc).
+Then
+Mc(u,β) = E[euZY+βZV]
+= E
+[
+eβZVE [ euZY | ZV ]]
+= E
+[
+eβZV exp
+{
+u(µsc + ¯ρZV) + 1 2u2σ2 sc }]
+= exp
+(
+uµsc + 1 2u2σ2 sc ) E [ e(β+ ¯ρu)ZV ]
+= exp
+(
+uµsc + 1 2u2σ2 sc ) 1 1−µvc(β + ¯ρu) .
+The common-jump moment exists when
+Re(β + ¯ρu)<µ−1 vc .
+The compensator is obtained from
+κJ = 1 λ [λsMs(1) +λvMv(0) +λcMc(1, 0)] − 1.
+Since Mv(0) = 1, this becomes
+κJ = 1 λ
+
+λs exp ( µs + 1 2σ2 s ) +λv +λc exp ( µsc + 1 2σ2 sc ) 1−µvc ¯ρ   − 1,
+with 1−µvc ¯ρ> 0 for the compensator to be finite. The full jump contribution is then
+JDPS(u,β) =−uλκJ +λs(Ms(u)− 1) +λv(Mv(β)− 1) +λc(Mc(u,β)− 1).
+A.4. Gamma volatility jumps. Let ZV ∼ Γ(k,θ) with shape k> 0 and scaleθ> 0. Its density is
+f (z) = zk−1e−z/θ
+Γ(k)θk , z> 0.
+For Re(β)<θ−1,
+Mv(β) =
+∫ ∞
+0
+eβz zk−1e−z/θ
+Γ(k)θk dz
+= 1 Γ(k)θk
+∫ ∞
+0
+zk−1e−(1/θ−β)z dz.
+Using ∫ ∞
+0
+zk−1e−az dz = Γ(k) ak , Re(a)> 0,
+with a = 1/θ−β yields
+Mv(β) = (1−θβ)−k.
+If common jumps have
+ZY | ZV = z∼ N(µsc + ¯ρz,σ2 sc), ZV ∼ Γ(kc,θc),
+Int. J. Anal. Appl. (2026), 24:400 21
+then the same conditioning argument gives
+Mc(u,β) = exp
+(
+uµsc + 1 2u2σ2 sc ) E [ e(β+ ¯ρu)ZV ]
+= exp
+(
+uµsc + 1 2u2σ2 sc ) (1−θc(β + ¯ρu))−kc .
+The transform is finite on the half-plane
+Re(β + ¯ρu)<θ−1 c .
+When isolated price jumps, isolated volatility jumps, and common jumps are combined, the gamma
+specification uses the same regime decomposition as above:
+JΓ(u,β) =−uλκJ +λs(Ms(u)− 1) +λv{(1−θβ)−k − 1} +λc(Mc(u,β)− 1).
+A.5. Asymmetric-Laplace price and volatility jumps. The asymmetric-Laplace transform used
+in Section 4 follows from a normal-exponential mixture. Let E∼ Exp(1) and N ∼ N(0, 1) be
+independent, and define
+Z =−µE +σ
+√
+EN.
+Conditioning on E,
+E[euZ | E] = E [ exp{u(−µE +σ √ EN)}| E ]
+= exp
+{
+−µuE + 1 2σ2u2E } .
+Taking the remaining expectation over E gives
+MAL(u;µ,σ) =
+∫ ∞
+0
+exp
+{
+−e−µue + 1 2σ2u2e } de
+=
+∫ ∞
+0
+exp
+{
+−
+(
+1 +µu− 1 2σ2u2 ) e } de
+= 1
+1 +µu− 1 2σ2u2 ,
+provided
+Re
+(
+1 +µu− 1 2σ2u2 ) > 0.
+For the bivariate version, let (N1, N2) be a centred bivariate normal vector with unit variances
+and correlationρJ, independent of E∼ Exp(1), and define
+ZY =−µsE +σs
+√
+EN1, ZV =−µvE +σv
+√
+EN2.
+Conditional on E,
+E[euZY+βZV | E] = exp
+{
+−(µsu +µvβ)E + 1 2E ( σ2 s u2 +σ2 vβ2 + 2ρJσsσvuβ )} .
+Integrating over the unit exponential mixing variable gives
+MBAL(u,β) = 1 1 +µsu +µvβ− 1 2σ2 s u2 − 1 2σ2 vβ2 −ρJσsσvuβ .
+22 Int. J. Anal. Appl. (2026), 24:400
+Thus, for the three-regime asymmetric-Laplace specification,
+JAL(u,β) =−uλκJ
++λs
+ 1 1 +µsu− 1 2σ2 s u2 − 1 
++λv
+ 1 1 +µvβ− 1 2σ2 vβ2 − 1 
++λc
+ 1 1 +µsu +µvβ− 1 2σ2 s u2 − 1 2σ2 vβ2 −ρJσsσvuβ − 1  .
+The admissible Fourier contour must lie inside the common domain where all denominators above
+have positive real part. This condition is the analytic restriction behind the warning in Section 4.
+Conflicts of Interest: The authors declare that there are no conflicts of interest regarding the
+publication of this paper.
+References
+[1] G. Agazzotti, J.-P. Aguilar, C. Aglieri Rinella, J.L. Kirkby, Calibration and Option Pricing with Stochastic Volatility
+and Double Exponential Jumps, J. Comput. Appl. Math. 465 (2025), 116563. https://doi.org/10.1016/j.cam.2025.
+116563.
+[2] N. Bagheri Renani, D. Ševˇcoviˇc, Finite Element Solution of the Two-Dimensional Bates Model for Option Pricing
+Under Stochastic Volatility and Jumps, arXiv:2602.19092, 2026. https://doi.org/10.48550/arXiv.2602.19092.
+[3] D.S. Bates, Jumps and Stochastic Volatility: Exchange Rate Processes Implicit in Deutsche Mark Options, Rev.
+Financ. Stud. 9 (1996), 69–107. https://doi.org/10.1093/rfs/9.1.69.
+[4] F. Black, M. Scholes, The Pricing of Options and Corporate Liabilities, J. Polit. Econ. 81 (1973), 637–654. https:
+//doi.org/10.1086/260062.
+[5] D. Duffie, J. Pan, K. Singleton, Transform Analysis and Asset Pricing for Affine Jump-Diffusions, Econometrica 68
+(2000), 1343–1376. https://doi.org/10.1111/1468-0262.00164.
+[6] L.A. Grzelak, On Randomization of Affine Diffusion Processes with Application to Pricing of Options on VIX and
+S&P 500, Appl. Math. Comput. 508 (2026), 129598. https://doi.org/10.1016/j.amc.2025.129598.
+[7] J. He, S. Karbach, A. Khedher, Pricing Options on Forwards in Function-Valued Affine Stochastic Volatility Models,
+arXiv:2508.14813, 2025. https://doi.org/10.48550/arXiv.2508.14813.
+[8] S.L. Heston, A Closed-Form Solution for Options with Stochastic Volatility with Applications to Bond and Currency
+Options, Rev. Financ. Stud. 6 (1993), 327–343. https://doi.org/10.1093/rfs/6.2.327.
+[9] A. Itkin, Semi-Analytic Pricing of American Options in Time-Dependent Jump-Diffusion Models with Exponential
+Jumps, arXiv:2308.08760, 2023. https://doi.org/10.48550/arXiv.2308.08760.
+[10] S.G. Kou, H. Wang, Option Pricing under a Double Exponential Jump Diffusion Model, Manag. Sci. 50 (2004),
+1178–1192. https://doi.org/10.1287/mnsc.1030.0163.
+[11] T.J. Kozubowski, K. Podgórski, Asymmetric Laplace Laws and Modeling Financial Data, Math. Comput. Model.
+34 (2001), 1003–1021. https://doi.org/10.1016/S0895-7177(01)00114-5.
+[12] A.A. Mensah, A. Jha, H. Mei, R. Wang, S.T. Rachev, et al., Option Pricing under Stochastic Volatility and Jumps:
+A PIDE Framework with Empirical Evidence, Front. Math. Financ. 9 (2026), 41–66. https://doi.org/10.3934/fmf.
+2026003.
+Int. J. Anal. Appl. (2026), 24:400 23
+[13] R.C. Merton, Option Pricing When Underlying Stock Returns Are Discontinuous, J. Financ. Econ. 3 (1976), 125–144.
+https://doi.org/10.1016/0304-405X(76)90022-2.
+[14] L.A. Souto Arias, P. Cirillo, C.W. Oosterlee, A New Self-Exciting Jump-Diffusion Process for Option Pricing,
+arXiv:2205.13321, 2022. https://doi.org/10.48550/arXiv.2205.13321.

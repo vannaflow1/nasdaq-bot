@@ -13,7 +13,7 @@ The paper finds that regime‑switching asset allocation can dramatically cut re
 The focus is on retirement decumulation rather than active trading of Nasdaq/S&P futures or options.
 
 ## Concepts
-sequence‑of‑returns risk, regime‑switching allocation, markov‑switching model, [[neural networks]], depletion rate
+sequence‑of‑returns risk, [[regime‑switching allocation]], markov‑switching model, [[neural networks]], depletion rate
 
 
 Part of [[Research engine]]

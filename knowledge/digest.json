@@ -1,5 +1,48 @@
 [
 {
+"title": "How does the variance reduction effectiveness of variance swaps compare to that of option-based hedging strategies across market regimes?",
+"learned": "Across 2005\u20112025 the study finds that variance swaps cut portfolio variance more than delta\u2011hedged straddles or protective puts at the same vega notional, especially at 1\u20113\u202fmonth tenors, and this edge persists in different volatility regimes for US equity but widens for the Euro\u2011Stoxx exposure.",
+"concepts": [
+"variance swap",
+"delta\u2011hedged straddle",
+"vega notional",
+"volatility regimes",
+"variance reduction"
+],
+"relevance": 4,
+"verdict": "queued for testing",
+"url": "https://publikationen.ub.uni-frankfurt.de/files/100999/OPUS_100999_Harms.pdf",
+"date": "2026-12-20"
+},
+{
+"title": "End-to-end large portfolio optimization for variance minimization with neural networks through covariance cleaning",
+"learned": "The paper proposes a rotation\u2011invariant neural network that learns to transform historical returns and regularise eigenvalues of large equity covariance matrices, producing a global minimum\u2011variance portfolio that outperforms traditional shrinkage methods in realized volatility and drawdown.",
+"concepts": [
+"covariance cleaning",
+"minimum\u2011variance portfolio",
+"rotation\u2011invariant NN",
+"eigenvalue regularisation"
+],
+"relevance": 2,
+"verdict": "",
+"url": "https://doi.org/10.1016/j.jfds.2026.100179",
+"date": "2026-12-20"
+},
+{
+"title": "A machine learning approach to risk based asset allocation in portfolio optimization",
+"learned": "The paper proposes an end\u2011to\u2011end neural framework that combines LSTM volatility forecasts, differentiable risk\u2011budgeting layers and regime\u2011switching signals to produce dynamic asset weights, reporting a Sharpe of 1.38 (55% better than risk parity) and 41% lower drawdowns in stress periods.",
+"concepts": [
+"dynamic risk budgeting",
+"LSTM volatility forecasting",
+"regime\u2011switching allocation",
+"differentiable portfolio optimization"
+],
+"relevance": 3,
+"verdict": "queued for testing",
+"url": "https://www.nature.com/articles/s41598-025-26337-x.pdf",
+"date": "2026-12-20"
+},
+{
 "title": "Spectral pricing of Parisian options under piecewise-constant local volatility",
 "learned": "The paper presents fast spectral methods for pricing cumulative and consecutive European Parisian barrier options when the underlying follows a piecewise\u2011constant local volatility surface. It reduces the high\u2011dimensional PDE problem to one\u2011dimensional systems using Fourier transforms (cumulative) or a Volterra integral equation (consecutive), achieving second\u2011order time convergence and significant speed gains versus finite\u2011difference or Markov\u2011chain approaches.",
 "concepts": [
@@ -4250,51 +4293,6 @@
 "relevance": 2,
 "verdict": "NO EDGE: 971 days, hit 56.1% (always-long 56.1%), avg +7.0 bps/day, t=1.15, positive in 7/9 years",
 "url": "https://academic.oup.com/qje/article-pdf/132/1/367/17098108/qjw034.pdf",
-"date": "2026-10-19"
-},
-{
-"title": "Volatility Information Trading in the Option Market",
-"learned": "This Journal of Finance paper built a measure of how much volatility non-market-maker traders were buying or selling, from the trading volume of individual stock options, and found that this net volatility demand predicted the stocks' later realized volatility. Buying volatility also pushed option prices up, and that price impact grew by about 40% in the days before earnings announcements, when some traders may know more about the coming move, then fell back to normal once the news was out. In short, option order flow can carry information about future volatility, especially ahead of scheduled events.",
-"concepts": [
-"volatility demand",
-"informed option trading",
-"option price impact",
-"earnings announcements",
-"realized volatility"
-],
-"relevance": 2,
-"verdict": "not testable with my data yet",
-"url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/j.1540-6261.2008.01352.x",
-"date": "2026-10-19"
-},
-{
-"title": "Journal of Economic Surveys",
-"learned": "Despite its catalogue title, this entry is a survey of interest-rate models (from the Journal of Economic Surveys) that organises the field into five layers: building the yield curve, arbitrage-free rate dynamics, representing the volatility smile, collateral and post-LIBOR risk-free-rate conventions, and numerical implementation. It walks through the history from Vasicek and Cox-Ingersoll-Ross to Hull-White, HJM, the LIBOR market model, SABR and post-LIBOR forward market models, arguing each arose to handle new products and market practices rather than one model 'winning'. It warns that fitting today's vanilla option prices exactly can still hide risks in correlation, future smile behaviour and numerical error; the abstract gives no empirical numbers.",
-"concepts": [
-"interest-rate models",
-"yield curve construction",
-"SABR volatility smile",
-"HJM / LIBOR market model",
-"calibration risk"
-],
-"relevance": 0,
-"verdict": "not testable with my data yet",
-"url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/joes.70161?download=true",
-"date": "2026-10-19"
-},
-{
-"title": "AI Adoption and Trading Performance Analysis: Study on Retail Futures and Options Traders of Karnataka",
-"learned": "This survey asked 401 retail futures-and-options traders in six cities of Karnataka, India, on 1-5 agreement scales, about their use of AI trading tools, the quality of their decisions and their own trading performance. In a structural model, AI adoption was linked to better self-rated decision quality and performance (direct effect 0.49, with about one third of the total effect running through decision quality), and the link was stronger for traders with more financial literacy. Performance was self-reported, not measured from actual profit and loss, while the paper itself notes that regulator data show most Indian retail derivative traders lose money.",
-"concepts": [
-"AI trading tools",
-"retail F&O traders",
-"financial literacy",
-"survey (PLS-SEM)",
-"self-reported performance"
-],
-"relevance": 0,
-"verdict": "TRANSLATION FAILED - RuntimeError: free AI daily limit reached",
-"url": "https://ijcope.org/wp-content/uploads/2026/10/AI-Adoption-and-Trading-Performance-Analysis-Study-on-Retail-Futures-and-Options-Traders-of-Karnataka-1.pdf",
 "date": "2026-10-19"
 }
 ]

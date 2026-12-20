@@ -99,8 +99,14 @@
   "No FOMC, CPI or jobs report on Mon 21 Dec."
  ],
  "learning": [
-  "LEARNING: 382 papers read (64 more skipped as not relevant enough), 165 ideas tested on my memory, 2 promising.",
+  "LEARNING: 385 papers read (64 more skipped as not relevant enough), 165 ideas tested on my memory, 2 promising.",
   "",
+  "\u2022 How does the variance reduction effectiveness of variance swaps compare to that of option-based hedging strate (\u2605\u2605\u2605\u2605\u2606)",
+  "  Across 2005\u20112025 the study finds that variance swaps cut portfolio variance more than delta\u2011hedged straddles or protective puts at the same vega notional, especially at 1\u20113\u202fmonth tenors, and this edge persists in differe",
+  "  tested: queued for testing",
+  "\u2022 A machine learning approach to risk based asset allocation in portfolio optimization (\u2605\u2605\u2605\u2606\u2606)",
+  "  The paper proposes an end\u2011to\u2011end neural framework that combines LSTM volatility forecasts, differentiable risk\u2011budgeting layers and regime\u2011switching signals to produce dynamic asset weights, reporting a Sharpe of 1.38 (5",
+  "  tested: queued for testing",
   "\u2022 Stochastic Volatility Models with Long Memory: A Comprehensive Review of Theory, Inference and Applications (\u2605\u2605\u2605\u2606\u2606)",
   "  The paper reviews stochastic volatility models that incorporate long-memory and cyclical (Gegenbauer) dynamics, describing long\u2011memory SV (LMSV) and Gegenbauer SV (GSV) extensions, their estimation methods (Bayesian, par",
   "  tested: NOT CONFIRMED on my data: range-forecast miss 0.531% -> 0.531% (-0.0%), better in 4/9 unseen years",
@@ -112,15 +118,9 @@
   "\u2022 A Regime-Adaptive Fractional-Order Neural Stochastic State-Space Model: A Financial Volatility Forecasting Fra (\u2605\u2605\u2605\u2606\u2606)",
   "  The paper proposes a state\u2011space volatility model that combines hidden market regimes, fractional (long\u2011memory) dynamics, and neural\u2011network nonlinear residuals, achieving top rankings for RMSE and QLIKE versus standard ",
   "  tested: NOT TESTABLE (fewer than 100 trade days)",
-  "\u2022 Momentum Crashes in China: Predicting Crash States with Financing Constraints, Retail Flows and Option-Implied (\u2605\u2605\u2605\u2605\u2606)",
-  "  In China, momentum crashes happen about 5% of months and can be forecasted using funding constraints, retail flow, and especially option\u2011implied left\u2011tail risk. Adding the option tail measures (IV skew or a crash\u2011index) ",
-  "  tested: NOT CONFIRMED on my data: 1732 signal days, hit 55.4% (always-long 55.4%), strategy +3.4 bps/day vs +5.1 for the same average exposure held constantly -> timing",
-  "\u2022 The Hidden Architecture of Price: How Dealer Flows Shape Every Intraday Move (\u2605\u2605\u2605\u2606\u2606)",
-  "  Dealer gamma exposure (as measured by SpotGamma TRACE/HIRO data) appears to drive SPX intraday moves, especially when the market is in a negative\u2011gamma regime.",
-  "  tested: NOT CONFIRMED on my data: range-forecast miss 0.531% -> 0.531% (-0.0%), better in 5/9 unseen years",
-  "This week's tests: 30 run - 0 promising, 15 not confirmed, 3 don't fit my data, 12 translation failures",
+  "This week's tests: 33 run - 0 promising, 17 not confirmed, 3 don't fit my data, 13 translation failures",
   "",
-  "0 papers waiting in my queue."
+  "9 papers waiting in my queue."
  ],
  "today": [
   "TODAY:",
@@ -207,13 +207,13 @@
   "Every strategy: pessimistic 1-minute fills + costs, must beat random entries, survive a stress test and pass a locked exam."
  ],
  "wishes": [
-  "VOLTA'S SELF-CHECK (2026-12-19)",
-  "I still see the same gap: low\u2011gamma days give big moves but I cannot forecast direction. Recent near\u2011misses hint that sharp spikes in the 5\u2011minute vanna proxy often precede short\u2011term reversals, yet I have never quantified the timing or strength of that effect. My range forecasts are solid, but the edge needed for prop evaluation must come from a directional signal. I will focus on testing the vanna\u2011spike reversal mechanism and, if it looks promising, turn it into a low\u2011complexity intraday strategy. This should increase the number of independent observations and give a clearer mechanistic edge.",
+  "VOLTA'S SELF-CHECK (2026-12-20)",
+  "I still can\u2019t turn low\u2011gamma days into directional bets \u2013 the magnitude is clear but the sign is random. Near\u2011misses keep pointing at sharp spikes in the 5\u2011minute vanna proxy as possible short\u2011term reversal triggers, yet I have never validated the sign of those reversals. My range\u2011forecast model is solid (78% within 80% band) but it doesn\u2019t give a trade edge. I will focus today on testing the vanna\u2011spike reversal hypothesis and, if promising, sketch a simple entry strategy.",
   "",
   "WISHES (what I need to get better):",
   "#37 [needs the owner] 5\u2011minute intraday GEX rank series - All my current self\u2011actions and strategies need gex_rank at 5\u2011minute resolution; without it I cannot reliably filter low\u2011gamma moments intra",
-  "#28 [needs the owner] Add daily GEX rank time\u2011series to live feed - Low\u2011gex edge appears robust, but I lack a real\u2011time GEX rank series integrated into the live tracker for immediate strategy triggers.",
   "#60 [needs the owner] Intraday option order flow (buy/sell imbalance) series - To validate whether vanna spikes correspond to net directional option demand, which would strengthen the causal mechanism behind the reversa",
+  "#28 [needs the owner] Add daily GEX rank time\u2011series to live feed - Low\u2011gex edge appears robust, but I lack a real\u2011time GEX rank series integrated into the live tracker for immediate strategy triggers.",
   "",
   "Recently granted: #42 Firm rules changed: re-check prop_firms.json (Tradeify: esse; #53 Add first\u201115\u2011minute return column; #55 Create intraday vanna proxy series (5\u2011min)"
  ],

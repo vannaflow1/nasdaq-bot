@@ -1,0 +1,501 @@
+I J A R S C T 
+
+ International Journal of Advanced Research in Science, Communication and Technology 
+ International Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal 
+Volume 6, Issue 5, December 2026 
+Copyright to IJARSCT DOI: 10.48175/IJARSCT-41867 588 
+www.ijarsct.co.in 
+
+ISSN: 2581-9429 Impact Factor: 8.2 
+Quantitative Techniques for Financial Risk 
+Management: A Survey of Value-at-Risk, Portfolio 
+Optimization and Option Pricing Approaches 
+Pranjal Dnyaneshwar Vakte1, Akshada Vasant Sarode2, Nikita Santosh Vakte3, 
+Ashlesha Nitin Chaudhari4, Dr. Sivaram Ponnusamy5 
+B.Tech Students, Department of CSE1-4 
+Project Guide, Department of CSE5 
+Sandip University, Nashik, Maharashtra, India 
+
+Abstract: Quantitative financial risk management has grown over roughly seven decades into a broad 
+collection of methods for measuring, pricing and controlling the uncertainty attached to investment 
+portfolios. This paper surveys the core methods on which present-day quantitative risk analysis rests: 
+Value-at-Risk (VaR) and Conditional Value-at-Risk (CVaR) for downside exposure, Markowitz mean–
+variance optimization, the Sharpe ratio for risk-adjusted evaluation, the Black–Scholes–Merton model 
+for option valuation, regulatory stress testing and scenario analysis, historical simulation, and 
+technical indicators such as moving averages and the Relative Strength Index (RSI) for short-horizon 
+monitoring. For every method we outline the underlying theory, summarise what published studies 
+report about its strengths and weaknesses, and compare the methods by purpose, input data, 
+procedure and typical use. We then identify open problems: the absence of a universally best VaR 
+estimator, the sensitivity of portfolio optimization to estimation error, the lack of a shared framework 
+for building stress scenarios, the weak formal link between technical indicators and loss measurement, 
+and the scarcity of work on combining these tools inside a transparent, auditable software platform. 
+The paper reports no new experiments; it is intended as a single critical reference for students and 
+practitioners who design or evaluate risk-analysis systems. 
+
+Abstract: Keywords: Value-at-Risk, Conditional Value-at-Risk, Portfolio Optimization, Black–Scholes 
+Model, Stress Testing, Technical Analysis 
+
+I. INTRODUCTION 
+Financial markets are uncertain, and that uncertainty has to be quantified before it can be controlled. Over the past 
+seventy years this need has produced a family of analytical tools, beginning with Markowitz’s mean–variance 
+formulation of portfolio choice [4] and reaching Value-at-Risk (VaR), which became the standard figure in regulatory 
+risk reporting [1]. Each tool answers a specific question: how much might be lost, how should capital be divided among 
+assets, what is a derivative worth, and how would a portfolio fare in a crisis. Each also carries its own assumptions, data 
+requirements and known weaknesses, all of which have been documented in decades of academic and supervisory 
+work. 
+Rather than propose a new method or report experiments, this paper gathers these established techniques into one 
+organised reference. Such a synthesis helps students, who need the theory before applying any single method, and 
+development teams, whose software must choose among and combine several risk measures. The remainder of the 
+paper is organised as follows. Section II sketches the background and Section III classifies the techniques. Sections IV 
+to XI review VaR, CVaR, mean–variance optimization, the Sharpe ratio, Black–Scholes pricing, stress testing, 
+historical simulation and technical analysis in turn. Section XII compares the techniques, Section XIII discusses their 
+I J A R S C T 
+
+ International Journal of Advanced Research in Science, Communication and Technology 
+ International Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal 
+Volume 6, Issue 5, December 2026 
+Copyright to IJARSCT DOI: 10.48175/IJARSCT-41867 589 
+www.ijarsct.co.in 
+
+ISSN: 2581-9429 Impact Factor: 8.2 
+merits and limits, Section XIV lists research gaps, Section XV outlines future directions, Section XVI relates the 
+techniques to risk-analysis platforms, and Section XVII concludes. 
+
+II. BACKGROUND 
+Quantitative risk management grew out of the recognition that intuition alone is a poor guide when trading risk against 
+return. Markowitz [4] formalised that trade-off in 1952 by treating the variance of portfolio returns as the measure of 
+risk and showing that diversification can lower risk without necessarily sacrificing expected return. In 1973, Black and 
+Scholes [7] and Merton [8] obtained a closed-form price for options, which for the first time made derivative risk 
+analytically manageable. During the 1990s VaR emerged as a single summary figure for the market risk of a firm; it 
+was popularised by J.P. Morgan’s RiskMetrics system and later written into the Basel Committee’s capital framework. 
+Later research refined these foundations: coherent risk measures such as CVaR were proposed to repair conceptual 
+shortcomings of VaR [2], [3], and the field expanded into stress testing and technical analysis. As a result, present-day 
+risk-analysis software, from academic prototypes to commercial terminals, is largely an assembly of methods that come 
+from these different periods. 
+
+III. OVERVIEW OF RISK-MEASUREMENT TECHNIQUES 
+The literature usually groups quantitative risk techniques into four families. Loss-distribution measures summarise the 
+tail of a portfolio’s profit-and-loss distribution, which is estimated from history, a parametric model or simulation [1], 
+[2]. Allocation and performance measures, namely Markowitz optimization and ratios such as Sharpe’s, support the 
+construction and judgement of portfolios [4], [6]. Derivative-pricing models rest on the Black–Scholes–Merton 
+framework and on the option sensitivities known as the Greeks [7], [8]. Scenario-based and empirical approaches, 
+namely regulatory stress testing [9] and historical simulation [10], estimate risk from observed or hypothesised 
+outcomes instead of assuming a closed-form distribution. Technical analysis, which derives indicators from price and 
+volume data, sits beside these families and has been studied extensively for its statistical validity [11]. Each family is 
+reviewed below, followed by a side-by-side comparison. 
+
+IV. VALUE-AT-RISK (VAR) 
+VaR answers a simple question: what is the largest loss a portfolio should be expected to suffer over a given horizon, at 
+a stated confidence level? Let L denote the portfolio loss over the horizon. The VaR at confidence level α is the α-
+quantile of the loss distribution, 
+ VaRα(L) = inf { v : P(L > v) ≤ 1 − α } (1) 
+so a 99% one-day VaR of v means that losses larger than v are expected on only about one day in a hundred. Estimation 
+methods fall into three groups: non-parametric methods that use the empirical distribution of past returns, parametric 
+methods that assume a distribution such as the normal, and semi-parametric methods that mix empirical data with a 
+model, for example Filtered Historical Simulation (FHS) and Extreme Value Theory (EVT) [1]. 
+VaR owes its popularity to easy interpretation, simple computation and comparability across asset classes, and it 
+supported regulatory capital calculation in the Basel era [1]. The literature also records serious drawbacks. VaR says 
+nothing about how severe losses can be beyond the threshold; it is not sub-additive in general, so the VaR of a 
+combined portfolio may exceed the sum of the component VaRs, which contradicts the idea of diversification; and 
+parametric VaR built on a normality assumption tends to understate risk when returns are skewed or heavy-tailed [1], 
+[3]. 
+
+V. CONDITIONAL VALUE-AT-RISK (CVAR) 
+CVaR, also called Expected Shortfall or mean excess loss, addresses the main blind spot of VaR. Instead of reporting 
+only the threshold, it reports the average loss over the outcomes that exceed it. For a continuous loss distribution, 
+ CVaRα(L) = E[ L | L ≥ VaRα(L) ] (2) 
+I J A R S C T 
+
+ International Journal of Advanced Research in Science, Communication and Technology 
+ International Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal 
+Volume 6, Issue 5, December 2026 
+Copyright to IJARSCT DOI: 10.48175/IJARSCT-41867 590 
+www.ijarsct.co.in 
+
+ISSN: 2581-9429 Impact Factor: 8.2 
+Rockafellar and Uryasev showed that CVaR can be minimised directly through scenario-based linear programming, 
+without computing VaR first, which made CVaR practical for large-scale portfolio optimization [2]. Its theoretical case 
+was strengthened by Artzner et al. [3], who set out four axioms for coherent risk measures (monotonicity, sub-
+additivity, positive homogeneity and translation invariance); CVaR satisfies all four, whereas VaR does not in general. 
+At a given confidence level CVaR is never smaller than VaR and responds more strongly to the shape of the tail, which 
+explains its prominence in post-2008 regulatory discussion, including the move to Expected Shortfall in the Basel 
+Fundamental Review of the Trading Book. The practical price is data: because CVaR averages over tail outcomes, it 
+needs more and better tail observations than VaR, and its estimates are sensitive to misspecification of the extreme tail. 
+
+VI. MEAN–VARIANCE PORTFOLIO OPTIMIZATION 
+In Markowitz’s framework [4], a portfolio of n assets with expected-return vector μ and covariance matrix Σ is chosen 
+by minimising its variance for a required level of expected return, subject to a fully-invested budget and, in the long-
+only case, non-negative weights: 
+ minw w′Σw subject to w′μ ≥ μtarget, w′1 = 1, w ≥ 0 (3) 
+Solving the problem for a range of target returns traces the efficient frontier, from which the minimum-variance 
+portfolio can be read off; once a risk-free asset is added, the tangency portfolio with the highest Sharpe ratio follows as 
+well. In a review marking sixty years of the theory, Kolm et al. [5] document how practitioners have extended the base 
+model to handle transaction costs and turnover limits and, above all, sensitivity to estimation error in μ and Σ. That 
+sensitivity is widely reported as the framework’s most damaging weakness, because small changes in expected-return 
+estimates can move the optimal weights sharply and unstably. Robust and Bayesian variants (for example, Black–
+Litterman-type models) and shrinkage estimators have been proposed to dampen this instability, at the cost of 
+additional modelling complexity [5]. 
+
+VII. RISK-ADJUSTED PERFORMANCE: THE SHARPE RATIO 
+Once a portfolio exists, it should be judged not by raw return alone but by the return earned per unit of risk taken. The 
+Sharpe ratio [6] is the most widely used measure of this kind: 
+ S = ( E[Rp] − Rf ) / σp (4) 
+where Rp is the portfolio return, Rf the risk-free rate and σp the standard deviation of portfolio returns. It links evaluation 
+directly to the mean–variance framework, because the tangency portfolio on the efficient frontier is the one with the 
+largest ratio [6]. Its strengths are simplicity, intuitive meaning and direct compatibility with mean–variance 
+optimization. Its recognised weaknesses are sensitivity to the length of the measurement period, the premise that 
+standard deviation is an adequate risk measure (which penalises upside volatility as heavily as downside), and 
+indifference to the shape of the return distribution. Variants such as the Sortino and Treynor ratios, which focus on 
+downside volatility and market-relative risk respectively, appear throughout the later performance-measurement 
+literature. 
+
+VIII. OPTION PRICING: THE BLACK–SCHOLES MODEL 
+The Black–Scholes–Merton model [7], [8] yields closed-form prices for European options under a set of assumptions: 
+the underlying price follows a log-normal process, trading is frictionless, no arbitrage exists, and the risk-free rate and 
+volatility are constant. For a European call on a non-dividend-paying asset the price is 
+ C = S0N(d1) − Ke−rTN(d2) (5) 
+ d1 = [ ln(S0/K) + (r + σ²/2)T ] / (σ√T), d2 = d1 − σ√T (6) 
+where S0 is the spot price, K the strike, T the time to expiry, r the risk-free rate, σ the volatility and N(·) the standard 
+normal distribution function. The partial derivatives of the price with respect to these inputs are the “Greeks” (Delta, 
+Gamma, Theta, Vega and Rho), each describing the option’s sensitivity to one input and together forming the basis of 
+modern hedging practice. The model’s merits are analytical tractability, closed-form Greeks and its role as the common 
+I J A R S C T 
+
+ International Journal of Advanced Research in Science, Communication and Technology 
+ International Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal 
+Volume 6, Issue 5, December 2026 
+Copyright to IJARSCT DOI: 10.48175/IJARSCT-41867 591 
+www.ijarsct.co.in 
+
+ISSN: 2581-9429 Impact Factor: 8.2 
+benchmark against which richer models are compared. Its well-documented weakness is that the assumptions fail in 
+real markets: asset returns exhibit jumps that a log-normal process cannot produce, and the volatility smile or skew 
+shows that volatility is not constant across strikes and maturities. These gaps motivated the stochastic-volatility, jump-
+diffusion and local-volatility extensions now standard in options markets. 
+
+IX. STRESS TESTING AND SCENARIO ANALYSIS 
+VaR and CVaR describe risk in statistically typical or moderately extreme conditions. Stress testing instead asks what 
+happens under a specified, often severe shock, such as a market crash, an interest-rate jump or a sector-specific 
+collapse, that may never appear in the historical record. The Bank for International Settlements has published a 
+comparative review of regulatory stress-testing regimes [9]. It finds notable differences between jurisdictions in 
+governance, scenario design and the way results feed into capital requirements, while identifying three common 
+elements: governance (who designs and approves scenarios), implementation (how shocks propagate through a balance 
+sheet or portfolio) and outcomes (how results are used and disclosed). The main advantage of the approach is that it can 
+reveal non-linear tail losses that distribution-based measures such as VaR struggle to estimate, particularly when a 
+portfolio has never lived through the scenario. The main drawback is subjectivity: results depend on which scenarios 
+are chosen, so stress tests complement, rather than replace, statistical measures such as VaR and CVaR [9]. 
+
+X. HISTORICAL SIMULATION AND RELATED ESTIMATION APPROACHES 
+Historical simulation computes VaR or CVaR by resampling a portfolio’s actual return history and reading the relevant 
+percentile from the empirical loss distribution, with no assumption about the return distribution. Abad et al. [1] note its 
+conceptual simplicity and its freedom from distributional assumptions. However, the theoretical and empirical analysis 
+by Pritsker [10] shows that plain historical simulation and its common variants react too slowly to genuine changes in 
+conditional risk and respond asymmetrically (measured risk rises after large losses but not after equally large gains), 
+because every observation receives the same weight regardless of age. Remedies that rescale historical returns by a 
+current volatility estimate before resampling, including filtered approaches discussed in [10], have been proposed, but 
+they bring their own estimation difficulties related to time-varying correlation and sample size. Monte Carlo simulation 
+is a related alternative: it generates synthetic return paths from an assumed or estimated stochastic model, trading the 
+assumption-free character of historical simulation for exposure to model risk in the chosen data-generating process. 
+
+XI. TECHNICAL ANALYSIS IN RISK ASSESSMENT 
+A. Common indicators 
+Indicators such as the Simple Moving Average (SMA), Exponential Moving Average (EMA), Relative Strength Index 
+(RSI) and Moving Average Convergence Divergence (MACD) are widely used to study market trends. They are 
+computed from past price and volume data and help identify trend direction, momentum and possible overbought or 
+oversold conditions. Used alongside formal risk measures, they can give quick signals of changing market conditions. 
+Technical analysis was long viewed sceptically by academics because of the Efficient Market Hypothesis. Lo, 
+Mamaysky and Wang [11] applied computational pattern-recognition algorithms and statistical inference to U.S. stock 
+data from 1962 to 1996 and found that some technical patterns carry incremental information about price movements, 
+especially for smaller companies. Their evidence suggests that technical analysis may have some value for 
+understanding market behaviour. 
+
+B. Role as an early-warning aid 
+For risk assessment, quantities such as rolling volatility and RSI can serve as early-warning signals. A sudden rise in 
+volatility may indicate growing market uncertainty, while an unusually high or low RSI may point to overbought or 
+oversold conditions. These indicators nevertheless do not measure financial risk in the sense that VaR and CVaR do; 
+they mainly describe trend and momentum. 
+I J A R S C T 
+
+ International Journal of Advanced Research in Science, Communication and Technology 
+ International Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal 
+Volume 6, Issue 5, December 2026 
+Copyright to IJARSCT DOI: 10.48175/IJARSCT-41867 592 
+www.ijarsct.co.in 
+
+ISSN: 2581-9429 Impact Factor: 8.2 
+XII. COMPARATIVE ANALYSIS 
+Table I compares the reviewed techniques by purpose, input data and methodology, and Table II by the risk or return 
+information they supply, their main advantages and limitations, and their typical applications. 
+TABLE I: Comparison of techniques: purpose, input data and methodology 
+Technique Purpose Input Data Methodology 
+VaR [1] Bound the maximum loss at a 
+chosen confidence level and 
+horizon 
+Historical returns or an 
+assumed return distribution 
+Historical, parametric or semi-
+parametric quantile estimation 
+CVaR [2], [3] Estimate the average loss 
+beyond the VaR threshold 
+Same as VaR, with richer tail 
+data 
+Tail-average minimisation by 
+scenario-based convex 
+programming 
+Mean–Variance 
+Optimization 
+[4], [5] 
+Build portfolios that balance 
+expected return and variance 
+Expected returns and 
+covariance matrix 
+Quadratic programming over 
+asset weights 
+Sharpe Ratio [6] Judge portfolio performance per 
+unit of risk 
+Portfolio and risk-free returns Excess return divided by the 
+standard deviation of returns 
+Black–Scholes 
+[7], [8] 
+Value European options and 
+derive the Greeks 
+Spot price, strike, interest rate, 
+maturity, volatility 
+Closed-form solution of the 
+Black–Scholes partial 
+differential equation 
+Stress Testing 
+[9] 
+Gauge the impact of 
+hypothetical shocks on a 
+portfolio 
+Scenario definitions; holdings 
+by sector or risk factor 
+Revaluation under scenarios; 
+propagation through balance 
+sheet or portfolio 
+Historical 
+Simulation [1], 
+[10] 
+Estimate risk without 
+distributional assumptions 
+Historical return series Empirical resampling and 
+percentile extraction 
+Technical 
+Indicators [11] 
+Signal momentum and 
+overbought or oversold 
+conditions 
+Price and volume series Rolling statistics and rule-
+based oscillators 
+
+TABLE II: Comparison of techniques: information supplied, advantages, limitations and applications 
+Technique Risk/Return 
+Information 
+Advantages Limitations Typical Applications 
+VaR Single loss 
+threshold at a 
+confidence level 
+Simple, comparable, 
+regulator-friendly [1] 
+Not sub-additive; ignores 
+tail severity [1], [3] 
+Regulatory capital, risk 
+limits 
+CVaR Average loss 
+beyond VaR (tail 
+severity) 
+Coherent risk measure; 
+can be optimised 
+directly [2], [3] 
+Needs more tail data; 
+harder to estimate [2] 
+Portfolio hedging, tail-
+risk budgeting 
+Mean–
+Variance 
+Optimization 
+Return–variance 
+trade-off; efficient 
+frontier 
+Rigorous, foundational, 
+widely taught [4] 
+Highly sensitive to input 
+estimation error [5] 
+Asset allocation, fund 
+construction 
+Sharpe Ratio Excess return per 
+unit of total risk 
+Simple; linked to the 
+tangency portfolio [6] 
+Penalises upside volatility 
+as much as downside [6] 
+Ranking of fund 
+performance 
+I J A R S C T 
+
+ International Journal of Advanced Research in Science, Communication and Technology 
+ International Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal 
+Volume 6, Issue 5, December 2026 
+Copyright to IJARSCT DOI: 10.48175/IJARSCT-41867 593 
+www.ijarsct.co.in 
+
+ISSN: 2581-9429 Impact Factor: 8.2 
+Technique Risk/Return 
+Information 
+Advantages Limitations Typical Applications 
+Black–Scholes Option price and 
+Greeks 
+(sensitivities) 
+Closed form, tractable, 
+benchmark model [7] 
+Assumes constant 
+volatility and log-normal 
+returns [7] 
+Option pricing and 
+hedging 
+Stress Testing Portfolio impact 
+under a defined 
+scenario 
+Captures non-linear tail 
+scenarios [9] 
+Scenario choice is 
+subjective [9] 
+Bank capital adequacy, 
+what-if analysis 
+Historical 
+Simulation 
+Empirical loss 
+percentile 
+No distributional 
+assumption [1] 
+Slow, asymmetric 
+response to new risk [10] 
+VaR and CVaR 
+estimation in practice 
+Technical 
+Indicators 
+Momentum or trend 
+signal, not a loss 
+measure 
+Real-time, low 
+computation, intuitive 
+[11] 
+Weak formal statistical 
+guarantees [11] 
+Short-term trading, 
+sentiment monitoring 
+
+XIII. ADVANTAGES AND LIMITATIONS OF EXISTING APPROACHES 
+Taken together, the reviewed techniques show that no single method captures every kind of financial risk. Simple tools 
+such as VaR, the Sharpe ratio and moving averages are easy to compute and cheap to run, but they lean on assumptions 
+of orderly markets and stable volatility that can break down under stress [1], [6], [11]. Methods such as CVaR, stress 
+testing and Filtered Historical Simulation are designed to relieve some of those limits and give a better picture of 
+extreme conditions, but they generally demand more data, more computation and more careful choices of assumptions 
+and scenarios [2], [9], [10]. 
+The Black–Scholes model follows the same pattern. It is popular because it is simple and delivers answers quickly, yet 
+its constant-volatility assumption does not match observed markets, so practitioners commonly feed market-implied 
+volatility into the model instead of abandoning it [7]. The reviewed studies therefore indicate that no technique is best 
+in all circumstances, and that combining several methods gives a fuller view of financial risk because each can cover 
+the weaknesses of the others. 
+
+XIV. RESEARCH GAPS AND CHALLENGES 
+Several gaps stand out in the reviewed work. First, no single VaR method is accepted as best in every setting. Abad et 
+al. [1] report that approaches such as EVT and FHS can outperform simpler ones, but they need more parameters and 
+assumptions that are hard to verify on fresh data. Second, mean–variance optimization is strongly affected by errors in 
+estimated returns; robust and Bayesian remedies reduce the problem but introduce further parameters that must be 
+chosen with care [5]. Third, institutions and jurisdictions build stress scenarios in different ways, and there is still no 
+common framework that explains how a large macroeconomic shock should be translated into its effect on an 
+investment portfolio [9]. Fourth, technical indicators help describe trend and momentum but provide no formal risk 
+measurement comparable to VaR or CVaR, so their role in formal risk management rests largely on practical 
+judgement [11]. 
+A fifth gap appears from the software-engineering viewpoint. Most studies examine individual techniques in isolation, 
+and little work addresses how different risk measures can be combined within one secure, multi-user and auditable 
+platform. This leaves room for integrated risk-management systems that bring several techniques together in one place. 
+
+XV. FUTURE RESEARCH DIRECTIONS 
+The gaps above suggest several directions. One is the design of hybrid risk estimators that combine the strengths of 
+VaR, CVaR and EVT, which could respond better to changing market regimes and detect extreme losses more reliably 
+[10]. A second is the use of machine-learning models to forecast volatility and asset co-movement; better forecasts 
+would directly improve mean–variance optimization, which depends heavily on the quality of its return and risk 
+I J A R S C T 
+
+ International Journal of Advanced Research in Science, Communication and Technology 
+ International Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal 
+Volume 6, Issue 5, December 2026 
+Copyright to IJARSCT DOI: 10.48175/IJARSCT-41867 594 
+www.ijarsct.co.in 
+
+ISSN: 2581-9429 Impact Factor: 8.2 
+estimates [5]. A third is a common method for constructing and comparing stress scenarios, which would make stress-
+test results easier to evaluate across institutions [9]. A fourth is to study how RSI, moving averages and MACD might 
+identify and anticipate downside risk more directly, since existing work concentrates on return prediction [11]. Finally, 
+more research is needed on combining VaR, CVaR, stress testing, portfolio optimization, option pricing and technical 
+indicators in a single software platform that offers users a complete view of portfolio risk and supports sound decision-
+making. 
+
+XVI. RELEVANCE TO QUANTITATIVE RISK-ANALYSIS PLATFORMS 
+Together, the reviewed techniques outline what a modern quantitative risk-analysis platform should contain. VaR and 
+CVaR modules, based on historical, parametric and simulation methods, measure potential losses and downside risk 
+[1], [2], [10]. Mean–variance optimization and the Sharpe ratio support portfolio construction and performance 
+evaluation [4]–[6]. The Black–Scholes model can anchor an option-pricing module, and stress testing lets users observe 
+how a portfolio might behave under different market conditions [7]–[9]. Technical indicators such as RSI and moving 
+averages add information about trend and momentum [11]. Combined, these modules give a broader view of portfolio 
+risk and performance than any one of them could. 
+This survey, however, neither develops nor tests any particular platform. Its purpose is to review the theory, methods 
+and research behind the techniques, and its findings can serve as a foundation for designing and evaluating risk-analysis 
+systems, including student and industry projects. The design and implementation of a specific platform lie outside its 
+scope. 
+
+XVII. CONCLUSION 
+This paper surveyed the principal quantitative techniques of financial risk management: VaR, CVaR, mean–variance 
+optimization, the Sharpe ratio, Black–Scholes option pricing, stress testing, historical simulation and technical 
+indicators. Each technique has distinct advantages and limitations, and the evidence reviewed indicates that using them 
+together gives a better understanding of financial risk than relying on any one of them. 
+Among the techniques, CVaR receives the greatest weight in our Quant Risk Dashboard because it concentrates on 
+losses in the worst market conditions. VaR gives the loss that should not be exceeded at a chosen level, whereas CVaR 
+goes a step further by averaging the losses beyond that level, which makes it better suited to understanding extreme or 
+tail losses. In this approach CVaR is the primary risk-measurement algorithm, supported by VaR as a baseline loss 
+estimate, mean–variance optimization for portfolio selection, the Sharpe ratio for comparing return against risk, stress 
+testing for extreme scenarios, technical indicators (RSI, SMA, EMA and MACD) for trend information, and Black–
+Scholes for option pricing. 
+Bringing these techniques into one platform offers three benefits: CVaR improves the understanding of extreme losses, 
+the combination of methods yields a more complete picture of portfolio risk, and users can compare portfolios and 
+make risk-based decisions more easily. In summary, no single technique measures every type of financial risk, but 
+CVaR, supported by the complementary methods above, provides a practical basis for understanding and managing 
+portfolio risk. 
+
+ACKNOWLEDGMENT 
+The authors thank the School of Computer Sciences and Engineering, Sandip University, Nashik, for the academic 
+support provided during this work. 
+
+REFERENCES 
+[1] P. Abad, S. Benito, and C. López, “A comprehensive review of Value at Risk methodologies,” The Spanish 
+Review of Financial Economics, vol. 12, no. 1, pp. 15–32, 2014. 
+I J A R S C T 
+
+ International Journal of Advanced Research in Science, Communication and Technology 
+ International Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal 
+Volume 6, Issue 5, December 2026 
+Copyright to IJARSCT DOI: 10.48175/IJARSCT-41867 595 
+www.ijarsct.co.in 
+
+ISSN: 2581-9429 Impact Factor: 8.2 
+[2] R. T. Rockafellar and S. Uryasev, “Optimization of Conditional Value-at-Risk,” Journal of Risk, vol. 2, no. 3, 
+pp. 21–41, 2000. 
+[3] P. Artzner, F. Delbaen, J.-M. Eber, and D. Heath, “Coherent measures of risk,” Mathematical Finance, vol. 9, 
+no. 3, pp. 203–228, 1999. 
+[4] H. Markowitz, “Portfolio selection,” The Journal of Finance, vol. 7, no. 1, pp. 77–91, 1952. 
+[5] P. N. Kolm, R. Tütüncü, and F. J. Fabozzi, “60 years of portfolio optimization: Practical challenges and 
+current trends,” European Journal of Operational Research, vol. 234, no. 2, pp. 356–371, 2014. 
+[6] W. F. Sharpe, “Mutual fund performance,” The Journal of Business, vol. 39, no. 1, pp. 119–138, 1966. 
+[7] F. Black and M. Scholes, “The pricing of options and corporate liabilities,” Journal of Political Economy, vol. 
+81, no. 3, pp. 637–654, 1973. 
+[8] R. C. Merton, “Theory of rational option pricing,” The Bell Journal of Economics and Management Science, 
+vol. 4, no. 1, pp. 141–183, 1973. 
+[9] P. Baudino, R. Goetschmann, J. Henry, K. Taniguchi, and W. Zhu, “Stress-testing banks: A comparative 
+analysis,” FSI Insights on Policy Implementation, no. 12, Bank for International Settlements, Nov. 2018. 
+[10] M. Pritsker, “The hidden dangers of historical simulation,” Journal of Banking & Finance, vol. 30, no. 2, pp. 
+561–582, 2006. 
+[11] A. W. Lo, H. Mamaysky, and J. Wang, “Foundations of technical analysis: Computational algorithms, 
+statistical inference, and empirical implementation,” The Journal of Finance, vol. 55, no. 4, pp. 1705–1765, 2000.
