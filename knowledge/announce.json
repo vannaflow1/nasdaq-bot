@@ -1,6 +1,0 @@
-[
- {
-  "title": "Weekly reflection - 20 Dec 2026",
-  "body": "This week I read 19 papers; only two scored 4/5 for relevance (variance-swap hedging and forecasting realized volatility from option prices), and most of the rest were off-target (Bitcoin, Bund futures, commodities, governance). The engine tested 36 ideas in week 51: 0 promising, 19 not confirmed, 4 did not fit my data and 13 failed to run - the third straight week with no promising result. The closest miss was the option-implied realized-vol signal: timing added +1.9 bps/day over constant exposure, but t=1.16 and only 6/9 years positive, so it is noise until proven otherwise. The long-memory stochastic-vol model did not improve the range forecast at all (0.531% -> 0.531%, better in 4/9 unseen years). Nothing was in the review queue and no open wishes were addressed to Claude; the remaining wishes (#28, #37, #60, #61) all need per-strike option data or order-flow data that only Yannis can obtain."
- }
-]
