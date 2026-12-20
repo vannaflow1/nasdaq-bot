@@ -2,12 +2,13 @@
 tags: [concept]
 ---
 # 0DTE options
-10 papers mention this:
+11 papers mention this:
 
 - [[0DTEs Trading, Gamma Risk and Volatility Propagation]]
 - [[A New Star Is Born Does the VIX1D Render Common Volatility Forecasting Models for the US E]]
 - [[Deep hedging 0DTE options]]
 - [[Does Options Open Interest Pin the Underlying Five Tests on 2,294 Trading Days]]
+- [[Empirical Audit of Intraday Signals and 0DTE Options on SPY A Pre-Registered Validation Fr]]
 - [[Forecasting the worst is implied volatility forward-looking enough]]
 - [[Profitability of selected 0DTE index options strategies]]
 - [[Retail Traders Love 0DTE Options... But Should They]]

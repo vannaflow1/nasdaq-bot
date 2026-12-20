@@ -19,6 +19,6 @@ variance swap, delta‑hedged straddle, vega notional, [[volatility regimes]], [
 Compare the variance‑reduction performance of a 1‑month variance swap proxy (using the fair swap rate from the daily Heston fit) versus a delta‑hedged straddle (using l_impl) on the S&P 500 future, splitting days into low, medium, and high volatility regimes defined by a rolling Markov‑switching filter on l_iv30.
 
 ## Test
-queued for testing
+[[DOESN'T FIT]] - DOESN'T FIT MY DATA - The dataset lacks a direct daily fair variance‑swap rate or the necessary components (e.g., variance‑swap replication using a continuum of strikes). While we have Heston parameters and implied vol, we cannot accurately construct the 1‑month variance‑swap payoff needed to measure variance‑reduction performance versus a delta‑hedged straddle.
 
 Part of [[Research engine]]

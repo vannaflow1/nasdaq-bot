@@ -13,7 +13,7 @@ Random Forest gave the lowest forecasting error (mean RMSE 0.0892) for 5‑day r
 Provides useful insight on which volatility model works best for stock‑level forecasts, relevant for option pricing and risk sizing.
 
 ## Concepts
-realized volatility forecast, random forest, garch vs ml, model training speed, rolling 5‑day window
+[[realized volatility forecast]], random forest, garch vs ml, model training speed, rolling 5‑day window
 
 ## Idea
 Train a daily Random Forest model on the Volta memory features (e.g., l_iv30, gex_rank, term, skew, l_rng, l_rng20) to predict the next‑day 5‑day annualised realized volatility; then scale option position sizes inversely with the forecasted volatility (larger positions when forecasted vol is low, smaller when high) and backtest the P&L using QQQ and NQ options.

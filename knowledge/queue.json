@@ -1,38 +1,5 @@
 [
  {
-  "id": "openalex:W7252871790",
-  "title": "Empirical Audit of Intraday Signals and 0DTE Options on SPY: A Pre-Registered Validation Framework Against Friction, Noise, and Selection Bias",
-  "abstract": "This paper presents a pre-registered empirical audit of intraday trading signals and same-day-expiry (0DTE) options on SPY, alongside a family of complementary intraday hypotheses across equity-index futures (ES), SPY closing-auction imbalances, and CME currency futures (6E/6J). All tests are evaluated under a reproducible validation framework combining SHA-256 cryptographic pre-registration, strict separation between development samples and a single-use sealed out-of-sample vault, base and stress friction modeling, mandatory beta and placebo controls, and Bonferroni-adjusted significance thresholds. The main finding is null. Measured on the underlying over 496 sessions, the audited intraday trend-retracement signal (BARRETT 0DTE) yields a gross edge of +0.006 R per trade and turns negative out of sample. Apparent profitability in simulated 0DTE options (+13% to +20% of premium per trade at VIX1D \u00d7 1.0) is shown to be a convexity illusion driven by understated implied volatility; at the live-observed multiplier (~1.45), even the best exit configuration returns -3.5% per trade. None of the complementary intraday hypotheses (2022\u20132024, 1-minute Databento bars) survived realistic friction and multiple-testing thresholds. The paper argues for the economic and scientific value of documenting null results and provides a reusable, auditable validation protocol.",
-  "url": "https://doi.org/10.5281/zenodo.25365798",
-  "source": "OpenAlex",
-  "date": "2026-12-18",
-  "score": 18,
-  "queued": "2026-12-20",
-  "text_failed": true
- },
- {
-  "id": "openalex:W7252153851",
-  "title": "Date-Only Financial Headlines for End-of-Day Equity Tail Volatility Alerts: Timestamp-Conservative Static and Walk-Forward Evidence",
-  "abstract": "This study examines whether date-only financial headlines improve end-of-day ranking of forward tail volatility alerts for the S&P 500 and NASDAQ Composite. To limit timestamp-related leakage, headlines are assigned to the first trading session on or after their recorded dates, aggregated by session, and lagged one trading session. The target indicates whether a five-session forward-volatility proxy exceeds the training inner 85th percentile. Logistic regression and LightGBM combine market variables with headline availability, count, and aggregates of FinBERT negative class probabilities. Evaluation uses a static 2019\u20132024 holdout and expanding window walk-forward testing with purged partition boundaries; the pooled walk-forward sample contains 2307 unique out-of-sample sessions per index. Results vary by index and classifier. For the NASDAQ Composite, unfiltered headline availability and count were associated with higher uncalibrated LightGBM Average Precision (AP), 0.5971 versus 0.5579, below market-only logistic regression at 0.6671; this was the only one of 32 pooled comparisons with a bootstrap interval excluding zero, and it was not distinguishable from zero against an extended market baseline after refitting. The supplementary VXN benchmark achieved pooled AP of 0.6763, below the highest headline-augmented logistic regression AP of 0.6799 but above all evaluated original uncalibrated LightGBM specifications. These descriptive results do not support a consistent improvement from date-only headlines.",
-  "url": "https://www.mdpi.com/2674-1032/5/4/120/pdf",
-  "source": "OpenAlex",
-  "date": "2026-12-14",
-  "score": 15,
-  "queued": "2026-12-20",
-  "text_file": "knowledge/papers/openalex_W7252153851.txt"
- },
- {
-  "id": "openalex:W4412739555",
-  "title": "Forecasting Realized Volatility from Option Prices: A Structural Approach",
-  "abstract": "We incorporate structural risk preferences into option-implied volatility forecasts to predict S&P 500 realized volatility, demonstrating that constant relative risk preference models consistently outperform the risk-neutral benchmark (VIX). Despite a parsimonious single-parameter specification, these models exhibit predictive power comparable to, and occasionally stronger than, conventional time-series models. Furthermore, they pass the expectation hypothesis test at all but shorter horizons. Cumulant decompositions reveal that this robust performance stems from dynamically correcting the systematic upward bias in the risk-neutral variance and adjusting for the left-skewness, particularly during recessions. Moreover, the structurally implied variance risk premium instantaneously incorporates market shocks, including option-implied skewness. This mechanism naturally ensures a strictly positive premium during crashes, avoiding the sluggishness of time-series models. This premium exhibits a robust positive association with future excess returns and serves as an effective signal for variance swap trading. The predictive power of our framework extends to other major international equity markets.",
-  "url": "https://academic.oup.com/rof/advance-article-pdf/doi/10.1093/rof/rfag061/75124888/rfag061.pdf",
-  "source": "OpenAlex",
-  "date": "2026-12-17",
-  "score": 14,
-  "queued": "2026-12-20",
-  "text_failed": true
- },
- {
   "id": "openalex:W7252477828",
   "title": "Option Pricing with Affine Stochastic Volatility Jump Diffusion Models",
   "abstract": "Affine stochastic volatility jump diffusion models price European claims while allowing stochastic volatility, discontinuous returns, skewness, and simultaneous jumps in prices and volatility. We formulate the risk-neutral model, derive the infinitesimal generator and the pricing partial integro-differential equation, and prove the exponential-affine transform formula. The transform is specialised to Merton, Kou double-exponential, Duffie\u2013Pan\u2013Singleton, gamma-volatility, and asymmetric-Laplace jumps. Finite-difference and quadrature schemes are given when the Riccati system or Fourier inversion is not closed form, with stability conditions under monotonicity and consistency. Numerical comparisons cover European, barrier, and Asian calls.",
