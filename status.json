@@ -161,15 +161,9 @@
   "Status: gamma regime = validated. Everything else = context; tested, did NOT improve forecasts."
  ],
  "shortvol": [
-  "PAPER TRADE - short-vol day (gamma rank 0.83)",
-  "Iron fly on QQQ, expiry 2026-12-21:",
-  "  sell 675 call + 675 put (straddle bid 6.65)",
-  "  buy 689 call + 661 put (wings 2x the straddle away)",
-  "  credit 6.17 ($617 per 1-lot), max loss 7.83 ($783)",
-  "  breakevens 668.83 / 681.17, held to expiry",
-  "Why: on high-gamma days dealer hedging damps moves, but options still price a normal day. Backtest 2017-2025: +8.1 bp of QQQ per trade, t 3.3, 58% wins, worst -2.1%.",
-  "Paper trade only, to check the edge live. Prices ~15 min delayed. Not financial advice.",
-  "(rank vs last 252 readings; 42 of them live from 2026 - it gets sharper as live history builds)",
+  "SHORT-VOL CHECK Mon 21 Dec 15:22 NY - QQQ 676.33, gamma rank 0.53 (needs > 0.7)",
+  "Not a short-vol day: no paper trade.",
+  "(rank vs last 252 readings; 43 of them live from 2026 - it gets sharper as live history builds)",
   "",
   "Live paper score: no closed trades yet (backtest: +8.1 bp/trade, 58% wins)."
  ],
