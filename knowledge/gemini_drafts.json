@@ -622,5 +622,21 @@
   "models": [],
   "calls_left_today": -3,
   "status": "error"
+ },
+ {
+  "wish": 62,
+  "title": "Synthetic intraday delta exposure series (5‑min)",
+  "outcome": "out_of_time",
+  "summary": "stopped after 45 minutes (26 model turns)",
+  "how_to_use": "",
+  "date": "2026-12-21",
+  "steps": 26,
+  "models": [
+   "gemini-3.8-flash",
+   "gemini-flash-latest",
+   "gemini-flash-lite-latest"
+  ],
+  "calls_left_today": 47,
+  "status": "out_of_time"
  }
 ]
