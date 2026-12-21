@@ -1,8 +1,5 @@
-hunt 'intraday implied skew directional signal futures': 15 found, queued 0
-hunt 'dealer delta flow impact on index futures price': 14 found, queued 0
 scanned 0 papers, queued 0, queue size 0 []
-read 0, AI units today 848/7000
-curiosity asked: Strategy: LowGex_TiltFade_EarlyBreak
-tested: Strategy: LowGex_TiltFade_EarlyBreak - Fade yesterday's low  -> NOT CONFIRMED on my data: too few trades (3 in 2014-2023, need 150). in-sample 2014-2023: 
-tested: When a macroeconomic release occurs, bias short-term (30‑day -> NOT CONFIRMED on my data: in-sample 2014-2023: 894 trades, win 33%, avg -0.10R (-0.0 pts/t
-testing used 1003 AI units
+read 0, AI units today 1851/7000
+curiosity asked: Strategy: LowGex_OnHigh_Break_Exp70_PWGapFillTail
+tested: Strategy: LowGex_OnHigh_Break_Exp70_PWGapFillTail - Low‑gamm -> NOT CONFIRMED on my data: too few trades (93 in 2014-2023, need 150). in-sample 2014-2023:
+testing used 386 AI units
