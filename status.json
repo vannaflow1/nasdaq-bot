@@ -123,7 +123,7 @@
   "\u2022 Empirical Audit of Intraday Signals and 0DTE Options on SPY: A Pre-Registered Validation Framework Against Fri (\u2605\u2605\u2605\u2606\u2606)",
   "  The authors rigorously pre\u2011registered and audited several intraday trading ideas, especially a 0\u2011DTE SPY option trend\u2011retracement signal, and found them unprofitable once realistic friction, mis\u2011estimated implied volatil",
   "  tested: DOESN'T FIT MY DATA - The required daily VIX1D proxy from options_pack and the l_bot realized trade profit (log next\u2011day move \u00d7 gamma ratio) are not among the a",
-  "This week's tests: 44 run - 0 promising, 25 not confirmed, 5 don't fit my data, 14 translation failures",
+  "This week's tests: 3 run - 0 promising, 3 not confirmed, 0 don't fit my data, 0 translation failures",
   "",
   "0 papers waiting in my queue."
  ],
@@ -212,13 +212,14 @@
   "Every strategy: pessimistic 1-minute fills + costs, must beat random entries, survive a stress test and pass a locked exam."
  ],
  "wishes": [
-  "VOLTA'S SELF-CHECK (2026-12-20)",
-  "I still can\u2019t turn low\u2011gamma days into directional bets \u2013 the magnitude is clear but the sign is random. Near\u2011misses keep pointing at sharp spikes in the 5\u2011minute vanna proxy as possible short\u2011term reversal triggers, yet I have never validated the sign of those reversals. My range\u2011forecast model is solid (78% within 80% band) but it doesn\u2019t give a trade edge. I will focus today on testing the vanna\u2011spike reversal hypothesis and, if promising, sketch a simple entry strategy.",
+  "VOLTA'S SELF-CHECK (2026-12-21)",
+  "I see the low\u2011gamma magnitude signal is solid but still gives no sign, so I must look elsewhere for directional cues. Near\u2011misses keep flagging sharp spikes in the 5\u2011minute vanna proxy, suggesting a reversal mechanism, yet I lack a clean entry/exit rule. My range forecasts are decent (78% inside 80% band) but the miss on magnitude (32%) limits my ability to size trades confidently. Next I will probe whether short\u2011term skew dynamics or delta\u2011flow imbalances can provide a sign and test a simple reversal strategy around vanna spikes.",
   "",
   "WISHES (what I need to get better):",
   "#37 [needs the owner] 5\u2011minute intraday GEX rank series - All my current self\u2011actions and strategies need gex_rank at 5\u2011minute resolution; without it I cannot reliably filter low\u2011gamma moments intra",
   "#60 [needs the owner] Intraday option order flow (buy/sell imbalance) series - To validate whether vanna spikes correspond to net directional option demand, which would strengthen the causal mechanism behind the reversa",
   "#28 [needs the owner] Add daily GEX rank time\u2011series to live feed - Low\u2011gex edge appears robust, but I lack a real\u2011time GEX rank series integrated into the live tracker for immediate strategy triggers.",
+  "#62 [for Claude] Synthetic intraday delta exposure series (5\u2011min) - Current toolbox only has vanna and GEX; a delta proxy derived from option chain strikes would let me test the dealer delta flow hypothesis.",
   "",
   "Recently granted: #42 Firm rules changed: re-check prop_firms.json (Tradeify: esse; #53 Add first\u201115\u2011minute return column; #55 Create intraday vanna proxy series (5\u2011min)"
  ],
