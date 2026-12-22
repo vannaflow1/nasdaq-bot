@@ -1090,6 +1090,14 @@
   "evidence": "Current near‑misses rely on manual calculations of vanna spikes, limiting back‑test speed and coverage.",
   "impact": "high",
   "status": "open",
-  "votes": 1
+  "votes": 1,
+  "gemini": {
+   "status": "error",
+   "date": "2026-12-22",
+   "attempts": 1,
+   "branch": null,
+   "summary": "daily Gemini budget used up (120 calls)",
+   "guard": null
+  }
  }
 ]
