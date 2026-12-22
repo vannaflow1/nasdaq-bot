@@ -1069,8 +1069,15 @@
   "why": "The official rule page text changed since last week (snapshots in knowledge/research_out/rules/).",
   "evidence": "https://intercom.help/tradeify/en/articles/12268167-essential-trading-rules-overview",
   "impact": "high",
-  "status": "done",
+  "status": "open",
   "votes": 1,
-  "note": "Claude 2026-12-22: diffed the 2026-12-20 vs 2026-12-21 snapshots. Changes: Growth renamed 'Legacy Growth'; new Growth Gauntlet (10K size w/ $300 DLL & 5 micros, 40% funded consistency, no min days, payout every 3 days up to 5); Miami plan (static DD, daily payouts); Growth funded DLL now lists $600 for 25K and 'rises at 6% profit'. Only Select plans are modelled in prop_firms.json and every Select value is unchanged -> no numeric change; re-check noted in both Tradeify 'source' fields. Growth Gauntlet as a new plan would need its fee/target/drawdown (not on this page) - owner/chat item."
+  "gemini": {
+   "status": "error",
+   "date": "2026-12-22",
+   "attempts": 1,
+   "branch": null,
+   "summary": "daily Gemini budget used up (120 calls)",
+   "guard": null
+  }
  }
 ]
