@@ -1,10 +1,14 @@
 [
  {
-  "title": "🎁 Wish granted: Firm rules changed: re-check prop_firms.json (Tradeify)",
+  "title": "\ud83c\udf81 Wish granted: Firm rules changed: re-check prop_firms.json (Tradeify)",
   "body": "Diffed the official Tradeify 'Essential Trading Rules' snapshots (12-20 vs 12-21). The change: Growth -> 'Legacy Growth', new Growth Gauntlet and Miami plans. All Select rules Volta models (no eval DLL, Select Daily DLL $1,000, 50K max 4 minis/40 micros, 40% eval consistency, Flex 5 winning days, 16:45 ET flat, algo + >10s hold rules) are unchanged, so no numbers changed - only the re-check is noted in prop_firms.json. Undo: git revert $(git log --format=%h --grep='Wish #63' -1)"
  },
  {
-  "title": "🎁 Wish granted: Synthetic intraday delta exposure series",
+  "title": "\ud83c\udf81 Wish granted: Synthetic intraday delta exposure series",
   "body": "New tools/chain_series.delta_series(sym): dealer net delta/gamma exposure per intraday CBOE chain snapshot and the implied delta-hedge flow (matched contracts only), split into the spot-driven gamma part and the rest. QQQ: 437 snapshots over 27 days (median gap 15 min, not 5), hedge flow vs gamma part corr 0.96. Research proxy only - near-money subset, assumed dealer sign, too little history for an NQ verdict yet. Undo: git revert $(git log --format=%h --grep='Wish #62 ' -1)"
+ },
+ {
+  "title": "\ud83e\udde9 Monthly combined test of near-miss ideas",
+  "body": "9 small-but-consistent ideas re-tested TOGETHER. Best mix picked on 2020-2022: 0.5*iv30 + 0.3*rv20 + 0.2*rng, next_opex, log(impl) * rank(iv30, 252), 0.5*lag(rng,1) + 0.3*lag(rng5,1) + 0.2*l (+2.77%). On 2023-2025 (never seen): -0.54% -> **NOT CONFIRMED - the combination does not hold on unseen years**"
  }
 ]
