@@ -727,16 +727,16 @@
   "forward_variant": 43,
   "scored": "2026-10-22",
   "forward": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "decision": "CONTINUE",
-   "n": 39,
-   "edge": 0.2073,
-   "posterior_mean": 0.0305,
+   "n": 40,
+   "edge": 0.1767,
+   "posterior_mean": 0.0301,
    "posterior_sd": 0.0428,
-   "p_edge_pos": 0.762,
-   "cond_power": 0.217,
-   "cusum": 0.0,
-   "z": 0.8691,
+   "p_edge_pos": 0.759,
+   "cond_power": 0.21,
+   "cusum": 1.08,
+   "z": 0.7228,
    "look": 0
   }
  },
@@ -925,7 +925,7 @@
    "record": "knowledge/ledgers/null_v3_rescore.json"
   },
   "forward": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "decision": "CONTINUE",
    "n": 37,
    "edge": 0.1606,
@@ -1026,16 +1026,16 @@
   },
   "scored": "2026-10-24",
   "forward": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "decision": "CONTINUE",
-   "n": 74,
-   "edge": 0.1404,
-   "posterior_mean": 0.0319,
+   "n": 76,
+   "edge": 0.1099,
+   "posterior_mean": 0.0309,
    "posterior_sd": 0.0323,
-   "p_edge_pos": 0.838,
-   "cond_power": 0.208,
-   "cusum": 4.26,
-   "z": 1.0532,
+   "p_edge_pos": 0.831,
+   "cond_power": 0.189,
+   "cusum": 6.36,
+   "z": 0.8661,
    "look": 1,
    "boundary": 5.696
   }
