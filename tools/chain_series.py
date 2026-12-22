@@ -6,6 +6,8 @@ This turns those snapshots into tidy time series for research:
   coverage(sym)                     -> per day: snapshots, first/last quote time, median / max gap in minutes
   vanna_series(sym, ...)            -> one row per snapshot: dealer net vanna (OI-weighted Black-Scholes), 25d risk reversal,
                                        ATM IV and their changes, and the vanna-implied hedge flow (wish #55, 11 Dec 2026)
+  delta_series(sym, ...)            -> one row per snapshot: synthetic dealer net delta / gamma exposure and the implied
+                                       delta-hedge flow, split into its spot (gamma) part and the rest (wish #62, 22 Dec 2026)
 Time axis = CBOE's own quote timestamp ('quote_ts'; observed to be UTC: the 09:59 NY fetch carries 14:59:16), never the
 fetch time (no lookahead from fetch lag).
 Mid is only computed for sane quotes (bid > 0, ask >= bid); otherwise NaN. Snapshots sharing a quote_ts are de-duplicated.
@@ -164,6 +166,49 @@ def vanna_series(sym="QQQ", start=None, end=None, d=None):
     return v
 
 
+def delta_series(sym="QQQ", start=None, end=None, d=None):
+    """Synthetic dealer delta exposure, one row per snapshot (wish #62). Uses CBOE's own delta/gamma per contract and the
+    same dealer sign convention as vanna_series / GEX (dealers long calls, short puts: sign +1 calls, -1 puts):
+      net_delta_sh     dealer net option delta in QQQ shares: sum(sign * delta * OI * 100)
+      net_gamma_sh     dealer share-delta change per +$1 spot: sum(sign * gamma * OI * 100)
+      net_delta_usd    net_delta_sh x spot
+      d_spot           spot change since the previous snapshot THAT DAY
+      hedge_flow_sh    shares dealers must trade to stay delta-flat since the previous snapshot = -(change in dealer delta)
+                       on the n_matched contracts present in both snapshots (+ = dealers buy); NaN for the day's first
+      gamma_flow_sh    its spot-driven part: -previous net_gamma_sh x d_spot
+      other_flow_sh    the rest (charm, vanna, CBOE's own greek noise)
+      hedge_flow_usd   hedge_flow_sh x spot;  gap_min  minutes since the previous snapshot that day
+    Same honest limits as vanna_series: near-money subset only, yesterday's OI, the dealer sign is an assumption (not
+    observed positioning), cadence ~15 min (never assume 5), data from Nov 2026 only. A research proxy, not a signal."""
+    d = load(sym, start, end) if d is None else d
+    if d.empty: return pd.DataFrame()
+    d = d[(d.open_interest > 0) & d.delta.notna() & d.gamma.notna()].copy()
+    sign = np.where(d.cp == "C", 1.0, -1.0)
+    d["dx"] = sign * d.delta * d.open_interest * 100
+    d["gx"] = sign * d.gamma * d.open_interest * 100
+    v = d.groupby("quote_ts").agg(spot=("spot", "first"), n=("dx", "size"), net_delta_sh=("dx", "sum"),
+                                  net_gamma_sh=("gx", "sum")).reset_index()
+    v = v.sort_values("quote_ts").reset_index(drop=True)
+    v["net_delta_usd"] = v.net_delta_sh * v.spot
+    day = v.quote_ts.dt.date
+    v["gap_min"] = v.groupby(day).quote_ts.diff().dt.total_seconds() / 60
+    v["d_spot"] = v.groupby(day).spot.diff()
+    # flows on MATCHED contracts only (same expiry/side/strike in both snapshots) so strikes entering or leaving the saved
+    # near-money subset never show up as fake hedge flow
+    prev = dict(zip(v.quote_ts, v.groupby(day).quote_ts.shift(1)))
+    d["prev_ts"] = d.quote_ts.map(prev)
+    key = ["expiration", "cp", "strike"]
+    m = d.dropna(subset=["prev_ts"]).merge(d[key + ["quote_ts", "dx", "gx"]].rename(columns={"quote_ts": "prev_ts", "dx": "dx0",
+                                                                                         "gx": "gx0"}), on=key + ["prev_ts"])
+    m["d_spot"] = m.quote_ts.map(dict(zip(v.quote_ts, v.d_spot)))
+    m["hf"] = -(m.dx - m.dx0); m["gf"] = -m.gx0 * m.d_spot
+    f = m.groupby("quote_ts").agg(n_matched=("hf", "size"), hedge_flow_sh=("hf", "sum"), gamma_flow_sh=("gf", "sum")).reset_index()
+    v = v.merge(f, on="quote_ts", how="left")
+    v["other_flow_sh"] = v.hedge_flow_sh - v.gamma_flow_sh
+    v["hedge_flow_usd"] = v.hedge_flow_sh * v.spot
+    return v
+
+
 if __name__ == "__main__":
     sym = sys.argv[1] if len(sys.argv) > 1 else "QQQ"
     d = load(sym)
@@ -176,3 +221,7 @@ if __name__ == "__main__":
     v = vanna_series(sym, d=d)
     print(f"vanna proxy: {len(v)} snapshots, net_vanna_usd median {v.net_vanna_usd.median():,.0f}")
     print(v.tail(8).to_string(index=False))
+    x = delta_series(sym, d=d)
+    print(f"delta proxy: {len(x)} snapshots, net_delta_usd median {x.net_delta_usd.median():,.0f}, "
+          f"corr(hedge flow, gamma part) {x.hedge_flow_sh.corr(x.gamma_flow_sh):.2f}")
+    print(x.tail(8).to_string(index=False))

@@ -1048,7 +1048,7 @@
   "why": "Current toolbox only has vanna and GEX; a delta proxy derived from option chain strikes would let me test the dealer delta flow hypothesis.",
   "evidence": "No delta‑flow column exists; all my failed ideas cite missing intraday delta data.",
   "impact": "high",
-  "status": "needs",
+  "status": "done",
   "votes": 1,
   "gemini": {
    "status": "error",
@@ -1058,7 +1058,7 @@
    "summary": "daily Gemini budget used up (120 calls)",
    "guard": null
   },
-  "note": "Claude 2026-12-22: not buildable from free data. Dealer delta exposure needs option OI by strike; the only chains Volta has are end-of-day CBOE snapshots in knowledge/data/chains (27 QQQ/NDX days since 2026-11-02) - no intraday OI/flow and no free historical chains (README quantleak sweep). A 5-min series re-priced from one EOD OI snapshot would just be GEX x price move (already covered by the gamma/vanna columns) and 27 days cannot test a hypothesis. Same data blocker as owner wishes #37/#28 (intraday GEX vendor decision) - revisit once the owner buys intraday options data."
+  "note": "Claude 2026-12-22 (corrects this session's earlier 'needs' note, which wrongly called the chains end-of-day): tools/chain_series.delta_series(sym) builds a synthetic dealer delta exposure series from the intraday CBOE chain snapshots (CBOE delta/gamma x yesterday's OI, GEX sign convention): net_delta_sh/usd, net_gamma_sh, and the delta-hedge flow per snapshot on contracts matched across snapshots, split into gamma (spot) part and the rest. QQQ: 437 snapshots, 27 days since 2026-11-02, median gap 15 min (NOT 5 min), corr(hedge flow, gamma part) 0.96; NDX 0.24. Tests in tests/test_chain_vanna.py. Limits: near-money subset, sign convention assumed, ~7 weeks of data - too short for an NQ test yet; a delta-flow family idea stays an owner/chat item (alpha slots)."
  },
  {
   "id": 63,

@@ -2,5 +2,9 @@
  {
   "title": "🎁 Wish granted: Firm rules changed: re-check prop_firms.json (Tradeify)",
   "body": "Diffed the official Tradeify 'Essential Trading Rules' snapshots (12-20 vs 12-21). The change: Growth -> 'Legacy Growth', new Growth Gauntlet and Miami plans. All Select rules Volta models (no eval DLL, Select Daily DLL $1,000, 50K max 4 minis/40 micros, 40% eval consistency, Flex 5 winning days, 16:45 ET flat, algo + >10s hold rules) are unchanged, so no numbers changed - only the re-check is noted in prop_firms.json. Undo: git revert $(git log --format=%h --grep='Wish #63' -1)"
+ },
+ {
+  "title": "🎁 Wish granted: Synthetic intraday delta exposure series",
+  "body": "New tools/chain_series.delta_series(sym): dealer net delta/gamma exposure per intraday CBOE chain snapshot and the implied delta-hedge flow (matched contracts only), split into the spot-driven gamma part and the rest. QQQ: 437 snapshots over 27 days (median gap 15 min, not 5), hedge flow vs gamma part corr 0.96. Research proxy only - near-money subset, assumed dealer sign, too little history for an NQ verdict yet. Undo: git revert $(git log --format=%h --grep='Wish #62 ' -1)"
  }
 ]
