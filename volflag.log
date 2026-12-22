@@ -1,1 +1,7 @@
-15:18 NY is outside the 15:20-15:59 window - skip
+downloading CBOE QQQ chain (can take a minute on a slow connection)...
+  got 5.0 MB via worker
+SHORT-VOL CHECK Tue 22 Dec 15:23 NY - QQQ 667.45, gamma rank 0.35 (needs > 0.7)
+Not a short-vol day: no paper trade.
+(rank vs last 252 readings; 44 of them live from 2026 - it gets sharper as live history builds)
+
+Live paper score: 1 trades, 100% wins, avg +57.3 bp of QQQ, total $+387 per 1-lot  (backtest: +8.1 bp/trade, 58% wins)
