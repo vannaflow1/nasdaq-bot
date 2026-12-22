@@ -1,6 +1,5 @@
 scanned 0 papers, queued 0, queue size 0 []
-read 0, AI units today 855/7000
-model fell back: gpt-oss-120b TimeoutError
-curiosity asked: Strategy: LowGex_IVol_Adjusted_VIX_Break
-tested: Strategy: LowGex_IVol_Adjusted_VIX_Break - Break exp50_up wi -> TRANSLATION FAILED - SyntaxError: invalid syntax (<unknown>, line 1)
-testing used 129 AI units
+read 0, AI units today 983/7000
+curiosity asked: Strategy: LowGex_VWAPPull_AdjGap
+tested: Strategy: LowGex_VWAPPull_AdjGap - On low‑gamma days price t -> NOT CONFIRMED on my data: too few trades (2 in 2014-2023, need 150). in-sample 2014-2023: 
+testing used 166 AI units
