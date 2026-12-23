@@ -1090,7 +1090,7 @@
   "why": "A pre\u2011computed column for the absolute change of the 5\u2011minute vanna proxy (e.g., abs(diff(vanna_5min,1))) will let me test spike\u2011based signals efficiently across the whole history.",
   "evidence": "Self\u2011action #2 requires a clear vanna spike flag; without it, backtests will be noisy.",
   "impact": "high",
-  "status": "open",
+  "status": "done",
   "votes": 2,
   "gemini": {
    "status": "out_of_time",
@@ -1099,6 +1099,7 @@
    "branch": null,
    "summary": "stopped after 45 minutes (18 model turns)",
    "guard": null
-  }
+  },
+  "note": "Done (2026-12-23, Claude): tools/chain_series.vanna_series now also returns d_net_vanna_usd (same-day change), abs_d_vanna_usd, vanna_spike_ratio (abs change / median of the previous 60 changes, this row excluded, needs 20) and vanna_spike (ratio >= 3); also usable on any frame via add_vanna_spike(v, lookback, min_hist, k). Trailing-only, unit-tested for no lookahead (tests/test_chain_vanna.py). On QQQ now: 463 snapshots, 77 flagged. Honest limit: 'whole history' is impossible from free data - the series starts Nov 2026 at ~15-min cadence (see #57/#58)."
  }
 ]

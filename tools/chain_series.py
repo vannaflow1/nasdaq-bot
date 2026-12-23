@@ -163,6 +163,29 @@ def vanna_series(sym="QQQ", start=None, end=None, d=None):
     v["d_atm_iv"] = v.groupby(day).atm_iv.diff()
     v["d_rr25"] = v.groupby(day).rr25.diff()
     v["vanna_flow_usd"] = v.groupby(day).net_vanna_usd.shift(1) * v.d_atm_iv * 100
+    return add_vanna_spike(v)
+
+
+SPIKE_LOOKBACK, SPIKE_MIN_HIST, SPIKE_K = 60, 20, 3.0
+
+
+def add_vanna_spike(v, lookback=SPIKE_LOOKBACK, min_hist=SPIKE_MIN_HIST, k=SPIKE_K):
+    """Vanna-spike columns (wish #64), trailing-only so nothing looks ahead:
+      d_net_vanna_usd   change of net_vanna_usd since the previous snapshot THAT DAY (NaN for the day's first)
+      abs_d_vanna_usd   its absolute value
+      vanna_spike_ratio abs_d_vanna_usd / median of the previous `lookback` non-NaN abs changes (this row excluded);
+                        NaN until `min_hist` earlier changes exist
+      vanna_spike       True when vanna_spike_ratio >= k (False when the ratio is NaN)
+    Honest limits: same as vanna_series - snapshot cadence (~15 min, not 5), near-money subset, data from Nov 2026 only,
+    so a full-history spike flag cannot exist from free data. A descriptive research column, not a tested signal."""
+    v = v.copy()
+    day = v.quote_ts.dt.date
+    v["d_net_vanna_usd"] = v.groupby(day).net_vanna_usd.diff()
+    v["abs_d_vanna_usd"] = v.d_net_vanna_usd.abs()
+    a = v.abs_d_vanna_usd.dropna()
+    base = a.shift(1).rolling(lookback, min_periods=min_hist).median()
+    v["vanna_spike_ratio"] = (a / base.where(base > 0)).reindex(v.index)
+    v["vanna_spike"] = (v.vanna_spike_ratio >= k).fillna(False).astype(bool)
     return v
 
 

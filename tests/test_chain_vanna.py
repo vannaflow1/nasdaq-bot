@@ -55,5 +55,25 @@ class Delta(unittest.TestCase):
         self.assertNotAlmostEqual(a.net_delta_sh.iloc[1], b.net_delta_sh.iloc[1])
 
 
+class VannaSpike(unittest.TestCase):
+    def _v(self, vals, per_day=None):
+        ts = pd.date_range("2026-12-01 15:00", periods=len(vals), freq="15min") if per_day is None else per_day
+        return pd.DataFrame({"quote_ts": ts, "net_vanna_usd": vals})
+
+    def test_no_lookahead_and_flag(self):
+        rng = np.random.default_rng(0); x = np.cumsum(rng.normal(0, 1, 40)); x[30] += 50.0
+        a = CS.add_vanna_spike(self._v(x), min_hist=10)
+        self.assertTrue(a.vanna_spike.iloc[30]); self.assertTrue(np.isnan(a.vanna_spike_ratio.iloc[5]))
+        y = x.copy(); y[35:] += 1000.0                                  # future change must not alter earlier rows
+        b = CS.add_vanna_spike(self._v(y), min_hist=10)
+        pd.testing.assert_series_equal(a.vanna_spike_ratio.iloc[:35], b.vanna_spike_ratio.iloc[:35])
+
+    def test_first_snapshot_of_day_has_no_change(self):
+        ts = pd.to_datetime(["2026-12-01 20:45", "2026-12-02 14:35", "2026-12-02 14:50"])
+        a = CS.add_vanna_spike(self._v([1.0, 100.0, 103.0], per_day=ts))
+        self.assertTrue(np.isnan(a.d_net_vanna_usd.iloc[1])); self.assertAlmostEqual(a.abs_d_vanna_usd.iloc[2], 3.0)
+        self.assertFalse(a.vanna_spike.any())
+
+
 if __name__ == "__main__":
     unittest.main()
