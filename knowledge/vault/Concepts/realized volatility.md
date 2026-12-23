@@ -2,7 +2,7 @@
 tags: [concept]
 ---
 # realized volatility
-24 papers mention this:
+25 papers mention this:
 
 - [[A Hybrid HAR-LSTM-GARCH Model for Forecasting Volatility in Energy Markets]]
 - [[A Practical Guide to Harnessing the HAR Volatility Model]]
@@ -12,6 +12,7 @@ tags: [concept]
 - [[Are There Structural Breaks in Realized Volatility]]
 - [[Do Jumps Matter for Volatility Forecasting Evidence from Energy Markets]]
 - [[Does herding affect volatility Implications for the Spanish stock market]]
+- [[Essays in Global Commodity Prices and Realised Volatility]]
 - [[Expected Stock Returns and Variance Risk Premia]]
 - [[Forecasting of Realised Volatility with the Random Forests Algorithm]]
 - [[Integrating High-Frequency Realized Measures Into ASHARV Framework for Enhanced Volatility]]

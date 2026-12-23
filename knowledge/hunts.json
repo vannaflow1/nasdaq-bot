@@ -683,8 +683,9 @@
   "query": "intraday vanna spikes directional bias futures",
   "why": "Near‑miss features repeatedly flag sharp vanna spikes, but I lack academic evidence on whether they carry a sign that can be turned into a trade.",
   "source": "self-check",
-  "status": "open",
-  "papers": []
+  "status": "nothing found",
+  "papers": [],
+  "searched": "2026-12-23"
  },
  {
   "id": "h63",
@@ -692,7 +693,10 @@
   "query": "dealer gamma directional impact on intraday index futures price",
   "why": "Low‑gamma magnitude is known, but the literature may contain mechanisms linking gamma regimes to short‑term directional pressure, which could help assign sign to the magnitude signal.",
   "source": "self-check",
-  "status": "open",
-  "papers": []
+  "status": "searched",
+  "papers": [
+   "openalex:W3177229359"
+  ],
+  "searched": "2026-12-23"
  }
 ]

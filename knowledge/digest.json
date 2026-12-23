@@ -1,5 +1,20 @@
 [
 {
+"title": "Essays in Global Commodity Prices and Realised Volatility",
+"learned": "MIDAS models that keep high\u2011frequency speculative variables (like managed\u2011money spread positions) can improve monthly forecasts of commodity price indices, especially during crisis periods. A HAR model outperforms GARCH and implied\u2011volatility benchmarks when forecasting one\u2011day\u2011ahead realized volatility of the Bloomberg Commodity Index.",
+"concepts": [
+"MIDAS forecasting",
+"HAR volatility model",
+"speculative position data",
+"realized volatility",
+"forecast RMSE"
+],
+"relevance": 1,
+"verdict": "",
+"url": "https://repository.essex.ac.uk/28671/1/Rosen%20Thesis%20Revised%20final.pdf",
+"date": "2026-12-23"
+},
+{
 "title": "Public News and the Term Structure of Option-Implied Risk",
 "learned": "Option-implied variance, skewness and kurtosis for S&P 500 options move a lot around public news, especially macro releases, and most of the squared changes (\u224865\u201176%) happen in short news windows that cover only about half of all observations. The 91\u2011day minus 30\u2011day variance slope tends to fall after news (negative directional balance).",
 "concepts": [
@@ -4276,21 +4291,6 @@
 "relevance": 2,
 "verdict": "NO EDGE: 238 days, hit 49.2% (always-long 50.8%), avg +12.5 bps/day, t=1.15, positive in 5/9 years",
 "url": "https://scholarsarchive.byu.edu/cgi/viewcontent.cgi?article=10102&context=facpub",
-"date": "2026-10-19"
-},
-{
-"title": "Why Do Markets Move Together? An Investigation of U.S.\u2010Japan Stock Return Comovements",
-"learned": "Using 1988-1992 transaction data on Japanese stocks traded as ADRs in New York and a matched set of US stocks, the authors ask what makes US and Japanese returns move together. US macro announcements, yen/dollar shocks, T-bill moves and industry effects had no measurable effect on the correlation; only large shocks to the broad indexes (Nikkei and S&P 500) raised both how strongly and how long the two markets moved together. I worked from the abstract only because no full text was available, so I do not have the size of the effect.",
-"concepts": [
-"cross-market correlation",
-"ADRs",
-"overnight returns",
-"market shocks",
-"contagion"
-],
-"relevance": 1,
-"verdict": "not testable with my data yet",
-"url": "https://doi.org/10.7916/d87p95w7",
 "date": "2026-10-19"
 }
 ]
