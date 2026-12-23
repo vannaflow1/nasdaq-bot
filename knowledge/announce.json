@@ -1,6 +1,0 @@
-[
- {
-  "title": "🎁 Wish granted: Add synthetic vanna-spike indicator column",
-  "body": "tools/chain_series.vanna_series now has d_net_vanna_usd, abs_d_vanna_usd, vanna_spike_ratio (abs change vs trailing median of the previous 60 changes, no lookahead) and vanna_spike (ratio >= 3). QQQ today: 463 snapshots, 77 flagged. Tests: 7/7 in tests/test_chain_vanna.py incl. a no-lookahead test; test_engine.py passes. Limit: data starts Nov 2026 at ~15-min cadence, so no full-history column. Undo: git revert $(git log --format=%h --grep='Wish #64' -1)"
- }
-]
