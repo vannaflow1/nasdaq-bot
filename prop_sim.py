@@ -6,6 +6,8 @@ are run through complete accounts in historical order, starting on every possibl
 Modelled: profit target, max loss (end-of-day or intraday trailing, lock at start + X), evaluation consistency,
 funded consistency, contract limits and funded scaling tiers, payout qualification (days, min daily profit, cycle
 profit), payout fraction / caps / minimum / buffer, profit split, N payouts -> live (success), fee + activation.
+Optional "payout_locks_mll": true (LucidFlex, official drawdown page): a payout request moves the max-loss floor up to the
+locked level (start + X) even if the account had not trailed that far yet, so little room is left after an early payout.
 The max loss is checked against each trade's worst point (stop-based trades: the stop).
 Daily loss limit (optional "eval_dll" / "fund_dll" in a plan, $): the bot never risks more than the limit in one day, so
 the contracts of a day are capped at floor(limit / that day's worst loss per contract) - a trade that does not fit is
@@ -79,7 +81,9 @@ def run_account(day_pts, day_worst, start, P, size_fn, max_days=400):
             cons_ok = not P["fund_consistency"] or prof_cycle <= 0 or max(cycle_days) <= P["fund_consistency"] * prof_cycle
             if ok_days >= P["payout_days"] and prof_cycle > P["cycle_min"] and cons_ok and profit > 0:
                 req = min(P["payout_frac"] * profit, P["caps"][min(len(payouts), len(P["caps"]) - 1)], bal - floor - P["buffer"])
+                if P.get("payout_locks_mll"): req = min(req, bal - max(floor, lock) - P["buffer"])
                 if req >= P["min_req"]:
+                    if P.get("payout_locks_mll"): floor = max(floor, lock)
                     bal -= req; payouts.append(P["split"] * req * P.get("payout_reliability", PAYOUT_RELIABILITY)); cycle_days = []; cycle_start = bal
                     if len(payouts) >= P["payouts_to_live"]:
                         return dict(passed=True, payouts=payouts, days=days, end="live")
@@ -138,7 +142,9 @@ class Account:
             cons_ok = not P["fund_consistency"] or prof_cycle <= 0 or max(self.cycle_days) <= P["fund_consistency"] * prof_cycle
             if ok_days >= P["payout_days"] and prof_cycle > P["cycle_min"] and cons_ok and profit > 0:
                 req = min(P["payout_frac"] * profit, P["caps"][min(len(self.payouts), len(P["caps"]) - 1)], self.bal - self.floor - P["buffer"])
+                if P.get("payout_locks_mll"): req = min(req, self.bal - max(self.floor, self.lock) - P["buffer"])
                 if req >= P["min_req"]:
+                    if P.get("payout_locks_mll"): self.floor = max(self.floor, self.lock)
                     self.bal -= req; paid = P["split"] * req * P.get("payout_reliability", PAYOUT_RELIABILITY); self.payouts.append(paid); self.cycle_days = []; self.cycle_start = self.bal
                     if len(self.payouts) >= P["payouts_to_live"]: self.end = "live"
         self.peak = max(self.peak, self.bal); self.floor = max(self.floor, min(self.peak - P["mll"], _lock(P, self.phase, self.lock)))

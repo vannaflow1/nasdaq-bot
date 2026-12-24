@@ -11,6 +11,19 @@ import re
 LEVELS = ["LOW", "NORMAL", "ELEVATED", "HIGH"]
 
 
+def risk_status(level, day, by):
+    """The entry the daily plan sizes from (status.json["risk"]). It has its own key: until 24 Dec 2026 the risk level was
+    stored under "level", which volta_level.py overwrites every evening with Volta's XP text, so the half-size rule was lost."""
+    return {"day": str(day), "level": level, "by": by}
+
+
+def read_risk(status, day):
+    """(level, by) if status.json holds a valid risk level for exactly this day, else (None, None)."""
+    r = status.get("risk")
+    if isinstance(r, dict) and r.get("level") in LEVELS and r.get("day") == str(day): return r["level"], r.get("by")
+    return None, None
+
+
 def _bump(level, to):
     return LEVELS[max(LEVELS.index(level), LEVELS.index(to))]
 

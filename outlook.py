@@ -40,6 +40,22 @@ LONZ = ZoneInfo("Europe/London"); LLOG = os.path.join(K, "london_log.csv"); LOUT
 SIZE = [("QUIET", 0.43, 1.09), ("CALMER", 0.58, 1.32), ("NORMAL", 0.65, 1.28), ("BUSIER", 0.73, 1.44), ("WIDE", 0.86, 1.78)]
 
 
+# 24 Dec 2026: the fixed percentages above come from calmer years and ignore today's volatility: over the first live days the
+# real range was ~1.55x the quoted one. The quote is now today's normal (mean RTH range of the last 20 sessions) times how
+# much bigger/smaller days of this size class were: (high-low range, |open->close|) as a multiple of that normal.
+# Medians 2014-21; checked on 2022-Jan 2026 and on the live days (tools/day_size_study.py). SIZE stays as the fallback.
+NORMAL_DAYS, NORMAL_MIN = 20, 10
+VS_NORMAL = [(0.67, 0.31), (0.78, 0.33), (0.91, 0.40), (0.94, 0.40), (1.34, 0.64)]
+
+
+def expected_size(k, px, recent):
+    """(move pts, range pts, basis) for size class k; recent = RTH high-low ranges of past sessions as a share of price."""
+    r = [x for x in recent[-NORMAL_DAYS:] if np.isfinite(x) and x > 0]
+    if len(r) < NORMAL_MIN: return round(px * SIZE[k][1] / 100), round(px * SIZE[k][2] / 100), "fixed"
+    n = float(np.mean(r)); rg, mv = VS_NORMAL[k]
+    return round(px * n * mv), round(px * n * rg), "avg20"
+
+
 def _bias_paused():
     """True while bias.py is switched off (owner decision 15 Nov 2026) - the outlook then must not promise bias posts."""
     try:
@@ -239,16 +255,17 @@ def build(now_ct):
     y = N[prev[-1]]; t = N[today]
     rng_hist = [(N[d]["on_hi"] - N[d]["on_lo"]) / N[d]["pre"] for d in prev[-20:] if N[d]["on_n"] >= 600]
     on_rng = (t["on_hi"] - t["on_lo"]) / t["pre"]; z = on_rng / np.median(rng_hist) if len(rng_hist) >= 8 else np.nan
-    k = int(np.digitize(z, CUTS)) if np.isfinite(z) else 2; name, mv, rg = SIZE[k]
+    k = int(np.digitize(z, CUTS)) if np.isfinite(z) else 2; name = SIZE[k][0]
     on_ret = t["pre"] / y["rth_c"] - 1; asia = t["asia_end"] / y["rth_c"] - 1; lon = t["pre"] / t["asia_end"] - 1
     loc = ("ABOVE yesterday's high" if t["pre"] > y["rth_hi"] else "BELOW yesterday's low" if t["pre"] < y["rth_lo"]
            else "inside yesterday's range")
     px = t["pre"]; mac, mvals = macro_line()
+    move, rng, basis = expected_size(k, px, [(N[d]["rth_hi"] - N[d]["rth_lo"]) / N[d]["rth_c"] for d in prev])
     o = {"date": str(today), "made_ct": now_ct.strftime("%H:%M"), "price": round(px, 2), "on_ret": round(on_ret, 5),
          "asia_ret": round(asia, 5), "london_ret": round(lon, 5), "on_range_pct": round(on_rng * 100, 3),
          "on_range_z": None if not np.isfinite(z) else round(float(z), 2), "size": name,
-         "exp_move_pts": round(px * mv / 100), "exp_range_pts": round(px * rg / 100), "location": loc,
-         "overnight_dir": "UP" if on_ret > 0 else "DOWN", **mvals}
+         "exp_move_pts": move, "exp_range_pts": rng, "location": loc,
+         "overnight_dir": "UP" if on_ret > 0 else "DOWN", **mvals, "basis": basis}
     return o
 
 
@@ -259,7 +276,8 @@ def text(o, ev, head, by, summ, mac):
              f"(Asia {o['asia_ret'] * 100:+.2f}%, London {o['london_ret'] * 100:+.2f}%), {o['location']}.",
              f"📏 Expected day size: {o['size']} - overnight range {o['on_range_pct']:.2f}% = {o['on_range_z']}x its normal. "
              f"History says {sz}: typical open-to-close move ~{o['exp_move_pts']} pts, high-low range ~{o['exp_range_pts']} pts. "
-             f"(Tested 2014-2026: this part works.)",
+             f"(A typical day, not a limit: "
+             f"about half of all days land within 30% of this range.)",
              "🧭 Direction: no call before the open. 14 pre-open inputs tested over 12 years - none beats the normal drift "
              "on up/down odds. " + (f"The hourly noise-band bias is PAUSED (35% right live, see /bias); overnight was {o['overnight_dir']}."
                                     if _bias_paused() else
@@ -270,6 +288,12 @@ def text(o, ev, head, by, summ, mac):
     if summ: lines.append(f"📰 {summ}\n(Summary of headlines by Gemini - context, not a signal.)")
     elif head: lines.append("📰 Overnight headlines (" + by + "-ranked, context only):\n" + "\n".join(head[:5]))
     return "\n".join(lines)
+
+
+def log_row(o, path=LOG):
+    """add one day to the log; new fields become new columns (older rows stay empty there)."""
+    old = pd.read_csv(path) if os.path.exists(path) else pd.DataFrame()
+    pd.concat([old, pd.DataFrame([o])], ignore_index=True).to_csv(path, index=False)
 
 
 def main():
@@ -296,7 +320,7 @@ def main():
     if dry:                                                   # Actions logs are unreadable from here -> keep the dry text
         open(os.path.join(K, "research_out", "outlook_dry.txt"), "w").write(body); return
     json.dump(o, open(OUT, "w"), indent=1)
-    pd.DataFrame([o]).to_csv(LOG, mode="a", header=not os.path.exists(LOG), index=False)
+    log_row(o)
     import qqq_gex_daily as q
     lux = datetime(now.year, now.month, now.day, 8, 30, tzinfo=CT).astimezone(LUX).strftime("%H:%M")
     q.push(f"NQ overnight outlook - US open {lux} Lux", body, hook=os.environ.get("DISCORD_WEBHOOK_LIVE") or None)

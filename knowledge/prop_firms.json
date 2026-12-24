@@ -10,7 +10,7 @@
   "mll": 1000,
   "mll_type": "eod",
   "lock_over_start": 100,
-  "eval_consistency": 0.5,
+  "eval_consistency": 0.4,
   "eval_max_mnq": 20,
   "fund_consistency": null,
   "fund_max_tiers": [
@@ -34,9 +34,10 @@
   "buffer": 0,
   "split": 0.9,
   "payouts_to_live": 5,
-  "source": "third-party rule guides Sep-Oct 2026; fee $64 paid by the owner (Oct 2026)",
+  "source": "third-party rule guides Sep-Oct 2026; fee $64 paid by the owner (Oct 2026); rules re-checked 2026-12-24 on Lucid's help center: eval consistency 40% standard since 2026-10-19 (50% only with a paid add-on at checkout; was 0.5 here), a payout request moves the max-loss limit to the locked level (payout_locks_mll), target/loss limit/size/payout days/caps/split unchanged. Fee NOT re-verified: check the price at checkout",
   "billing": "one-time",
-  "bots": "allowed (help center: automated systems and copiers permitted; no HFT, no <=5s microscalping, no cross-account hedging); no stated VPS/cloud rule"
+  "bots": "allowed (help center: automated systems and copiers permitted; no HFT, no <=5s microscalping, no cross-account hedging); no stated VPS/cloud rule",
+  "payout_locks_mll": true
  },
  {
   "id": "lucid_pro_25k",
@@ -85,13 +86,17 @@
   "mll": 2000,
   "mll_type": "eod",
   "lock_over_start": 100,
-  "eval_consistency": 0.5,
+  "eval_consistency": 0.4,
   "eval_max_mnq": 40,
   "fund_consistency": null,
   "fund_max_tiers": [
    [
     0,
     20
+   ],
+   [
+    1000,
+    30
    ],
    [
     2000,
@@ -109,9 +114,10 @@
   "buffer": 0,
   "split": 0.9,
   "payouts_to_live": 5,
-  "source": "third-party rule guides Sep-Oct 2026 (funded scaling tiers approximate); fee $104 paid by the owner",
+  "source": "third-party rule guides Sep-Oct 2026; fee $104 paid by the owner; rules re-checked 2026-12-24 on Lucid's help center: eval consistency 40% standard since 2026-10-19 (50% only with a paid add-on at checkout; was 0.5 here), a payout request moves the max-loss limit to the locked level (payout_locks_mll), target/loss limit/size/payout days/caps/split unchanged. Fee NOT re-verified: check the price at checkout",
   "billing": "one-time",
-  "bots": "allowed (help center: automated systems and copiers permitted; no HFT, no <=5s microscalping, no cross-account hedging); no stated VPS/cloud rule"
+  "bots": "allowed (help center: automated systems and copiers permitted; no HFT, no <=5s microscalping, no cross-account hedging); no stated VPS/cloud rule",
+  "payout_locks_mll": true
  },
  {
   "id": "lucid_pro_50k",
