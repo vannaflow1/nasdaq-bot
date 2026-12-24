@@ -1,1 +1,13 @@
-15:19 NY is outside the 15:20-15:59 window - skip
+downloading CBOE QQQ chain (can take a minute on a slow connection)...
+  got 5.1 MB via worker
+PAPER TRADE - short-vol day (gamma rank 0.97)
+Iron fly on QQQ, expiry 2026-12-28:
+  sell 680 call + 680 put (straddle bid 4.68)
+  buy 690 call + 670 put (wings 2x the straddle away)
+  credit 4.27 ($427 per 1-lot), max loss 5.73 ($573)
+  breakevens 675.73 / 684.27, held to expiry
+Why: on high-gamma days dealer hedging damps moves, but options still price a normal day. Backtest 2017-2025: +8.1 bp of QQQ per trade, t 3.3, 58% wins, worst -2.1%.
+Paper trade only, to check the edge live. Prices ~15 min delayed. Not financial advice.
+(rank vs last 252 readings; 46 of them live from 2026 - it gets sharper as live history builds)
+
+Live paper score: 1 trades, 100% wins, avg +57.3 bp of QQQ, total $+387 per 1-lot  (backtest: +8.1 bp/trade, 58% wins)
