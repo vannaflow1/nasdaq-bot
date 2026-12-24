@@ -9,6 +9,8 @@ This turns those snapshots into tidy time series for research:
                                        ATM IV and their changes, and the vanna-implied hedge flow (wish #55, 11 Dec 2026)
   delta_series(sym, ...)            -> one row per snapshot: synthetic dealer net delta / gamma exposure and the implied
                                        delta-hedge flow, split into its spot (gamma) part and the rest (wish #62, 22 Dec 2026)
+  oi_flow_series(sym, ...)          -> one row per DAY: delta-weighted open-interest change near the money (OI is daily, so
+                                       this cannot be intraday) (wish #65, 24 Dec 2026)
 Time axis = CBOE's own quote timestamp ('quote_ts'; observed to be UTC: the 09:59 NY fetch carries 14:59:16), never the
 fetch time (no lookahead from fetch lag).
 Mid is only computed for sane quotes (bid > 0, ask >= bid); otherwise NaN. Snapshots sharing a quote_ts are de-duplicated.
@@ -242,6 +244,42 @@ def delta_series(sym="QQQ", start=None, end=None, d=None):
     return v
 
 
+def oi_flow_series(sym="QQQ", start=None, end=None, d=None, band=0.05):
+    """Delta-weighted open-interest change, one row per DAY (wish #65, 24 Dec 2026).
+    OCC publishes open interest once a day (overnight), so OI cannot give an intraday flow series: every snapshot of day D
+    carries the OI as of D-1's close. This takes each day's FIRST snapshot and compares it with the previous saved day's
+    first snapshot on the SAME contracts (expiry / side / strike present in both, expiry not yet passed):
+      oi_delta_flow_sh  sum(delta_D * (OI_D - OI_prev)) * 100 over contracts with |strike/spot - 1| <= band, in shares.
+                        Holder's view: + = net long delta was opened (calls bought / puts sold by whoever holds them);
+                        dealers, if they are the other side, carry the negative.
+      call_part_sh, put_part_sh   the same split by side;  d_oi_calls, d_oi_puts  raw OI changes (contracts)
+      n_matched         contracts compared;  prev_day  the day compared against (gaps in the archive show up here)
+    Row date D is known at D's first snapshot (OI from D-1's close), so nothing looks ahead. Honest limits: near-money subset
+    only (chain_snap's saved rows), OI change mixes opening and closing trades, the trade side is not observed, data from
+    Nov 2026 only. The intraday flow proxy remains delta_series (wish #62). A research series, not a tested signal."""
+    d = load(sym, start, end) if d is None else d
+    if d.empty: return pd.DataFrame()
+    d = d[d.delta.notna()].copy()
+    d["day"] = d.quote_ts.dt.date
+    first = d.groupby("day").quote_ts.transform("min")
+    f = d[d.quote_ts == first].copy()
+    f = f[(f.strike / f.spot - 1).abs() <= band]
+    key = ["expiration", "cp", "strike"]; days = sorted(f.day.unique()); rows = []
+    for d0, d1 in zip(days[:-1], days[1:]):
+        a, b = f[f.day == d0], f[f.day == d1]
+        b = b[pd.to_datetime(b.expiration) >= pd.Timestamp(d1)]
+        m = b.merge(a[key + ["open_interest"]].rename(columns={"open_interest": "oi0"}), on=key)
+        if m.empty: continue
+        m["doi"] = m.open_interest - m.oi0; m["x"] = m.delta * m.doi * 100
+        c, p = m[m.cp == "C"], m[m.cp == "P"]
+        rows.append({"date": str(d1), "prev_day": str(d0), "quote_ts": b.quote_ts.iloc[0], "spot": float(b.spot.iloc[0]),
+                     "n_matched": len(m), "oi_delta_flow_sh": float(m.x.sum()), "call_part_sh": float(c.x.sum()),
+                     "put_part_sh": float(p.x.sum()), "d_oi_calls": float(c.doi.sum()), "d_oi_puts": float(p.doi.sum())})
+    v = pd.DataFrame(rows)
+    if len(v): v["oi_delta_flow_usd"] = v.oi_delta_flow_sh * v.spot
+    return v
+
+
 if __name__ == "__main__":
     sym = sys.argv[1] if len(sys.argv) > 1 else "QQQ"
     d = load(sym)
@@ -258,3 +296,8 @@ if __name__ == "__main__":
     print(f"delta proxy: {len(x)} snapshots, net_delta_usd median {x.net_delta_usd.median():,.0f}, "
           f"corr(hedge flow, gamma part) {x.hedge_flow_sh.corr(x.gamma_flow_sh):.2f}")
     print(x.tail(8).to_string(index=False))
+    o = oi_flow_series(sym, d=d)
+    if len(o):
+        print(f"OI delta-flow (daily): {len(o)} days, median |flow| {o.oi_delta_flow_sh.abs().median():,.0f} sh, "
+              f"median contracts matched {o.n_matched.median():.0f}")
+        print(o.tail(8).to_string(index=False))

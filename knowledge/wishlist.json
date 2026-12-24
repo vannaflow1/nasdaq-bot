@@ -1111,8 +1111,9 @@
   "why": "Current lack of intraday option order flow (wish #60) blocks many directional ideas; constructing a delta‑weighted OI change series would provide a usable flow signal.",
   "evidence": "All 20 failed ideas citing missing intraday option flow; near‑miss features repeatedly highlight vanna spikes, suggesting flow importance.",
   "impact": "high",
-  "status": "open",
-  "votes": 1
+  "status": "done",
+  "votes": 1,
+  "note": "Claude 2026-12-24: tools/chain_series.oi_flow_series - one row per DAY: sum(delta x OI change x 100) near the money (|strike/spot-1| <= 5%) on contracts matched between consecutive days' first snapshots, split calls/puts, in shares and USD. It cannot be intraday: OCC publishes OI once a day and every saved snapshot within a day carries the same OI (checked: 0% of QQQ contracts change OI within 22-23 Dec). Row D uses OI from D-1's close, so no lookahead. 27 days so far for QQQ and NDX (data from Nov 2026). Trade side unobserved; opening and closing trades mixed. The intraday proxy remains delta_series (wish #62). Data only - nothing tested against NQ."
  },
  {
   "id": 66,

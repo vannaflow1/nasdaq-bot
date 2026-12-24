@@ -6,5 +6,9 @@
  {
   "title": "🎁 Wish granted: Add 5-minute ATM put-call IV spread column",
   "body": "tools/chain_series.atm_series now has call_iv, put_iv, pc_atm_iv per chain snapshot (QQQ: 490 snapshots, 100% filled, median 0.0, range -0.009..+0.018; NDX: 490, 98.4% filled, median -0.0005). Real cadence ~15 min, not 5 (no free 5-min source). Old columns identical (parity check). Undo: git revert $(git log --grep 'Wish #66' --format=%h -1)"
+ },
+ {
+  "title": "🎁 Wish granted: Synthetic delta-flow proxy from option chain OI",
+  "body": "New tools/chain_series.oi_flow_series: daily delta-weighted open-interest change near the money (QQQ: 27 days, median ~88 matched contracts, median |flow| 1.66M shares; NDX: 27 days, ~418 contracts). Daily, not intraday: OI is constant within a day (0% of contracts change intraday). No lookahead (row D = OI change known at D's open). Undo: git revert $(git log --grep 'Wish #65' --format=%h -1)"
  }
 ]
