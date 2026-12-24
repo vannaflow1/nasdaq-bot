@@ -74,16 +74,24 @@
   "  stayed inside the options-priced move: 56% of days (backtest: ~55-70%)"
  ],
  "brain_pred": {
-  "pred": 0.01134,
+  "pred": 0.01279,
   "nq": 28194.25,
   "day": "Thu 24 Dec",
   "date": "2026-12-24",
   "gex_rank": 0.72,
   "event_prem": 0.478,
-  "high_mid": 28345.93,
-  "high_far": 28551.66,
-  "low_mid": 28055.45,
-  "low_far": 27787.09
+  "high_mid": 28365.27,
+  "high_far": 28597.23,
+  "low_mid": 28037.75,
+  "low_far": 27735.18,
+  "raw": {
+   "pred": 0.01134,
+   "high_mid": 28345.93,
+   "high_far": 28551.66,
+   "low_mid": 28055.45,
+   "low_far": 27787.09
+  },
+  "spx_factor": 1.1275
  },
  "live": [
   "LIVE - Wed 23 Dec 22:10 Lux",
@@ -213,22 +221,22 @@
   "Recently granted: #62 Synthetic intraday delta exposure series (5\u2011min); #63 Firm rules changed: re-check prop_firms.json (Tradeify: esse; #64 Add synthetic vanna\u2011spike indicator column"
  ],
  "plan": [
-  "TRADING PLAN - 2026-12-23  |  expected move \u00b1254 pts, full-day range ~439 pts, risk ['VOLTA LEVEL 16  (10,068 XP, next level at 10,240)', 'Papers read 393 | ideas & strategies tested 335 | prop strategies searched 755,617', 'Survived unseen 2022-23: 1631 (best EV per eval 2794.1) | passed the locked exam: 1 | live winners: 0', 'Brain upgrades: 0 | self-discovered powers: 13', 'XP only for verified progress: tests passed on unseen data count far more than activity.']",
-  "Size factor today: 100%  (normal conditions)",
-  "SPX DEALER CHECK (2026-12-23): dealer gamma +3.1 (avg +1.5), SPX walls 7300 / 7320 (0.4x their usual distance) -> today's range smaller (-4.2%)",
+  "TRADING PLAN - 2026-12-24  |  expected move \u00b1158 pts, full-day range ~361 pts, risk ELEVATED",
+  "Size factor today: 50%  (risk level ELEVATED)",
+  "SPX DEALER CHECK (2026-12-24): dealer gamma +6.7 (avg +1.5), SPX walls 7250 / 7400 (3.0x their usual distance) -> today's range bigger (+12.7%)",
   "",
   "STOPS on a day like this (share of level touches where price did NOT run past the stop within 30 min):",
-  "    15 pt stop -> survives ~12% of touches",
-  "    25 pt stop -> survives ~20% of touches",
-  "    40 pt stop -> survives ~31% of touches",
-  "    51 pt stop -> survives ~40% of touches",
-  "    60 pt stop -> survives ~46% of touches",
-  "    76 pt stop -> survives ~57% of touches",
-  "  Median overshoot through a level today: ~66 pts.",
+  "    15 pt stop -> survives ~19% of touches",
+  "    25 pt stop -> survives ~32% of touches",
+  "    32 pt stop -> survives ~40% of touches",
+  "    40 pt stop -> survives ~49% of touches",
+  "    47 pt stop -> survives ~57% of touches",
+  "    60 pt stop -> survives ~67% of touches",
+  "  Median overshoot through a level today: ~41 pts.",
   "",
   "SIZE PER $1,000 OF BUFFER (distance to your max-loss limit):",
-  "  risk per trade $100, daily stop $200",
-  "  -> 15 pt stop: 3 MNQ  |  40 pt stop: 1 MNQ  |  51 pt stop: 0 MNQ",
+  "  risk per trade $50, daily stop $100",
+  "  -> 15 pt stop: 1 MNQ  |  40 pt stop: 0 MNQ  |  32 pt stop: 0 MNQ",
   "",
   "Lucid rules to respect: EOD trailing max loss; 40% consistency (no single day > 40% of the cycle's profit).",
   "Use /plan buffer:<$> stop:<pts> for your exact numbers. Sizing guidance, not trade signals or financial advice.",
@@ -236,19 +244,13 @@
   "VOLTA'S BOOK: $25,000 (buffer $1,000) - armed today: short-vol fly if dealer gamma rank > 0.7 at 15:20 NY; with the open's side of the overnight range at 08:31, no red"
  ],
  "plan_data": {
-  "date": "2026-12-23",
-  "move": 254,
-  "range": 439,
-  "level": [
-   "VOLTA LEVEL 16  (10,068 XP, next level at 10,240)",
-   "Papers read 393 | ideas & strategies tested 335 | prop strategies searched 755,617",
-   "Survived unseen 2022-23: 1631 (best EV per eval 2794.1) | passed the locked exam: 1 | live winners: 0",
-   "Brain upgrades: 0 | self-discovered powers: 13",
-   "XP only for verified progress: tests passed on unseen data count far more than activity."
-  ],
-  "mult": 1.0,
+  "date": "2026-12-24",
+  "move": 158,
+  "range": 361,
+  "level": "ELEVATED",
+  "mult": 0.5,
   "why": [
-   "normal conditions"
+   "risk level ELEVATED"
   ],
   "event_day": false
  },
@@ -335,7 +337,7 @@
   "- F15 F15 (fast 3): noise-band breakout in the LONDON session (Nasdaq futures): FAILED (p=0.97835, median 2022-23 -0.0947R)"
  ],
  "spx_morning": [
-  "SPX DEALER CHECK (2026-12-23): dealer gamma +3.1 (avg +1.5), SPX walls 7300 / 7320 (0.4x their usual distance) -> today's range smaller (-4.2%)"
+  "SPX DEALER CHECK (2026-12-24): dealer gamma +6.7 (avg +1.5), SPX walls 7250 / 7400 (3.0x their usual distance) -> today's range bigger (+12.7%)"
  ],
  "power": [
   "\u26a1 POWER CURVE - THE SCOREBOARD (family F10 trades, null v3 with shared draws, 400 worlds): can my family test find a planted edge?",
