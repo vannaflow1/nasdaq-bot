@@ -1,0 +1,2635 @@
+{
+ "chosen_on": "2014-2021, half edge",
+ "min_paid": 0.1,
+ "month_sessions": 21,
+ "plans": {
+  "fundednext_flex_50k": {
+   "fee": 133.99,
+   "note": "",
+   "steady": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.45,
+     "eval_cap_R": 1.0,
+     "funded_risk": 0.2,
+     "payout_at_x_mll": 1.0
+    },
+    "tried": 720,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.384,
+       "p_payout": 0.224,
+       "paid_in_month": 0.001,
+       "net_per_eval": 347,
+       "avg_cost": 134,
+       "sessions_to_first_payout": 60,
+       "net_per_month": 140
+      },
+      "half": {
+       "pass": 0.3,
+       "p_payout": 0.14,
+       "paid_in_month": 0.001,
+       "net_per_eval": 111,
+       "avg_cost": 134,
+       "sessions_to_first_payout": 58,
+       "net_per_month": 60
+      },
+      "none": {
+       "pass": 0.232,
+       "p_payout": 0.082,
+       "paid_in_month": 0.001,
+       "net_per_eval": -15,
+       "avg_cost": 134,
+       "sessions_to_first_payout": 54,
+       "net_per_month": -10
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.394,
+       "p_payout": 0.188,
+       "paid_in_month": 0.0,
+       "net_per_eval": 214,
+       "avg_cost": 134,
+       "sessions_to_first_payout": 63,
+       "net_per_month": 93
+      },
+      "half": {
+       "pass": 0.315,
+       "p_payout": 0.126,
+       "paid_in_month": 0.0,
+       "net_per_eval": 52,
+       "avg_cost": 134,
+       "sessions_to_first_payout": 63,
+       "net_per_month": 28
+      },
+      "none": {
+       "pass": 0.236,
+       "p_payout": 0.077,
+       "paid_in_month": 0.0,
+       "net_per_eval": -32,
+       "avg_cost": 134,
+       "sessions_to_first_payout": 63,
+       "net_per_month": -21
+      }
+     }
+    }
+   },
+   "fast": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.7,
+     "eval_cap_R": 1.0,
+     "funded_risk": 0.45,
+     "payout_at_x_mll": 0.25
+    },
+    "tried": 600,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.313,
+       "p_payout": 0.117,
+       "paid_in_month": 0.011,
+       "net_per_eval": 169,
+       "avg_cost": 134,
+       "sessions_to_first_payout": 33,
+       "net_per_month": 153
+      },
+      "half": {
+       "pass": 0.263,
+       "p_payout": 0.084,
+       "paid_in_month": 0.01,
+       "net_per_eval": 47,
+       "avg_cost": 134,
+       "sessions_to_first_payout": 32,
+       "net_per_month": 52
+      },
+      "none": {
+       "pass": 0.208,
+       "p_payout": 0.052,
+       "paid_in_month": 0.006,
+       "net_per_eval": -44,
+       "avg_cost": 134,
+       "sessions_to_first_payout": 32,
+       "net_per_month": -61
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.282,
+       "p_payout": 0.11,
+       "paid_in_month": 0.003,
+       "net_per_eval": 65,
+       "avg_cost": 134,
+       "sessions_to_first_payout": 36,
+       "net_per_month": 67
+      },
+      "half": {
+       "pass": 0.231,
+       "p_payout": 0.072,
+       "paid_in_month": 0.003,
+       "net_per_eval": -16,
+       "avg_cost": 134,
+       "sessions_to_first_payout": 34,
+       "net_per_month": -21
+      },
+      "none": {
+       "pass": 0.193,
+       "p_payout": 0.052,
+       "paid_in_month": 0.002,
+       "net_per_eval": -65,
+       "avg_cost": 134,
+       "sessions_to_first_payout": 33,
+       "net_per_month": -96
+      }
+     }
+    }
+   }
+  },
+  "fundednext_legacy_25k": {
+   "fee": 79.99,
+   "note": "",
+   "steady": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.45,
+     "eval_cap_R": 1.0,
+     "funded_risk": 0.45,
+     "payout_at_x_mll": 0.5
+    },
+    "tried": 720,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.437,
+       "p_payout": 0.15,
+       "paid_in_month": 0.007,
+       "net_per_eval": 289,
+       "avg_cost": 80,
+       "sessions_to_first_payout": 40,
+       "net_per_month": 187
+      },
+      "half": {
+       "pass": 0.36,
+       "p_payout": 0.101,
+       "paid_in_month": 0.006,
+       "net_per_eval": 116,
+       "avg_cost": 80,
+       "sessions_to_first_payout": 39,
+       "net_per_month": 92
+      },
+      "none": {
+       "pass": 0.289,
+       "p_payout": 0.069,
+       "paid_in_month": 0.004,
+       "net_per_eval": 21,
+       "avg_cost": 80,
+       "sessions_to_first_payout": 38,
+       "net_per_month": 20
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.402,
+       "p_payout": 0.124,
+       "paid_in_month": 0.002,
+       "net_per_eval": 127,
+       "avg_cost": 80,
+       "sessions_to_first_payout": 41,
+       "net_per_month": 93
+      },
+      "half": {
+       "pass": 0.334,
+       "p_payout": 0.088,
+       "paid_in_month": 0.002,
+       "net_per_eval": 48,
+       "avg_cost": 80,
+       "sessions_to_first_payout": 40,
+       "net_per_month": 41
+      },
+      "none": {
+       "pass": 0.269,
+       "p_payout": 0.059,
+       "paid_in_month": 0.001,
+       "net_per_eval": -5,
+       "avg_cost": 80,
+       "sessions_to_first_payout": 38,
+       "net_per_month": -5
+      }
+     }
+    }
+   },
+   "fast": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.7,
+     "eval_cap_R": 1.0,
+     "funded_risk": 0.7,
+     "payout_at_x_mll": 0.25
+    },
+    "tried": 600,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.293,
+       "p_payout": 0.07,
+       "paid_in_month": 0.007,
+       "net_per_eval": 183,
+       "avg_cost": 80,
+       "sessions_to_first_payout": 33,
+       "net_per_month": 217
+      },
+      "half": {
+       "pass": 0.247,
+       "p_payout": 0.046,
+       "paid_in_month": 0.005,
+       "net_per_eval": 60,
+       "avg_cost": 80,
+       "sessions_to_first_payout": 32,
+       "net_per_month": 85
+      },
+      "none": {
+       "pass": 0.205,
+       "p_payout": 0.032,
+       "paid_in_month": 0.003,
+       "net_per_eval": -5,
+       "avg_cost": 80,
+       "sessions_to_first_payout": 31,
+       "net_per_month": -8
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.291,
+       "p_payout": 0.066,
+       "paid_in_month": 0.002,
+       "net_per_eval": 92,
+       "avg_cost": 80,
+       "sessions_to_first_payout": 34,
+       "net_per_month": 113
+      },
+      "half": {
+       "pass": 0.232,
+       "p_payout": 0.04,
+       "paid_in_month": 0.002,
+       "net_per_eval": -2,
+       "avg_cost": 80,
+       "sessions_to_first_payout": 33,
+       "net_per_month": -3
+      },
+      "none": {
+       "pass": 0.2,
+       "p_payout": 0.029,
+       "paid_in_month": 0.001,
+       "net_per_eval": -23,
+       "avg_cost": 80,
+       "sessions_to_first_payout": 32,
+       "net_per_month": -37
+      }
+     }
+    }
+   }
+  },
+  "fundednext_rapid_25k": {
+   "fee": 99.99,
+   "note": "",
+   "steady": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.45,
+     "eval_cap_R": 2.0,
+     "funded_risk": 0.1,
+     "payout_at_x_mll": 1.5
+    },
+    "tried": 720,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.412,
+       "p_payout": 0.156,
+       "paid_in_month": 0.002,
+       "net_per_eval": 86,
+       "avg_cost": 100,
+       "sessions_to_first_payout": 71,
+       "net_per_month": 29
+      },
+      "half": {
+       "pass": 0.337,
+       "p_payout": 0.083,
+       "paid_in_month": 0.002,
+       "net_per_eval": -21,
+       "avg_cost": 100,
+       "sessions_to_first_payout": 67,
+       "net_per_month": -10
+      },
+      "none": {
+       "pass": 0.274,
+       "p_payout": 0.04,
+       "paid_in_month": 0.001,
+       "net_per_eval": -67,
+       "avg_cost": 100,
+       "sessions_to_first_payout": 59,
+       "net_per_month": -50
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.358,
+       "p_payout": 0.086,
+       "paid_in_month": 0.001,
+       "net_per_eval": -8,
+       "avg_cost": 100,
+       "sessions_to_first_payout": 65,
+       "net_per_month": -4
+      },
+      "half": {
+       "pass": 0.293,
+       "p_payout": 0.052,
+       "paid_in_month": 0.001,
+       "net_per_eval": -54,
+       "avg_cost": 100,
+       "sessions_to_first_payout": 64,
+       "net_per_month": -37
+      },
+      "none": {
+       "pass": 0.232,
+       "p_payout": 0.029,
+       "paid_in_month": 0.001,
+       "net_per_eval": -79,
+       "avg_cost": 100,
+       "sessions_to_first_payout": 64,
+       "net_per_month": -71
+      }
+     }
+    }
+   },
+   "fast": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.7,
+     "eval_cap_R": 2.0,
+     "funded_risk": 0.2,
+     "payout_at_x_mll": 0.25
+    },
+    "tried": 600,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.331,
+       "p_payout": 0.138,
+       "paid_in_month": 0.01,
+       "net_per_eval": 57,
+       "avg_cost": 100,
+       "sessions_to_first_payout": 57,
+       "net_per_month": 26
+      },
+      "half": {
+       "pass": 0.275,
+       "p_payout": 0.077,
+       "paid_in_month": 0.007,
+       "net_per_eval": -30,
+       "avg_cost": 100,
+       "sessions_to_first_payout": 52,
+       "net_per_month": -20
+      },
+      "none": {
+       "pass": 0.233,
+       "p_payout": 0.038,
+       "paid_in_month": 0.005,
+       "net_per_eval": -71,
+       "avg_cost": 100,
+       "sessions_to_first_payout": 43,
+       "net_per_month": -71
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.329,
+       "p_payout": 0.079,
+       "paid_in_month": 0.004,
+       "net_per_eval": -13,
+       "avg_cost": 100,
+       "sessions_to_first_payout": 48,
+       "net_per_month": -9
+      },
+      "half": {
+       "pass": 0.273,
+       "p_payout": 0.048,
+       "paid_in_month": 0.003,
+       "net_per_eval": -55,
+       "avg_cost": 100,
+       "sessions_to_first_payout": 51,
+       "net_per_month": -51
+      },
+      "none": {
+       "pass": 0.244,
+       "p_payout": 0.031,
+       "paid_in_month": 0.001,
+       "net_per_eval": -77,
+       "avg_cost": 100,
+       "sessions_to_first_payout": 52,
+       "net_per_month": -92
+      }
+     }
+    }
+   }
+  },
+  "lucid_daily_25k_eod": {
+   "fee": 165.0,
+   "note": "bots allowed (help center); flat 1 minute around major news when funded; list price 25 Nov 2026",
+   "steady": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.45,
+     "eval_cap_R": 1.0,
+     "funded_risk": 0.45,
+     "payout_at_x_mll": 1.0
+    },
+    "tried": 720,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.427,
+       "p_payout": 0.13,
+       "paid_in_month": 0.025,
+       "net_per_eval": 151,
+       "avg_cost": 165,
+       "sessions_to_first_payout": 34,
+       "net_per_month": 115
+      },
+      "half": {
+       "pass": 0.355,
+       "p_payout": 0.089,
+       "paid_in_month": 0.02,
+       "net_per_eval": 21,
+       "avg_cost": 165,
+       "sessions_to_first_payout": 34,
+       "net_per_month": 18
+      },
+      "none": {
+       "pass": 0.285,
+       "p_payout": 0.06,
+       "paid_in_month": 0.016,
+       "net_per_eval": -54,
+       "avg_cost": 165,
+       "sessions_to_first_payout": 31,
+       "net_per_month": -54
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.394,
+       "p_payout": 0.099,
+       "paid_in_month": 0.01,
+       "net_per_eval": 45,
+       "avg_cost": 165,
+       "sessions_to_first_payout": 40,
+       "net_per_month": 36
+      },
+      "half": {
+       "pass": 0.328,
+       "p_payout": 0.07,
+       "paid_in_month": 0.007,
+       "net_per_eval": -37,
+       "avg_cost": 165,
+       "sessions_to_first_payout": 38,
+       "net_per_month": -33
+      },
+      "none": {
+       "pass": 0.265,
+       "p_payout": 0.047,
+       "paid_in_month": 0.005,
+       "net_per_eval": -82,
+       "avg_cost": 165,
+       "sessions_to_first_payout": 37,
+       "net_per_month": -82
+      }
+     }
+    }
+   },
+   "fast": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.45,
+     "eval_cap_R": 1.0,
+     "funded_risk": 0.95,
+     "payout_at_x_mll": 0.25
+    },
+    "tried": 600,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.427,
+       "p_payout": 0.11,
+       "paid_in_month": 0.052,
+       "net_per_eval": 73,
+       "avg_cost": 165,
+       "sessions_to_first_payout": 22,
+       "net_per_month": 77
+      },
+      "half": {
+       "pass": 0.355,
+       "p_payout": 0.077,
+       "paid_in_month": 0.04,
+       "net_per_eval": -2,
+       "avg_cost": 165,
+       "sessions_to_first_payout": 21,
+       "net_per_month": -3
+      },
+      "none": {
+       "pass": 0.285,
+       "p_payout": 0.059,
+       "paid_in_month": 0.033,
+       "net_per_eval": -48,
+       "avg_cost": 165,
+       "sessions_to_first_payout": 20,
+       "net_per_month": -57
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.394,
+       "p_payout": 0.094,
+       "paid_in_month": 0.041,
+       "net_per_eval": -2,
+       "avg_cost": 165,
+       "sessions_to_first_payout": 23,
+       "net_per_month": -2
+      },
+      "half": {
+       "pass": 0.328,
+       "p_payout": 0.073,
+       "paid_in_month": 0.032,
+       "net_per_eval": -44,
+       "avg_cost": 165,
+       "sessions_to_first_payout": 23,
+       "net_per_month": -48
+      },
+      "none": {
+       "pass": 0.265,
+       "p_payout": 0.05,
+       "paid_in_month": 0.025,
+       "net_per_eval": -78,
+       "avg_cost": 165,
+       "sessions_to_first_payout": 21,
+       "net_per_month": -91
+      }
+     }
+    }
+   }
+  },
+  "lucid_daily_25k_eod_eval": {
+   "fee": 86.0,
+   "note": "bots allowed (help center); flat 1 minute around major news when funded; list price 25 Nov 2026",
+   "steady": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.3,
+     "eval_cap_R": 1.5,
+     "funded_risk": 0.2,
+     "payout_at_x_mll": 1.5
+    },
+    "tried": 720,
+    "condition_met": false,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.465,
+       "p_payout": 0.118,
+       "paid_in_month": 0.0,
+       "net_per_eval": 286,
+       "avg_cost": 86,
+       "sessions_to_first_payout": 80,
+       "net_per_month": 113
+      },
+      "half": {
+       "pass": 0.359,
+       "p_payout": 0.054,
+       "paid_in_month": 0.0,
+       "net_per_eval": 59,
+       "avg_cost": 86,
+       "sessions_to_first_payout": 75,
+       "net_per_month": 30
+      },
+      "none": {
+       "pass": 0.254,
+       "p_payout": 0.029,
+       "paid_in_month": 0.0,
+       "net_per_eval": -26,
+       "avg_cost": 86,
+       "sessions_to_first_payout": 74,
+       "net_per_month": -17
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.364,
+       "p_payout": 0.062,
+       "paid_in_month": 0.0,
+       "net_per_eval": 61,
+       "avg_cost": 86,
+       "sessions_to_first_payout": 82,
+       "net_per_month": 33
+      },
+      "half": {
+       "pass": 0.277,
+       "p_payout": 0.033,
+       "paid_in_month": 0.0,
+       "net_per_eval": -8,
+       "avg_cost": 86,
+       "sessions_to_first_payout": 79,
+       "net_per_month": -5
+      },
+      "none": {
+       "pass": 0.198,
+       "p_payout": 0.016,
+       "paid_in_month": 0.0,
+       "net_per_eval": -51,
+       "avg_cost": 86,
+       "sessions_to_first_payout": 80,
+       "net_per_month": -36
+      }
+     }
+    }
+   },
+   "fast": {
+    "rules": {
+     "day_stop": 0.3,
+     "eval_risk": 0.7,
+     "eval_cap_R": 1.0,
+     "funded_risk": 0.95,
+     "payout_at_x_mll": 0.25
+    },
+    "tried": 600,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.239,
+       "p_payout": 0.046,
+       "paid_in_month": 0.037,
+       "net_per_eval": 4,
+       "avg_cost": 86,
+       "sessions_to_first_payout": 13,
+       "net_per_month": 9
+      },
+      "half": {
+       "pass": 0.216,
+       "p_payout": 0.036,
+       "paid_in_month": 0.032,
+       "net_per_eval": -19,
+       "avg_cost": 86,
+       "sessions_to_first_payout": 13,
+       "net_per_month": -43
+      },
+      "none": {
+       "pass": 0.19,
+       "p_payout": 0.031,
+       "paid_in_month": 0.027,
+       "net_per_eval": -32,
+       "avg_cost": 86,
+       "sessions_to_first_payout": 13,
+       "net_per_month": -77
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.231,
+       "p_payout": 0.033,
+       "paid_in_month": 0.028,
+       "net_per_eval": -25,
+       "avg_cost": 86,
+       "sessions_to_first_payout": 14,
+       "net_per_month": -55
+      },
+      "half": {
+       "pass": 0.213,
+       "p_payout": 0.03,
+       "paid_in_month": 0.026,
+       "net_per_eval": -32,
+       "avg_cost": 86,
+       "sessions_to_first_payout": 13,
+       "net_per_month": -74
+      },
+      "none": {
+       "pass": 0.196,
+       "p_payout": 0.026,
+       "paid_in_month": 0.022,
+       "net_per_eval": -40,
+       "avg_cost": 86,
+       "sessions_to_first_payout": 13,
+       "net_per_month": -95
+      }
+     }
+    }
+   }
+  },
+  "lucid_daily_25k_intraday": {
+   "fee": 72.0,
+   "note": "bots allowed (help center); flat 1 minute around major news when funded; list price 25 Nov 2026",
+   "steady": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.3,
+     "eval_cap_R": 1.5,
+     "funded_risk": 0.2,
+     "payout_at_x_mll": 1.5
+    },
+    "tried": 720,
+    "condition_met": false,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.398,
+       "p_payout": 0.1,
+       "paid_in_month": 0.0,
+       "net_per_eval": 246,
+       "avg_cost": 72,
+       "sessions_to_first_payout": 77,
+       "net_per_month": 116
+      },
+      "half": {
+       "pass": 0.296,
+       "p_payout": 0.047,
+       "paid_in_month": 0.0,
+       "net_per_eval": 52,
+       "avg_cost": 72,
+       "sessions_to_first_payout": 73,
+       "net_per_month": 33
+      },
+      "none": {
+       "pass": 0.208,
+       "p_payout": 0.024,
+       "paid_in_month": 0.0,
+       "net_per_eval": -22,
+       "avg_cost": 72,
+       "sessions_to_first_payout": 74,
+       "net_per_month": -17
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.297,
+       "p_payout": 0.051,
+       "paid_in_month": 0.0,
+       "net_per_eval": 48,
+       "avg_cost": 72,
+       "sessions_to_first_payout": 82,
+       "net_per_month": 32
+      },
+      "half": {
+       "pass": 0.228,
+       "p_payout": 0.025,
+       "paid_in_month": 0.0,
+       "net_per_eval": -16,
+       "avg_cost": 72,
+       "sessions_to_first_payout": 69,
+       "net_per_month": -12
+      },
+      "none": {
+       "pass": 0.162,
+       "p_payout": 0.013,
+       "paid_in_month": 0.0,
+       "net_per_eval": -45,
+       "avg_cost": 72,
+       "sessions_to_first_payout": 77,
+       "net_per_month": -39
+      }
+     }
+    }
+   },
+   "fast": {
+    "rules": {
+     "day_stop": 0.3,
+     "eval_risk": 0.7,
+     "eval_cap_R": 1.0,
+     "funded_risk": 0.95,
+     "payout_at_x_mll": 0.25
+    },
+    "tried": 600,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.189,
+       "p_payout": 0.037,
+       "paid_in_month": 0.033,
+       "net_per_eval": -2,
+       "avg_cost": 72,
+       "sessions_to_first_payout": 12,
+       "net_per_month": -5
+      },
+      "half": {
+       "pass": 0.173,
+       "p_payout": 0.029,
+       "paid_in_month": 0.027,
+       "net_per_eval": -17,
+       "avg_cost": 72,
+       "sessions_to_first_payout": 12,
+       "net_per_month": -49
+      },
+      "none": {
+       "pass": 0.159,
+       "p_payout": 0.026,
+       "paid_in_month": 0.024,
+       "net_per_eval": -26,
+       "avg_cost": 72,
+       "sessions_to_first_payout": 12,
+       "net_per_month": -80
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.167,
+       "p_payout": 0.022,
+       "paid_in_month": 0.019,
+       "net_per_eval": -34,
+       "avg_cost": 72,
+       "sessions_to_first_payout": 12,
+       "net_per_month": -102
+      },
+      "half": {
+       "pass": 0.158,
+       "p_payout": 0.021,
+       "paid_in_month": 0.019,
+       "net_per_eval": -33,
+       "avg_cost": 72,
+       "sessions_to_first_payout": 13,
+       "net_per_month": -101
+      },
+      "none": {
+       "pass": 0.144,
+       "p_payout": 0.018,
+       "paid_in_month": 0.016,
+       "net_per_eval": -40,
+       "avg_cost": 72,
+       "sessions_to_first_payout": 12,
+       "net_per_month": -127
+      }
+     }
+    }
+   }
+  },
+  "lucid_daily_50k_eod": {
+   "fee": 236.0,
+   "note": "bots allowed (help center); flat 1 minute around major news when funded; list price 25 Nov 2026",
+   "steady": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.45,
+     "eval_cap_R": 1.5,
+     "funded_risk": 0.1,
+     "payout_at_x_mll": 1.0
+    },
+    "tried": 720,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.387,
+       "p_payout": 0.219,
+       "paid_in_month": 0.0,
+       "net_per_eval": 629,
+       "avg_cost": 236,
+       "sessions_to_first_payout": 150,
+       "net_per_month": 139
+      },
+      "half": {
+       "pass": 0.293,
+       "p_payout": 0.106,
+       "paid_in_month": 0.0,
+       "net_per_eval": 122,
+       "avg_cost": 236,
+       "sessions_to_first_payout": 159,
+       "net_per_month": 40
+      },
+      "none": {
+       "pass": 0.212,
+       "p_payout": 0.038,
+       "paid_in_month": 0.0,
+       "net_per_eval": -120,
+       "avg_cost": 236,
+       "sessions_to_first_payout": 135,
+       "net_per_month": -61
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.334,
+       "p_payout": 0.132,
+       "paid_in_month": 0.0,
+       "net_per_eval": 223,
+       "avg_cost": 236,
+       "sessions_to_first_payout": 150,
+       "net_per_month": 70
+      },
+      "half": {
+       "pass": 0.256,
+       "p_payout": 0.065,
+       "paid_in_month": 0.0,
+       "net_per_eval": -38,
+       "avg_cost": 236,
+       "sessions_to_first_payout": 145,
+       "net_per_month": -16
+      },
+      "none": {
+       "pass": 0.195,
+       "p_payout": 0.026,
+       "paid_in_month": 0.0,
+       "net_per_eval": -167,
+       "avg_cost": 236,
+       "sessions_to_first_payout": 125,
+       "net_per_month": -96
+      }
+     }
+    }
+   },
+   "fast": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.7,
+     "eval_cap_R": 1.0,
+     "funded_risk": 0.7,
+     "payout_at_x_mll": 0.25
+    },
+    "tried": 600,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.301,
+       "p_payout": 0.102,
+       "paid_in_month": 0.062,
+       "net_per_eval": 129,
+       "avg_cost": 236,
+       "sessions_to_first_payout": 19,
+       "net_per_month": 198
+      },
+      "half": {
+       "pass": 0.258,
+       "p_payout": 0.076,
+       "paid_in_month": 0.049,
+       "net_per_eval": 7,
+       "avg_cost": 236,
+       "sessions_to_first_payout": 17,
+       "net_per_month": 12
+      },
+      "none": {
+       "pass": 0.215,
+       "p_payout": 0.053,
+       "paid_in_month": 0.037,
+       "net_per_eval": -77,
+       "avg_cost": 236,
+       "sessions_to_first_payout": 17,
+       "net_per_month": -141
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.279,
+       "p_payout": 0.089,
+       "paid_in_month": 0.048,
+       "net_per_eval": 18,
+       "avg_cost": 236,
+       "sessions_to_first_payout": 21,
+       "net_per_month": 29
+      },
+      "half": {
+       "pass": 0.225,
+       "p_payout": 0.06,
+       "paid_in_month": 0.036,
+       "net_per_eval": -86,
+       "avg_cost": 236,
+       "sessions_to_first_payout": 20,
+       "net_per_month": -148
+      },
+      "none": {
+       "pass": 0.197,
+       "p_payout": 0.043,
+       "paid_in_month": 0.028,
+       "net_per_eval": -131,
+       "avg_cost": 236,
+       "sessions_to_first_payout": 19,
+       "net_per_month": -242
+      }
+     }
+    }
+   }
+  },
+  "lucid_daily_50k_eod_eval": {
+   "fee": 122.0,
+   "note": "bots allowed (help center); flat 1 minute around major news when funded; list price 25 Nov 2026",
+   "steady": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.45,
+     "eval_cap_R": 1.5,
+     "funded_risk": 0.1,
+     "payout_at_x_mll": 1.0
+    },
+    "tried": 720,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.387,
+       "p_payout": 0.188,
+       "paid_in_month": 0.0,
+       "net_per_eval": 628,
+       "avg_cost": 122,
+       "sessions_to_first_payout": 144,
+       "net_per_month": 156
+      },
+      "half": {
+       "pass": 0.293,
+       "p_payout": 0.087,
+       "paid_in_month": 0.0,
+       "net_per_eval": 175,
+       "avg_cost": 122,
+       "sessions_to_first_payout": 145,
+       "net_per_month": 66
+      },
+      "none": {
+       "pass": 0.212,
+       "p_payout": 0.032,
+       "paid_in_month": 0.0,
+       "net_per_eval": -23,
+       "avg_cost": 122,
+       "sessions_to_first_payout": 127,
+       "net_per_month": -13
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.334,
+       "p_payout": 0.11,
+       "paid_in_month": 0.0,
+       "net_per_eval": 262,
+       "avg_cost": 122,
+       "sessions_to_first_payout": 144,
+       "net_per_month": 93
+      },
+      "half": {
+       "pass": 0.256,
+       "p_payout": 0.055,
+       "paid_in_month": 0.0,
+       "net_per_eval": 47,
+       "avg_cost": 122,
+       "sessions_to_first_payout": 137,
+       "net_per_month": 22
+      },
+      "none": {
+       "pass": 0.195,
+       "p_payout": 0.022,
+       "paid_in_month": 0.0,
+       "net_per_eval": -63,
+       "avg_cost": 122,
+       "sessions_to_first_payout": 120,
+       "net_per_month": -40
+      }
+     }
+    }
+   },
+   "fast": {
+    "rules": {
+     "day_stop": 0.3,
+     "eval_risk": 0.95,
+     "eval_cap_R": 1.0,
+     "funded_risk": 0.95,
+     "payout_at_x_mll": 0.25
+    },
+    "tried": 600,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.198,
+       "p_payout": 0.043,
+       "paid_in_month": 0.04,
+       "net_per_eval": 44,
+       "avg_cost": 122,
+       "sessions_to_first_payout": 12,
+       "net_per_month": 125
+      },
+      "half": {
+       "pass": 0.182,
+       "p_payout": 0.036,
+       "paid_in_month": 0.032,
+       "net_per_eval": 1,
+       "avg_cost": 122,
+       "sessions_to_first_payout": 12,
+       "net_per_month": 3
+      },
+      "none": {
+       "pass": 0.165,
+       "p_payout": 0.03,
+       "paid_in_month": 0.028,
+       "net_per_eval": -24,
+       "avg_cost": 122,
+       "sessions_to_first_payout": 11,
+       "net_per_month": -76
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.17,
+       "p_payout": 0.036,
+       "paid_in_month": 0.031,
+       "net_per_eval": -10,
+       "avg_cost": 122,
+       "sessions_to_first_payout": 12,
+       "net_per_month": -31
+      },
+      "half": {
+       "pass": 0.157,
+       "p_payout": 0.03,
+       "paid_in_month": 0.027,
+       "net_per_eval": -33,
+       "avg_cost": 122,
+       "sessions_to_first_payout": 11,
+       "net_per_month": -106
+      },
+      "none": {
+       "pass": 0.142,
+       "p_payout": 0.027,
+       "paid_in_month": 0.025,
+       "net_per_eval": -39,
+       "avg_cost": 122,
+       "sessions_to_first_payout": 11,
+       "net_per_month": -137
+      }
+     }
+    }
+   }
+  },
+  "lucid_daily_50k_intraday": {
+   "fee": 94.0,
+   "note": "bots allowed (help center); flat 1 minute around major news when funded; list price 25 Nov 2026",
+   "steady": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.3,
+     "eval_cap_R": 1.5,
+     "funded_risk": 0.1,
+     "payout_at_x_mll": 1.0
+    },
+    "tried": 720,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.388,
+       "p_payout": 0.189,
+       "paid_in_month": 0.0,
+       "net_per_eval": 661,
+       "avg_cost": 94,
+       "sessions_to_first_payout": 150,
+       "net_per_month": 151
+      },
+      "half": {
+       "pass": 0.291,
+       "p_payout": 0.085,
+       "paid_in_month": 0.0,
+       "net_per_eval": 188,
+       "avg_cost": 94,
+       "sessions_to_first_payout": 154,
+       "net_per_month": 62
+      },
+      "none": {
+       "pass": 0.203,
+       "p_payout": 0.031,
+       "paid_in_month": 0.0,
+       "net_per_eval": -3,
+       "avg_cost": 94,
+       "sessions_to_first_payout": 142,
+       "net_per_month": -1
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.378,
+       "p_payout": 0.124,
+       "paid_in_month": 0.0,
+       "net_per_eval": 330,
+       "avg_cost": 94,
+       "sessions_to_first_payout": 155,
+       "net_per_month": 94
+      },
+      "half": {
+       "pass": 0.293,
+       "p_payout": 0.06,
+       "paid_in_month": 0.0,
+       "net_per_eval": 86,
+       "avg_cost": 94,
+       "sessions_to_first_payout": 155,
+       "net_per_month": 31
+      },
+      "none": {
+       "pass": 0.209,
+       "p_payout": 0.023,
+       "paid_in_month": 0.0,
+       "net_per_eval": -32,
+       "avg_cost": 94,
+       "sessions_to_first_payout": 140,
+       "net_per_month": -15
+      }
+     }
+    }
+   },
+   "fast": {
+    "rules": {
+     "day_stop": 0.3,
+     "eval_risk": 0.7,
+     "eval_cap_R": 1.0,
+     "funded_risk": 0.95,
+     "payout_at_x_mll": 0.25
+    },
+    "tried": 600,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.205,
+       "p_payout": 0.045,
+       "paid_in_month": 0.041,
+       "net_per_eval": 80,
+       "avg_cost": 94,
+       "sessions_to_first_payout": 12,
+       "net_per_month": 222
+      },
+      "half": {
+       "pass": 0.188,
+       "p_payout": 0.037,
+       "paid_in_month": 0.033,
+       "net_per_eval": 37,
+       "avg_cost": 94,
+       "sessions_to_first_payout": 12,
+       "net_per_month": 107
+      },
+      "none": {
+       "pass": 0.169,
+       "p_payout": 0.032,
+       "paid_in_month": 0.029,
+       "net_per_eval": 12,
+       "avg_cost": 94,
+       "sessions_to_first_payout": 11,
+       "net_per_month": 36
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.182,
+       "p_payout": 0.038,
+       "paid_in_month": 0.033,
+       "net_per_eval": 20,
+       "avg_cost": 94,
+       "sessions_to_first_payout": 12,
+       "net_per_month": 57
+      },
+      "half": {
+       "pass": 0.168,
+       "p_payout": 0.033,
+       "paid_in_month": 0.03,
+       "net_per_eval": 6,
+       "avg_cost": 94,
+       "sessions_to_first_payout": 11,
+       "net_per_month": 18
+      },
+      "none": {
+       "pass": 0.147,
+       "p_payout": 0.028,
+       "paid_in_month": 0.026,
+       "net_per_eval": -11,
+       "avg_cost": 94,
+       "sessions_to_first_payout": 11,
+       "net_per_month": -35
+      }
+     }
+    }
+   }
+  },
+  "lucid_flex_25k": {
+   "fee": 89.0,
+   "note": "",
+   "steady": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.45,
+     "eval_cap_R": 1.0,
+     "funded_risk": 0.45,
+     "payout_at_x_mll": 0.5
+    },
+    "tried": 720,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.427,
+       "p_payout": 0.148,
+       "paid_in_month": 0.012,
+       "net_per_eval": 197,
+       "avg_cost": 89,
+       "sessions_to_first_payout": 36,
+       "net_per_month": 131
+      },
+      "half": {
+       "pass": 0.355,
+       "p_payout": 0.101,
+       "paid_in_month": 0.008,
+       "net_per_eval": 78,
+       "avg_cost": 89,
+       "sessions_to_first_payout": 36,
+       "net_per_month": 62
+      },
+      "none": {
+       "pass": 0.285,
+       "p_payout": 0.068,
+       "paid_in_month": 0.006,
+       "net_per_eval": 3,
+       "avg_cost": 89,
+       "sessions_to_first_payout": 35,
+       "net_per_month": 2
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.394,
+       "p_payout": 0.121,
+       "paid_in_month": 0.005,
+       "net_per_eval": 93,
+       "avg_cost": 89,
+       "sessions_to_first_payout": 38,
+       "net_per_month": 71
+      },
+      "half": {
+       "pass": 0.328,
+       "p_payout": 0.088,
+       "paid_in_month": 0.005,
+       "net_per_eval": 31,
+       "avg_cost": 89,
+       "sessions_to_first_payout": 37,
+       "net_per_month": 27
+      },
+      "none": {
+       "pass": 0.265,
+       "p_payout": 0.061,
+       "paid_in_month": 0.003,
+       "net_per_eval": -17,
+       "avg_cost": 89,
+       "sessions_to_first_payout": 36,
+       "net_per_month": -17
+      }
+     }
+    }
+   },
+   "fast": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.7,
+     "eval_cap_R": 1.0,
+     "funded_risk": 0.7,
+     "payout_at_x_mll": 0.25
+    },
+    "tried": 600,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.284,
+       "p_payout": 0.067,
+       "paid_in_month": 0.01,
+       "net_per_eval": 72,
+       "avg_cost": 89,
+       "sessions_to_first_payout": 31,
+       "net_per_month": 84
+      },
+      "half": {
+       "pass": 0.24,
+       "p_payout": 0.045,
+       "paid_in_month": 0.008,
+       "net_per_eval": 4,
+       "avg_cost": 89,
+       "sessions_to_first_payout": 29,
+       "net_per_month": 6
+      },
+      "none": {
+       "pass": 0.197,
+       "p_payout": 0.032,
+       "paid_in_month": 0.006,
+       "net_per_eval": -34,
+       "avg_cost": 89,
+       "sessions_to_first_payout": 29,
+       "net_per_month": -55
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.277,
+       "p_payout": 0.063,
+       "paid_in_month": 0.005,
+       "net_per_eval": 35,
+       "avg_cost": 89,
+       "sessions_to_first_payout": 31,
+       "net_per_month": 43
+      },
+      "half": {
+       "pass": 0.226,
+       "p_payout": 0.039,
+       "paid_in_month": 0.004,
+       "net_per_eval": -26,
+       "avg_cost": 89,
+       "sessions_to_first_payout": 31,
+       "net_per_month": -38
+      },
+      "none": {
+       "pass": 0.191,
+       "p_payout": 0.03,
+       "paid_in_month": 0.004,
+       "net_per_eval": -45,
+       "avg_cost": 89,
+       "sessions_to_first_payout": 30,
+       "net_per_month": -73
+      }
+     }
+    }
+   }
+  },
+  "lucid_flex_50k": {
+   "fee": 146.0,
+   "note": "",
+   "steady": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.45,
+     "eval_cap_R": 1.5,
+     "funded_risk": 0.3,
+     "payout_at_x_mll": 0.5
+    },
+    "tried": 720,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.387,
+       "p_payout": 0.195,
+       "paid_in_month": 0.007,
+       "net_per_eval": 320,
+       "avg_cost": 146,
+       "sessions_to_first_payout": 43,
+       "net_per_month": 200
+      },
+      "half": {
+       "pass": 0.293,
+       "p_payout": 0.117,
+       "paid_in_month": 0.006,
+       "net_per_eval": 97,
+       "avg_cost": 146,
+       "sessions_to_first_payout": 42,
+       "net_per_month": 76
+      },
+      "none": {
+       "pass": 0.212,
+       "p_payout": 0.071,
+       "paid_in_month": 0.002,
+       "net_per_eval": -25,
+       "avg_cost": 146,
+       "sessions_to_first_payout": 40,
+       "net_per_month": -24
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.334,
+       "p_payout": 0.181,
+       "paid_in_month": 0.001,
+       "net_per_eval": 194,
+       "avg_cost": 146,
+       "sessions_to_first_payout": 49,
+       "net_per_month": 119
+      },
+      "half": {
+       "pass": 0.256,
+       "p_payout": 0.122,
+       "paid_in_month": 0.0,
+       "net_per_eval": 47,
+       "avg_cost": 146,
+       "sessions_to_first_payout": 48,
+       "net_per_month": 34
+      },
+      "none": {
+       "pass": 0.195,
+       "p_payout": 0.08,
+       "paid_in_month": 0.0,
+       "net_per_eval": -33,
+       "avg_cost": 146,
+       "sessions_to_first_payout": 47,
+       "net_per_month": -28
+      }
+     }
+    }
+   },
+   "fast": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.7,
+     "eval_cap_R": 1.0,
+     "funded_risk": 0.7,
+     "payout_at_x_mll": 0.25
+    },
+    "tried": 600,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.301,
+       "p_payout": 0.08,
+       "paid_in_month": 0.014,
+       "net_per_eval": 213,
+       "avg_cost": 146,
+       "sessions_to_first_payout": 29,
+       "net_per_month": 244
+      },
+      "half": {
+       "pass": 0.258,
+       "p_payout": 0.056,
+       "paid_in_month": 0.012,
+       "net_per_eval": 77,
+       "avg_cost": 146,
+       "sessions_to_first_payout": 28,
+       "net_per_month": 103
+      },
+      "none": {
+       "pass": 0.215,
+       "p_payout": 0.036,
+       "paid_in_month": 0.008,
+       "net_per_eval": -29,
+       "avg_cost": 146,
+       "sessions_to_first_payout": 28,
+       "net_per_month": -45
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.279,
+       "p_payout": 0.067,
+       "paid_in_month": 0.009,
+       "net_per_eval": 116,
+       "avg_cost": 146,
+       "sessions_to_first_payout": 29,
+       "net_per_month": 150
+      },
+      "half": {
+       "pass": 0.225,
+       "p_payout": 0.04,
+       "paid_in_month": 0.006,
+       "net_per_eval": -19,
+       "avg_cost": 146,
+       "sessions_to_first_payout": 30,
+       "net_per_month": -29
+      },
+      "none": {
+       "pass": 0.197,
+       "p_payout": 0.027,
+       "paid_in_month": 0.004,
+       "net_per_eval": -66,
+       "avg_cost": 146,
+       "sessions_to_first_payout": 29,
+       "net_per_month": -113
+      }
+     }
+    }
+   }
+  },
+  "lucid_pro_25k": {
+   "fee": 123.0,
+   "note": "",
+   "steady": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.45,
+     "eval_cap_R": 2.0,
+     "funded_risk": 0.1,
+     "payout_at_x_mll": 0.5
+    },
+    "tried": 720,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.441,
+       "p_payout": 0.161,
+       "paid_in_month": 0.003,
+       "net_per_eval": 193,
+       "avg_cost": 123,
+       "sessions_to_first_payout": 68,
+       "net_per_month": 67
+      },
+      "half": {
+       "pass": 0.37,
+       "p_payout": 0.086,
+       "paid_in_month": 0.002,
+       "net_per_eval": 4,
+       "avg_cost": 123,
+       "sessions_to_first_payout": 62,
+       "net_per_month": 2
+      },
+      "none": {
+       "pass": 0.309,
+       "p_payout": 0.044,
+       "paid_in_month": 0.002,
+       "net_per_eval": -71,
+       "avg_cost": 123,
+       "sessions_to_first_payout": 55,
+       "net_per_month": -52
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.401,
+       "p_payout": 0.09,
+       "paid_in_month": 0.001,
+       "net_per_eval": 38,
+       "avg_cost": 123,
+       "sessions_to_first_payout": 59,
+       "net_per_month": 20
+      },
+      "half": {
+       "pass": 0.34,
+       "p_payout": 0.055,
+       "paid_in_month": 0.001,
+       "net_per_eval": -49,
+       "avg_cost": 123,
+       "sessions_to_first_payout": 61,
+       "net_per_month": -34
+      },
+      "none": {
+       "pass": 0.275,
+       "p_payout": 0.033,
+       "paid_in_month": 0.001,
+       "net_per_eval": -87,
+       "avg_cost": 123,
+       "sessions_to_first_payout": 64,
+       "net_per_month": -78
+      }
+     }
+    }
+   },
+   "fast": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.95,
+     "eval_cap_R": 1.5,
+     "funded_risk": 0.45,
+     "payout_at_x_mll": 0.25
+    },
+    "tried": 600,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.405,
+       "p_payout": 0.107,
+       "paid_in_month": 0.017,
+       "net_per_eval": 112,
+       "avg_cost": 123,
+       "sessions_to_first_payout": 43,
+       "net_per_month": 66
+      },
+      "half": {
+       "pass": 0.36,
+       "p_payout": 0.061,
+       "paid_in_month": 0.011,
+       "net_per_eval": -23,
+       "avg_cost": 123,
+       "sessions_to_first_payout": 43,
+       "net_per_month": -21
+      },
+      "none": {
+       "pass": 0.302,
+       "p_payout": 0.032,
+       "paid_in_month": 0.007,
+       "net_per_eval": -84,
+       "avg_cost": 123,
+       "sessions_to_first_payout": 37,
+       "net_per_month": -108
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.392,
+       "p_payout": 0.066,
+       "paid_in_month": 0.006,
+       "net_per_eval": 2,
+       "avg_cost": 123,
+       "sessions_to_first_payout": 42,
+       "net_per_month": 2
+      },
+      "half": {
+       "pass": 0.358,
+       "p_payout": 0.042,
+       "paid_in_month": 0.004,
+       "net_per_eval": -63,
+       "avg_cost": 123,
+       "sessions_to_first_payout": 38,
+       "net_per_month": -71
+      },
+      "none": {
+       "pass": 0.331,
+       "p_payout": 0.026,
+       "paid_in_month": 0.002,
+       "net_per_eval": -94,
+       "avg_cost": 123,
+       "sessions_to_first_payout": 41,
+       "net_per_month": -134
+      }
+     }
+    }
+   }
+  },
+  "lucid_pro_50k": {
+   "fee": 192.0,
+   "note": "",
+   "steady": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.45,
+     "eval_cap_R": 2.0,
+     "funded_risk": 0.2,
+     "payout_at_x_mll": 1.0
+    },
+    "tried": 720,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.407,
+       "p_payout": 0.165,
+       "paid_in_month": 0.0,
+       "net_per_eval": 397,
+       "avg_cost": 192,
+       "sessions_to_first_payout": 96,
+       "net_per_month": 120
+      },
+      "half": {
+       "pass": 0.329,
+       "p_payout": 0.084,
+       "paid_in_month": 0.0,
+       "net_per_eval": 53,
+       "avg_cost": 192,
+       "sessions_to_first_payout": 86,
+       "net_per_month": 24
+      },
+      "none": {
+       "pass": 0.264,
+       "p_payout": 0.041,
+       "paid_in_month": 0.0,
+       "net_per_eval": -92,
+       "avg_cost": 192,
+       "sessions_to_first_payout": 87,
+       "net_per_month": -60
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.346,
+       "p_payout": 0.103,
+       "paid_in_month": 0.0,
+       "net_per_eval": 117,
+       "avg_cost": 192,
+       "sessions_to_first_payout": 114,
+       "net_per_month": 42
+      },
+      "half": {
+       "pass": 0.27,
+       "p_payout": 0.054,
+       "paid_in_month": 0.0,
+       "net_per_eval": -61,
+       "avg_cost": 192,
+       "sessions_to_first_payout": 115,
+       "net_per_month": -29
+      },
+      "none": {
+       "pass": 0.211,
+       "p_payout": 0.023,
+       "paid_in_month": 0.0,
+       "net_per_eval": -142,
+       "avg_cost": 192,
+       "sessions_to_first_payout": 109,
+       "net_per_month": -90
+      }
+     }
+    }
+   },
+   "fast": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.45,
+     "eval_cap_R": 2.0,
+     "funded_risk": 0.45,
+     "payout_at_x_mll": 0.25
+    },
+    "tried": 600,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.407,
+       "p_payout": 0.106,
+       "paid_in_month": 0.007,
+       "net_per_eval": 196,
+       "avg_cost": 192,
+       "sessions_to_first_payout": 51,
+       "net_per_month": 94
+      },
+      "half": {
+       "pass": 0.329,
+       "p_payout": 0.06,
+       "paid_in_month": 0.004,
+       "net_per_eval": -20,
+       "avg_cost": 192,
+       "sessions_to_first_payout": 49,
+       "net_per_month": -13
+      },
+      "none": {
+       "pass": 0.264,
+       "p_payout": 0.031,
+       "paid_in_month": 0.003,
+       "net_per_eval": -115,
+       "avg_cost": 192,
+       "sessions_to_first_payout": 43,
+       "net_per_month": -104
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.346,
+       "p_payout": 0.068,
+       "paid_in_month": 0.001,
+       "net_per_eval": 31,
+       "avg_cost": 192,
+       "sessions_to_first_payout": 59,
+       "net_per_month": 17
+      },
+      "half": {
+       "pass": 0.27,
+       "p_payout": 0.042,
+       "paid_in_month": 0.001,
+       "net_per_eval": -89,
+       "avg_cost": 192,
+       "sessions_to_first_payout": 60,
+       "net_per_month": -62
+      },
+      "none": {
+       "pass": 0.211,
+       "p_payout": 0.023,
+       "paid_in_month": 0.001,
+       "net_per_eval": -148,
+       "avg_cost": 192,
+       "sessions_to_first_payout": 60,
+       "net_per_month": -127
+      }
+     }
+    }
+   }
+  },
+  "mffu_rapid_25k": {
+   "fee": 145.0,
+   "note": "bots allowed (help center); no trading during major news when funded; list price, half price advertised until 31 Dec 2026",
+   "steady": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.2,
+     "eval_cap_R": 3.0,
+     "funded_risk": 0.2,
+     "payout_at_x_mll": 0.5
+    },
+    "tried": 720,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.417,
+       "p_payout": 0.123,
+       "paid_in_month": 0.003,
+       "net_per_eval": 85,
+       "avg_cost": 145,
+       "sessions_to_first_payout": 66,
+       "net_per_month": 35
+      },
+      "half": {
+       "pass": 0.3,
+       "p_payout": 0.063,
+       "paid_in_month": 0.002,
+       "net_per_eval": -37,
+       "avg_cost": 145,
+       "sessions_to_first_payout": 59,
+       "net_per_month": -19
+      },
+      "none": {
+       "pass": 0.21,
+       "p_payout": 0.032,
+       "paid_in_month": 0.002,
+       "net_per_eval": -102,
+       "avg_cost": 145,
+       "sessions_to_first_payout": 58,
+       "net_per_month": -62
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.313,
+       "p_payout": 0.074,
+       "paid_in_month": 0.002,
+       "net_per_eval": -34,
+       "avg_cost": 145,
+       "sessions_to_first_payout": 55,
+       "net_per_month": -21
+      },
+      "half": {
+       "pass": 0.244,
+       "p_payout": 0.044,
+       "paid_in_month": 0.001,
+       "net_per_eval": -86,
+       "avg_cost": 145,
+       "sessions_to_first_payout": 54,
+       "net_per_month": -59
+      },
+      "none": {
+       "pass": 0.18,
+       "p_payout": 0.023,
+       "paid_in_month": 0.001,
+       "net_per_eval": -118,
+       "avg_cost": 145,
+       "sessions_to_first_payout": 56,
+       "net_per_month": -88
+      }
+     }
+    }
+   },
+   "fast": {
+    "rules": {
+     "day_stop": 0.3,
+     "eval_risk": 0.7,
+     "eval_cap_R": 1.0,
+     "funded_risk": 0.95,
+     "payout_at_x_mll": 0.25
+    },
+    "tried": 600,
+    "condition_met": false,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.269,
+       "p_payout": 0.054,
+       "paid_in_month": 0.049,
+       "net_per_eval": -22,
+       "avg_cost": 145,
+       "sessions_to_first_payout": 12,
+       "net_per_month": -50
+      },
+      "half": {
+       "pass": 0.243,
+       "p_payout": 0.044,
+       "paid_in_month": 0.04,
+       "net_per_eval": -55,
+       "avg_cost": 145,
+       "sessions_to_first_payout": 12,
+       "net_per_month": -133
+      },
+      "none": {
+       "pass": 0.213,
+       "p_payout": 0.033,
+       "paid_in_month": 0.03,
+       "net_per_eval": -85,
+       "avg_cost": 145,
+       "sessions_to_first_payout": 12,
+       "net_per_month": -217
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.256,
+       "p_payout": 0.036,
+       "paid_in_month": 0.033,
+       "net_per_eval": -73,
+       "avg_cost": 145,
+       "sessions_to_first_payout": 13,
+       "net_per_month": -174
+      },
+      "half": {
+       "pass": 0.232,
+       "p_payout": 0.031,
+       "paid_in_month": 0.028,
+       "net_per_eval": -87,
+       "avg_cost": 145,
+       "sessions_to_first_payout": 13,
+       "net_per_month": -211
+      },
+      "none": {
+       "pass": 0.214,
+       "p_payout": 0.027,
+       "paid_in_month": 0.024,
+       "net_per_eval": -91,
+       "avg_cost": 145,
+       "sessions_to_first_payout": 13,
+       "net_per_month": -227
+      }
+     }
+    }
+   }
+  },
+  "mffu_rapid_50k": {
+   "fee": 209.0,
+   "note": "bots allowed (help center); no trading during major news when funded; list price, half price advertised until 31 Dec 2026",
+   "steady": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.45,
+     "eval_cap_R": 1.5,
+     "funded_risk": 0.1,
+     "payout_at_x_mll": 1.0
+    },
+    "tried": 720,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.415,
+       "p_payout": 0.203,
+       "paid_in_month": 0.0,
+       "net_per_eval": 609,
+       "avg_cost": 209,
+       "sessions_to_first_payout": 138,
+       "net_per_month": 146
+      },
+      "half": {
+       "pass": 0.324,
+       "p_payout": 0.095,
+       "paid_in_month": 0.0,
+       "net_per_eval": 119,
+       "avg_cost": 209,
+       "sessions_to_first_payout": 139,
+       "net_per_month": 42
+      },
+      "none": {
+       "pass": 0.242,
+       "p_payout": 0.035,
+       "paid_in_month": 0.0,
+       "net_per_eval": -102,
+       "avg_cost": 209,
+       "sessions_to_first_payout": 125,
+       "net_per_month": -55
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.365,
+       "p_payout": 0.117,
+       "paid_in_month": 0.0,
+       "net_per_eval": 207,
+       "avg_cost": 209,
+       "sessions_to_first_payout": 133,
+       "net_per_month": 72
+      },
+      "half": {
+       "pass": 0.295,
+       "p_payout": 0.063,
+       "paid_in_month": 0.0,
+       "net_per_eval": -18,
+       "avg_cost": 209,
+       "sessions_to_first_payout": 141,
+       "net_per_month": -8
+      },
+      "none": {
+       "pass": 0.23,
+       "p_payout": 0.025,
+       "paid_in_month": 0.0,
+       "net_per_eval": -142,
+       "avg_cost": 209,
+       "sessions_to_first_payout": 120,
+       "net_per_month": -87
+      }
+     }
+    }
+   },
+   "fast": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.45,
+     "eval_cap_R": 2.0,
+     "funded_risk": 0.95,
+     "payout_at_x_mll": 0.25
+    },
+    "tried": 600,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.365,
+       "p_payout": 0.09,
+       "paid_in_month": 0.044,
+       "net_per_eval": 91,
+       "avg_cost": 209,
+       "sessions_to_first_payout": 22,
+       "net_per_month": 102
+      },
+      "half": {
+       "pass": 0.286,
+       "p_payout": 0.057,
+       "paid_in_month": 0.031,
+       "net_per_eval": -38,
+       "avg_cost": 209,
+       "sessions_to_first_payout": 20,
+       "net_per_month": -46
+      },
+      "none": {
+       "pass": 0.216,
+       "p_payout": 0.039,
+       "paid_in_month": 0.021,
+       "net_per_eval": -98,
+       "avg_cost": 209,
+       "sessions_to_first_payout": 18,
+       "net_per_month": -134
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.313,
+       "p_payout": 0.045,
+       "paid_in_month": 0.014,
+       "net_per_eval": -94,
+       "avg_cost": 209,
+       "sessions_to_first_payout": 27,
+       "net_per_month": -95
+      },
+      "half": {
+       "pass": 0.247,
+       "p_payout": 0.031,
+       "paid_in_month": 0.008,
+       "net_per_eval": -133,
+       "avg_cost": 209,
+       "sessions_to_first_payout": 31,
+       "net_per_month": -142
+      },
+      "none": {
+       "pass": 0.187,
+       "p_payout": 0.017,
+       "paid_in_month": 0.005,
+       "net_per_eval": -167,
+       "avg_cost": 209,
+       "sessions_to_first_payout": 27,
+       "net_per_month": -197
+      }
+     }
+    }
+   }
+  },
+  "tradeday_fastpass_50k": {
+   "fee": 85,
+   "note": "",
+   "steady": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.45,
+     "eval_cap_R": 1.5,
+     "funded_risk": 0.1,
+     "payout_at_x_mll": 0.5
+    },
+    "tried": 720,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.411,
+       "p_payout": 0.28,
+       "paid_in_month": 0.001,
+       "net_per_eval": 458,
+       "avg_cost": 111,
+       "sessions_to_first_payout": 88,
+       "net_per_month": 115
+      },
+      "half": {
+       "pass": 0.321,
+       "p_payout": 0.157,
+       "paid_in_month": 0.001,
+       "net_per_eval": 158,
+       "avg_cost": 109,
+       "sessions_to_first_payout": 90,
+       "net_per_month": 56
+      },
+      "none": {
+       "pass": 0.235,
+       "p_payout": 0.071,
+       "paid_in_month": 0.0,
+       "net_per_eval": 1,
+       "avg_cost": 104,
+       "sessions_to_first_payout": 78,
+       "net_per_month": 1
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.359,
+       "p_payout": 0.186,
+       "paid_in_month": 0.0,
+       "net_per_eval": 212,
+       "avg_cost": 122,
+       "sessions_to_first_payout": 79,
+       "net_per_month": 77
+      },
+      "half": {
+       "pass": 0.288,
+       "p_payout": 0.114,
+       "paid_in_month": 0.0,
+       "net_per_eval": 57,
+       "avg_cost": 119,
+       "sessions_to_first_payout": 81,
+       "net_per_month": 26
+      },
+      "none": {
+       "pass": 0.224,
+       "p_payout": 0.065,
+       "paid_in_month": 0.0,
+       "net_per_eval": -22,
+       "avg_cost": 114,
+       "sessions_to_first_payout": 78,
+       "net_per_month": -13
+      }
+     }
+    }
+   },
+   "fast": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.7,
+     "eval_cap_R": 1.0,
+     "funded_risk": 0.3,
+     "payout_at_x_mll": 0.25
+    },
+    "tried": 600,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.325,
+       "p_payout": 0.132,
+       "paid_in_month": 0.007,
+       "net_per_eval": 205,
+       "avg_cost": 91,
+       "sessions_to_first_payout": 46,
+       "net_per_month": 105
+      },
+      "half": {
+       "pass": 0.278,
+       "p_payout": 0.071,
+       "paid_in_month": 0.005,
+       "net_per_eval": 40,
+       "avg_cost": 90,
+       "sessions_to_first_payout": 44,
+       "net_per_month": 29
+      },
+      "none": {
+       "pass": 0.241,
+       "p_payout": 0.043,
+       "paid_in_month": 0.004,
+       "net_per_eval": -23,
+       "avg_cost": 90,
+       "sessions_to_first_payout": 43,
+       "net_per_month": -23
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.305,
+       "p_payout": 0.116,
+       "paid_in_month": 0.002,
+       "net_per_eval": 156,
+       "avg_cost": 90,
+       "sessions_to_first_payout": 52,
+       "net_per_month": 87
+      },
+      "half": {
+       "pass": 0.249,
+       "p_payout": 0.074,
+       "paid_in_month": 0.001,
+       "net_per_eval": 42,
+       "avg_cost": 89,
+       "sessions_to_first_payout": 53,
+       "net_per_month": 32
+      },
+      "none": {
+       "pass": 0.21,
+       "p_payout": 0.043,
+       "paid_in_month": 0.001,
+       "net_per_eval": -27,
+       "avg_cost": 88,
+       "sessions_to_first_payout": 48,
+       "net_per_month": -27
+      }
+     }
+    }
+   }
+  },
+  "tradeify_select_daily_50k": {
+   "fee": 159,
+   "note": "",
+   "steady": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.45,
+     "eval_cap_R": 1.5,
+     "funded_risk": 0.1,
+     "payout_at_x_mll": 0.5
+    },
+    "tried": 720,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.334,
+       "p_payout": 0.211,
+       "paid_in_month": 0.0,
+       "net_per_eval": 295,
+       "avg_cost": 208,
+       "sessions_to_first_payout": 113,
+       "net_per_month": 93
+      },
+      "half": {
+       "pass": 0.251,
+       "p_payout": 0.111,
+       "paid_in_month": 0.0,
+       "net_per_eval": 31,
+       "avg_cost": 202,
+       "sessions_to_first_payout": 112,
+       "net_per_month": 13
+      },
+      "none": {
+       "pass": 0.185,
+       "p_payout": 0.048,
+       "paid_in_month": 0.0,
+       "net_per_eval": -105,
+       "avg_cost": 194,
+       "sessions_to_first_payout": 101,
+       "net_per_month": -65
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.276,
+       "p_payout": 0.12,
+       "paid_in_month": 0.0,
+       "net_per_eval": 45,
+       "avg_cost": 226,
+       "sessions_to_first_payout": 107,
+       "net_per_month": 20
+      },
+      "half": {
+       "pass": 0.212,
+       "p_payout": 0.069,
+       "paid_in_month": 0.0,
+       "net_per_eval": -80,
+       "avg_cost": 217,
+       "sessions_to_first_payout": 109,
+       "net_per_month": -43
+      },
+      "none": {
+       "pass": 0.16,
+       "p_payout": 0.033,
+       "paid_in_month": 0.0,
+       "net_per_eval": -147,
+       "avg_cost": 210,
+       "sessions_to_first_payout": 111,
+       "net_per_month": -101
+      }
+     }
+    }
+   },
+   "fast": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.7,
+     "eval_cap_R": 1.0,
+     "funded_risk": 0.45,
+     "payout_at_x_mll": 0.25
+    },
+    "tried": 600,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.263,
+       "p_payout": 0.115,
+       "paid_in_month": 0.035,
+       "net_per_eval": 50,
+       "avg_cost": 170,
+       "sessions_to_first_payout": 27,
+       "net_per_month": 64
+      },
+      "half": {
+       "pass": 0.226,
+       "p_payout": 0.083,
+       "paid_in_month": 0.03,
+       "net_per_eval": -17,
+       "avg_cost": 169,
+       "sessions_to_first_payout": 25,
+       "net_per_month": -24
+      },
+      "none": {
+       "pass": 0.189,
+       "p_payout": 0.058,
+       "paid_in_month": 0.025,
+       "net_per_eval": -68,
+       "avg_cost": 167,
+       "sessions_to_first_payout": 23,
+       "net_per_month": -108
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.24,
+       "p_payout": 0.103,
+       "paid_in_month": 0.015,
+       "net_per_eval": 15,
+       "avg_cost": 166,
+       "sessions_to_first_payout": 34,
+       "net_per_month": 19
+      },
+      "half": {
+       "pass": 0.195,
+       "p_payout": 0.068,
+       "paid_in_month": 0.01,
+       "net_per_eval": -49,
+       "avg_cost": 165,
+       "sessions_to_first_payout": 32,
+       "net_per_month": -68
+      },
+      "none": {
+       "pass": 0.169,
+       "p_payout": 0.048,
+       "paid_in_month": 0.006,
+       "net_per_eval": -85,
+       "avg_cost": 164,
+       "sessions_to_first_payout": 32,
+       "net_per_month": -130
+      }
+     }
+    }
+   }
+  },
+  "tradeify_select_flex_50k": {
+   "fee": 159,
+   "note": "",
+   "steady": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.45,
+     "eval_cap_R": 1.0,
+     "funded_risk": 0.1,
+     "payout_at_x_mll": 1.5
+    },
+    "tried": 720,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.379,
+       "p_payout": 0.238,
+       "paid_in_month": 0.0,
+       "net_per_eval": 532,
+       "avg_cost": 214,
+       "sessions_to_first_payout": 112,
+       "net_per_month": 142
+      },
+      "half": {
+       "pass": 0.293,
+       "p_payout": 0.13,
+       "paid_in_month": 0.0,
+       "net_per_eval": 127,
+       "avg_cost": 211,
+       "sessions_to_first_payout": 112,
+       "net_per_month": 47
+      },
+      "none": {
+       "pass": 0.233,
+       "p_payout": 0.063,
+       "paid_in_month": 0.0,
+       "net_per_eval": -60,
+       "avg_cost": 206,
+       "sessions_to_first_payout": 104,
+       "net_per_month": -31
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.371,
+       "p_payout": 0.168,
+       "paid_in_month": 0.0,
+       "net_per_eval": 247,
+       "avg_cost": 226,
+       "sessions_to_first_payout": 106,
+       "net_per_month": 86
+      },
+      "half": {
+       "pass": 0.3,
+       "p_payout": 0.096,
+       "paid_in_month": 0.0,
+       "net_per_eval": 15,
+       "avg_cost": 222,
+       "sessions_to_first_payout": 107,
+       "net_per_month": 7
+      },
+      "none": {
+       "pass": 0.23,
+       "p_payout": 0.044,
+       "paid_in_month": 0.0,
+       "net_per_eval": -123,
+       "avg_cost": 216,
+       "sessions_to_first_payout": 104,
+       "net_per_month": -71
+      }
+     }
+    }
+   },
+   "fast": {
+    "rules": {
+     "day_stop": 0.4,
+     "eval_risk": 0.7,
+     "eval_cap_R": 1.0,
+     "funded_risk": 0.7,
+     "payout_at_x_mll": 0.25
+    },
+    "tried": 600,
+    "condition_met": true,
+    "results": {
+     "2014-2021": {
+      "full": {
+       "pass": 0.263,
+       "p_payout": 0.074,
+       "paid_in_month": 0.013,
+       "net_per_eval": 112,
+       "avg_cost": 170,
+       "sessions_to_first_payout": 29,
+       "net_per_month": 156
+      },
+      "half": {
+       "pass": 0.226,
+       "p_payout": 0.052,
+       "paid_in_month": 0.011,
+       "net_per_eval": 14,
+       "avg_cost": 169,
+       "sessions_to_first_payout": 27,
+       "net_per_month": 22
+      },
+      "none": {
+       "pass": 0.189,
+       "p_payout": 0.034,
+       "paid_in_month": 0.008,
+       "net_per_eval": -57,
+       "avg_cost": 167,
+       "sessions_to_first_payout": 27,
+       "net_per_month": -100
+      }
+     },
+     "2022-2026": {
+      "full": {
+       "pass": 0.24,
+       "p_payout": 0.056,
+       "paid_in_month": 0.009,
+       "net_per_eval": 17,
+       "avg_cost": 166,
+       "sessions_to_first_payout": 28,
+       "net_per_month": 26
+      },
+      "half": {
+       "pass": 0.195,
+       "p_payout": 0.035,
+       "paid_in_month": 0.006,
+       "net_per_eval": -62,
+       "avg_cost": 165,
+       "sessions_to_first_payout": 28,
+       "net_per_month": -109
+      },
+      "none": {
+       "pass": 0.169,
+       "p_payout": 0.024,
+       "paid_in_month": 0.003,
+       "net_per_eval": -97,
+       "avg_cost": 164,
+       "sessions_to_first_payout": 28,
+       "net_per_month": -181
+      }
+     }
+    }
+   }
+  }
+ }
+}
