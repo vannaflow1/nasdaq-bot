@@ -19,5 +19,7 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - run: pip install -q -r requirements.txt
       - run: python tools/bar_archive.py
+      - run: python tools/payout_forward.py                # paper test of the payout strategy on the new session (no orders)
+        continue-on-error: true
       - if: always()
         run: bash .github/actions_common.sh "bar archive"

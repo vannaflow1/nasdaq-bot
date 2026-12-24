@@ -1,0 +1,85 @@
+{
+ "cost_bp": 0.8,
+ "results": {
+  "band": {
+   "2014-2021": {
+    "trades": 1564,
+    "gross_bp": 5.15,
+    "net_bp": 4.35,
+    "win": 0.374,
+    "t_net_daily": 3.47,
+    "sharpe_net": 1.24,
+    "years_pos": "7/8"
+   },
+   "2022-2026": {
+    "trades": 839,
+    "gross_bp": 6.07,
+    "net_bp": 5.27,
+    "win": 0.415,
+    "t_net_daily": 2.4,
+    "sharpe_net": 1.2,
+    "years_pos": "4/5"
+   }
+  },
+  "last30": {
+   "2014-2021": {
+    "trades": 1890,
+    "gross_bp": 1.46,
+    "net_bp": 0.66,
+    "win": 0.493,
+    "t_net_daily": 0.89,
+    "sharpe_net": 0.32,
+    "years_pos": "4/8"
+   },
+   "2022-2026": {
+    "trades": 962,
+    "gross_bp": -0.64,
+    "net_bp": -1.44,
+    "win": 0.466,
+    "t_net_daily": -1.39,
+    "sharpe_net": -0.7,
+    "years_pos": "1/5"
+   }
+  },
+  "last30_1": {
+   "2014-2021": {
+    "trades": 1889,
+    "gross_bp": 0.61,
+    "net_bp": -0.19,
+    "win": 0.492,
+    "t_net_daily": -0.25,
+    "sharpe_net": -0.09,
+    "years_pos": "3/8"
+   },
+   "2022-2026": {
+    "trades": 962,
+    "gross_bp": -1.65,
+    "net_bp": -2.45,
+    "win": 0.463,
+    "t_net_daily": -2.38,
+    "sharpe_net": -1.19,
+    "years_pos": "0/5"
+   }
+  },
+  "samehalf": {
+   "2014-2021": {
+    "trades": 25447,
+    "gross_bp": -0.33,
+    "net_bp": -1.13,
+    "win": 0.481,
+    "t_net_daily": -7.49,
+    "sharpe_net": -2.67,
+    "years_pos": "0/8"
+   },
+   "2022-2026": {
+    "trades": 13098,
+    "gross_bp": -0.08,
+    "net_bp": -0.88,
+    "win": 0.489,
+    "t_net_daily": -3.3,
+    "sharpe_net": -1.65,
+    "years_pos": "1/5"
+   }
+  }
+ }
+}

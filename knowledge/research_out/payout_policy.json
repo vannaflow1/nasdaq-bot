@@ -1,0 +1,444 @@
+{
+ "mean_range_pts": 540.0,
+ "usd_per_mnq_at_day_stop": 432,
+ "plans": {
+  "lucid_flex_25k": {
+   "fee": 89.0,
+   "steady": {
+    "2022-2026": {
+     "measured": {
+      "evals": 1000,
+      "pass": 0.296,
+      "p_payout": 0.082,
+      "cash_per_eval": 126,
+      "net_per_eval": 37,
+      "payout_when_paid": 1531,
+      "median_sessions_to_first_payout": 50,
+      "mean_sessions_per_eval": 30.1,
+      "net_per_month_one_slot": 25
+     },
+     "half": {
+      "evals": 1000,
+      "pass": 0.232,
+      "p_payout": 0.05,
+      "cash_per_eval": 57,
+      "net_per_eval": -32,
+      "payout_when_paid": 1137,
+      "median_sessions_to_first_payout": 49,
+      "mean_sessions_per_eval": 25.7,
+      "net_per_month_one_slot": -26
+     },
+     "none": {
+      "evals": 1000,
+      "pass": 0.171,
+      "p_payout": 0.025,
+      "cash_per_eval": 30,
+      "net_per_eval": -59,
+      "payout_when_paid": 1204,
+      "median_sessions_to_first_payout": 49,
+      "mean_sessions_per_eval": 22.6,
+      "net_per_month_one_slot": -55
+     }
+    },
+    "2014-2021": {
+     "measured": {
+      "evals": 1000,
+      "pass": 0.36,
+      "p_payout": 0.13,
+      "cash_per_eval": 264,
+      "net_per_eval": 175,
+      "payout_when_paid": 2034,
+      "median_sessions_to_first_payout": 47,
+      "mean_sessions_per_eval": 31.9,
+      "net_per_month_one_slot": 115
+     },
+     "half": {
+      "evals": 1000,
+      "pass": 0.277,
+      "p_payout": 0.081,
+      "cash_per_eval": 131,
+      "net_per_eval": 42,
+      "payout_when_paid": 1622,
+      "median_sessions_to_first_payout": 43,
+      "mean_sessions_per_eval": 26.0,
+      "net_per_month_one_slot": 34
+     },
+     "none": {
+      "evals": 1000,
+      "pass": 0.205,
+      "p_payout": 0.044,
+      "cash_per_eval": 68,
+      "net_per_eval": -21,
+      "payout_when_paid": 1543,
+      "median_sessions_to_first_payout": 38,
+      "mean_sessions_per_eval": 20.8,
+      "net_per_month_one_slot": -21
+     }
+    }
+   },
+   "faster": {
+    "2022-2026": {
+     "measured": {
+      "evals": 1000,
+      "pass": 0.17,
+      "p_payout": 0.05,
+      "cash_per_eval": 76,
+      "net_per_eval": -13,
+      "payout_when_paid": 1525,
+      "median_sessions_to_first_payout": 42,
+      "mean_sessions_per_eval": 14.1,
+      "net_per_month_one_slot": -19
+     },
+     "half": {
+      "evals": 1000,
+      "pass": 0.15,
+      "p_payout": 0.032,
+      "cash_per_eval": 40,
+      "net_per_eval": -49,
+      "payout_when_paid": 1255,
+      "median_sessions_to_first_payout": 42,
+      "mean_sessions_per_eval": 12.5,
+      "net_per_month_one_slot": -82
+     },
+     "none": {
+      "evals": 1000,
+      "pass": 0.112,
+      "p_payout": 0.018,
+      "cash_per_eval": 21,
+      "net_per_eval": -68,
+      "payout_when_paid": 1174,
+      "median_sessions_to_first_payout": 38,
+      "mean_sessions_per_eval": 11.1,
+      "net_per_month_one_slot": -129
+     }
+    },
+    "2014-2021": {
+     "measured": {
+      "evals": 1000,
+      "pass": 0.235,
+      "p_payout": 0.079,
+      "cash_per_eval": 153,
+      "net_per_eval": 64,
+      "payout_when_paid": 1936,
+      "median_sessions_to_first_payout": 36,
+      "mean_sessions_per_eval": 18.1,
+      "net_per_month_one_slot": 74
+     },
+     "half": {
+      "evals": 1000,
+      "pass": 0.173,
+      "p_payout": 0.047,
+      "cash_per_eval": 83,
+      "net_per_eval": -6,
+      "payout_when_paid": 1760,
+      "median_sessions_to_first_payout": 33,
+      "mean_sessions_per_eval": 14.3,
+      "net_per_month_one_slot": -9
+     },
+     "none": {
+      "evals": 1000,
+      "pass": 0.127,
+      "p_payout": 0.03,
+      "cash_per_eval": 45,
+      "net_per_eval": -44,
+      "payout_when_paid": 1500,
+      "median_sessions_to_first_payout": 33,
+      "mean_sessions_per_eval": 11.5,
+      "net_per_month_one_slot": -80
+     }
+    }
+   },
+   "solver": {
+    "2022-2026": {
+     "measured": {
+      "evals": 1000,
+      "pass": 0.465,
+      "p_payout": 0.156,
+      "cash_per_eval": 238,
+      "net_per_eval": 149,
+      "payout_when_paid": 1527,
+      "median_sessions_to_first_payout": 38,
+      "mean_sessions_per_eval": 31.8,
+      "net_per_month_one_slot": 99
+     },
+     "half": {
+      "evals": 1000,
+      "pass": 0.388,
+      "p_payout": 0.121,
+      "cash_per_eval": 169,
+      "net_per_eval": 80,
+      "payout_when_paid": 1394,
+      "median_sessions_to_first_payout": 40,
+      "mean_sessions_per_eval": 28.6,
+      "net_per_month_one_slot": 58
+     },
+     "none": {
+      "evals": 1000,
+      "pass": 0.317,
+      "p_payout": 0.085,
+      "cash_per_eval": 76,
+      "net_per_eval": -13,
+      "payout_when_paid": 890,
+      "median_sessions_to_first_payout": 37,
+      "mean_sessions_per_eval": 25.0,
+      "net_per_month_one_slot": -11
+     }
+    },
+    "2014-2021": {
+     "measured": {
+      "evals": 1000,
+      "pass": 0.493,
+      "p_payout": 0.203,
+      "cash_per_eval": 380,
+      "net_per_eval": 291,
+      "payout_when_paid": 1874,
+      "median_sessions_to_first_payout": 37,
+      "mean_sessions_per_eval": 33.7,
+      "net_per_month_one_slot": 182
+     },
+     "half": {
+      "evals": 1000,
+      "pass": 0.414,
+      "p_payout": 0.164,
+      "cash_per_eval": 234,
+      "net_per_eval": 145,
+      "payout_when_paid": 1424,
+      "median_sessions_to_first_payout": 37,
+      "mean_sessions_per_eval": 28.6,
+      "net_per_month_one_slot": 106
+     },
+     "none": {
+      "evals": 1000,
+      "pass": 0.329,
+      "p_payout": 0.11,
+      "cash_per_eval": 137,
+      "net_per_eval": 48,
+      "payout_when_paid": 1243,
+      "median_sessions_to_first_payout": 34,
+      "mean_sessions_per_eval": 24.8,
+      "net_per_month_one_slot": 40
+     }
+    }
+   }
+  },
+  "lucid_flex_50k": {
+   "fee": 146.0,
+   "steady": {
+    "2022-2026": {
+     "measured": {
+      "evals": 1000,
+      "pass": 0.47,
+      "p_payout": 0.227,
+      "cash_per_eval": 579,
+      "net_per_eval": 433,
+      "payout_when_paid": 2551,
+      "median_sessions_to_first_payout": 114,
+      "mean_sessions_per_eval": 91.3,
+      "net_per_month_one_slot": 100
+     },
+     "half": {
+      "evals": 1000,
+      "pass": 0.339,
+      "p_payout": 0.132,
+      "cash_per_eval": 308,
+      "net_per_eval": 162,
+      "payout_when_paid": 2331,
+      "median_sessions_to_first_payout": 115,
+      "mean_sessions_per_eval": 79.5,
+      "net_per_month_one_slot": 43
+     },
+     "none": {
+      "evals": 1000,
+      "pass": 0.226,
+      "p_payout": 0.068,
+      "cash_per_eval": 151,
+      "net_per_eval": 5,
+      "payout_when_paid": 2220,
+      "median_sessions_to_first_payout": 110,
+      "mean_sessions_per_eval": 68.7,
+      "net_per_month_one_slot": 2
+     }
+    },
+    "2014-2021": {
+     "measured": {
+      "evals": 1000,
+      "pass": 0.531,
+      "p_payout": 0.288,
+      "cash_per_eval": 811,
+      "net_per_eval": 665,
+      "payout_when_paid": 2815,
+      "median_sessions_to_first_payout": 87,
+      "mean_sessions_per_eval": 82.4,
+      "net_per_month_one_slot": 169
+     },
+     "half": {
+      "evals": 1000,
+      "pass": 0.395,
+      "p_payout": 0.16,
+      "cash_per_eval": 396,
+      "net_per_eval": 250,
+      "payout_when_paid": 2473,
+      "median_sessions_to_first_payout": 80,
+      "mean_sessions_per_eval": 67.1,
+      "net_per_month_one_slot": 78
+     },
+     "none": {
+      "evals": 1000,
+      "pass": 0.259,
+      "p_payout": 0.088,
+      "cash_per_eval": 186,
+      "net_per_eval": 40,
+      "payout_when_paid": 2117,
+      "median_sessions_to_first_payout": 80,
+      "mean_sessions_per_eval": 54.4,
+      "net_per_month_one_slot": 16
+     }
+    }
+   },
+   "faster": {
+    "2022-2026": {
+     "measured": {
+      "evals": 1000,
+      "pass": 0.372,
+      "p_payout": 0.189,
+      "cash_per_eval": 468,
+      "net_per_eval": 322,
+      "payout_when_paid": 2475,
+      "median_sessions_to_first_payout": 64,
+      "mean_sessions_per_eval": 46.5,
+      "net_per_month_one_slot": 145
+     },
+     "half": {
+      "evals": 1000,
+      "pass": 0.315,
+      "p_payout": 0.124,
+      "cash_per_eval": 266,
+      "net_per_eval": 120,
+      "payout_when_paid": 2144,
+      "median_sessions_to_first_payout": 68,
+      "mean_sessions_per_eval": 38.5,
+      "net_per_month_one_slot": 65
+     },
+     "none": {
+      "evals": 1000,
+      "pass": 0.236,
+      "p_payout": 0.066,
+      "cash_per_eval": 136,
+      "net_per_eval": -10,
+      "payout_when_paid": 2058,
+      "median_sessions_to_first_payout": 69,
+      "mean_sessions_per_eval": 31.8,
+      "net_per_month_one_slot": -7
+     }
+    },
+    "2014-2021": {
+     "measured": {
+      "evals": 1000,
+      "pass": 0.422,
+      "p_payout": 0.239,
+      "cash_per_eval": 613,
+      "net_per_eval": 467,
+      "payout_when_paid": 2563,
+      "median_sessions_to_first_payout": 53,
+      "mean_sessions_per_eval": 46.3,
+      "net_per_month_one_slot": 212
+     },
+     "half": {
+      "evals": 1000,
+      "pass": 0.336,
+      "p_payout": 0.147,
+      "cash_per_eval": 342,
+      "net_per_eval": 196,
+      "payout_when_paid": 2326,
+      "median_sessions_to_first_payout": 50,
+      "mean_sessions_per_eval": 36.4,
+      "net_per_month_one_slot": 113
+     },
+     "none": {
+      "evals": 1000,
+      "pass": 0.244,
+      "p_payout": 0.077,
+      "cash_per_eval": 148,
+      "net_per_eval": 2,
+      "payout_when_paid": 1925,
+      "median_sessions_to_first_payout": 50,
+      "mean_sessions_per_eval": 27.5,
+      "net_per_month_one_slot": 2
+     }
+    }
+   },
+   "solver": {
+    "2022-2026": {
+     "measured": {
+      "evals": 1000,
+      "pass": 0.528,
+      "p_payout": 0.254,
+      "cash_per_eval": 566,
+      "net_per_eval": 420,
+      "payout_when_paid": 2229,
+      "median_sessions_to_first_payout": 147,
+      "mean_sessions_per_eval": 114.9,
+      "net_per_month_one_slot": 77
+     },
+     "half": {
+      "evals": 1000,
+      "pass": 0.393,
+      "p_payout": 0.157,
+      "cash_per_eval": 216,
+      "net_per_eval": 70,
+      "payout_when_paid": 1377,
+      "median_sessions_to_first_payout": 135,
+      "mean_sessions_per_eval": 92.8,
+      "net_per_month_one_slot": 16
+     },
+     "none": {
+      "evals": 1000,
+      "pass": 0.247,
+      "p_payout": 0.081,
+      "cash_per_eval": 76,
+      "net_per_eval": -70,
+      "payout_when_paid": 939,
+      "median_sessions_to_first_payout": 133,
+      "mean_sessions_per_eval": 73.6,
+      "net_per_month_one_slot": -20
+     }
+    },
+    "2014-2021": {
+     "measured": {
+      "evals": 1000,
+      "pass": 0.572,
+      "p_payout": 0.331,
+      "cash_per_eval": 1181,
+      "net_per_eval": 1035,
+      "payout_when_paid": 3568,
+      "median_sessions_to_first_payout": 125,
+      "mean_sessions_per_eval": 114.7,
+      "net_per_month_one_slot": 189
+     },
+     "half": {
+      "evals": 1000,
+      "pass": 0.434,
+      "p_payout": 0.22,
+      "cash_per_eval": 494,
+      "net_per_eval": 348,
+      "payout_when_paid": 2247,
+      "median_sessions_to_first_payout": 120,
+      "mean_sessions_per_eval": 88.8,
+      "net_per_month_one_slot": 82
+     },
+     "none": {
+      "evals": 1000,
+      "pass": 0.299,
+      "p_payout": 0.115,
+      "cash_per_eval": 168,
+      "net_per_eval": 22,
+      "payout_when_paid": 1461,
+      "median_sessions_to_first_payout": 105,
+      "mean_sessions_per_eval": 69.7,
+      "net_per_month_one_slot": 7
+     }
+    }
+   }
+  }
+ }
+}
