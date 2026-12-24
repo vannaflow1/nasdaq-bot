@@ -2,7 +2,8 @@
 tools/chain_snap.py (wish #23) stores one CBOE delayed chain per snapshot under knowledge/data/chains/<SYM>/<day>/<HHMM>.csv.gz.
 This turns those snapshots into tidy time series for research:
   load(sym, start=None, end=None)   -> long table: one row per (quote_ts, contract) with mid, spread, rel_spread, moneyness
-  atm_series(sym, ...)              -> one row per snapshot: spot, 0-DTE ATM call/put/straddle mid, ATM IV, spread
+  atm_series(sym, ...)              -> one row per snapshot: spot, 0-DTE ATM call/put/straddle mid, ATM IV, spread, and the
+                                       ATM call IV / put IV / put-call IV spread pc_atm_iv (wish #66, 24 Dec 2026)
   coverage(sym)                     -> per day: snapshots, first/last quote time, median / max gap in minutes
   vanna_series(sym, ...)            -> one row per snapshot: dealer net vanna (OI-weighted Black-Scholes), 25d risk reversal,
                                        ATM IV and their changes, and the vanna-implied hedge flow (wish #55, 11 Dec 2026)
@@ -66,8 +67,17 @@ def atm_series(sym="QQQ", start=None, end=None, d=None):
         rows.append({"quote_ts": ts, "spot": float(g.spot.iloc[0]), "expiration": g.expiration.iloc[0],
                      "dte": int(g.dte.iloc[0]), "atm_strike": k, "call_mid": cm, "put_mid": pm, "straddle_mid": cm + pm,
                      "atm_iv": float(pd.concat([c.iv, p.iv]).mean()) if len(c) + len(p) else np.nan,
-                     "straddle_spread": float(c.spread.sum() + p.spread.sum()) if len(c) and len(p) else np.nan})
+                     "straddle_spread": float(c.spread.sum() + p.spread.sum()) if len(c) and len(p) else np.nan,
+                     **_pc_iv(c, p)})
     return pd.DataFrame(rows)
+
+
+def _pc_iv(c, p):
+    """ATM call IV, put IV and their spread (put - call, vol points as fractions) at the atm_series strike (wish #66).
+    An IV of 0 (CBOE's placeholder when it has no fit) counts as missing."""
+    ci = float(c.iv.iloc[0]) if len(c) and c.iv.iloc[0] > 0 else np.nan
+    pi = float(p.iv.iloc[0]) if len(p) and p.iv.iloc[0] > 0 else np.nan
+    return {"call_iv": ci, "put_iv": pi, "pc_atm_iv": pi - ci}
 
 
 def coverage(sym="QQQ", d=None):
