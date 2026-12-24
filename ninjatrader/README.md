@@ -1,8 +1,11 @@
-# SIM execution path (NinjaTrader 8) - DRAFT
+# SIM execution path (NinjaTrader 8)
 
-**Status: draft, never compiled, never run.** It was written on 15 Nov 2026 without access to NinjaTrader, from the
-exact rules Volta's backtest uses. Treat the first import as a debugging session, not as a launch.
-**SIM account only. Never the funded account** (frozen eval rule: "never on the manually traded funded account").
+**Status, 24 Dec 2026: compiles against NinjaTrader 8.1.9.3; not yet run through a live session.** Replayed over the
+archive's own NQ bars (5 Nov to 23 Dec 2026) through a small stand-in for NinjaTrader's order handling, it made the same 29
+trades as `strategy_lab.simulate_day` (F10 #43): same minute, same side, same result to the tick. That checks the rules, not
+NinjaTrader's real order handling or data feed: the 20 sessions are for that.
+**SIM account only. Never the funded account** (frozen eval rule: "never on the manually traded funded account"). The script
+checks this itself: on any account other than Sim101 (or playback) it sends no orders.
 
 ## Why this exists
 
@@ -24,21 +27,24 @@ account is worth roughly $30 a month, so this is about being ready and learning,
 
 ## Steps
 
-1. NinjaTrader: `New > NinjaScript Editor`, right-click `Strategies > New Strategy`, name it `VoltaBandBreakout`,
-   finish the wizard, then replace everything in the editor with the contents of `VoltaBandBreakout.cs` and press F5.
-   If it shows errors, copy them to Claude with the file - they are expected on a first, never-compiled draft.
+1. Copy `VoltaBandBreakout.cs` to `Documents\NinjaTrader 8\bin\Custom\Strategies`, open `New > NinjaScript Editor` and
+   press F5 to compile. If it shows errors, send them to Claude.
 2. Open a chart: MNQ (current contract), 1 minute, **Days to load: 25 or more**.
 3. Right-click the chart: `Strategies > VoltaBandBreakout`. Account: **Sim101**. Leave the settings at their
    defaults (that is F10's frozen variant #43). Enable it.
-4. Open `New > NinjaScript Output`. You should see one line per hourly check, like
-   `10:00 CT check: close 28412.25, band 28301.10 .. 28479.90 -> inside, no trade`.
+4. Every start and every hourly check is written to `Documents\NinjaTrader 8\volta_sim_log.txt` (and to the NinjaScript
+   Output window), like `10:00 CT check: close 28412.25, band 28301.10 .. 28479.90 -> inside, no trade`.
+5. NinjaTrader switches strategies off when it is closed. Enable it again each trading day before 15:30 Luxembourg.
+
+Shortened exchange days are skipped, as in Volta. After a restart during the day it reads that day's trades back from its
+CSV, so the daily limit holds. If Sim101 already holds a position in the same contract it stops and says so.
 
 ## How it gets its stop
 
 The stop is 0.2 x the day's expected range. That expected range is Volta's own evening forecast, and the frozen rule says
 a day without it does not trade. Every evening Volta now writes it to `knowledge/sim_inputs.json`
 (`tools/sim_inputs.py`), and the script downloads that small public file at the first check of the day. If the file is
-missing, old, or looks wrong, the script prints why and does not trade that day.
+missing, old, or looks wrong, the script logs why, does not trade at that check, and tries again at the next one.
 
 ## Checking it against Volta (the actual point)
 
