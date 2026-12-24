@@ -1,11 +1,5 @@
-hunt 'option implied skew as flow proxy equity futures': 15 found, queued 2
-scanned 0 papers, queued 2, queue size 2 []
-model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
-read (4*): Price Discovery and Information Asymmetry in Equity and Commodity Futu
-model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
-read (1*): Three essays in commodity futures and options price performance
-read 2, AI units today 922/7000
-curiosity asked: Strategy: LowGex_VRPSkew_BreakOpen_Convex
-tested: Strategy: LowGex_VRPSkew_BreakOpen_Convex - Low‑gamma day wi -> NOT CONFIRMED on my data: too few trades (0 in 2014-2023, need 150). in-sample: no trades 
-tested: When the 5‑day average implied volatility skew (skew) exceed -> NOT TESTABLE (fewer than 100 signal days)
-testing used 594 AI units
+scanned 0 papers, queued 0, queue size 0 []
+read 0, AI units today 1516/7000
+curiosity asked: Strategy: LowGex_MeanRev_OnLow_Break_Rise
+tested: Strategy: LowGex_MeanRev_OnLow_Break_Rise - On low‑gamma day -> NOT CONFIRMED on my data: too few trades (1 in 2014-2023, need 150). in-sample 2014-2023: 
+testing used 402 AI units
