@@ -4,11 +4,14 @@ expected move, risk level, gamma, events. Tested facts behind it:
  - after touching a level, NQ runs through it within 30 min by a median 0.26x the day's expected move (16,900 touches 2014-2026);
    a stop survives that overshoot: 0.06x -> 12%, 0.10x -> 20%, 0.20x -> 40%, 0.30x -> 57%, 0.40x -> 70% of touches
  - low gamma / events / tail days = bigger moves (validated); the plan halves size on those days
+The risk level comes from status.json["risk"] (written by nasdaq_bot.py, dated). If there is no valid level for TODAY the plan
+says so and halves the size: a missing risk level must never look like a normal day (it did on 19 Nov - 23 Dec 2026).
 /plan in Discord gives the same plan for YOUR buffer (distance to the max-loss limit) and stop."""
 import json, math, os, sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import playbook
 CT = ZoneInfo("America/Chicago")
 STATUS, STATE = os.path.join(HERE, "status.json"), os.path.join(HERE, "knowledge", "plan_state.json")
 SURV = [(0.025, .05), (0.04, .08), (0.06, .12), (0.08, .16), (0.10, .20), (0.15, .30), (0.20, .40), (0.30, .57), (0.40, .70)]
@@ -22,7 +25,10 @@ def survive(stop, move):
     return 0.75
 
 
-def plan_data(st):
+WAIT_UNTIL = 8 * 60 + 15                                      # Chicago minutes: until then, wait for the morning run's risk level
+
+
+def plan_data(st, today=None):
     bp = st.get("brain_pred") or {}
     feat = {}
     try:
@@ -34,8 +40,10 @@ def plan_data(st):
     nq = float(bp.get("nq") or 0)
     move = math.exp(float(feat["l_bot"])) * nq if "l_bot" in feat and nq else None
     if move and bp.get("spx_factor"): move *= float(bp["spx_factor"])          # SPX dealer check (spx_morning.py)
-    level = st.get("level") or "NORMAL"; g = bp.get("gex_rank")
+    level, _ = playbook.read_risk(st, today or datetime.now(CT).date()); g = bp.get("gex_rank")
     mult, why = 1.0, []
+    if level is None:
+        level = "UNKNOWN"; mult = 0.5; why.append("no valid risk level for today, so half size to be safe")
     if level in ("ELEVATED", "HIGH"): mult = 0.5; why.append(f"risk level {level}")
     if g is not None and g < 0.2 and mult > 0.5: mult = 0.5; why.append("very low dealer gamma (bigger, faster moves)")
     ev = level == "HIGH"
@@ -76,13 +84,18 @@ def main():
     if now.weekday() >= 5 or not (8 * 60 <= m < 8 * 60 + 30) and "--force" not in sys.argv: return
     s = json.load(open(STATE)) if os.path.exists(STATE) else {}
     if s.get("date") == str(now.date()) and "--force" not in sys.argv: return
+    st = json.load(open(STATUS)) if os.path.exists(STATUS) else {}
+    _, by = playbook.read_risk(st, now.date())
+    if by != "morning" and m < WAIT_UNTIL and "--force" not in sys.argv:
+        # the minute in this line changes knowledge/plan.log, so the session loop commits and pulls the morning run's result
+        print(f"{now:%H:%M} CT: waiting for the morning risk level (until {WAIT_UNTIL // 60}:{WAIT_UNTIL % 60:02d})"); return
     try:                                                      # SPX dealer gamma + walls adjust today's range first
         import spx_morning
         spx_morning.adjust()
     except Exception as e:
         print("spx morning check skipped:", type(e).__name__, str(e)[:120])
     st = json.load(open(STATUS)) if os.path.exists(STATUS) else {}
-    d = plan_data(st); L = lines_for(d)
+    d = plan_data(st, now.date()); L = lines_for(d)
     if st.get("spx_morning") and (st.get("brain_pred") or {}).get("spx_factor"):
         L.insert(2, st["spx_morning"][0])
     try:

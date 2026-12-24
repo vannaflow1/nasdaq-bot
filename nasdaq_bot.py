@@ -416,7 +416,8 @@ def evening(chain_file=None, ndx_file=None):
 
     elines = earnings_block(tmr, ts)
     write_status(**{"for": f"{tmr:%a %d %b}", "advice": advice, "gamma": gamma[:6], "range": rlines,
-                    "walls": wlines, "earnings": elines or ["  no megacap earnings tomorrow"], "level": level})
+                    "walls": wlines, "earnings": elines or ["  no megacap earnings tomorrow"],
+                    "risk": playbook.risk_status(level, tmr, "evening")})
     try:
         recap.log_day(DAILY_LOG, ts, _rank(text), qn, rng, level)
     except Exception:
@@ -481,7 +482,8 @@ def morning():
         msg += ["", "EXPECTED RANGE TODAY:"] + snap["range"]
     if snap.get("walls"):
         msg += ["", "GAMMA WALLS:"] + [l for l in snap["walls"] if l]
-    write_status(**{"for": f"{today:%a %d %b}", "advice": playbook.render(level, acts), "level": level})
+    write_status(**{"for": f"{today:%a %d %b}", "advice": playbook.render(level, acts),
+                    "risk": playbook.risk_status(level, today, "morning")})
     msg += ["", "TODAY:"] + cal
     if cerr:
         msg.append(f"(calendar issue: {', '.join(cerr)})")

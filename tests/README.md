@@ -20,6 +20,9 @@ Run them all:  `python -m unittest discover -s tests -v`   (about a minute)
 | `test_chain_vanna.py` | the intraday vanna proxy: vanna equals the slope of delta in vol (calls and puts), time runs to the 16:00 New York close |
 | `test_cboe.py` | options downloads fall back to the Cloudflare relay when CBOE refuses GitHub |
 | `test_options_daily.py` | the daily options table: GEX sign, ATM IV, term ratio, skew, rank looks only backwards |
+| `test_plan_risk.py` | the plan halves size on ELEVATED/HIGH days even after Volta's XP level is saved, and when today's risk level is missing |
+| `test_outlook_size.py` | the outlook's points follow today's volatility; the log and scoreboard keep old and new quotes apart |
+| `test_eval_decision.py` | the eval calculator uses today's stops and Lucid's current Flex rules, and recomputes when it should |
 | `test_sim_inputs.py` | the stop input published for the SIM script is the same number the forward test uses |
 
 If a test fails after a change, the change broke something: undo it or fix it before trusting Volta's output.

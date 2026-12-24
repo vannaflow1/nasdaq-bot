@@ -12,7 +12,7 @@ What would one prop evaluation with F10 be worth TODAY, given everything known a
      (the published Lucid payout rules make patient low-size trading roughly a free option, so EV > 0 alone proves nothing).
   3. The frozen preconditions decide whether an eval may start; the owner decides whether one does.
 Run: python eval_decision.py [--curves]"""
-import json, os, sys, time
+import hashlib, json, math, os, sys
 from datetime import datetime, timezone
 import numpy as np, pandas as pd
 
@@ -22,6 +22,8 @@ PLANS = ("lucid_flex_25k", "lucid_pro_25k", "lucid_flex_50k", "lucid_pro_50k")
 SIZINGS = (0.08, 0.12, 0.2)                                   # share of the buffer risked per trade (eval_finish on)
 EDGES = (-0.10, -0.05, 0.0, 0.03, 0.05, 0.08, 0.11, 0.15, 0.20)
 PATHS, BLOCK, HORIZON = int(os.environ.get("ED_PATHS", 1500)), 10, 250
+STOP_SHARE, STOP_DAYS, STOP_MIN = 0.2, 40, 10                  # F10's stop = 0.2 x the forecast range; today's size = median of the last 40 sessions
+MAX_AGE_DAYS = 6.5
 BREAK_PER_YEAR = 0.30
 EXTRA_COMM_PTS = 0.25   # expert review 4: Lucid charges $0.50/side = $1.00 per MNQ round trip; the engine's cost model has $0.50
                         # (0.25 NQ points). The missing 0.25 points per trade is charged HERE only - the frozen forward test keeps
@@ -45,6 +47,34 @@ def day_series(T, R, st, ses, edge):
     g = pd.DataFrame({"s": T.session.values, "p": pnl, "w": worst}).groupby("s").sum()
     pts = pd.Series(0.0, index=ses); pts[g.index] = g.p.values; wst = pd.Series(0.0, index=ses); wst[g.index] = g.w.values
     return pts.to_numpy(), np.where(pts.to_numpy() != 0, np.minimum(wst.to_numpy(), -1e-9), 0.0)
+
+
+def current_stop():
+    """F10's median stop in points over the last STOP_DAYS sessions (0.2 x exp(l_bot) x the 08:30 open), or None.
+    Same rule as knowledge/frozen/F10_forward_inputs.json, only read here - the forward test is not touched."""
+    import scoreboard as SB
+    S_ = SB.rth_stats(SB.load_bars()); P = pd.read_csv(os.path.join(HERE, "brain_preds.csv")).sort_values("next_date"); v = []
+    for r in P.itertuples():
+        s = S_.get(str(r.next_date)[:10])
+        try: lb = float(json.loads(r.feat)["l_bot"])
+        except Exception: continue
+        if s and math.isfinite(lb): v.append(STOP_SHARE * math.exp(lb) * s[0])
+    return float(np.median(v[-STOP_DAYS:])) if len(v) >= STOP_MIN else None
+
+
+def rules_key(plans):
+    """fingerprint of every number the simulator uses, so a changed firm rule recomputes the curves."""
+    R = {p: {k: v for k, v in plans[p].items() if k not in ("name", "source", "bots", "billing")} for p in PLANS}
+    return hashlib.sha1(json.dumps(R, sort_keys=True).encode()).hexdigest()[:12]
+
+
+def is_stale(C, plans, today=None):
+    """True if the saved curves must be recomputed. Uses the date INSIDE the file: on GitHub every checkout gives the file a
+    fresh modification time, so the old age check never fired (curves stayed at 23 Oct 2026)."""
+    today = today or datetime.now(timezone.utc).date()
+    try: age = (today - datetime.strptime(C["date"], "%Y-%m-%d").date()).days
+    except Exception: return True
+    return age > MAX_AGE_DAYS or C.get("extra_comm_pts") != EXTRA_COMM_PTS or C.get("rules") != rules_key(plans) or "median_stop" not in C
 
 
 def run_paths(pts, wst, P, size_fn, seed=0):
@@ -75,8 +105,13 @@ def run_paths(pts, wst, P, size_fn, seed=0):
 
 def curves():
     import strategy_lab as S, prop_sim as PS
-    T, R, st, ses = shape(); plans = PS.plans(True); med = float(np.median(st)); out = {"date": datetime.now(timezone.utc).date().isoformat(), "extra_comm_pts": EXTRA_COMM_PTS,
-        "shape": f"F10 forward variant, {len(T)} trades 2022-now, observed mean {R.mean():+.3f}R (sd {R.std():.2f}), median stop {med:.1f} MNQ pts",
+    T, R, st, ses = shape(); plans = PS.plans(True); hist = float(np.median(st)); now = current_stop()
+    if now is None: print("WARNING: no current stop size - curves use the 2022-now median, which is too small for today")
+    # stops grow with price and volatility: keep every trade's R, but in today's points (2022-now median 30.5 -> ~76 in Dec 2026).
+    # Only here: shape() is also the frozen speed metric's input (tools/speed_check.py) and stays as it was.
+    st = st * ((now or hist) / hist); med = float(np.median(st)); out = {"date": datetime.now(timezone.utc).date().isoformat(), "extra_comm_pts": EXTRA_COMM_PTS,
+        "shape": f"F10 forward variant, {len(T)} trades 2022-now, observed mean {R.mean():+.3f}R (sd {R.std():.2f}), median stop {hist:.1f} pts, scaled to today's {med:.1f} MNQ pts",
+        "median_stop": round(med, 1), "stop_is_current": now is not None, "rules": rules_key(plans),
         "paths": PATHS, "horizon_sessions": HORIZON, "rows": []}
     series = {e: day_series(T, R, st, ses, e) for e in EDGES}
     for plan in PLANS:
@@ -99,10 +134,10 @@ def belief():
 
 
 def main():
-    stale = not os.path.exists(CURVES) or (time.time() - os.path.getmtime(CURVES)) > 6.5 * 86400
-    try: stale = stale or json.load(open(CURVES)).get("extra_comm_pts") != EXTRA_COMM_PTS   # cost model changed -> recompute
-    except Exception: stale = True
-    C = curves() if ("--curves" in sys.argv or stale) else json.load(open(CURVES))
+    import prop_sim as PS
+    try: C = json.load(open(CURVES))
+    except Exception: C = {}
+    if "--curves" in sys.argv or is_stale(C, PS.plans(True)): C = curves()
     rule = json.load(open(os.path.join(K, "frozen", "eval_rule.json")))
     mu, sd, n_fwd, fw = belief(); rng = np.random.default_rng(1); draws = rng.normal(mu, sd, 20000)
     df = pd.DataFrame(C["rows"]); res = []
@@ -130,7 +165,7 @@ def main():
                ("ALLOWED by the frozen rule (the owner decides)" if meets else "NO - expected value criterion not met"))
     out = {"date": datetime.now(timezone.utc).date().isoformat(), "extra_comm_pts": EXTRA_COMM_PTS, "belief": {"mean": round(mu, 4), "sd": round(sd, 4), "forward_trades": n_fwd},
            "verdict": verdict, "best": best, "best_fast": fast.iloc[0].to_dict() if len(fast) else None, "all": R.to_dict("records"),
-           "curves_date": C.get("date"), "note": "EV from published Lucid rules as modelled in prop_firms.json; zero_edge_ev = the same account with no edge"}
+           "curves_date": C.get("date"), "median_stop": C["median_stop"], "note": "EV from published Lucid rules as modelled in prop_firms.json; zero_edge_ev = the same account with no edge"}
     json.dump(out, open(OUT, "w"), indent=1, default=float)
     b = best; lines = [
         f"🎟️ EVAL RULE (frozen) - {verdict}",
@@ -138,6 +173,7 @@ def main():
         f"Best account: {b['plan']} at risk {b['risk']:.2f} of the buffer per trade - E[EV] {b['E_ev']:+.0f}$/eval, P(EV>0) {b['P_ev_gt_0']:.0%}; "
         f"the same account with ZERO edge {b['zero_edge_ev']:+.0f}$ -> F10 adds {b['f10_adds']:+.0f}$. "
         f"Median {b['median_days_to_pass_at_belief']} sessions to pass, {b['median_days_to_first_payout_at_belief']} to a first payout.",
+        f"One micro risks about ${2 * C['median_stop']:.0f} per trade at today's stops (~{C['median_stop']:.0f} pts), so that is the real minimum risk.",
     ]
     if len(fast):
         f = fast.iloc[0]; lines.append(f"Fastest with >= 20% passing inside a month: {f['plan']} risk {f['risk']:.2f} - E[EV] {f['E_ev']:+.0f}$/eval "

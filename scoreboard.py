@@ -77,10 +77,12 @@ def outlook_score(O, S):
     for r in O.drop_duplicates("date", keep="last").itertuples():
         s = S.get(str(r.date))
         if s is None or not np.isfinite(r.exp_range_pts) or r.exp_range_pts <= 0: continue
-        rows.append({"size": r.size, "exp": float(r.exp_range_pts), "act": s[1] - s[2]})
+        rows.append({"size": r.size, "exp": float(r.exp_range_pts), "act": s[1] - s[2],
+                     "new": getattr(r, "basis", None) == "avg20"})
     if not rows: return None
     G = pd.DataFrame(rows); big = G[G["size"].isin(["BUSIER", "WIDE"])]; oth = G[~G["size"].isin(["BUSIER", "WIDE"])]
-    return {"n": len(G), "med_err": float((G.act / G.exp - 1).abs().median()),
+    cur = G[G.new] if G.new.any() else G                        # points quoted by the current formula, once there are any
+    return {"n": len(G), "n_err": len(cur), "med_err": float((cur.act / cur.exp - 1).abs().median()), "med_ratio": float((cur.act / cur.exp).median()),
             "n_big": len(big), "big_avg": float(big.act.mean()) if len(big) else float("nan"),
             "n_other": len(oth), "other_avg": float(oth.act.mean()) if len(oth) else float("nan")}
 
@@ -88,7 +90,9 @@ def outlook_score(O, S):
 def outlook_lines():
     O = pd.read_csv(os.path.join(K, "outlook_log.csv")); g = outlook_score(O, rth_stats(load_bars()))
     if not g: return ["2) Day-size outlook: nothing to grade yet."], {}
-    out = [f"2) Day-size outlook (NY): {g['n']} days graded. Typical miss of the expected high-low range: {g['med_err']:.0%}."]
+    out = [f"2) Day-size outlook (NY): {g['n']} days graded. Typical miss of the expected high-low range: {g['med_err']:.0%}, "
+           f"real range {g['med_ratio']:.2f}x the quoted one"
+           + (f" (new formula, {g['n_err']} days).{_small(g['n_err'])}" if g["n_err"] < g["n"] else ".")]
     if g["n_big"] and g["n_other"]:
         ok = g["big_avg"] > g["other_avg"]
         out.append(f"   Days called BUSIER/WIDE ({g['n_big']}): real range {g['big_avg']:.0f} pts on average vs {g['other_avg']:.0f} pts on the other "
