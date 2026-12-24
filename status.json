@@ -98,8 +98,11 @@
   "No FOMC, CPI or jobs report on Thu 24 Dec."
  ],
  "learning": [
-  "LEARNING: 394 papers read (65 more skipped as not relevant enough), 173 ideas tested on my memory, 2 promising.",
+  "LEARNING: 396 papers read (65 more skipped as not relevant enough), 174 ideas tested on my memory, 2 promising.",
   "",
+  "\u2022 Price Discovery and Information Asymmetry in Equity and Commodity Futures Options Markets (\u2605\u2605\u2605\u2605\u2606)",
+  "  The dissertation finds that options markets often show abnormal IV spreads and skew days before known news events, and that in many commodity markets options lead futures in incorporating new information, especially when",
+  "  tested: NOT TESTABLE (fewer than 100 signal days)",
   "\u2022 Public News and the Term Structure of Option-Implied Risk (\u2605\u2605\u2605\u2606\u2606)",
   "  Option-implied variance, skewness and kurtosis for S&P 500 options move a lot around public news, especially macro releases, and most of the squared changes (\u224865\u201176%) happen in short news windows that cover only about ha",
   "  tested: NOT CONFIRMED on my data: in-sample 2014-2023: 894 trades, win 33%, avg -0.10R (-0.0 pts/trade after costs), PF 1.0, positive in 4/10 years, max drawdown -147.8",
@@ -115,10 +118,7 @@
   "\u2022 Forecasting Realized Volatility from Option Prices: A Structural Approach (\u2605\u2605\u2605\u2605\u2606)",
   "  Incorporating risk\u2011preferences into option\u2011implied vol (e.g., adjusting the VIX for skew and risk\u2011aversion) yields a forecast of realized S&P 500 volatility that outperforms the raw VIX and many standard time\u2011series mode",
   "  tested: NOT CONFIRMED on my data: 688 signal days, hit 58.6% (always-long 58.6%), strategy +4.2 bps/day vs +2.3 for the same average exposure held constantly -> timing ",
-  "\u2022 Empirical Audit of Intraday Signals and 0DTE Options on SPY: A Pre-Registered Validation Framework Against Fri (\u2605\u2605\u2605\u2606\u2606)",
-  "  The authors rigorously pre\u2011registered and audited several intraday trading ideas, especially a 0\u2011DTE SPY option trend\u2011retracement signal, and found them unprofitable once realistic friction, mis\u2011estimated implied volatil",
-  "  tested: DOESN'T FIT MY DATA - The required daily VIX1D proxy from options_pack and the l_bot realized trade profit (log next\u2011day move \u00d7 gamma ratio) are not among the a",
-  "This week's tests: 19 run - 0 promising, 12 not confirmed, 1 don't fit my data, 6 translation failures",
+  "This week's tests: 21 run - 0 promising, 14 not confirmed, 1 don't fit my data, 6 translation failures",
   "",
   "0 papers waiting in my queue."
  ],

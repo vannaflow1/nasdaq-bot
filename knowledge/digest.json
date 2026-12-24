@@ -1,5 +1,35 @@
 [
 {
+"title": "Three essays in commodity futures and options price performance",
+"learned": "The dissertation links commodity option skew to storage levels and weather, uses a Generalized Lambda Distribution for pricing, and finds that dairy futures exhibit a declining common factor as contracts near expiry, with no evidence that speculation inflates volatility.",
+"concepts": [
+"Implied skewness",
+"Generalized Lambda Distribution",
+"Partially Overlapping Time Series (POTS)",
+"GARCH\u2011MEX",
+"storage theory"
+],
+"relevance": 1,
+"verdict": "",
+"url": "https://ageconsearch.umn.edu/record/160678/files/Bozic_PhDThesis.pdf",
+"date": "2026-12-24"
+},
+{
+"title": "Price Discovery and Information Asymmetry in Equity and Commodity Futures Options Markets",
+"learned": "The dissertation finds that options markets often show abnormal IV spreads and skew days before known news events, and that in many commodity markets options lead futures in incorporating new information, especially when speculation dominates hedging.",
+"concepts": [
+"IV skew as leakage",
+"pre\u2011announcement IV spread",
+"options lead futures",
+"speculation vs hedging",
+"price discovery"
+],
+"relevance": 4,
+"verdict": "NOT TESTABLE (fewer than 100 signal days)",
+"url": "https://opus.lib.uts.edu.au/bitstream/10453/140245/2/02whole.pdf",
+"date": "2026-12-24"
+},
+{
 "title": "Essays in Global Commodity Prices and Realised Volatility",
 "learned": "MIDAS models that keep high\u2011frequency speculative variables (like managed\u2011money spread positions) can improve monthly forecasts of commodity price indices, especially during crisis periods. A HAR model outperforms GARCH and implied\u2011volatility benchmarks when forecasting one\u2011day\u2011ahead realized volatility of the Bloomberg Commodity Index.",
 "concepts": [
@@ -4261,36 +4291,6 @@
 "relevance": 0,
 "verdict": "not testable with my data yet",
 "url": "https://doi.org/10.2139/ssrn.889008",
-"date": "2026-10-19"
-},
-{
-"title": "Using genetic algorithms to find technical trading rules",
-"learned": "The authors let a genetic algorithm evolve technical trading rules on daily S&P 500 prices from 1928 to 1995. After transaction costs the rules did not beat simple buy-and-hold out of sample. What the rules did learn was to be in the market when daily returns were positive and volatility low, and out otherwise, and that pattern is mostly explained by small day-to-day return autocorrelation. I worked from the abstract only because no full text was available.",
-"concepts": [
-"genetic algorithm",
-"technical trading rules",
-"data snooping",
-"serial correlation",
-"transaction costs"
-],
-"relevance": 2,
-"verdict": "NO EDGE: 645 days, hit 56.0% (always-long 56.0%), avg +4.2 bps/day, t=1.07, positive in 5/9 years",
-"url": "https://doi.org/10.1016/s0304-405x(98)00052-x",
-"date": "2026-10-19"
-},
-{
-"title": "Short-Sale Strategies and Return Predictability",
-"learned": "Using SEC-mandated short-sale data for US stocks in 2005, the authors find short selling is huge: 24% of NYSE and 31% of Nasdaq share volume. Short sellers step up their selling after a stock has risen, and those stocks then go on to underperform, so a strategy following daily short-selling activity earned significant positive returns in that year. Their reading is that short sellers bet against short-term overreaction. I worked from the abstract only because no full text was available.",
-"concepts": [
-"short selling",
-"return predictability",
-"short-term overreaction",
-"Regulation SHO data",
-"informed trading"
-],
-"relevance": 2,
-"verdict": "NO EDGE: 238 days, hit 49.2% (always-long 50.8%), avg +12.5 bps/day, t=1.15, positive in 5/9 years",
-"url": "https://scholarsarchive.byu.edu/cgi/viewcontent.cgi?article=10102&context=facpub",
 "date": "2026-10-19"
 }
 ]
