@@ -1,8 +1,8 @@
 {
  "for": "Thu 24 Dec",
  "advice": [
-  "WHAT THIS MEANS FOR YOU TOMORROW (Thu 24 Dec) - risk \u26aa NORMAL",
-  "- Nothing special. Trade your normal plan."
+  "WHAT THIS MEANS FOR YOU - risk \ud83d\udfe0 ELEVATED",
+  "- Trump posted about tariffs/China/the Fed recently. These have caused sharp, fast drops before (e.g. 10 Oct 2025, China tariff threat: Nasdaq -3.6% that day). Keep stops tight, don't add to losers, don't chase the first spike."
  ],
  "gamma": [
   "",
@@ -36,23 +36,22 @@
   "XP only for verified progress: tests passed on unseen data count far more than activity.",
   "Since yesterday: +3 tests"
  ],
- "updated": "Thu 24 Dec 00:46 Lux",
+ "updated": "Thu 24 Dec 15:02 Lux",
  "events": [
   "NEXT 5 TRADING DAYS:",
   "  no scheduled macro events or megacap earnings"
  ],
  "news": [
-  "NEWS (last 24h, ranked by keywords):",
-  "- ASML plans lobbying push against U.S. AI chip bill that targeted Nvidia  [CNBC tech]\n    NVDA, ASML, AI chips/capex",
-  "- U.S., China extend trade truce by six months as Trump weighs AI chip export bill  [CNBC tech]\n    AI chips/capex, export/geo",
-  "- Custom AI chips projected to outsell GPUs in 2027 \u2014 how AI agents threaten Nvidia\u2019s CUDA moat, why hyperscalers are building their own silicon, and the risk of going custom  [Tom's Hardware]\n    NVDA, AI chips/capex",
-  "- Latest SteamOS preview makes Nvidia GPUs workable at last  [Tom's Hardware]\n    NVDA, AI chips/capex",
-  "- Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand  [CNBC tech]\n    Fed/macro",
-  "- Community-made NoExcuse mod brings 6x ML multi-frame generation and RX 9000 upscaling to AMD RX 6000 and 7000 GPUs  [Tom's Hardware]\n    AMD, AI chips/capex",
-  "- New Anthropic models impress Wall Street even as AI adoption, revenue growth slows  [CNBC tech]\n    OPENAI, earnings"
+  "NEWS (last 16h, ranked by keywords):",
+  "- Export control loophole lets Chinese firms rent AI GPUs inside the US \u2014 ex-White House official warns Northern Virginia could become a Chinese AI hub  [Tom's Hardware]\n    AI chips/capex, export/geo, shock",
+  "- Meta Ordered To Halt Smart Glasses Sales In Netherlands \u2014 Gene Munster Sees \u2018Little To No Impact\u2019 On Meta, Apple  [Yahoo (megacaps)]\n    AAPL, META, shock",
+  "- \u201cJust Two Stocks,\u201d Micron and Nvidia, Drive About Half of Expected S&P Earnings Growth, Sonders Says. Index Funds Ride Them  [Yahoo (megacaps)]\n    NVDA, MU, earnings",
+  "- Louisiana family rejected Entergy's $2K offer for power lines to Meta's $50B data center \u2014 now they're being sued  [Yahoo (megacaps)]\n    META, AI chips/capex",
+  "- Utility sues 14 landowners to force high-voltage power line for Meta's $50 billion Hyperion AI data center  [Tom's Hardware]\n    META, AI chips/capex",
+  "- AMD's $26.4 Billion Data Center Business Faces Supply Risks  [Yahoo (megacaps)]\n    AMD, AI chips/capex"
  ],
  "trump": [
-  "TRUMP on Truth Social (market-relevant, last 24h):",
+  "TRUMP on Truth Social (market-relevant, last 16h):",
   "- Thu 00:35 [China/Taiwan, Fed/rates] The Biggest Problem we have isn\u2019t China, it\u2019s the Fed, and their ridiculous Interest Rate hikes! We should have the lowest Interest Rates anywhere in the World, and we would quickly reduce our Debt and Costs. President DONALD J. TRUMP",
   "- Thu 00:33 [oil/geopolitics] The Christmas Ceasefire between Russia and Ukraine (which both sides agreed to upon my request!) is in effect NOW, and will continue through December 26th. This will be the FIRST Christmas Ceasefire, and the longest Holiday Pause in fighting, since this terrible War began nearly\u2026"
  ],
@@ -378,5 +377,10 @@
  "payout": [
   "PAYOUT STRATEGY (paper, no orders) - TESTING: 0 of 120 sessions",
   "+0.0R so far; 0 paper evals ($0 in fees), 0 passed, $0 paid out."
- ]
+ ],
+ "risk": {
+  "day": "2026-12-24",
+  "level": "ELEVATED",
+  "by": "morning"
+ }
 }
