@@ -348,8 +348,9 @@
  "eval_rule": [
   "\ud83c\udf9f\ufe0f EVAL RULE (frozen) - NOT YET - preconditions unmet (SIM execution path >= 20 sessions, >= 60 clean forward trades (40 so far))",
   "Belief about F10's net edge: +0.030R \u00b1 0.043 (40 clean forward trades).",
-  "Best account: lucid_flex_50k at risk 0.08 of the buffer per trade - E[EV] +205$/eval, P(EV>0) 99%; the same account with ZERO edge +109$ -> F10 adds +96$. Median 90 sessions to pass, 126 to a first payout.",
-  "Fastest with >= 20% passing inside a month: lucid_pro_25k risk 0.20 - E[EV] -31$/eval (zero edge -43$), 22% pass within 21 sessions."
+  "Best account: lucid_flex_50k at risk 0.12 of the buffer per trade - E[EV] +128$/eval, P(EV>0) 98%; the same account with ZERO edge +71$ -> F10 adds +57$. Median 37 sessions to pass, 64 to a first payout.",
+  "One micro risks about $157 per trade at today's stops (~78 pts), so that is the real minimum risk.",
+  "Fastest with >= 20% passing inside a month: lucid_pro_25k risk 0.08 - E[EV] +4$/eval (zero edge -17$), 27% pass within 21 sessions."
  ],
  "bias": [
   "\u23f8\ufe0f NQ BIAS - PAUSED since 15 Nov 2026 (as of Thu 24 Dec 15:16 Lux)",
