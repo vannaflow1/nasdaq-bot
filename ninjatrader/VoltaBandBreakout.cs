@@ -1,9 +1,8 @@
 // VoltaBandBreakout.cs - NinjaTrader 8 strategy: Volta's noise-band breakout (F10 forward variant #43; F13 #2 by settings).
 //
-// STATUS: DRAFT, NEVER COMPILED OR RUN. Written on 15 Nov 2026 from the rules in strategy_lab.py (simulate_day / _run_trade)
-// without access to NinjaTrader. Expect to fix small compile errors on the first import. SIM ACCOUNTS ONLY until it has
-// matched Volta's own forward-test trades for at least 20 sessions (the frozen eval rule, knowledge/frozen/eval_rule.json).
-// Never attach it to the funded account.
+// STATUS (24 Dec 2026): compiled against NinjaTrader 8.1.9.3; not yet run through a live session. SIM ACCOUNTS ONLY until it
+// has matched Volta's own forward-test trades for at least 20 sessions (knowledge/frozen/eval_rule.json).
+// It refuses to trade on any account other than Sim101 or the playback account (see AccountAllowed).
 //
 // What it does (plain words) - once per `CheckEveryMinutes` between 09:00 and 14:30 Chicago, while flat:
 //   1. band   = today's 08:30 open  x  (1 +- BandMult x the average distance from the open at this minute over the
@@ -20,8 +19,9 @@
 //   F13 #2                     15            1.2       2.0          4                 false
 //
 // Chart: MNQ (or NQ) 1-minute bars, at least 25 days loaded, any session template that contains 08:30-15:00 Chicago.
-// Every decision is printed to the NinjaScript Output window and every closed trade is appended to
-// Documents\NinjaTrader 8\volta_sim_trades.csv so it can be compared with Volta's own forward log.
+// Shortened exchange days (closing before 15:00 Chicago) are not traded and not used for the band: Volta drops them too.
+// Every decision goes to the NinjaScript Output window and to Documents\NinjaTrader 8\volta_sim_log.txt; every closed trade
+// is appended to volta_sim_trades.csv in the same folder so it can be compared with Volta's own forward trades.
 
 #region Using declarations
 using System;
@@ -43,7 +43,7 @@ namespace NinjaTrader.NinjaScript.Strategies
     {
         private const int SessionMinutes = 390;          // 08:30-15:00 Chicago
         private const int Lookback = 14;                 // sessions in the band average (frozen)
-        private const int MinBarsFullSession = 370;      // a shorter day does not count as history
+        private const int MinBarsFullSession = 300;      // fewer bars = shortened day, not history (same limit as tools/dukascopy.py sessions)
         private const int FirstCheck = 30;               // 09:00 = 30 minutes after 08:30
         private const int LastCheck = 360;               // 14:30
         private const int ExitMinute = 389;              // bar stamped 14:59 -> market exit fills at 14:59:00
@@ -61,13 +61,15 @@ namespace NinjaTrader.NinjaScript.Strategies
         private bool stopForToday;
         private int tradesSeen;
         private int stopTicksInUse;
-        private DateTime fetchTriedFor = DateTime.MinValue;
+        private bool accountOk;
+        private bool shortDay;                           // the exchange closes before 15:00 Chicago today
+        private SessionIterator sessionIterator;
 
         protected override void OnStateChange()
         {
             if (State == State.SetDefaults)
             {
-                Description = "Volta noise-band breakout (F10 #43 / F13 #2). DRAFT - SIM only.";
+                Description = "Volta noise-band breakout (F10 #43 / F13 #2). SIM only.";
                 Name = "VoltaBandBreakout";
                 Calculate = Calculate.OnBarClose;
                 EntriesPerDirection = 1;
@@ -91,6 +93,61 @@ namespace NinjaTrader.NinjaScript.Strategies
             {
                 chicago = TimeZoneInfo.FindSystemTimeZoneById("Central Standard Time");
             }
+            else if (State == State.DataLoaded)
+            {
+                sessionIterator = new SessionIterator(Bars);
+                accountOk = AccountAllowed();
+            }
+            else if (State == State.Realtime)
+            {
+                accountOk = AccountAllowed();
+                if (!accountOk)
+                    Say("REFUSED: account '" + (Account == null ? "?" : Account.Name) + "' is not Sim101. No orders will be sent. Choose Sim101 and enable it again.");
+                else
+                {
+                    Say("Started on " + Account.Name + ", " + Instrument.FullName + ", " + history.Count + " full sessions of history loaded (need " + Lookback + ").");
+                    RestoreToday();
+                }
+            }
+        }
+
+        // The whole point of this script is a simulated test, so the account is checked in code, not only in the settings.
+        private bool AccountAllowed()
+        {
+            return Account != null && (Account.Name == "Sim101" || Account.Name == "Playback101" || Account.Name == "Backtest");
+        }
+
+        // Switched off and on again during the day: read today's trades back, so the daily limit and "no re-entry after a win" hold.
+        private void RestoreToday()
+        {
+            DateTime today = TimeZoneInfo.ConvertTime(Core.Globals.Now, Core.Globals.GeneralOptions.TimeZoneInfo, chicago).Date;
+            foreach (Position p in Account.Positions)
+                if (p.Instrument == Instrument && p.MarketPosition != MarketPosition.Flat)
+                {
+                    accountOk = false;
+                    Say("STOPPED: " + Account.Name + " already holds a " + Instrument.FullName + " position. Close it by hand, then enable the strategy again.");
+                }
+            string path = Path.Combine(Core.Globals.UserDataDir, "volta_sim_trades.csv");
+            if (todayDate != today || !File.Exists(path)) return;
+            foreach (string line in File.ReadAllLines(path))
+            {
+                string[] f = line.Split(',');
+                double r;
+                if (f.Length < 8 || !f[0].StartsWith(today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))) continue;
+                entriesToday++;
+                if (ReenterOnlyAfterLoss && double.TryParse(f[7], NumberStyles.Float, CultureInfo.InvariantCulture, out r) && r > 0) stopForToday = true;
+            }
+            if (entriesToday > 0) Say("Restarted during the day: " + entriesToday + " trade(s) already done today" + (stopForToday ? ", finished for today." : "."));
+        }
+
+        // Output window + a file, so a session can be checked afterwards without NinjaTrader being open.
+        private void Say(string text)
+        {
+            Print(text);
+            if (State != State.Realtime) return;
+            try { File.AppendAllText(Path.Combine(Core.Globals.UserDataDir, "volta_sim_log.txt"),
+                                     DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) + "  " + text + "\r\n"); }
+            catch (Exception e) { Print("log file: " + e.Message); }
         }
 
         // Bar time (NinjaTrader stamps a bar with its CLOSE time, in the platform's time zone) -> Chicago clock.
@@ -124,7 +181,7 @@ namespace NinjaTrader.NinjaScript.Strategies
                 for (int i = tradesSeen; i < SystemPerformance.AllTrades.Count; i++) LogTrade(SystemPerformance.AllTrades[i]);
                 Trade last = SystemPerformance.AllTrades[SystemPerformance.AllTrades.Count - 1];
                 tradesSeen = SystemPerformance.AllTrades.Count;
-                if (ReenterOnlyAfterLoss && last.ProfitCurrency > 0) stopForToday = true;   // F10: a winner ends the day
+                if (ReenterOnlyAfterLoss && last.ProfitCurrency > 0 && ChicagoTime(last.Exit.Time).Date == todayDate) stopForToday = true;   // F10: a winner ends the day
             }
 
             // time exit: the bar stamped 14:59 has closed -> flatten (fills at the 14:59:00 open)
@@ -136,15 +193,14 @@ namespace NinjaTrader.NinjaScript.Strategies
             }
 
             if (State == State.Historical && !TradeHistoricalBars) return;   // history only feeds the band average
+            if (!accountOk) return;
             if (m < FirstCheck || m > LastCheck || (m - FirstCheck) % CheckEveryMinutes != 0) return;
             if (Position.MarketPosition != MarketPosition.Flat || stopForToday || entriesToday >= MaxTradesPerDay) return;
-            if (history.Count < Lookback) { Print(ct + "  no check: only " + history.Count + " full sessions of history (need " + Lookback + ")"); return; }
-            if (fcFrac <= 0 && ManualFcFrac <= 0 && State == State.Realtime && fetchTriedFor != todayDate)
-            {
-                fetchTriedFor = todayDate;                // one download per day, at the first check that needs it
-                fcFrac = FetchFcFrac(todayDate);
-            }
-            if (fcFrac <= 0) { Print(ct + "  no trade today: no range forecast for " + todayDate.ToString("yyyy-MM-dd")); return; }
+            if (shortDay) { Say(ct.ToString("HH:mm") + " CT check: shortened exchange day - Volta does not trade it either."); return; }
+            if (history.Count < Lookback) { Say(ct + "  no check: only " + history.Count + " full sessions of history (need " + Lookback + ")"); return; }
+            if (fcFrac <= 0 && ManualFcFrac <= 0 && State == State.Realtime)
+                fcFrac = FetchFcFrac(todayDate);          // kept once it worked; after a failure the next check tries again
+            if (fcFrac <= 0) { Say(ct.ToString("HH:mm") + " CT check: no trade, no range forecast for " + todayDate.ToString("yyyy-MM-dd")); return; }
 
             double sigma = 0; int n = 0;
             foreach (double[] h in history) { if (!double.IsNaN(h[m])) { sigma += h[m]; n++; } }
@@ -153,7 +209,9 @@ namespace NinjaTrader.NinjaScript.Strategies
             if (sigma <= 0) return;
             double up = todayOpen * (1 + BandMult * sigma), dn = todayOpen * (1 - BandMult * sigma);
             int side = Close[0] > up ? 1 : (Close[0] < dn ? -1 : 0);
-            Print(string.Format(CultureInfo.InvariantCulture, "{0:HH:mm} CT check: close {1:F2}, band {2:F2} .. {3:F2} -> {4}",
+            double lag = State == State.Realtime ? (Core.Globals.Now - Time[0]).TotalSeconds : 0;
+            if (lag > 90) Say("WARNING: the price feed is " + (lag / 60).ToString("F0", CultureInfo.InvariantCulture) + " minutes behind the clock (delayed data).");
+            Say(string.Format(CultureInfo.InvariantCulture, "{0:HH:mm} CT check: close {1:F2}, band {2:F2} .. {3:F2} -> {4}",
                                 ct, Close[0], dn, up, side == 1 ? "LONG" : side == -1 ? "SHORT" : "inside, no trade"));
             if (side == 0) return;
 
@@ -165,7 +223,7 @@ namespace NinjaTrader.NinjaScript.Strategies
             SetProfitTarget(name, CalculationMode.Ticks, targetTicks);
             if (side == 1) EnterLong(Quantity, name); else EnterShort(Quantity, name);
             entriesToday++;
-            Print(string.Format(CultureInfo.InvariantCulture, "   entry #{0} {1}: stop {2} ticks ({3:F2} pts), target {4} ticks",
+            Say(string.Format(CultureInfo.InvariantCulture, "   entry #{0} {1}: stop {2} ticks ({3:F2} pts), target {4} ticks",
                                 entriesToday, name, stopTicks, stopTicks * TickSize, targetTicks));
         }
 
@@ -188,6 +246,9 @@ namespace NinjaTrader.NinjaScript.Strategies
             todayClose = new double[SessionMinutes + 1];
             for (int k = 0; k <= SessionMinutes; k++) todayClose[k] = double.NaN;
             todayBars = 0; todayOpen = 0; entriesToday = 0; stopForToday = false;
+            sessionIterator.GetNextSession(Time[0], true);
+            DateTime end = ChicagoTime(sessionIterator.ActualSessionEnd);
+            shortDay = end.Date == date && end.TimeOfDay < new TimeSpan(15, 0, 0);
             fcFrac = ManualFcFrac > 0 ? ManualFcFrac : 0.0;   // otherwise downloaded at the first check of the day (see OnBarUpdate)
         }
 
@@ -198,23 +259,26 @@ namespace NinjaTrader.NinjaScript.Strategies
             {
                 ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
                 string txt;
-                using (WebClient wc = new WebClient()) txt = wc.DownloadString(InputsUrl + "?t=" + DateTime.UtcNow.Ticks);
+                WebRequest rq = WebRequest.Create(InputsUrl + "?t=" + DateTime.UtcNow.Ticks);
+                rq.Timeout = 10000;                       // do not hold the strategy up for longer than 10 seconds
+                using (WebResponse rs = rq.GetResponse())
+                using (StreamReader sr = new StreamReader(rs.GetResponseStream())) txt = sr.ReadToEnd();
                 Match s = Regex.Match(txt, "\"session\"\\s*:\\s*\"(\\d{4}-\\d{2}-\\d{2})\"");
                 Match f = Regex.Match(txt, "\"fc_frac\"\\s*:\\s*([0-9.eE+-]+)");
-                if (!s.Success || !f.Success) { Print("Volta inputs: file not understood - no trades today."); return 0; }
+                if (!s.Success || !f.Success) { Say("Volta inputs: file not understood - no trade at this check."); return 0; }
                 if (s.Groups[1].Value != date.ToString("yyyy-MM-dd"))
                 {
-                    Print("Volta inputs are for " + s.Groups[1].Value + ", today is " + date.ToString("yyyy-MM-dd") + " - no trades today.");
+                    Say("Volta inputs are for " + s.Groups[1].Value + ", today is " + date.ToString("yyyy-MM-dd") + " - no trade at this check.");
                     return 0;
                 }
                 double v = double.Parse(f.Groups[1].Value, CultureInfo.InvariantCulture);
-                if (v < 0.002 || v > 0.15) { Print("Volta inputs: fc_frac " + v + " looks wrong - no trades today."); return 0; }
-                Print("Volta inputs for " + s.Groups[1].Value + ": expected range " + (v * 100).ToString("F2", CultureInfo.InvariantCulture) + "% of price.");
+                if (v < 0.002 || v > 0.15) { Say("Volta inputs: fc_frac " + v + " looks wrong - no trade at this check."); return 0; }
+                Say("Volta inputs for " + s.Groups[1].Value + ": expected range " + (v * 100).ToString("F2", CultureInfo.InvariantCulture) + "% of price.");
                 return v;
             }
             catch (Exception e)
             {
-                Print("Volta inputs could not be loaded (" + e.Message + ") - no trades today.");
+                Say("Volta inputs could not be loaded (" + e.Message + ") - no trade at this check.");
                 return 0;
             }
         }
@@ -230,8 +294,9 @@ namespace NinjaTrader.NinjaScript.Strategies
                 File.AppendAllText(path, string.Format(CultureInfo.InvariantCulture, "{0:yyyy-MM-dd HH:mm},{1:yyyy-MM-dd HH:mm},{2},{3:F2},{4:F2},{5},{6:F2},{7:F2}\r\n",
                     ChicagoTime(t.Entry.Time), ChicagoTime(t.Exit.Time), t.Entry.MarketPosition == MarketPosition.Long ? "LONG" : "SHORT",
                     t.Entry.Price, t.Exit.Price, stopTicksInUse, pts, r));
+                Say(string.Format(CultureInfo.InvariantCulture, "   closed {0}: {1:F2} -> {2:F2}, {3:F2} points, {4:F2}R", t.Entry.MarketPosition, t.Entry.Price, t.Exit.Price, pts, r));
             }
-            catch (Exception e) { Print("trade log failed: " + e.Message); }
+            catch (Exception e) { Say("trade log failed: " + e.Message); }
         }
 
         #region Settings
