@@ -1101,5 +1101,29 @@
    "guard": null
   },
   "note": "Done (2026-12-23, Claude): tools/chain_series.vanna_series now also returns d_net_vanna_usd (same-day change), abs_d_vanna_usd, vanna_spike_ratio (abs change / median of the previous 60 changes, this row excluded, needs 20) and vanna_spike (ratio >= 3); also usable on any frame via add_vanna_spike(v, lookback, min_hist, k). Trailing-only, unit-tested for no lookahead (tests/test_chain_vanna.py). On QQQ now: 463 snapshots, 77 flagged. Honest limit: 'whole history' is impossible from free data - the series starts Nov 2026 at ~15-min cadence (see #57/#58)."
+ },
+ {
+  "id": 65,
+  "date": "2026-12-24",
+  "title": "Synthetic delta\u2011flow proxy from option chain OI",
+  "for": "claude",
+  "type": "data",
+  "why": "Current lack of intraday option order flow (wish #60) blocks many directional ideas; constructing a delta\u2011weighted OI change series would provide a usable flow signal.",
+  "evidence": "All 20 failed ideas citing missing intraday option flow; near\u2011miss features repeatedly highlight vanna spikes, suggesting flow importance.",
+  "impact": "high",
+  "status": "open",
+  "votes": 1
+ },
+ {
+  "id": 66,
+  "date": "2026-12-24",
+  "title": "Add 5\u2011minute ATM put\u2011call IV spread column",
+  "for": "claude",
+  "type": "data",
+  "why": "My new question needs the ATM put and call IV at 5\u2011minute resolution; currently only 30\u2011minute snapshots exist.",
+  "evidence": "Question spec uses iv30_ask and iv30_bid; missing intraday resolution limits testing.",
+  "impact": "medium",
+  "status": "open",
+  "votes": 1
  }
 ]

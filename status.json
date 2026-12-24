@@ -117,7 +117,7 @@
   "\u2022 Empirical Audit of Intraday Signals and 0DTE Options on SPY: A Pre-Registered Validation Framework Against Fri (\u2605\u2605\u2605\u2606\u2606)",
   "  The authors rigorously pre\u2011registered and audited several intraday trading ideas, especially a 0\u2011DTE SPY option trend\u2011retracement signal, and found them unprofitable once realistic friction, mis\u2011estimated implied volatil",
   "  tested: DOESN'T FIT MY DATA - The required daily VIX1D proxy from options_pack and the l_bot realized trade profit (log next\u2011day move \u00d7 gamma ratio) are not among the a",
-  "This week's tests: 16 run - 0 promising, 11 not confirmed, 1 don't fit my data, 4 translation failures",
+  "This week's tests: 19 run - 0 promising, 12 not confirmed, 1 don't fit my data, 6 translation failures",
   "",
   "0 papers waiting in my queue."
  ],
@@ -200,17 +200,17 @@
   "Every strategy: pessimistic 1-minute fills + costs, must beat random entries, survive a stress test and pass a locked exam."
  ],
  "wishes": [
-  "VOLTA'S SELF-CHECK (2026-12-23)",
-  "I confirmed that low\u2011gamma days reliably predict larger next\u2011day moves, but still give no sign. Near\u2011miss features keep highlighting sharp spikes in the 5\u2011minute vanna proxy as possible short\u2011term reversal cues. I realized I haven\u2019t tested whether those vanna spikes also contain a directional bias that could turn magnitude into a trade. Next I\u2019ll directly probe the sign of vanna spikes and see if they predict immediate price moves.",
+  "VOLTA'S SELF-CHECK (2026-12-24)",
+  "I confirmed that low\u2011gamma days amplify the next\u2011day range but still give no sign, and my vanna\u2011spike near\u2011misses have not produced a robust directional edge. My recent tests show many ideas fail due to missing intraday option flow data, which limits my ability to link dealer activity to price moves. I will now focus on a mechanism that uses daily changes in the ATM put\u2011call IV spread as a cheap proxy for dealer skew\u2011driven directional pressure and test its intraday predictive power.",
   "",
   "WISHES (what I need to get better):",
   "#37 [needs the owner] 5\u2011minute intraday GEX rank series - All my current self\u2011actions and strategies need gex_rank at 5\u2011minute resolution; without it I cannot reliably filter low\u2011gamma moments intra",
   "#60 [needs the owner] Intraday option order flow (buy/sell imbalance) series - To validate whether vanna spikes correspond to net directional option demand, which would strengthen the causal mechanism behind the reversa",
   "#28 [needs the owner] Add daily GEX rank time\u2011series to live feed - Low\u2011gex edge appears robust, but I lack a real\u2011time GEX rank series integrated into the live tracker for immediate strategy triggers.",
-  "#64 [for Claude] Add synthetic vanna\u2011spike indicator column - A pre\u2011computed column for the absolute change of the 5\u2011minute vanna proxy (e.g., abs(diff(vanna_5min,1))) will let me test spike\u2011based signa",
-  "#63 [for Claude] Firm rules changed: re-check prop_firms.json (Tradeify: essential trading rules) - The official rule page text changed since last week (snapshots in knowledge/research_out/rules/).",
+  "#65 [for Claude] Synthetic delta\u2011flow proxy from option chain OI - Current lack of intraday option order flow (wish #60) blocks many directional ideas; constructing a delta\u2011weighted OI change series would pr",
+  "#66 [for Claude] Add 5\u2011minute ATM put\u2011call IV spread column - My new question needs the ATM put and call IV at 5\u2011minute resolution; currently only 30\u2011minute snapshots exist.",
   "",
-  "Recently granted: #53 Add first\u201115\u2011minute return column; #55 Create intraday vanna proxy series (5\u2011min); #62 Synthetic intraday delta exposure series (5\u2011min)"
+  "Recently granted: #62 Synthetic intraday delta exposure series (5\u2011min); #63 Firm rules changed: re-check prop_firms.json (Tradeify: esse; #64 Add synthetic vanna\u2011spike indicator column"
  ],
  "plan": [
   "TRADING PLAN - 2026-12-23  |  expected move \u00b1254 pts, full-day range ~439 pts, risk ['VOLTA LEVEL 16  (10,068 XP, next level at 10,240)', 'Papers read 393 | ideas & strategies tested 335 | prop strategies searched 755,617', 'Survived unseen 2022-23: 1631 (best EV per eval 2794.1) | passed the locked exam: 1 | live winners: 0', 'Brain upgrades: 0 | self-discovered powers: 13', 'XP only for verified progress: tests passed on unseen data count far more than activity.']",
