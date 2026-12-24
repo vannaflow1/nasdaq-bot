@@ -23,7 +23,7 @@ Run them all:  `python -m unittest discover -s tests -v`   (about a minute)
 | `test_plan_risk.py` | the plan halves size on ELEVATED/HIGH days even after Volta's XP level is saved, and when today's risk level is missing |
 | `test_outlook_size.py` | the outlook's points follow today's volatility; the log and scoreboard keep old and new quotes apart |
 | `test_eval_decision.py` | the eval calculator uses today's stops and Lucid's current Flex rules, and recomputes when it should |
-| `test_payout_policy.py` | the payout strategy: account rules, no look-ahead, no payout value out of thin air, the paper test waits and retires as written |
+| `test_payout_policy.py` | the payout strategy: account rules, no look-ahead, no payout value out of thin air, the paper test waits and retires as written; the account comparison pays only above the buffer and applies intraday trails |
 | `test_sim_inputs.py` | the stop input published for the SIM script is the same number the forward test uses |
 
 If a test fails after a change, the change broke something: undo it or fix it before trusting Volta's output.

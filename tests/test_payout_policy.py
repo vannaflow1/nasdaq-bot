@@ -59,6 +59,22 @@ class Rule(unittest.TestCase):
         self.assertEqual(cut(a), cut(b)); self.assertGreater(len(a), 5)
 
 
+class Design(unittest.TestCase):
+    def account(self, rows, usd=100.0, intraday="", days=6, risk=500.0, **kw):
+        import payout_design as D
+        P = {**D.DAILY["lucid_daily_25k_intraday"], "intraday": intraday, **kw}; R_ = np.array(rows, float).T
+        return D.run(P, 100.0, R_, R_, np.full(len(rows), usd), np.arange(days)[None] % len(rows), risk, risk, 0.25 * P["mll"] + P["buffer"])
+
+    def test_steady_wins_pass_then_pay_only_above_the_buffer(self):
+        v = self.account([(1, 0, 1, 0, 0)], days=6)                                 # $500 a day: passes on day 3, has $1,500 after day 6
+        self.assertEqual((v["pass"], v["p_payout"]), (1.0, 0.0)); v = self.account([(1, 0, 1, 0, 0)], days=7)
+        self.assertEqual((v["p_payout"], v["sessions_to_first_payout"]), (1.0, 7)); self.assertEqual(v["net_per_eval"], round(900 * 0.9 * 0.95 - 100))
+
+    def test_intraday_trail_closes_an_account_that_end_of_day_rules_keep(self):
+        day = [(0, 0, 2.5, 2.5, 0), (1, 0, 1, 0, 0)]                                # up $1,250, back to zero; then normal days
+        self.assertEqual(self.account(day, days=8)["pass"], 1.0); self.assertEqual(self.account(day, intraday="both", days=8)["pass"], 0.0)
+
+
 class Forward(unittest.TestCase):
     def test_contract_roll_gives_no_previous_close_and_short_days_are_skipped(self):
         def day(d, px, bars=390): t = pd.date_range(f"{d} 08:30", periods=bars, freq="min"); return pd.DataFrame({"ts": t, "open": px, "high": px, "low": px, "close": px, "volume": 1.0})
