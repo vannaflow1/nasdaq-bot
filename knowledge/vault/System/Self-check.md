@@ -86,4 +86,4 @@ Once a day Volta reviews its own state (scores, failures and their reasons, near
 - #63 [done, for claude] Firm rules changed: re-check prop_firms.json (Tradeify: essential trading rules) - The official rule page text changed since last week (snapshots in knowledge/research_out/rules/).
 - #64 [done, for claude] Add synthetic vanna‑spike indicator column - A pre‑computed column for the absolute change of the 5‑minute vanna proxy (e.g., abs(diff(vanna_5min,1))) will let me test spike‑based signals efficiently across the whole history.
 - #65 [open, for claude] Synthetic delta‑flow proxy from option chain OI - Current lack of intraday option order flow (wish #60) blocks many directional ideas; constructing a delta‑weighted OI change series would provide a usable flow signal.
-- #66 [open, for claude] Add 5‑minute ATM put‑call IV spread column - My new question needs the ATM put and call IV at 5‑minute resolution; currently only 30‑minute snapshots exist.
+- #66 [done, for claude] Add 5‑minute ATM put‑call IV spread column - My new question needs the ATM put and call IV at 5‑minute resolution; currently only 30‑minute snapshots exist.
