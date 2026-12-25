@@ -69,4 +69,4 @@ Four tests registered before the data was downloaded, run once. Design: `domains
 - Across three domains: 4 of 5 lab checks reproduced the published effect, 0 of 10 tests after publication passed.
 
 **Data mistake, corrected:** in v4.2 a file with daily returns from the Kenneth French library was committed, although its terms forbid
-passing the data on. Removed in v4.3; a test now blocks it. It is still in the git history.
+passing the data on. Removed in v4.3; a test now blocks it. The same evening it was also removed from the git history (only the last 17 commits got new ids; no content changed).
