@@ -1,9 +1,3 @@
-hunt 'delta weighted open interest directional bias futures': 16 found, queued 0
-hunt 'intraday option gamma flow impact on index futures': 15 found, queued 1
-scanned 0 papers, queued 1, queue size 1 []
-model fell back: qwen3-30b-a3b-fp8 {"error":"AiError: 5028: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives
-read (4*): The 0DTE Conundrum: Modeling Intraday Liquidity Distortions and Delta-
-read 1, AI units today 711/7000
-curiosity: unusable translator JSON unreadable (SyntaxError)
-tested: Use the daily dealer gamma rank (gex_rank) as a signal: when -> NOT CONFIRMED on my data: range-forecast miss 0.557% -> 0.557% (-0.0%), better in 3/8 unse
-testing used 379 AI units
+scanned 0 papers, queued 0, queue size 0 []
+read 0, AI units today 1091/7000
+NQ idea tests and the daily self-check are paused (v4.0)
