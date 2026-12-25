@@ -729,15 +729,26 @@
   "forward": {
    "date": "2026-12-25",
    "decision": "CONTINUE",
-   "n": 40,
-   "edge": 0.1767,
-   "posterior_mean": 0.0301,
+   "n": 38,
+   "edge": 0.2759,
+   "posterior_mean": 0.0312,
    "posterior_sd": 0.0428,
-   "p_edge_pos": 0.759,
-   "cond_power": 0.21,
-   "cusum": 1.08,
-   "z": 0.7228,
-   "look": 0
+   "p_edge_pos": 0.767,
+   "cond_power": 0.232,
+   "cusum": 2.16,
+   "z": 1.0935,
+   "look": 0,
+   "excluded_days": {
+    "2026-10-30": "false price at 14:03 CT (4.7% off)",
+    "2026-12-14": "contract roll at 10:30 CT (+1.03%)"
+   },
+   "all_days": {
+    "decision": "CONTINUE",
+    "n": 40,
+    "edge": 0.17460381380768278,
+    "posterior_mean": 0.0301,
+    "p_edge_pos": 0.759
+   }
   }
  },
  {
@@ -927,15 +938,26 @@
   "forward": {
    "date": "2026-12-25",
    "decision": "CONTINUE",
-   "n": 37,
-   "edge": 0.1606,
-   "posterior_mean": 0.0301,
-   "posterior_sd": 0.0462,
-   "p_edge_pos": 0.743,
-   "cond_power": 0.202,
-   "cusum": 1.7,
-   "z": 0.6647,
-   "look": 0
+   "n": 35,
+   "edge": 0.2675,
+   "posterior_mean": 0.0315,
+   "posterior_sd": 0.0463,
+   "p_edge_pos": 0.752,
+   "cond_power": 0.223,
+   "cusum": 1.08,
+   "z": 1.1858,
+   "look": 0,
+   "excluded_days": {
+    "2026-10-30": "false price at 14:03 CT (4.7% off)",
+    "2026-12-14": "contract roll at 10:30 CT (+1.03%)"
+   },
+   "all_days": {
+    "decision": "CONTINUE",
+    "n": 37,
+    "edge": 0.15845078254970021,
+    "posterior_mean": 0.0301,
+    "p_edge_pos": 0.743
+   }
   }
  },
  {
@@ -1028,16 +1050,27 @@
   "forward": {
    "date": "2026-12-25",
    "decision": "CONTINUE",
-   "n": 78,
-   "edge": 0.1118,
-   "posterior_mean": 0.0311,
-   "posterior_sd": 0.0323,
-   "p_edge_pos": 0.832,
-   "cond_power": 0.191,
-   "cusum": 6.06,
-   "z": 0.9054,
+   "n": 69,
+   "edge": 0.1348,
+   "posterior_mean": 0.0315,
+   "posterior_sd": 0.0324,
+   "p_edge_pos": 0.835,
+   "cond_power": 0.202,
+   "cusum": 3.19,
+   "z": 1.2304,
    "look": 1,
-   "boundary": 5.696
+   "boundary": 5.696,
+   "excluded_days": {
+    "2026-10-30": "false price at 14:03 CT (4.7% off)",
+    "2026-12-14": "contract roll at 10:30 CT (+1.03%)"
+   },
+   "all_days": {
+    "decision": "CONTINUE",
+    "n": 78,
+    "edge": 0.11026982612413772,
+    "posterior_mean": 0.031,
+    "p_edge_pos": 0.832
+   }
   }
  },
  {
