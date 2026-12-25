@@ -1,0 +1,128 @@
+{
+ "lab_validated": true,
+ "tests": {
+  "R1": {
+   "test": "R1: 2-year V leg, 1980-01-01 to 2008-06-30",
+   "n": 335,
+   "effect_bp": 3.791,
+   "se": 1.76,
+   "t": 2.15,
+   "p": 0.022154409146468396,
+   "before": 2.766,
+   "after": -1.024,
+   "smallest_detectable_bp": 4.38,
+   "strict_p": 1.0,
+   "passes": true
+  },
+  "R2": {
+   "test": "R2: 10-year V leg, 1980-01-01 to 2008-06-30",
+   "n": 135,
+   "effect_bp": 2.419,
+   "se": 1.821,
+   "t": 1.33,
+   "p": 0.11,
+   "before": 0.985,
+   "after": -1.434,
+   "smallest_detectable_bp": 4.53,
+   "strict_p": 1.0,
+   "passes": false
+  },
+  "H1": {
+   "test": "H1: 10-year before leg, 2008-07-01 to 2021-12-31",
+   "n": 162,
+   "effect_bp": 1.746,
+   "se": 0.572,
+   "t": 3.05,
+   "p": 0.005031978748465438,
+   "before": 1.746,
+   "after": -0.589,
+   "smallest_detectable_bp": 2.09,
+   "strict_p": 1.0,
+   "passes": false
+  },
+  "H2": {
+   "test": "H2: 10-year after leg, 2008-07-01 to 2021-12-31",
+   "n": 162,
+   "effect_bp": -0.589,
+   "se": 1.113,
+   "t": -0.53,
+   "p": 0.3185,
+   "before": 1.746,
+   "after": -0.589,
+   "smallest_detectable_bp": 4.06,
+   "strict_p": 1.0,
+   "passes": false
+  },
+  "H3": {
+   "test": "H3: 30-year before leg, 2008-07-01 to 2021-12-31",
+   "n": 154,
+   "effect_bp": 2.628,
+   "se": 0.793,
+   "t": 3.31,
+   "p": 0.0045,
+   "before": 2.628,
+   "after": -1.342,
+   "smallest_detectable_bp": 2.89,
+   "strict_p": 1.0,
+   "passes": false
+  },
+  "H4": {
+   "test": "H4: 30-year after leg, 2008-07-01 to 2021-12-31",
+   "n": 154,
+   "effect_bp": -1.342,
+   "se": 0.742,
+   "t": -1.81,
+   "p": 0.04888341251997302,
+   "before": 2.628,
+   "after": -1.342,
+   "smallest_detectable_bp": 2.71,
+   "strict_p": 1.0,
+   "passes": false
+  }
+ },
+ "calibration": {
+  "R1": {
+   "false_alarms_at_5%": 0.0385,
+   "planted_bp": 2.43,
+   "planted_found_at_5%": 0.4905,
+   "planted_found_at_0.25%": 0.0945
+  },
+  "R2": {
+   "false_alarms_at_5%": 0.0475,
+   "planted_bp": 1.79,
+   "planted_found_at_5%": 0.166,
+   "planted_found_at_0.25%": 0.014
+  },
+  "H1": {
+   "false_alarms_at_5%": 0.032,
+   "planted_bp": 0.79,
+   "planted_found_at_5%": 0.15,
+   "planted_found_at_0.25%": 0.0085
+  },
+  "H2": {
+   "false_alarms_at_5%": 0.046,
+   "planted_bp": -1.0,
+   "planted_found_at_5%": 0.317,
+   "planted_found_at_0.25%": 0.0325
+  },
+  "H3": {
+   "false_alarms_at_5%": 0.022,
+   "planted_bp": 0.79,
+   "planted_found_at_5%": 0.16,
+   "planted_found_at_0.25%": 0.009
+  },
+  "H4": {
+   "false_alarms_at_5%": 0.046,
+   "planted_bp": -1.0,
+   "planted_found_at_5%": 0.3265,
+   "planted_found_at_0.25%": 0.0345
+  }
+ },
+ "ledger": {
+  "registered": 6,
+  "with_result": 6,
+  "open": 0,
+  "legacy": 799081,
+  "total": 799087
+ }
+}
