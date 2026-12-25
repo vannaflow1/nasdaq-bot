@@ -1,0 +1,23 @@
+name: insider-coverage
+# By hand only: counts how many insider purchases can be priced with free SEC files (no returns are computed).
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: insider-coverage
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q pandas numpy
+      - run: |
+          set -o pipefail
+          python -m research.domains.insiders.coverage 2>&1 | tail -80 | tee research/domains/insiders/coverage.txt
+      - if: always()
+        run: bash .github/actions_common.sh "insider coverage"
