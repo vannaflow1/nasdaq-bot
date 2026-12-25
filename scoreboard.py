@@ -87,6 +87,15 @@ def outlook_score(O, S):
             "n_other": len(oth), "other_avg": float(oth.act.mean()) if len(oth) else float("nan")}
 
 
+def range2_line():
+    """The second opinion next to the brain, on the same days; only days forecast BEFORE the open count."""
+    try:
+        import range2; L = pd.read_csv(range2.LOG); g = range2.score(L[L.live.astype(bool)], pd.read_csv(os.path.join(HERE, "brain_preds.csv")))
+    except Exception as e: print("range2:", type(e).__name__, e); return [], {}
+    if not g: return ["   Second opinion (new): no live forecast graded yet."], {}
+    return [f"   Second opinion vs brain on {g['n']} live days: closer on {g['closer']}, typical log error {g['miss2']:.2f} vs {g['miss1']:.2f}.{_small(g['n'])}"], {"range2_n": g["n"], "range2_closer": g["closer"]}
+
+
 def outlook_lines():
     O = pd.read_csv(os.path.join(K, "outlook_log.csv")); g = outlook_score(O, rth_stats(load_bars()))
     if not g: return ["2) Day-size outlook: nothing to grade yet."], {}
@@ -99,7 +108,7 @@ def outlook_lines():
                    f"{g['n_other']} days - {'bigger, as called' if ok else 'NOT bigger than the rest'}.{_small(g['n'])}")
     else:
         out.append(f"   Not enough different size calls yet to compare big-day calls with the rest.{_small(g['n'])}")
-    return out, {"outlook_n": g["n"], "outlook_med_err": round(g["med_err"], 3)}
+    r2, n2 = range2_line(); return out + r2, {"outlook_n": g["n"], "outlook_med_err": round(g["med_err"], 3), **n2}
 
 
 # ---------- 3. London tracker

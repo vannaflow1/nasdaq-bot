@@ -265,8 +265,14 @@ def build(now_ct):
          "asia_ret": round(asia, 5), "london_ret": round(lon, 5), "on_range_pct": round(on_rng * 100, 3),
          "on_range_z": None if not np.isfinite(z) else round(float(z), 2), "size": name,
          "exp_move_pts": move, "exp_range_pts": rng, "location": loc,
-         "overnight_dir": "UP" if on_ret > 0 else "DOWN", **mvals, "basis": basis}
+         "overnight_dir": "UP" if on_ret > 0 else "DOWN", **mvals, "basis": basis, "range2": second_opinion(str(today))}
     return o
+
+
+def second_opinion(day, path=os.path.join(HERE, "status.json")):
+    """range2.py's forecast if it is for exactly this day, else None (never an old one)."""
+    try: p = json.load(open(path)).get("range2_pred") or {}; return float(p["pred"]) if p.get("date") == day else None
+    except Exception: return None
 
 
 def text(o, ev, head, by, summ, mac):
@@ -284,6 +290,7 @@ def text(o, ev, head, by, summ, mac):
                                     "Direction comes from the hourly noise-band bias after the open "
                                     f"(overnight was {o['overnight_dir']}; I'll note in each bias post whether they agree - that part is still being watched)."),
              f"🌍 {mac}"]
+    if o.get("range2"): lines.insert(2, f"🔎 Second opinion on the FULL day (overnight included): high-low ~{o['range2']:.2%}, about {round(o['range2'] * o['price'] / 5) * 5:,.0f} pts. New, still being checked.")
     if ev: lines.append("Today: " + " · ".join(ev))
     if summ: lines.append(f"📰 {summ}\n(Summary of headlines by Gemini - context, not a signal.)")
     elif head: lines.append("📰 Overnight headlines (" + by + "-ranked, context only):\n" + "\n".join(head[:5]))
