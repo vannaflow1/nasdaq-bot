@@ -362,7 +362,11 @@ def brain_step(d, S, ts, text, qn, rng, nq, dry=False):
         f = brain.features(d, S, ts, _rank(text), qn, im, nxt, nqb, qb)
         print(json.dumps(f, indent=1)); print(brain.predict(f, float(nqb.close.iloc[-1]))); print(brain.recall(f))
         return
-    fc, journal = brain.evening(d, S, ts, _rank(text), qn, im, nxt, nq)
+    stale = None
+    if q.STAMP["t"]:                                  # live chain: a run delayed to the next morning must not write a different forecast
+        from tools import forecast_retry
+        stale = forecast_retry.late(pd.Timestamp(ts).date(), nxt, q.STAMP["t"], datetime.now().astimezone())
+    fc, journal = brain.evening(d, S, ts, _rank(text), qn, im, nxt, nq, stale)
     card = brain.scorecard()
     n_mem = sum(1 for _ in open(brain.MEM)) - 1
     q.push(fc[0].replace("🧠 ", ""), clip("\n".join(fc[1:] + ["", f"Memories: {n_mem:,} days"] + card)),

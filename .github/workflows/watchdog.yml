@@ -9,7 +9,7 @@ on:
       dry: { description: "dry run (print only, post nothing)", default: "yes" }
 permissions:
   contents: write
-  actions: read
+  actions: write                                   # write: may start forecast-retry.yml (below)
 concurrency:
   group: watchdog
   cancel-in-progress: false
@@ -24,5 +24,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+      # Second chance for a missing forecast (tools/forecast_retry.py). This job is started around the clock by the Cloudflare
+      # backstop, so it is the most reliable clock Volta has. Starts nothing when the row exists or the session has opened.
+      - if: always() && github.event.inputs.dry != 'yes'
+        run: |
+          if python3 tools/forecast_retry.py --gate | grep -qx "need=yes"; then gh workflow run forecast-retry.yml --ref main; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
       - if: always()
         run: for i in 1 2 3; do bash .github/actions_common.sh "watchdog" && break; sleep $((RANDOM % 20 + 5)); done

@@ -186,8 +186,8 @@ def scorecard():
 
 
 # ------------------------------------------------------------------ one evening
-def evening(d, S, ts, gex_rank, quintile, implied_move, next_day, nq_level):
-    """Returns (forecast_lines, journal_lines). Never raises."""
+def evening(d, S, ts, gex_rank, quintile, implied_move, next_day, nq_level, stale=None):
+    """Returns (forecast_lines, journal_lines). Never raises. `stale` = why no forecast may be written (late run), or None."""
     journal, fc = [], []
     try:
         nqb, qb = yahoo("NQ%3DF"), yahoo("QQQ")
@@ -208,6 +208,8 @@ def evening(d, S, ts, gex_rank, quintile, implied_move, next_day, nq_level):
     except Exception as e:
         journal.append(f"(grading issue: {type(e).__name__}: {e})")
     try:
+        if stale:
+            raise ValueError(stale)
         f = features(d, S, ts, gex_rank, quintile, implied_move, next_day, nqb, qb)
         ts_ = pd.Timestamp(ts).normalize()
         close = float(nqb.close[ts_]) if ts_ in nqb.index else None

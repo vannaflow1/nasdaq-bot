@@ -103,7 +103,11 @@ QUINTILE_NOTE = {
 }
 
 
+STAMP = {"t": None}                       # when CBOE issued the last downloaded chain (UTC text); None for an offline file
+
+
 def load_chain(path=None):
+    STAMP["t"] = None
     if path:
         raw = json.load(open(path))
     else:
@@ -112,6 +116,7 @@ def load_chain(path=None):
         body = cboe.download(URL, 120)
         print(f"  got {len(body)/1e6:.1f} MB via {cboe.LAST['via']}", flush=True)
         raw = json.loads(body)
+    STAMP["t"] = None if path else raw.get("timestamp")      # when CBOE issued this file (UTC); None for an offline file
     rows = raw["data"]["options"]
     d = pd.DataFrame(rows)
     # data date = date of the latest trade in the chain (NY time), so a run on
