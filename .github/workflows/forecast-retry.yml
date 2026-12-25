@@ -1,7 +1,8 @@
 name: forecast-retry
 # Second chance for tomorrow's forecast when the evening job failed or never ran (why and how: tools/forecast_retry.py).
-# Ends after a few seconds when the forecast exists. Never posts to Discord. Mostly started by watchdog.yml (hourly);
-# the times below are only a spare. From the saved history the closing chain is unchanged until at least 04:56 New York;
+# Ends after a few seconds when the forecast exists. Never posts to Discord.
+# Asks CBOE directly and accepts a refusal: no Cloudflare secrets here on purpose. CBOE has refused GitHub's servers since 20 Nov 2026,
+# so while that lasts this job will mostly end without a forecast. From the saved history the closing chain is unchanged until at least 04:56 New York;
 # the script itself refuses a chain that was republished, so an extra or delayed start cannot use different data.
 on:
   schedule:
@@ -35,8 +36,5 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - if: steps.gate.outputs.need == 'yes'
         run: pip install -q -r requirements.txt && python tools/forecast_retry.py
-        env:                                                   # CBOE fallback through Volta's worker (cboe.py); no Discord secrets here on purpose
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - if: steps.gate.outputs.need == 'yes'
         run: bash .github/actions_common.sh "forecast retry"
