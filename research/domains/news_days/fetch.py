@@ -7,7 +7,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "data"); CUT = "2021-12-31"
 FF = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip"
 FED = "https://www.federalreserve.gov/monetarypolicy/fomchistorical{}.htm"
-HEAD = re.compile(r"((?:January|February|March|April|May|June|July|August|September|October|November|December)[^<>]{0,60}?"
+HEAD = re.compile(r"((?:January|February|March|April|May|June|July|August|September|October|November|December|Jan/|Apr/|Jul/|Oct/)[^<>]{0,60}?"
                   r"(?:Meeting|Conference Calls?|\(unscheduled\)|\(cancelled\))[^<>]{0,40}?-\s*(\d{4}))")
 MON = {m: i + 1 for i, m in enumerate("January February March April May June July August September October November December".split())}
 MON.update({k[:3]: v for k, v in list(MON.items())})
@@ -33,7 +33,9 @@ def main():
             text = " ".join(text.split()); m = meeting(text, int(yy)) if int(yy) == y else None
             if m and text not in seen: seen.add(text); rows.append((m[0], m[1], text))
         time.sleep(1)
-    F = pd.DataFrame(rows, columns=["date", "scheduled", "heading"]).sort_values("date"); F.to_csv(os.path.join(OUT, "fomc.csv"), index=False)
+    F = pd.DataFrame(rows, columns=["date", "scheduled", "heading"]).sort_values("date").reset_index(drop=True)
+    d = pd.to_datetime(F.date); F.loc[(d.shift(-1) - d).dt.days.eq(1) & F.scheduled & F.scheduled.shift(-1, fill_value=False), "scheduled"] = False   # first of two meetings on consecutive days: no decision
+    F.to_csv(os.path.join(OUT, "fomc.csv"), index=False)
     z = zipfile.ZipFile(io.BytesIO(get(FF))); raw = z.read(z.namelist()[0]).decode("latin-1").splitlines()
     r = [l.split(",") for l in raw if re.match(r"^\s*\d{8}\s*,", l)]; R = pd.DataFrame({"date": [x[0].strip() for x in r], "mkt_rf": [float(x[1]) for x in r]})
     R["date"] = pd.to_datetime(R.date).dt.strftime("%Y-%m-%d"); R = R[(R.date >= "1990-01-01") & (R.date <= CUT)]

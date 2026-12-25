@@ -47,3 +47,7 @@ Larger p of HAC and block bootstrap. One run. Extra looks are labelled explorato
 ## Disclosure before registering
 In the dry run with made-up stock returns and made-up Fed days, N3 ran on the real yields and real jobs dates (result: +0.07 bp,
 p 0.58). So N3 is partly seen. Nothing in the design was changed after that. N1, N2, L1 and L2 were not seen.
+
+## Correction to the calendar, before any return was looked at
+The first download missed three meetings with short headings ("Jan/Feb 31-1") and counted 15 Sep 2003, a separate meeting without a
+statement on the day before the decision. Both fixed: every year now has 8 scheduled meetings (2020: 7, one was cancelled).
