@@ -35,6 +35,15 @@ class SimCheck(unittest.TestCase):
     def test_history_tests_and_other_accounts_do_not_count(self):
         for a in ("history", "Playback101", "LTF12345"): self.assertIsNone(self.run_with(self.V, account=a)[1])
 
+    def test_quiet_days_count_only_when_the_log_shows_the_script_ran(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = os.path.join(t, "l.txt"); quiet = next(d for d in self.ready if d not in set(self.V.session)) if set(self.ready) - set(self.V.session) else None
+            busy = self.V.session.iloc[0]; days = [d for d in (quiet, busy) if d]
+            open(p, "w").write("".join(f"{d} 16:00:01  Sim101  Volta {d} 09:00 CT check: close 1.00, band 0.90 .. 1.10 -> inside, no trade\n" for d in days) + "x  LTF123  Volta 2026-11-06 09:00 CT check: close 1\n")
+            ran = C.running_days(p); self.assertEqual(ran, set(days)); none = self.V.iloc[:0][["session", "minute", "side", "R"]]
+            out, r = C.report("F13", none, self.V, self.V1, self.ready, ran=ran)
+            self.assertEqual(r["clean"], 1 if quiet else 0); self.assertFalse(r["passed"]); self.assertIn("missing in NinjaTrader", "\n".join(out))   # it ran on the busy day but traded nothing
+
     def test_exported_bars_find_their_time_zone(self):
         b = self.bars[(self.bars.ts >= "2026-12-08") & (self.bars.ts < "2026-12-12")]
         for shift in (6 * 60 + 1, 7 * 60 + 1, 1):                                                    # UTC, Luxembourg, Chicago; stamped at the bar's close; another contract = other price level

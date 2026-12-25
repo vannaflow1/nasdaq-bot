@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Compiled against hand-written stand-ins for NinjaTrader (`test/`) | yes |
+| Compiled against the real NinjaTrader 8.1.9 program files (outside NinjaTrader) | yes |
 | Same trades as Volta's Python simulation on the archive bars (5 Nov - 23 Dec 2026) | yes: F10 29 of 29, F13 62 of 62 |
-| Compiled inside the real NinjaTrader | **not yet** |
+| Compiled with F5 inside NinjaTrader | **not yet** |
 | Traded one single SIM day | **not yet** |
 
 **Simulation account only.** The script refuses every account that is not `Sim101` (or `Sim102`...) or `Playback101`, and it always
@@ -44,7 +44,7 @@ expiring contract; an unknown open position in the account; restart while a trad
 
 Every closed trade goes to `Dokumente\NinjaTrader 8\volta_sim_trades.csv`. `R_after_costs` uses Volta's own cost (0.25 points per
 trade), so it can be compared directly with Volta's R. Target of the frozen rule: 20 sessions, within 0.05R per trade.
-**The grader does this for you:** send `volta_sim_trades.csv` to Claude, or run `python tools/sim_check.py volta_sim_trades.csv`
+**The grader does this for you:** send `volta_sim_trades.csv` and `volta_sim_log_F10.txt` (same folder) to Claude, or run `python tools/sim_check.py volta_sim_trades.csv`
 (with `--bars` and an export of NinjaTrader's 1-minute bars for the fair version). It lists every missing, extra or different trade.
 Differences that are **not** execution errors, so check them first:
 

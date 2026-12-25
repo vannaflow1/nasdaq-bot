@@ -4,7 +4,12 @@ How the numbers work: the first number changes when Volta's purpose changes (3 -
 added or repaired (4.0 -> 4.1). Daily data updates get no version. Versions before 4.0 were numbered afterwards, on
 25 Dec 2026, from the project notes.
 
-## 4.5 - Grader (25 Dec 2026) - current
+## 4.6 - SIM script on the PC (25 Dec 2026) - current
+- The NinjaTrader script compiles against the real NinjaTrader 8.1.9 files and now writes a log, so days without a trade can be
+  counted by the grader as well. Still to do inside NinjaTrader: compile with F5 and add it to a chart.
+- No proven edge.
+
+## 4.5 - Grader (25 Dec 2026)
 - New: `tools/sim_check.py` grades the NinjaTrader simulation trades against Volta and counts the 20 sessions the frozen rule asks for.
 - Fixed: no second evening recap on US holidays; crashes in four evening steps are reported instead of hidden; one failed macro
   download no longer deletes that column's history.

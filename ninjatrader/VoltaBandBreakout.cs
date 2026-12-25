@@ -1,7 +1,7 @@
 // VoltaBandBreakout.cs - NinjaTrader 8 strategy: Volta's noise-band breakout (F10 forward variant 43, F13 forward variant 2).
 //
-// STATUS (25 Dec 2026): compiles against hand-written stand-ins for NinjaTrader (ninjatrader/test/) and makes the same trades
-// as Volta's Python simulation there. It has NOT been compiled or run inside NinjaTrader yet.
+// STATUS (25 Dec 2026): compiles against the real NinjaTrader 8.1.9 files and makes the same trades as Volta's Python
+// simulation in a test harness (ninjatrader/test/). It has NOT run inside NinjaTrader yet.
 // SIMULATION ACCOUNTS ONLY: it refuses every account that is not Sim101-style or Playback101. 1 MNQ, fixed.
 //
 // What it does (plain words) - at fixed check times between 09:00 and 14:30 Chicago, while flat:
@@ -365,9 +365,9 @@ namespace NinjaTrader.NinjaScript.Strategies
             else if (State == State.Realtime)
             {
                 try { if (File.Exists(StatePath())) engine.RestoreState(File.ReadAllText(StatePath())); }
-                catch (Exception e) { Print("Volta: saved day state not readable: " + e.Message); }
+                catch (Exception e) { Say("Volta: saved day state not readable: " + e.Message); }
                 string why = SetupProblem();
-                Print(why == "" ? "Volta " + Variant + " is ready on " + Account.Name + ", 1 MNQ, " + engine.HistorySessions + " past sessions loaded."
+                Say(why == "" ? "Volta " + Variant + " is ready on " + Account.Name + ", 1 MNQ, " + engine.HistorySessions + " past sessions loaded."
                                 : "Volta will NOT trade: " + why);
                 if (why != "") Log("Volta will NOT trade: " + why, LogLevel.Alert);
             }
@@ -411,7 +411,7 @@ namespace NinjaTrader.NinjaScript.Strategies
             // the engine must know today's date before a forecast can be accepted: on the first bar of a day it is loaded one bar later
             if (live && ct.Date == engine.Day) LoadForecast(ct, m);
             VoltaExecution.VoltaDecision d = engine.OnBar(ct, Open[0], Close[0], inPosition, live, block);
-            if (d.Note != "" && !(d.Action == VoltaExecution.VoltaAction.Flatten && exitSent)) Print("Volta " + d.Note);
+            if (d.Note != "" && !(d.Action == VoltaExecution.VoltaAction.Flatten && exitSent)) Say("Volta " + d.Note);
 
             if (d.Action == VoltaExecution.VoltaAction.Flatten) SendTimeExit();
             else if (d.Action == VoltaExecution.VoltaAction.Enter) SendEntry(ct, d);
@@ -425,7 +425,7 @@ namespace NinjaTrader.NinjaScript.Strategies
             SetStopLoss(name, CalculationMode.Ticks, d.StopTicks, false);
             SetProfitTarget(name, CalculationMode.Ticks, d.TargetTicks);
             Order o = d.Side == 1 ? EnterLong(Contracts, name) : EnterShort(Contracts, name);
-            if (o == null) { engine.EntryFailed(); SaveDay(); Print("Volta: NinjaTrader ignored the entry order - trade missed."); }
+            if (o == null) { engine.EntryFailed(); SaveDay(); Say("Volta: NinjaTrader ignored the entry order - trade missed."); }
         }
 
         private void SendTimeExit()
@@ -485,7 +485,7 @@ namespace NinjaTrader.NinjaScript.Strategies
             string why;
             try { why = engine.ReadForecast(DownloadInputs()); }
             catch (Exception e) { why = "download failed (" + e.Message + ")"; }
-            Print(why == "" ? "Volta: forecast for today loaded." : "Volta: " + why + " - no trades until this is solved.");
+            Say(why == "" ? "Volta: forecast for today loaded." : "Volta: " + why + " - no trades until this is solved.");
         }
 
         protected virtual string DownloadInputs()
@@ -503,7 +503,7 @@ namespace NinjaTrader.NinjaScript.Strategies
                                               OrderState orderState, DateTime time, ErrorCode error, string comment)
         {
             if (order == null || (orderState != OrderState.Rejected && orderState != OrderState.Cancelled)) return;
-            if ((order.Name == LongName || order.Name == ShortName) && filled == 0) { engine.EntryFailed(); SaveDay(); Print("Volta: entry order " + orderState + " " + comment); }
+            if ((order.Name == LongName || order.Name == ShortName) && filled == 0) { engine.EntryFailed(); SaveDay(); Say("Volta: entry order " + orderState + " " + comment); }
             else if (order.Name == "VoltaTimeExit") exitSent = false;    // try again on the next bar
         }
 
@@ -519,13 +519,23 @@ namespace NinjaTrader.NinjaScript.Strategies
 
         // ---- files in Documents\NinjaTrader 8 --------------------------------------------------------------------------
 
+        // Output window and, in real time, a file: shows later that the script was running on days without a trade.
+        private void Say(string text)
+        {
+            Print(text);
+            if (State != State.Realtime) return;
+            try { File.AppendAllText(Path.Combine(NinjaTrader.Core.Globals.UserDataDir, "volta_sim_log_" + Variant + ".txt"),
+                                     DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) + "  " + (Account == null ? "none" : Account.Name) + "  " + text + "\r\n"); }
+            catch (Exception e) { Print("Volta: log file: " + e.Message); }
+        }
+
         private string StatePath() { return Path.Combine(NinjaTrader.Core.Globals.UserDataDir, "volta_state_" + (Account == null ? "none" : Account.Name) + "_" + Variant + ".txt"); }
 
         private void SaveDay()
         {
             if (State != State.Realtime) return;
             try { File.WriteAllText(StatePath(), engine.SaveState()); }
-            catch (Exception e) { Print("Volta: day state not saved: " + e.Message); }
+            catch (Exception e) { Say("Volta: day state not saved: " + e.Message); }
         }
 
         private void LogTrade(VoltaExecution.VoltaTrade t)
@@ -533,14 +543,14 @@ namespace NinjaTrader.NinjaScript.Strategies
             string line = string.Format(CultureInfo.InvariantCulture, "{0:yyyy-MM-dd},{1},{2},{0:HH:mm:ss},{3:HH:mm:ss},{4},{5},{6:F2},{7:F2},{8},{9:F2},{10:F4}",
                 t.EntryTime, State == State.Realtime ? Account.Name : "history", Variant, t.ExitTime, t.Side == 1 ? "LONG" : "SHORT", t.Contracts,
                 t.Entry, t.Exit, t.StopTicks, t.GrossPoints, t.NetR);
-            Print("Volta trade closed: " + line);
+            Say("Volta trade closed: " + line);
             try
             {
                 string path = Path.Combine(NinjaTrader.Core.Globals.UserDataDir, "volta_sim_trades.csv");
                 if (!File.Exists(path)) File.AppendAllText(path, "session,account,variant,entry_time_ct,exit_time_ct,side,contracts,entry,exit,stop_ticks,points_gross,R_after_costs\r\n");
                 File.AppendAllText(path, line + "\r\n");
             }
-            catch (Exception e) { Print("Volta: trade log failed: " + e.Message); }
+            catch (Exception e) { Say("Volta: trade log failed: " + e.Message); }
         }
 
         #region Settings

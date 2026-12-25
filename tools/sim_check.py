@@ -2,6 +2,7 @@
 
   python tools/sim_check.py volta_sim_trades.csv                       compare on Volta's archive bars
   python tools/sim_check.py volta_sim_trades.csv --bars "MNQ 03-27.Last.txt"   fairer: rerun Volta on the bars NinjaTrader itself saw
+  A volta_sim_log_F10.txt / _F13.txt in the same folder is read too: days on which the script ran but nothing was traded then count.
   ... --off 2026-12-30,2027-01-04                                      days the PC was off (not counted, not blamed)
 
 Two columns, both always shown:
@@ -73,11 +74,21 @@ def read_log(path, fid):
     t = pd.to_datetime(d.entry_time_ct, format="%H:%M:%S"); return pd.DataFrame({"session": d.session, "minute": t.dt.hour * 60 + t.dt.minute, "side": np.where(d.side == "LONG", 1, -1), "R": d.R_after_costs})
 
 
-def report(fid, sim, V, V1, ready, off=()):
-    if not len(sim): return [f"{fid}: no SIM trades in the file."], None
-    last = max(sim.session); days = [d for d in ready if min(sim.session) <= d <= last and d not in off]; T = compare(sim, V, V1, sorted(set(days) | set(sim.session)))
-    ok = T.assign(good=(T.status == "match") & (T.gap <= LIMIT)).groupby("session").good.all(); unknown = sorted(set(sim.session) - set(ready)); clean = int(ok.sum()); m = T[T.status == "match"]
-    out = [f"{fid}: {clean} clean sessions of {NEED} needed ({len(ok)} with trades, {min(sim.session)} to {last})",
+def running_days(path):
+    """Days on which the script made at least one check on a SIM account (from volta_sim_log_F10.txt / _F13.txt)."""
+    import re
+    with open(path, encoding="utf-8", errors="replace") as f:
+        return {m.group(1) for m in (re.search(r"  Sim\d{3}  Volta (\d{4}-\d{2}-\d{2}) \d{2}:\d{2} CT check: close", l) for l in f) if m}
+
+
+def report(fid, sim, V, V1, ready, off=(), ran=None):
+    ran = {d for d in (ran or ()) if d not in off}; seen = sorted(set(sim.session) | ran)
+    if not seen: return [f"{fid}: no SIM trades in the file."], None
+    days = [d for d in ready if (d in seen if ran else seen[0] <= d <= seen[-1]) and d not in off]; T = compare(sim, V, V1, sorted(set(days) | set(sim.session)))
+    ok = T.assign(good=(T.status == "match") & (T.gap <= LIMIT)).groupby("session").good.all()
+    if ran: ok = pd.concat([ok, pd.Series(True, index=[d for d in days if d not in ok.index], dtype=bool)]).astype(bool)      # ran, and neither side traded: agrees
+    unknown = sorted(set(sim.session) - set(ready)); clean = int(ok.sum()); m = T[T.status == "match"]
+    out = [f"{fid}: {clean} clean sessions of {NEED} needed ({len(ok)} checked, {seen[0]} to {seen[-1]})",
            f"  trades: {len(m)} match, {(T.status == 'missing in NinjaTrader').sum()} missing, {(T.status == 'extra in NinjaTrader').sum()} extra"]
     if len(m): out.append(f"  gap per matching trade: mean {m.gap.mean():.3f}R, largest {m.gap.max():.3f}R (limit {LIMIT}); with 1 tick of slippage: largest {m.gap_1tick.max():.3f}R")
     for r in T[(T.status != "match") | (T.gap > LIMIT)].itertuples():
@@ -85,7 +96,7 @@ def report(fid, sim, V, V1, ready, off=()):
         out.append(f"  {r.session} {r.minute // 60:02d}:{r.minute % 60:02d} CT {'LONG' if r.side == 1 else 'SHORT'}: {r.status}{why}")
     if unknown: out.append(f"  not comparable (Volta has no data or no forecast): {', '.join(unknown)}")
     quiet = [d for d in days if d not in set(T.session)]
-    if quiet: out.append(f"  {len(quiet)} days without a trade on either side are not counted: the log cannot show whether the script was running.")
+    if quiet and not ran: out.append(f"  {len(quiet)} days without a trade on either side are not counted: the log cannot show whether the script was running.")
     return out, {"clean": clean, "passed": clean >= NEED and bool(ok.all())}
 
 
@@ -94,8 +105,8 @@ def main(a):
     off = a[a.index("--off") + 1].split(",") if "--off" in a else []; ref = archive(); bars = read_export(a[a.index("--bars") + 1], ref) if "--bars" in a else ref
     print("Bars: " + ("NinjaTrader's own" if "--bars" in a else "Volta's archive (Yahoo). A close right at the band can differ from NinjaTrader's feed."))
     for fid in ("F10", "F13"):
-        sim = read_log(a[0], fid)
-        if len(sim): print("\n".join(report(fid, sim, *(lambda x, y: (x[0], y[0], x[1]))(volta(fid, bars), volta(fid, bars, harsh=False)), off)[0]))
+        sim = read_log(a[0], fid); log = os.path.join(os.path.dirname(os.path.abspath(a[0])), f"volta_sim_log_{fid}.txt"); ran = running_days(log) if os.path.exists(log) else None
+        if len(sim) or ran: print("\n".join(report(fid, sim, *(lambda x, y: (x[0], y[0], x[1]))(volta(fid, bars), volta(fid, bars, harsh=False)), off, ran)[0]))
         else: print(f"{fid}: no SIM trades in the file.")
 
 
