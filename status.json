@@ -96,8 +96,11 @@
   "No FOMC, CPI or jobs report on Fri 25 Dec."
  ],
  "learning": [
-  "LEARNING: 396 papers read (65 more skipped as not relevant enough), 174 ideas tested on my memory, 2 promising.",
+  "LEARNING: 397 papers read (65 more skipped as not relevant enough), 175 ideas tested on my memory, 2 promising.",
   "",
+  "\u2022 The 0DTE Conundrum: Modeling Intraday Liquidity Distortions and Delta-Neutral Hedging Cascades in Same-Day Exp (\u2605\u2605\u2605\u2605\u2606)",
+  "  Zero\u2011day\u2011to\u2011expiry (0DTE) options create massive, nonlinear gamma and speed near expiration, breaking the usual assumptions of continuous price dynamics and linear market depth. Dense open interest in 0DTE contracts forc",
+  "  tested: NOT CONFIRMED on my data: range-forecast miss 0.557% -> 0.557% (-0.0%), better in 3/8 unseen years",
   "\u2022 Price Discovery and Information Asymmetry in Equity and Commodity Futures Options Markets (\u2605\u2605\u2605\u2605\u2606)",
   "  The dissertation finds that options markets often show abnormal IV spreads and skew days before known news events, and that in many commodity markets options lead futures in incorporating new information, especially when",
   "  tested: NOT TESTABLE (fewer than 100 signal days)",
@@ -113,10 +116,7 @@
   "\u2022 Calibrating Local Rough Volatility Models: A Lifted Optimal-Transport Formulation Solved by Neural Operators (\u2605\u2605\u2605\u2606\u2606)",
   "  The paper proposes a fast, repeatable calibration method for local stochastic volatility models that incorporate rough volatility (e.g., rough Heston). By approximating the fractional variance kernel with a small number ",
   "  tested: NOT CONFIRMED on my data: range-forecast miss 0.542% -> 0.542% (-0.0%), better in 4/9 unseen years",
-  "\u2022 Forecasting Realized Volatility from Option Prices: A Structural Approach (\u2605\u2605\u2605\u2605\u2606)",
-  "  Incorporating risk\u2011preferences into option\u2011implied vol (e.g., adjusting the VIX for skew and risk\u2011aversion) yields a forecast of realized S&P 500 volatility that outperforms the raw VIX and many standard time\u2011series mode",
-  "  tested: NOT CONFIRMED on my data: 688 signal days, hit 58.6% (always-long 58.6%), strategy +4.2 bps/day vs +2.3 for the same average exposure held constantly -> timing ",
-  "This week's tests: 26 run - 0 promising, 17 not confirmed, 1 don't fit my data, 8 translation failures",
+  "This week's tests: 27 run - 0 promising, 18 not confirmed, 1 don't fit my data, 8 translation failures",
   "",
   "0 papers waiting in my queue."
  ],
