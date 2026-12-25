@@ -22,7 +22,10 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -q -r requirements.txt
-      - run: python nasdaq_bot.py --evening
+      - id: gate                                       # US holiday and the last session already done: do not post the same recap twice
+        run: python tools/forecast_retry.py --evening | tee -a "$GITHUB_OUTPUT"
+      - if: steps.gate.outputs.skip != 'yes'
+        run: python nasdaq_bot.py --evening
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           DISCORD_WEBHOOK_BRAIN: ${{ secrets.DISCORD_WEBHOOK_BRAIN }}

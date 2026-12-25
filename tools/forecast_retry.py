@@ -75,6 +75,13 @@ def need(now, path=PREDS):
     return t, f"forecast for {t[1]} (from the {t[0]} close) is MISSING"
 
 
+def holiday_repeat(now, path=PREDS):
+    """True on a US holiday when the last session was already done: the evening job would only post the same recap again."""
+    s = now.astimezone(NY).date()
+    if s.weekday() > 4 or trading(s): return False
+    last = step(s, -1); return has_row(last, step(last, 1), path)
+
+
 def stamp_ny(stamp):
     """CBOE's file stamp ('2026-12-25 01:04:50', UTC) as New York time, or None if unreadable."""
     try: return datetime.fromisoformat(str(stamp)[:19]).replace(tzinfo=timezone.utc).astimezone(NY)
@@ -122,6 +129,7 @@ def make(s, nxt, raw):
 
 
 def main():
+    if "--evening" in sys.argv: print("skip=" + ("yes" if holiday_repeat(datetime.now(timezone.utc)) else "no")); return 0
     t, why = need(datetime.now(timezone.utc)); print(why, file=sys.stderr)
     if "--gate" in sys.argv: print("need=" + ("yes" if t else "no")); return 0
     if not t: return 0

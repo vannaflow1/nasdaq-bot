@@ -87,6 +87,16 @@ class Gate(unittest.TestCase):
             if R.trading(d.date()): self.assertEqual(R.step(d.date(), 1), (d + analyst.TRADING_DAY).date())
 
 
+class HolidayRepeat(unittest.TestCase):
+    def test_only_a_holiday_with_a_finished_last_session_is_skipped(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = os.path.join(t, "p.csv"); open(p, "w").write('date,next_date,feat\n2026-12-24,2026-12-28,"{""l_bot"": -5.4}"\n')
+            self.assertTrue(R.holiday_repeat(ny(2026, 12, 25, 16, 40), p))                    # Christmas, forecast there: same recap again
+            self.assertFalse(R.holiday_repeat(ny(2026, 12, 24, 16, 40), p)); self.assertFalse(R.holiday_repeat(ny(2026, 12, 28, 16, 40), p))
+            self.assertFalse(R.holiday_repeat(ny(2026, 12, 26, 16, 40), p))
+            open(p, "w").write("date,next_date,feat\n"); self.assertFalse(R.holiday_repeat(ny(2026, 12, 25, 16, 40), p))   # forecast missing: run
+
+
 class Make(unittest.TestCase):
     """Runs the real calculation on copies of the state files."""
     def setUp(self):
