@@ -74,3 +74,13 @@ passing the data on. Removed in v4.3; a test now blocks it. The same evening it 
 ## Check, 2026-12-25: prices for insider purchases (no version, no test registered)
 One promising free source found (SEC fails-to-deliver files), but its coverage could not be measured: the SEC blocks GitHub's shared
 servers. Details and paid options: `domains/insiders/PRICES.md`. Domain stays on hold.
+
+## Round 5, 2026-12-25 (v4.4): making the parts that work usable
+No new hypothesis tested, no error budget spent.
+- RV1 range forecast (passed its frozen test on 14 Dec) is live as `range2.py`. First comparison with the live brain on 23 past days: closer on 11,
+  so nothing to conclude yet. Only forecasts written before the open count from now on.
+- SIM script rebuilt and compared trade by trade with `simulate_day` on 5 Nov - 23 Dec: `bash ninjatrader/test/run.sh`.
+- Short-vol re-check: `domains/short_vol/NOTE.md`.
+- Open: the frozen eval rule wants every SIM trade within 0.05R. Volta charges stops 1-8 ticks of slippage, so on quiet days a correct
+  script can miss that without any fault. Compare on NinjaTrader's own bars before judging. The rule itself is not changed.
+- Open: Cboe refuses GitHub's servers; the evening download works only through Volta's relay. A licensed source or Cboe's consent is needed.

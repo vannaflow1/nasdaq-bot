@@ -4,7 +4,19 @@ How the numbers work: the first number changes when Volta's purpose changes (3 -
 added or repaired (4.0 -> 4.1). Daily data updates get no version. Versions before 4.0 were numbered afterwards, on
 25 Dec 2026, from the project notes.
 
-## 4.3 - Industries (25 Dec 2026) - current
+## 4.4 - Ready to be checked (25 Dec 2026) - current
+- New: second opinion on the size of the next day (`range2.py`). On 2022-25, years it had not seen, it missed by 4.5% less than the same
+  model without its new block. Size only, not direction. It is graded next to the brain; the forward tests keep the old input.
+- New: the NinjaTrader script for the simulation account was rebuilt. In a test outside NinjaTrader it makes the same trades as Volta
+  (F10 29 of 29, F13 62 of 62). It refuses every account that is not a simulation account. Not yet run inside NinjaTrader.
+- New: a second try for a missing evening forecast. It asks Cboe directly only, and Cboe currently refuses GitHub's servers, so it will
+  rarely help for now.
+- Fixed: jobs the forward tests need can no longer be cancelled by other waiting jobs (the cause of the missed 12 Nov). A failed macro
+  download is now reported. Six frequent jobs load 52 MB instead of 723 MB.
+- Checked: selling options on calm days looks good on old data, but there is no clean data left to confirm it. Paper only.
+- No proven edge.
+
+## 4.3 - Industries (25 Dec 2026)
 - New: study of industries that react late. Industry momentum earned 13% a year in 1963-1995 (known effect, reproduced) and 1.6% after
   costs in 1999-2021, too little to tell from luck. Two related ideas failed as well. No trade.
 - Fixed: raw data that its source does not allow to be shared was removed from the repo; a test now prevents it.
