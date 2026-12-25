@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: state
+  group: bar-archive   # own group: prices of the forward tests; a waiting run in the shared group is cancelled by a newer one (evening, 11 Nov 2026)
   cancel-in-progress: false
 jobs:
   archive:

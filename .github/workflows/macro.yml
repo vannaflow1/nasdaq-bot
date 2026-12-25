@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: state
+  group: macro   # own group: feeds the forward tests; a waiting run in the shared group is cancelled by a newer one (evening, 11 Nov 2026)
   cancel-in-progress: false
 env:                                                   # CBOE fallback through Volta's worker (cboe.py)
   CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -23,8 +23,10 @@ jobs:
           cache: pip
       - run: pip install -q -r requirements.txt
       - run: |
-          python fetch_macro.py 2>&1 | tail -30 > knowledge/macro.log
+          set -o pipefail                                    # without it a crash of fetch_macro.py still showed as a green run
+          ok=0; python fetch_macro.py 2>&1 | tail -30 > knowledge/macro.log || ok=1
           python spx_collect.py 2>&1 | tail -20 > knowledge/spx.log || true
+          exit $ok
         env:
           PYTHONUNBUFFERED: "1"
       - if: always()
