@@ -1,58 +1,80 @@
-# SIM execution path (NinjaTrader 8) - DRAFT
+# SIM execution path (NinjaTrader 8)
 
-**Status: draft, never compiled, never run.** It was written on 15 Nov 2026 without access to NinjaTrader, from the
-exact rules Volta's backtest uses. Treat the first import as a debugging session, not as a launch.
-**SIM account only. Never the funded account** (frozen eval rule: "never on the manually traded funded account").
+**Status, 25 Dec 2026 - honest version**
 
-## Why this exists
+| | |
+|---|---|
+| Compiled against hand-written stand-ins for NinjaTrader (`test/`) | yes |
+| Same trades as Volta's Python simulation on the archive bars (5 Nov - 23 Dec 2026) | yes: F10 29 of 29, F13 62 of 62 |
+| Compiled inside the real NinjaTrader | **not yet** |
+| Traded one single SIM day | **not yet** |
 
-Volta's frozen eval rule (`knowledge/frozen/eval_rule.json`) says no evaluation may be started before
-1. the automated order path ran in a SIM account for at least 20 sessions, with fills within 0.05R per trade of Volta's
-   own simulation, and
-2. there are at least 60 clean forward trades.
+**Simulation account only.** The script refuses every account that is not `Sim101` (or `Sim102`...) or `Playback101`, and it always
+trades exactly 1 MNQ. Never the funded account (frozen rule).
 
-Until 15 Nov nothing existed for point 1. This folder is the first attempt: a NinjaTrader strategy that places the same
-trades Volta's forward test simulates. It does not make the edge bigger. At the current belief (+0.03R per trade) an
-account is worth roughly $30 a month, so this is about being ready and learning, not about income.
+## Setup (German names as in NinjaTrader's German help, English in brackets)
 
-## What you need
+1. Copy `VoltaBandBreakout.cs` into `Dokumente\NinjaTrader 8\bin\Custom\Strategies`.
+2. NinjaTrader: **Neu > NinjaScript Editor** (New > NinjaScript Editor). Open `VoltaBandBreakout` in the list and press **F5**.
+   If red lines appear at the bottom: stop, copy them all, send them to Claude.
+3. Open a **MNQ** chart, the current contract (not NQ). Right-click it > **Datenreihe** (Data Series): **Typ** Minute, **Wert** 1,
+   **Laden von Daten basierend auf** (Load data based on): days, **Tage zurück** (Days back) **40**.
+4. Right-click the chart > **Strategien** (Strategies). Pick `VoltaBandBreakout`, press **Hinzufügen** (Add).
+   **Konto** (Account): **Sim101**. Variant: F10. Leave the two "tests only" settings alone. **Aktiviert** (Enabled): on. OK.
+5. Open **Neu > NinjaScript Ausgabe** (NinjaScript Output). It must say `Volta F10 is ready on Sim101, 1 MNQ, 14 past sessions loaded.`
+   "Volta will NOT trade: ..." gives the reason in plain words.
 
-- A Windows PC with NinjaTrader 8 (free for SIM) that is on and connected from 15:30 to 22:00 Luxembourg time on
-  trading days (one hour earlier, 14:30 to 21:00, in the weeks the US and Europe clocks differ).
-- A data connection that gives MNQ 1-minute bars (the SIM/demo feed is enough to start).
-- Nothing paid. No card.
+Every trading day: PC on, NinjaTrader connected, strategy enabled **before 15:30 Luxembourg time, until 22:00** (14:30 to 21:00 while
+only the US has changed its clocks: 14-27 March 2027). The script converts the time zones itself; do not change NinjaTrader's.
+The PC clock must be set automatically (more than 20 seconds off = no trades).
 
-## Steps
+F13 needs its **own** simulation account (`Sim102`); a second Volta strategy on the same account refuses to trade.
+When the contract expires (the week of the third Friday of March, June, September, December) the script stops: open a chart of the
+next contract and add the strategy there.
 
-1. NinjaTrader: `New > NinjaScript Editor`, right-click `Strategies > New Strategy`, name it `VoltaBandBreakout`,
-   finish the wizard, then replace everything in the editor with the contents of `VoltaBandBreakout.cs` and press F5.
-   If it shows errors, copy them to Claude with the file - they are expected on a first, never-compiled draft.
-2. Open a chart: MNQ (current contract), 1 minute, **Days to load: 25 or more**.
-3. Right-click the chart: `Strategies > VoltaBandBreakout`. Account: **Sim101**. Leave the settings at their
-   defaults (that is F10's frozen variant #43). Enable it.
-4. Open `New > NinjaScript Output`. You should see one line per hourly check, like
-   `10:00 CT check: close 28412.25, band 28301.10 .. 28479.90 -> inside, no trade`.
+## When it does not trade, on purpose
 
-## How it gets its stop
+No forecast for today, or one that is old, unreadable or outside 0.2%-6% of price; not a SIM account; US holiday or half day;
+fewer than 14 full past sessions or a hole in them; 08:30 Chicago bar missing; bar older than 20 seconds (reconnect);
+expiring contract; an unknown open position in the account; restart while a trade was open (that day is over).
 
-The stop is 0.2 x the day's expected range. That expected range is Volta's own evening forecast, and the frozen rule says
-a day without it does not trade. Every evening Volta now writes it to `knowledge/sim_inputs.json`
-(`tools/sim_inputs.py`), and the script downloads that small public file at the first check of the day. If the file is
-missing, old, or looks wrong, the script prints why and does not trade that day.
+**If you switch NinjaTrader off while a trade is open:** NinjaTrader cancels the stop but may keep the position. Close it by hand.
 
-## Checking it against Volta (the actual point)
+## Checking it against Volta
 
-Every closed trade is appended to `Documents\NinjaTrader 8\volta_sim_trades.csv`
-(entry/exit time in Chicago time, side, prices, stop size, result in R).
-Volta's own simulated trades for the same days are in the forward-test numbers (`/scoreboard`, `families.json`).
-For each session compare: same number of trades, same side, entry within a minute, result within 0.05R.
-Twenty sessions that match = the first precondition of the eval rule is met. If they do not match, the difference is
-the finding - send both logs to Claude before changing anything.
+Every closed trade goes to `Dokumente\NinjaTrader 8\volta_sim_trades.csv`. `R_after_costs` uses Volta's own cost (0.25 points per
+trade), so it can be compared directly with Volta's R. Target of the frozen rule: 20 sessions, within 0.05R per trade.
+Differences that are **not** execution errors, so check them first:
 
-## Known differences to expect
+- **Stops on wild days.** Volta charges a stopped trade 1 to 8 extra ticks (news and fast days, known only after the close); a SIM stop usually
+  pays about 1. One tick is 0.6% of R or less at the stops of Nov-Dec 2026, but about 1.1% at the stop published for 28 Dec (about 23
+  points). On such a day the model alone can exceed 0.05R.
+- **Bad price days.** Volta's forward test drops days with wrong prices (30 Oct and 14 Dec 2026) from its trades *and* from the 14-session
+  band; NinjaTrader has correct prices and keeps them. That alone changes several of Volta's own trades on other days
+  (for example 15 and 23 Dec). A fair comparison runs Volta's simulation on NinjaTrader's own bars
+  (**Werkzeuge > Historische Daten**, Tools > Historical Data, can export them).
+- **Different bars.** Volta uses Yahoo's NQ bars, NinjaTrader its own MNQ feed. A close right at the band can fall on either side.
 
-- Volta's backtest is deliberately pessimistic (entry one tick worse, stop wins when stop and target are hit in the same
-  bar, target needs one tick through). Real SIM fills will often be slightly better. That is fine within 0.05R.
-- If the PC, NinjaTrader or the internet is off during a check, that trade is simply missed.
-- F13 (the quick-target variant) is the same script with other settings; they are listed at the top of the `.cs` file.
-  F10, F12 and F13 share their entries, so running two of them is not diversification.
+## Rules, script against simulation
+
+| Rule | Simulation (`strategy_lab.simulate_day`) | Script |
+|---|---|---|
+| Check | bar t, uses the close of bar t-1 | the same bar: NinjaTrader stamps it with its closing time |
+| Clock | Chicago | chart time -> Chicago, summer time included |
+| Band | open x (1 +- 1.2 x mean of abs(close/open - 1), same minute, last 14 sessions, today excluded) | same |
+| A session counts with | 300+ cash minutes (and enough overnight bars) | 300+ cash minutes |
+| Entry | next bar's open + 1 tick | market order right after the bar closes |
+| Stop / target | from the entry price, rounded to the tick (half to even), at least 8 ticks | same, set in ticks from the real fill |
+| Target fill | price must trade 1 tick through, never in the entry minute | as the platform fills it |
+| Exit | open of the 14:59 bar | market order when the bar before it closes |
+| Again after | F10: only a loss, max 3. F13: always, max 4 | same; a failed entry order counts as an attempt |
+| Forecast | full precision | 6 digits (no measurable effect) |
+| Forecast below 0.2% | trades | does not trade (8 of 2,907 past sessions) |
+| Restart, disconnect | do not exist | see above |
+
+## The test
+
+    bash ninjatrader/test/run.sh
+
+Compiles the script, replays the archive bars through it, compares every trade with Python and tries to break each guard.
+It cannot show whether the stand-ins (`test/NinjaTraderStubs.cs`, uncertain signatures are marked "memory") match the real NinjaTrader.
