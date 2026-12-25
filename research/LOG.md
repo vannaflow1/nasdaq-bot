@@ -70,3 +70,7 @@ Four tests registered before the data was downloaded, run once. Design: `domains
 
 **Data mistake, corrected:** in v4.2 a file with daily returns from the Kenneth French library was committed, although its terms forbid
 passing the data on. Removed in v4.3; a test now blocks it. The same evening it was also removed from the git history (only the last 17 commits got new ids; no content changed).
+
+## Check, 2026-12-25: prices for insider purchases (no version, no test registered)
+One promising free source found (SEC fails-to-deliver files), but its coverage could not be measured: the SEC blocks GitHub's shared
+servers. Details and paid options: `domains/insiders/PRICES.md`. Domain stays on hold.

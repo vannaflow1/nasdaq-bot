@@ -1,4 +1,4 @@
-"""coverage.py - can free SEC files price insider purchases, dead companies included? Counts only. NO returns are computed here.
+"""coverage.py - NOT YET RUN on real data (see PRICES.md). Can free SEC files price insider purchases, dead companies included? Counts only. NO returns are computed here.
 Purchases: SEC insider data sets (Forms 4). Prices: SEC fails-to-deliver files, which carry the previous day's close of every security with an
 open fail that day. Nothing from 2022 on is used. Raw files stay in memory; only coverage.json is saved."""
 import io, json, os, time, urllib.error, urllib.request, zipfile
