@@ -22,6 +22,10 @@ DAILY_CAP, RUN_SECONDS, MAX_PAPERS = 7000, 240, 3   # free Workers AI quota is 1
 sys.path.insert(0, HERE)
 import idea_lab
 
+# Owner decision 25 Dec 2026 (v4.0): no more automatic NQ idea tests. Reading and posting papers goes on.
+# Set to False to switch the tests and the daily self-check back on.
+IDEA_TESTS_PAUSED = True
+
 RUBRIC = ("Relevance 0-5 = how useful the paper is for a trader or quant: models (GARCH, stochastic volatility, regime "
           "switching, machine learning), risk and position sizing, backtesting, strategy research, market behavior, "
           "options and volatility - extra weight for Nasdaq/S&P index futures and options. Unrelated finance "
@@ -223,7 +227,8 @@ def main():
         json.dump(queue, open(QUEUE, "w"), indent=1)
     print(f"read {done}, AI units today {budget():.0f}/{DAILY_CAP}")
     # free idea testing: translate with the free AI, test with the fixed engine
-    if budget() < DAILY_CAP:
+    if IDEA_TESTS_PAUSED: print("NQ idea tests and the daily self-check are paused (v4.0)")
+    elif budget() < DAILY_CAP:
         import test_engine
         ask = lambda system, user: ai(url, BIG, system, user, 300)
         used = 0.0

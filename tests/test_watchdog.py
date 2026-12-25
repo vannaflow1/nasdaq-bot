@@ -23,7 +23,16 @@ def fetcher(run_age_h=0.2, change_age_h=0.2, now=None, stale_runs=(), stale_path
 WED_SESSION = datetime(2026, 11, 18, 19, 0, tzinfo=UTC)          # Wednesday, middle of the US session
 
 
+class Paused(unittest.TestCase):
+    def test_a_job_switched_off_on_purpose_raises_no_alarm(self):
+        off = dict(stale_runs=("prop-search.yml", "chain-snap.yml"), stale_paths=("knowledge/prop_search", "knowledge/data/chains/QQQ"))
+        self.assertEqual(W.check(WED_SESSION, fetcher(now=WED_SESSION, **off), root="/nonexistent"), {})
+
+
 class Rules(unittest.TestCase):
+    def setUp(self): self.was, W.PAUSED = W.PAUSED, set()          # test the rules themselves, whatever is paused today
+    def tearDown(self): W.PAUSED = self.was
+
     def test_all_fresh_means_no_alert(self):
         self.assertEqual(W.check(WED_SESSION, fetcher(now=WED_SESSION), root="/nonexistent"), {})
 

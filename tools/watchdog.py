@@ -67,6 +67,8 @@ OUTPUTS = [
     ("brain_preds.csv",                "tomorrow's range forecast (forward tests need it)", WEEK, 23.5, 24.0, {"since": 20.5}, True),
     ("knowledge/level.csv",            "evening run reached its last step",            WEEK,    23.5, 24.0, {"since": 20.5}, True),
 ]
+# Switched off on purpose (owner, 25 Dec 2026, v4.0): no alarm for these. Delete the name here when a job is switched on again.
+PAUSED = {"prop-search.yml", "chain-snap.yml", "knowledge/prop_search", "knowledge/data/chains/QQQ"}
 FAILING = [("tests.yml", "code self-check (tests)"),
            ("evening.yml", "evening recap + tomorrow's forecast")]   # 20 Nov 2026: a failed evening = no forecast = no forward trades next day            # alert when the latest finished run of these FAILED
 
@@ -148,13 +150,13 @@ def check(now, fetch, root=HERE):
         return cache[(kind, key)]
 
     for wf, label, days, due, end, proof in RUNS:
-        if not applies(days, due, end, now): continue
+        if wf in PAUSED or not applies(days, due, end, now): continue
         st, last = get("run", last_success, wf)
         if st == "err": bad[f"api:{wf}"] = f"Watchdog could not read the run list for {wf} ({last})."; continue
         if last is None or last < threshold(proof, now):
             bad[f"run:{wf}:{label}"] = f"{label} ({wf}): no successful run when one was due - last success {_ago(last, now)}."
     for path, label, days, due, end, proof, market in OUTPUTS:
-        if not applies(days, due, end, now): continue
+        if path in PAUSED or not applies(days, due, end, now): continue
         if market and is_holiday(now, proof.get("since", 0.0)): continue
         st, last = get("out", last_change, path)
         if st == "err": bad[f"api:{path}"] = f"Watchdog could not read the history of {path} ({last})."; continue
