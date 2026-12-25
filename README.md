@@ -1,6 +1,6 @@
 # nasdaq-bot
 
-**Current version: 4.1 (Research Lab).** What changed in each version: [CHANGELOG.md](CHANGELOG.md).
+**Current version: 4.2 (Research Lab).** What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
 Daily Nasdaq briefing bot, running entirely on GitHub Actions (no PC needed).
 

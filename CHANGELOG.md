@@ -4,7 +4,13 @@ How the numbers work: the first number changes when Volta's purpose changes (3 -
 added or repaired (4.0 -> 4.1). Daily data updates get no version. Versions before 4.0 were numbered afterwards, on
 25 Dec 2026, from the project notes.
 
-## 4.1 - First study and repairs (25 Dec 2026) - current
+## 4.2 - News days (25 Dec 2026) - current
+- New: study of Fed days and jobs reports. It reproduced the published Fed-day effect (+34 bp, published +33). After
+  publication (2011-2021) only about a third is left, too little to tell from luck. No trade.
+- New: official Fed meeting dates. Found: CPI dates before 2012 in the news calendar are estimates.
+- No proven edge.
+
+## 4.1 - First study and repairs (25 Dec 2026)
 - New: Treasury auction lab. It reproduced the published 2-year effect. For 2008-2021 yields still tended to rise before
   auctions, but no test passed the limit set beforehand. No trade.
 - New: rule for days with wrong prices in the forward tests (30 Oct and 14 Dec left out; both numbers always kept).

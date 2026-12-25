@@ -33,3 +33,22 @@ Six tests registered before the data was downloaded, run once. Design: `domains/
 - Strict result (all ~800,000 tests ever run): nothing passes.
 - 2022 on stays closed, as the design says.
 - Limits: smoothed yields, not tradable prices; costs are assumed; holding for days does not fit flat-by-close accounts.
+
+## Round 3, 2026-12-25 (v4.2): news days
+Five tests registered before the return data was downloaded, run once. Design: `domains/news_days/DESIGN.md`.
+
+| Test | News days | News days earn more by (bp) | t | p | Smallest detectable | Verdict |
+|---|---|---|---|---|---|---|
+| L1 lab check, Fed days 1994-2011 | 133 | +34.2 (published 33) | 3.2 | 0.001 | 27 | passes: known effect reproduced |
+| L2 lab check, Fed and jobs days 1994-2009 | 312 | +25.2 (published 10.3, other years) | 3.2 | 0.0009 | 20 | passes |
+| N1 Fed days 2011-2021 | 85 | +12.6 | 1.1 | 0.14 | 42 | not passed (limit 0.0033) |
+| N2 jobs days 2010-2021 | 140 | +7.2 | 0.8 | 0.24 | 34 | not passed |
+| N3 10-year yield, Fed and jobs days 2011-2021 | 214 | +0.02 | 0.0 | 0.52 | 1.5 | not passed |
+
+- Random days: 5-6% false alarms at a nominal 5%.
+- After publication the stock effect is about a third of its old size and cannot be told apart from zero. N1 and N2 could only
+  have confirmed a large effect, so this is "not shown", not "gone".
+- CPI days are missing: the calendar's dates before 2012 are estimates.
+- Both domains so far have the same limit: a few hundred events are too few for effects this small. The next domain should be
+  chosen for the number of independent observations.
+- Error budget spent: 2% of 5%. 2022 on stays closed.
