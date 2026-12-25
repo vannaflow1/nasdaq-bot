@@ -33,17 +33,32 @@ jobs:
           PYTHONUNBUFFERED: "1"
       - run: python tools/sim_inputs.py                  # publish tomorrow's stop input for the SIM execution script (ninjatrader/)
         continue-on-error: true
-      - run: python strategy_forward.py || true         # forward-test strategies that passed the exam + /strategies status
+      - id: fwd
+        continue-on-error: true
+        run: python strategy_forward.py   # forward-test strategies that passed the exam + /strategies status
         env:
           DISCORD_WEBHOOK_LEARN: ${{ secrets.DISCORD_WEBHOOK_LEARN }}
           DISCORD_WEBHOOK_BRAIN: ${{ secrets.DISCORD_WEBHOOK_BRAIN }}
-      - run: python volflag.py --grade || true          # settle short-vol paper trades
+      - id: vol
+        continue-on-error: true
+        run: python volflag.py --grade   # settle short-vol paper trades
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           DISCORD_WEBHOOK_NERD: ${{ secrets.DISCORD_WEBHOOK_NERD }}
-      - run: python volta_book.py || true                # Volta's own virtual prop account: books today's tested-edge trades
+      - id: book
+        continue-on-error: true
+        run: python volta_book.py   # Volta's own virtual prop account: books today's tested-edge trades
         env:
           DISCORD_WEBHOOK_LEARN: ${{ secrets.DISCORD_WEBHOOK_LEARN }}
-      - run: python volta_level.py || true               # Volta's level (XP only for verified progress)
+      - id: level
+        continue-on-error: true
+        run: python volta_level.py   # Volta's level (XP only for verified progress)
       - if: always()
         run: bash .github/actions_common.sh "evening"
+      - if: always()                                       # results are saved by now; a crashed step still turns the run red, so somebody notices
+        run: |
+          bad=""
+          for x in "strategy_forward ${{ steps.fwd.outcome }}" "volflag ${{ steps.vol.outcome }}" "volta_book ${{ steps.book.outcome }}" "volta_level ${{ steps.level.outcome }}"; do
+            [[ "$x" == *failure ]] && bad="$bad ${x% *}"
+          done
+          if [ -n "$bad" ]; then echo "::error::crashed:$bad"; exit 1; fi

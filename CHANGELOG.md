@@ -4,7 +4,13 @@ How the numbers work: the first number changes when Volta's purpose changes (3 -
 added or repaired (4.0 -> 4.1). Daily data updates get no version. Versions before 4.0 were numbered afterwards, on
 25 Dec 2026, from the project notes.
 
-## 4.4 - Ready to be checked (25 Dec 2026) - current
+## 4.5 - Grader (25 Dec 2026) - current
+- New: `tools/sim_check.py` grades the NinjaTrader simulation trades against Volta and counts the 20 sessions the frozen rule asks for.
+- Fixed: no second evening recap on US holidays; crashes in four evening steps are reported instead of hidden; one failed macro
+  download no longer deletes that column's history.
+- No proven edge.
+
+## 4.4 - Ready to be checked (25 Dec 2026)
 - New: second opinion on the size of the next day (`range2.py`). On 2022-25, years it had not seen, it missed by 4.5% less than the same
   model without its new block. Size only, not direction. It is graded next to the brain; the forward tests keep the old input.
 - New: the NinjaTrader script for the simulation account was rebuilt. In a test outside NinjaTrader it makes the same trades as Volta

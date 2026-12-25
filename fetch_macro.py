@@ -23,6 +23,14 @@ SYMS = {"vix": "^VIX", "vix9d": "^VIX9D", "vix3m": "^VIX3M", "vvix": "^VVIX", "v
         "spx": "^GSPC", "tnx": "^TNX", "dxy": "DX-Y.NYB"}
 
 
+def keep_old(O, path):
+    """One failed download must not delete a column with 16 years of history. Fills it from the stored file; returns the names."""
+    if not os.path.exists(path): return []
+    old = pd.read_csv(path, parse_dates=["date"]).set_index("date"); lost = [c for c in old if c not in O]
+    for c in lost: O[c] = old[c].reindex(O.index)
+    return lost
+
+
 def main():
     raw = {}
     for k, s in SYMS.items():
@@ -47,9 +55,10 @@ def main():
     if "spx" in D: O["spx_ret"] = D.spx.pct_change() * 100
     if "tnx" in D: O["us10y"] = D.tnx; O["us10y_chg_bp"] = D.tnx.diff() * 100 / (10 if D.tnx.median() > 20 else 1)
     if "dxy" in D: O["dxy_ret"] = D.dxy.pct_change() * 100
-    O.index.name = "date"
-    O.round(5).to_csv(os.path.join(HERE, "knowledge", "macro_daily.csv"))
+    O.index.name = "date"; O = O.round(5); path = os.path.join(HERE, "knowledge", "macro_daily.csv"); lost = keep_old(O, path)
+    O.to_csv(path)
     print(O.shape, O.index.min().date(), "->", O.index.max().date()); print(O.tail(2).T.round(3).to_string())
+    if lost: sys.exit(f"download failed for {sorted(set(SYMS) - set(raw))}: kept the older values of {lost}, the newest day is empty there")
 
 
 if __name__ == "__main__":

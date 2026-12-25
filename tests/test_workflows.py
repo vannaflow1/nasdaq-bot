@@ -19,6 +19,16 @@ class Workflows(unittest.TestCase):
         for w in ("evening", "forecast-retry", "macro", "bar-archive", "families"):
             self.assertRegex(read(w + ".yml"), rf"group: {w}\b")
 
+    def test_evening_crashes_are_not_hidden(self):
+        t = read("evening.yml"); self.assertNotIn("|| true", t); self.assertLess(t.index("actions_common.sh"), t.index("::error::crashed"))   # saved first, then red
+
+    def test_one_failed_symbol_keeps_its_history(self):
+        import tempfile, pandas as pd, fetch_macro
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "m.csv"); pd.DataFrame({"date": ["2026-12-22", "2026-12-23"], "vix": [15, 16], "us10y": [4, 5]}).to_csv(p, index=False)
+            O = pd.DataFrame({"vix": [15, 16, 17]}, index=pd.to_datetime(["2026-12-22", "2026-12-23", "2026-12-24"]))
+            self.assertEqual(fetch_macro.keep_old(O, p), ["us10y"]); self.assertEqual(O.us10y.tolist()[:2], [4, 5]); self.assertTrue(pd.isna(O.us10y.iloc[2]))
+
     def test_a_crash_of_the_macro_download_is_a_red_run(self): self.assertIn("set -o pipefail", read("macro.yml"))
 
 

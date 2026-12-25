@@ -44,6 +44,8 @@ expiring contract; an unknown open position in the account; restart while a trad
 
 Every closed trade goes to `Dokumente\NinjaTrader 8\volta_sim_trades.csv`. `R_after_costs` uses Volta's own cost (0.25 points per
 trade), so it can be compared directly with Volta's R. Target of the frozen rule: 20 sessions, within 0.05R per trade.
+**The grader does this for you:** send `volta_sim_trades.csv` to Claude, or run `python tools/sim_check.py volta_sim_trades.csv`
+(with `--bars` and an export of NinjaTrader's 1-minute bars for the fair version). It lists every missing, extra or different trade.
 Differences that are **not** execution errors, so check them first:
 
 - **Stops on wild days.** Volta charges a stopped trade 1 to 8 ticks (more on news and fast days, partly known only after the close); a SIM stop usually
