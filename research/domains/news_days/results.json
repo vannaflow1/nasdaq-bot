@@ -1,0 +1,109 @@
+{
+ "lab_validated": true,
+ "tests": {
+  "L1": {
+   "test": "L1: stocks on fed days, 1994-09-01 to 2011-03-31",
+   "news_days": 133,
+   "other_days": 4017,
+   "news_mean_bp": 36.01,
+   "other_mean_bp": 1.82,
+   "effect_bp": 34.19,
+   "se": 10.7,
+   "t": 3.2,
+   "p": 0.001,
+   "smallest_detectable_bp": 26.6,
+   "passes": true,
+   "strict_p": 1.0
+  },
+  "L2": {
+   "test": "L2: stocks on fed+jobs days, 1994-01-01 to 2009-12-31",
+   "news_days": 312,
+   "other_days": 3689,
+   "news_mean_bp": 25.73,
+   "other_mean_bp": 0.53,
+   "effect_bp": 25.2,
+   "se": 7.88,
+   "t": 3.2,
+   "p": 0.000922153801822186,
+   "smallest_detectable_bp": 19.6,
+   "passes": true,
+   "strict_p": 1.0
+  },
+  "N1": {
+   "test": "N1: stocks on fed days, 2011-04-01 to 2021-12-31",
+   "news_days": 85,
+   "other_days": 2615,
+   "news_mean_bp": 17.92,
+   "other_mean_bp": 5.3,
+   "effect_bp": 12.61,
+   "se": 11.7,
+   "t": 1.08,
+   "p": 0.14207789542441146,
+   "smallest_detectable_bp": 41.6,
+   "passes": false,
+   "strict_p": 1.0
+  },
+  "N2": {
+   "test": "N2: stocks on jobs days, 2010-01-01 to 2021-12-31",
+   "news_days": 140,
+   "other_days": 2874,
+   "news_mean_bp": 12.76,
+   "other_mean_bp": 5.6,
+   "effect_bp": 7.15,
+   "se": 9.49,
+   "t": 0.75,
+   "p": 0.2355,
+   "smallest_detectable_bp": 33.7,
+   "passes": false,
+   "strict_p": 1.0
+  },
+  "N3": {
+   "test": "N3: yield10 on fed+jobs days, 2011-04-01 to 2021-12-31",
+   "news_days": 214,
+   "other_days": 2470,
+   "news_mean_bp": -0.06,
+   "other_mean_bp": -0.08,
+   "effect_bp": 0.02,
+   "se": 0.43,
+   "t": 0.04,
+   "p": 0.5205,
+   "smallest_detectable_bp": 1.5,
+   "passes": false,
+   "strict_p": 1.0
+  }
+ },
+ "calibration": {
+  "L1": {
+   "false_alarms_at_5%": 0.0575,
+   "planted_bp": 16.5,
+   "planted_found": 0.4625
+  },
+  "L2": {
+   "false_alarms_at_5%": 0.048,
+   "planted_bp": 5.15,
+   "planted_found": 0.1805
+  },
+  "N1": {
+   "false_alarms_at_5%": 0.058,
+   "planted_bp": 16.5,
+   "planted_found": 0.1325
+  },
+  "N2": {
+   "false_alarms_at_5%": 0.059,
+   "planted_bp": 5.15,
+   "planted_found": 0.018
+  },
+  "N3": {
+   "false_alarms_at_5%": 0.0495,
+   "planted_bp": -0.5,
+   "planted_found": 0.107
+  }
+ },
+ "ledger": {
+  "registered": 11,
+  "with_result": 11,
+  "open": 0,
+  "legacy": 799081,
+  "total": 799092
+ }
+}
