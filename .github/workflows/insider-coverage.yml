@@ -18,6 +18,11 @@ jobs:
       - run: pip install -q pandas numpy
       - run: |
           set -o pipefail
-          python -m research.domains.insiders.coverage 2>&1 | tail -80 | tee research/domains/insiders/coverage.txt
+          python - <<'PY' | tee research/domains/insiders/coverage.txt
+          import re, urllib.error, urllib.request
+          from research.domains.insiders.coverage import INS, UA
+          try: print(urllib.request.urlopen(urllib.request.Request(INS.format(2010, 1), headers=UA), timeout=60).status)
+          except urllib.error.HTTPError as e: print(e.code, re.sub(r"<[^>]+>|\s+", " ", e.read().decode("utf-8", "replace"))[-1500:])
+          PY
       - if: always()
         run: bash .github/actions_common.sh "insider coverage"
