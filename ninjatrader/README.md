@@ -46,7 +46,7 @@ Every closed trade goes to `Dokumente\NinjaTrader 8\volta_sim_trades.csv`. `R_af
 trade), so it can be compared directly with Volta's R. Target of the frozen rule: 20 sessions, within 0.05R per trade.
 Differences that are **not** execution errors, so check them first:
 
-- **Stops on wild days.** Volta charges a stopped trade 1 to 8 extra ticks (news and fast days, known only after the close); a SIM stop usually
+- **Stops on wild days.** Volta charges a stopped trade 1 to 8 ticks (more on news and fast days, partly known only after the close); a SIM stop usually
   pays about 1. One tick is 0.6% of R or less at the stops of Nov-Dec 2026, but about 1.1% at the stop published for 28 Dec (about 23
   points). On such a day the model alone can exceed 0.05R.
 - **Bad price days.** Volta's forward test drops days with wrong prices (30 Oct and 14 Dec 2026) from its trades *and* from the 14-session
