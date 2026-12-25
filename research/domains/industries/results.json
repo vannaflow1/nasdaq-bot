@@ -1,0 +1,90 @@
+{
+ "lab_validated": true,
+ "tests": {
+  "L1": {
+   "test": "L1: momentum, 1963-07-01 to 1995-07-31, before costs",
+   "periods": 385,
+   "mean_pct": 1.098,
+   "per_year_pct": 13.2,
+   "gross_per_year_pct": 13.2,
+   "cost_per_year_pct": 1.8,
+   "sharpe": 1.28,
+   "t": 7.02,
+   "p": 0.0005,
+   "smallest_detectable_per_year_pct": 4.7,
+   "strict_p": 0.24804831323010454,
+   "passes": true
+  },
+  "I1": {
+   "test": "I1: momentum, 1999-09-01 to 2021-12-31, after costs",
+   "periods": 268,
+   "mean_pct": 0.134,
+   "per_year_pct": 1.6,
+   "gross_per_year_pct": 3.5,
+   "cost_per_year_pct": 1.9,
+   "sharpe": 0.1,
+   "t": 0.65,
+   "p": 0.26149372894182665,
+   "smallest_detectable_per_year_pct": 8.8,
+   "strict_p": 1.0,
+   "passes": false
+  },
+  "I2": {
+   "test": "I2: neighbours, 1999-09-01 to 2021-12-31, after costs",
+   "periods": 268,
+   "mean_pct": 0.134,
+   "per_year_pct": 1.6,
+   "gross_per_year_pct": 3.4,
+   "cost_per_year_pct": 1.8,
+   "sharpe": 0.11,
+   "t": 0.57,
+   "p": 0.28870092548879056,
+   "smallest_detectable_per_year_pct": 10.1,
+   "strict_p": 1.0,
+   "passes": false
+  },
+  "I3": {
+   "test": "I3: laggards, 1999-09-01 to 2021-12-31, after costs",
+   "periods": 1166,
+   "mean_pct": -0.097,
+   "per_year_pct": -5.1,
+   "gross_per_year_pct": 3.0,
+   "cost_per_year_pct": 8.1,
+   "sharpe": -0.3,
+   "t": -1.81,
+   "p": 0.9617398265334517,
+   "smallest_detectable_per_year_pct": 9.9,
+   "strict_p": 1.0,
+   "passes": false
+  }
+ },
+ "calibration": {
+  "L1": {
+   "false_alarms_at_5%": 0.044,
+   "planted_per_year_pct": 4.3,
+   "planted_found": 0.962
+  },
+  "I1": {
+   "false_alarms_at_5%": 0.0485,
+   "planted_per_year_pct": 4.3,
+   "planted_found": 0.1975
+  },
+  "I2": {
+   "false_alarms_at_5%": 0.0485,
+   "planted_per_year_pct": 4.3,
+   "planted_found": 0.1975
+  },
+  "I3": {
+   "false_alarms_at_5%": 0.0495,
+   "planted_per_year_pct": 4.3,
+   "planted_found": 0.228
+  }
+ },
+ "ledger": {
+  "registered": 15,
+  "with_result": 15,
+  "open": 0,
+  "legacy": 799081,
+  "total": 799096
+ }
+}

@@ -1,0 +1,17 @@
+                                        L1        I1        I2       I3
+periods                                385       268       268     1166
+mean_pct                             1.098     0.134     0.134   -0.097
+per_year_pct                          13.2       1.6       1.6     -5.1
+gross_per_year_pct                    13.2       3.5       3.4      3.0
+cost_per_year_pct                      1.8       1.9       1.8      8.1
+sharpe                                1.28       0.1      0.11     -0.3
+t                                     7.02      0.65      0.57    -1.81
+p                                   0.0005  0.261494  0.288701  0.96174
+smallest_detectable_per_year_pct       4.7       8.8      10.1      9.9
+strict_p                          0.248048       1.0       1.0      1.0
+passes                                True     False     False    False
+                         L1      I1      I2      I3
+false_alarms_at_5%    0.044  0.0485  0.0485  0.0495
+planted_per_year_pct  4.300  4.3000  4.3000  4.3000
+planted_found         0.962  0.1975  0.1975  0.2280
+lab validated: True {'registered': 15, 'with_result': 15, 'open': 0, 'legacy': 799081, 'total': 799096}
