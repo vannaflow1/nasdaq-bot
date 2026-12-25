@@ -84,3 +84,4 @@ No new hypothesis tested, no error budget spent.
 - Open: the frozen eval rule wants every SIM trade within 0.05R. Volta charges stops 1-8 ticks of slippage, so on quiet days a correct
   script can miss that without any fault. Compare on NinjaTrader's own bars before judging. The rule itself is not changed.
 - Open: Cboe refuses GitHub's servers; the evening download works only through Volta's relay. A licensed source or Cboe's consent is needed.
+- 2026-12-25: **Pentagon contracts, feasibility only.** Announcements (free, CC0) and prices of companies that disappeared (free key needed) are both available. About 1,455 events of 1% of yearly sales or more, 2014-2021, on a rough count. Not registered, no returns seen, nothing spent. See `domains/contracts/NOTE.md`.
