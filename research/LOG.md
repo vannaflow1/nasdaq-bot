@@ -52,3 +52,21 @@ Five tests registered before the return data was downloaded, run once. Design: `
 - Both domains so far have the same limit: a few hundred events are too few for effects this small. The next domain should be
   chosen for the number of independent observations.
 - Error budget spent: 2% of 5%. 2022 on stays closed.
+
+## Round 4, 2026-12-25 (v4.3): industries
+Four tests registered before the data was downloaded, run once. Design: `domains/industries/DESIGN.md`.
+
+| Test | Periods | A year, before costs | After costs | t | p | Verdict |
+|---|---|---|---|---|---|---|
+| L1 lab check, momentum 1963-1995 | 385 months | +13.2% | - | 7.0 | 0.0005 | passes: known effect reproduced |
+| I1 momentum 1999-2021 | 268 months | +3.5% | +1.6% | 0.7 | 0.26 | not passed (limit 0.0033) |
+| I2 neighbours 1999-2021 | 268 months | +3.4% | +1.6% | 0.6 | 0.29 | not passed |
+| I3 laggards 1999-2021 | 1166 weeks | +3.0% | -5.1% | -1.8 | 0.96 | not passed: costs eat more than it earns |
+
+- Random picks: 4-5% false alarms at a nominal 5%. Smallest detectable effect in step 2: 9-10% a year.
+- Momentum earned about a quarter of its old size after publication, before costs.
+- Error budget spent: 3% of 5%. 2022 on stays closed.
+- Across three domains: 4 of 5 lab checks reproduced the published effect, 0 of 10 tests after publication passed.
+
+**Data mistake, corrected:** in v4.2 a file with daily returns from the Kenneth French library was committed, although its terms forbid
+passing the data on. Removed in v4.3; a test now blocks it. It is still in the git history.

@@ -4,7 +4,13 @@ How the numbers work: the first number changes when Volta's purpose changes (3 -
 added or repaired (4.0 -> 4.1). Daily data updates get no version. Versions before 4.0 were numbered afterwards, on
 25 Dec 2026, from the project notes.
 
-## 4.2 - News days (25 Dec 2026) - current
+## 4.3 - Industries (25 Dec 2026) - current
+- New: study of industries that react late. Industry momentum earned 13% a year in 1963-1995 (known effect, reproduced) and 1.6% after
+  costs in 1999-2021, too little to tell from luck. Two related ideas failed as well. No trade.
+- Fixed: raw data that its source does not allow to be shared was removed from the repo; a test now prevents it.
+- No proven edge.
+
+## 4.2 - News days (25 Dec 2026)
 - New: study of Fed days and jobs reports. It reproduced the published Fed-day effect (+34 bp, published +33). After
   publication (2011-2021) only about a third is left, too little to tell from luck. No trade.
 - New: official Fed meeting dates. Found: CPI dates before 2012 in the news calendar are estimates.
