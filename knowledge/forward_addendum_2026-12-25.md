@@ -1,6 +1,6 @@
-# DRAFT rule for bad price days in the forward tests
+# Addendum to the forward tests F10, F12 and F13: bad price days
 
-Status: **waiting for the owner's approval. Not applied anywhere.** Applies to F10, F12 and F13 alike.
+Status: **approved by the owner on 25 Dec 2026, in force since v4.1.** Applies to F10, F12 and F13 alike. Code: `tools/bad_days.py`.
 
 1. **Contract roll:** if the archive switches contract between 08:30 and 15:00 CT, the whole session is excluded.
    Sign: NQ moves more than 0.5% against ES, YM and RTY within one minute and does not come back within 30 minutes.
@@ -17,4 +17,11 @@ Honest limits
 - The limits above were written after 30 Oct and 14 Dec were found, and a first estimate of their effect was already
   known: leaving out 30 Oct probably helps F10 and F12, leaving out 14 Dec probably hurts F13. So this rule is not blind.
   Point 5 is there for that reason.
-- The forward designs are frozen. If approved, the rule is added as a dated note next to them, never by editing them.
+- The forward designs are frozen. This note stands next to them; they were not edited.
+
+## Two repairs in the same release
+- **Looks:** the design plans 10 looks, one every 60 trades. The code compared the running result with the limit every day,
+  which raises false confirmations from 5.1% to about 6.2%. Now each look is judged once, on exactly its first 60, 120, ...
+  trades. This only makes a confirmation harder. No family had reached a limit.
+- **News slippage:** the backtest charges extra slippage on news and Fed days, but the forward tests did not, because the
+  news table ended on 15 Dec 2025. Days since 19 Oct 2026 are now in `knowledge/data/red_days.csv` and are added weekly.

@@ -118,6 +118,9 @@ def _add_slip_cols(M, market):
     st = os.path.join(K, "session_table.csv")
     if os.path.exists(st):
         Q = pd.read_csv(st, usecols=lambda c: c in ("session", "k_red_any", "k_fomc_day")).drop_duplicates("session").set_index("session")
+        rd = os.path.join(K, "data", "red_days.csv")               # days after the table ends (redfolder.py adds them; 25 Dec 2026 fix)
+        if os.path.exists(rd):
+            N = pd.read_csv(rd).drop_duplicates("session", keep="last").set_index("session"); Q = pd.concat([Q, N[N.index > Q.index.max()]])
         q = Q.reindex(M.session.values)
         x += SLIP_RED * (q.get("k_red_any", pd.Series(0, index=q.index)).fillna(0).values > 0.5)
         x += SLIP_FOMC * (q.get("k_fomc_day", pd.Series(0, index=q.index)).fillna(0).values > 0.5)

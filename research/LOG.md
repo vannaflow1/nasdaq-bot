@@ -13,4 +13,23 @@ Not checked: official forward reruns (proxy feed blocked), run times and billing
 
 ## Decisions after round 1, 2026-12-25 (released as v4.0)
 New tools merged. Off: NQ strategy search, option snapshots, Gemini agent, NQ idea tests with self-check, scheduled Claude sessions.
-Bad-price rule drafted in `proposals/`, waiting for the owner. First research area: Treasury auctions.
+Bad-price rule drafted (approved the same day, see v4.1). First research area: Treasury auctions.
+
+## Round 2, 2026-12-25 (v4.1): Treasury auctions, first study
+Six tests registered before the data was downloaded, run once. Design: `domains/auctions/DESIGN.md`, numbers: `domains/auctions/results.json`.
+
+| Test | Auctions | Result (bp) | t | p | Verdict |
+|---|---|---|---|---|---|
+| R1 lab check, 2-year, 1980-2008 | 335 | +3.79 (published 4.85) | 2.2 | 0.022 | passes: known effect reproduced |
+| R2 lab check, 10-year, 1980-2008 | 135 | +2.42 (published 3.57) | 1.3 | 0.11 | not shown, too few auctions |
+| H1 10-year, 5 days before, 2008-2021 | 162 | +1.75 | 3.1 | 0.0050 | **not passed** (limit 0.0025) |
+| H2 10-year, 5 days after | 162 | -0.59 | -0.5 | 0.32 | not passed |
+| H3 30-year, 5 days before | 154 | +2.63 | 3.3 | 0.0045 | **not passed** (limit 0.0025) |
+| H4 30-year, 5 days after | 154 | -1.34 | -1.8 | 0.049 | not passed |
+
+- Shuffled dates: 2-5% false alarms at a nominal 5%, so the lab does not invent effects.
+- H1 and H3 point the published way and are larger than the assumed cost, but miss the limit set beforehand. The limit stays.
+  They are not independent: both are the same weeks and the same rate moves.
+- Strict result (all ~800,000 tests ever run): nothing passes.
+- 2022 on stays closed, as the design says.
+- Limits: smoothed yields, not tradable prices; costs are assumed; holding for days does not fit flat-by-close accounts.

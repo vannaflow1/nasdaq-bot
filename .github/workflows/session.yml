@@ -36,7 +36,7 @@ jobs:
           last_nerd=0
           while [ $(date +%s) -lt $end ]; do
             ct=$(TZ=America/Chicago date +%H%M); dow=$(TZ=America/Chicago date +%u)
-            if [ "$dow" -ge 6 ] || [ "10#$ct" -lt 820 ] || [ "10#$ct" -gt 1520 ]; then echo "outside session ($ct CT)"; break; fi
+            if [[ "$dow" -ge 6 || "10#$ct" -lt 820 || "10#$ct" -gt 1520 ]]; then echo "outside session ($ct CT)"; break; fi
             python3 live_tracker.py 2>&1 | tail -20 > last_live.log || true
             python3 discovered_read.py 2>&1 | tail -20 > knowledge/discovered.log || true
             python3 plan.py 2>&1 | tail -30 > knowledge/plan.log || true

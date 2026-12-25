@@ -27,8 +27,7 @@ def main():
     worlds = int(sys.argv[sys.argv.index("--worlds") + 1]) if "--worlds" in sys.argv else 400
     fam = next(f for f in json.load(open(F.REG)) if f["id"] == fid)
     _, X = TE.frame(); seed = int(time.time()) % 10**6; rng = np.random.default_rng(seed)
-    L = F.ledger(); j_next = int((L.get("rules", pd.Series(dtype=str)).astype(str) == "v2").sum()) + 1 if len(L) else 1
-    alpha = SE.alpha_v2(j_next)                                  # the alpha the next v2 family would be tested at
+    L = F.ledger(); _, alpha = F._alpha_for({"rules": "v2"}, L, SE)   # what the next v2 family would face (fast families have their own slots: 25 Dec 2026 fix)
     hi = "2099-12-31" if fam.get("rules") == "v2" else F.B_END
     V = F.variants(fam); TB = [F.trades(S, X, v["sleeve"], "2022-01-01", hi) for v in V]
     ok = [i for i, t in enumerate(TB) if len(t) >= 20]

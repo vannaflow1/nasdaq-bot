@@ -155,7 +155,7 @@ def proxy_trades(S, X, sleeve, lo=None, hi=None, window=None):
     return pd.concat(rows, ignore_index=True) if rows else pd.DataFrame(columns=["session", "i", "pnl", "R", "side", "k", "market", "spec"])
 
 
-def archive_trades(S, X, sleeve, lo, hi):
+def archive_trades(S, X, sleeve, lo, hi, exclude=()):
     """Trades of a frozen sleeve on REAL futures bars from the nightly archive (tools/bar_archive.py, Yahoo, Chicago time),
     for forward days lo..hi. Look-back features (noise bands, ATR, expected range) need ~45 days of history before the
     archive starts: those come from the proxy feed (only to compute bands - no warm-up day is ever scored)."""
@@ -176,6 +176,8 @@ def archive_trades(S, X, sleeve, lo, hi):
         A, M = DK.sessions(n)
         if A is None: continue
         M = match_futures_inputs(M, mk, X)                    # 22 Oct 2026: the validated stop input, not a realized range
+        if len(exclude):                                      # wrong prices: out AFTER the forecast dates are matched
+            ok = ~M.session.isin(list(exclude)).to_numpy(); A = {k: v[ok] for k, v in A.items()}; M = M[ok].reset_index(drop=True)
         name = f"{mk}_FWD"; S.install_market(name, A, M, like=mk)
         lo2 = max(lo, start.strftime("%Y-%m-%d"))
         idx = np.where((M.session >= lo2) & (M.session <= hi))[0]
@@ -269,10 +271,11 @@ def forward_decision_v3(Tf, design):
         C = max(0.0, C + (cu["k"] - x)); cmax = max(cmax, C)
         if C > cu["h"]: out["cusum"] = round(C, 2); return "STOPPED (CUSUM kill)", out
     out["cusum"] = round(C, 2)
-    st = edge_days(Tf, B=1000); k = min(ef["looks"], int(len(R) / (nmax / ef["looks"])))
-    out.update(z=st["z"], look=k)
+    step = nmax // ef["looks"]; k = min(ef["looks"], len(R) // step)
+    out.update(z=edge_days(Tf, B=1000)["z"], look=k)
     if k >= 1:
         out["boundary"] = bounds[k - 1]
-        if st["z"] >= bounds[k - 1]: return "CONFIRMED", out
+        for j in range(1, k + 1):                                 # each look once, on exactly its first j x 60 trades (addendum 25 Dec 2026)
+            if edge_days(Tf.iloc[:j * step], B=1000)["z"] >= bounds[j - 1]: out["confirmed_at_look"] = j; return "CONFIRMED", out
         if k >= ef["looks"]: return "NOT CONFIRMED", out
     return "CONTINUE", out

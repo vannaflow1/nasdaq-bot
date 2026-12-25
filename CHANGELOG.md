@@ -4,14 +4,23 @@ How the numbers work: the first number changes when Volta's purpose changes (3 -
 added or repaired (4.0 -> 4.1). Daily data updates get no version. Versions before 4.0 were numbered afterwards, on
 25 Dec 2026, from the project notes.
 
-## 4.0 - Research Lab (25 Dec 2026) - current
+## 4.1 - First study and repairs (25 Dec 2026) - current
+- New: Treasury auction lab. It reproduced the published 2-year effect. For 2008-2021 yields still tended to rise before
+  auctions, but no test passed the limit set beforehand. No trade.
+- New: rule for days with wrong prices in the forward tests (30 Oct and 14 Dec left out; both numbers always kept).
+- Fixed: forward tests judged only at the planned looks; news slippage in forward tests; power scoreboard stuck at 0%;
+  live job running outside market hours.
+- Still open: a missed evening forecast is not repaired, so its next day has no forward trades.
+- No proven edge.
+
+## 4.0 - Research Lab (25 Dec 2026)
 Purpose: find real, explained effects outside NQ price patterns. First area: US Treasury auctions.
 - New: one record of every test, shared statistics tools and automatic data checks (`research/core`).
 - New: audit of the whole system by separate agents, then checked by a red team (`research/LOG.md`).
 - Off: NQ strategy search, option-chain snapshots, Gemini coding agent, automatic NQ idea tests and self-check, and all
   scheduled Claude sessions.
 - Unchanged: F10, F12 and F13 forward tests, price archive, Discord briefings.
-- Known faults, not fixed yet: a contract roll inside the 14 Dec session, a suspect price on 30 Oct, two skipped forward
+- Known faults at release: a contract roll inside the 14 Dec session, a suspect price on 30 Oct, two skipped forward
   days (12 and 23 Nov), no news slippage in forward tests, power scoreboard stuck at 0%.
 - No proven edge.
 

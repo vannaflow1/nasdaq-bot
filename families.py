@@ -294,6 +294,13 @@ def exam_family_v2(fam, R, V, X, S, res):
                f"every new day adds to its group-sequential test (up to {SE.N_MAX} trades, O'Brien-Fleming)"), det
 
 
+def with_bad_days(dec, st, dec_all, all_, bad):
+    """Main numbers = without bad price days; the numbers with them stay visible; if the two disagree the test just goes on."""
+    st = dict(st, excluded_days=bad, all_days={"decision": dec_all, **{k: all_.get(k) for k in ("n", "edge", "posterior_mean", "p_edge_pos")}})
+    if dec != dec_all: st["disagree"] = f"without bad days {dec}, with them {dec_all}: no decision"; dec = "CONTINUE"
+    return dec, st
+
+
 def forward_route(fam, X, S):
     """Daily: the family's frozen variant on its sealed window PLUS every day after its freeze date (proxy feed, recomputed
     each run - sealed results are never stored per day), group-sequential decision on all of it."""
@@ -302,11 +309,17 @@ def forward_route(fam, X, S):
     lo = (pd.Timestamp(fam["registered"]) + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
     hi = (datetime.now(timezone.utc).date() - pd.Timedelta(days=1)).isoformat()
     parts = [] if fam.get("sealed") is False else [SE.proxy_trades(S, X, v["sleeve"])]
+    fd = os.path.join(K, "frozen", f"{fam['id']}_forward_design.json")
+    if hi >= lo and os.path.exists(fd) and fam.get("forward_source") == "futures":   # owner rule 25 Dec 2026: with and without bad price days
+        from tools import bad_days as BD
+        d = json.load(open(fd)); bad = {s: w for s, w in BD.excluded("NQ").items() if s >= lo}
+        run = lambda ex: SE.forward_decision_v3((lambda T: T[T.session >= lo])(SE.archive_trades(S, X, v["sleeve"], lo, hi, exclude=ex)), d)
+        dec, st = run(list(bad)); dec_all, all_ = run([]) if bad else (dec, st)
+        return with_bad_days(dec, st, dec_all, all_, bad)
     if hi >= lo:
         parts.append(SE.archive_trades(S, X, v["sleeve"], lo, hi) if fam.get("forward_source") == "futures"
                      else SE.proxy_trades(S, X, v["sleeve"], lo=lo, hi=hi))
     if not parts: return "WAITING", {"n": 0}
-    fd = os.path.join(K, "frozen", f"{fam['id']}_forward_design.json")
     if os.path.exists(fd):                                     # expert review 3: futility-first design, frozen before day 1
         T = pd.concat(parts, ignore_index=True)
         return SE.forward_decision_v3(T[T.session >= lo], json.load(open(fd)))
