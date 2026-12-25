@@ -9,8 +9,13 @@ from research.domains.news_days.fetch import HEAD, meeting
 
 class Studies(unittest.TestCase):
     def test_reserved_years_are_not_in_the_repo(self):
-        for d, f, c in (("auctions", "yields.csv", "Date"), ("auctions", "auctions.csv", "auction_date"), ("news_days", "market.csv", "date"), ("news_days", "fomc.csv", "date")):
+        for d, f, c in (("auctions", "yields.csv", "Date"), ("auctions", "auctions.csv", "auction_date"), ("news_days", "fomc.csv", "date")):
             self.assertLess(pd.read_csv(os.path.join(ROOT, "research", "domains", d, "data", f), usecols=[c])[c].max(), "2022", f)
+
+    def test_no_kenneth_french_raw_data_in_the_repo(self):          # its terms allow results, not copies of the data
+        import subprocess
+        files = subprocess.run(["git", "ls-files", "research"], cwd=ROOT, capture_output=True, text=True).stdout
+        for bad in ("market.csv", "30_Industry", "industries.csv", "F-F_"): self.assertNotIn(bad, files)
 
     def test_ledger_is_intact_and_holds_every_published_result(self):
         L = Ledger(); self.assertTrue(L.verify()); T = L.trials().set_index("variant")

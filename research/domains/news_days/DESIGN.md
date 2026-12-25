@@ -51,3 +51,7 @@ p 0.58). So N3 is partly seen. Nothing in the design was changed after that. N1,
 ## Correction to the calendar, before any return was looked at
 The first download missed three meetings with short headings ("Jan/Feb 31-1") and counted 15 Sep 2003, a separate meeting without a
 statement on the day before the decision. Both fixed: every year now has 8 scheduled meetings (2020: 7, one was cancelled).
+
+## Data terms (added after the run)
+The Kenneth French library forbids redistribution of its data. The daily returns were stored in this repo for about 40 minutes by
+mistake and were then removed. To rerun: `fetch.py` creates the file locally, it is ignored by git.

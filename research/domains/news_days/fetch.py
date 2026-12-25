@@ -1,5 +1,6 @@
 """fetch.py - scheduled Fed meetings (federalreserve.gov) and daily US market returns (Kenneth French library). Runs in Actions.
-Everything from 2022 on is cut off BEFORE saving."""
+Everything from 2022 on is cut off BEFORE saving. market.csv must never be committed: the library forbids passing its data on
+(only summary results may be shared). It is in .gitignore; the study needs it only while it runs."""
 import io, json, os, re, time, urllib.request, zipfile
 from datetime import datetime, timezone
 import pandas as pd

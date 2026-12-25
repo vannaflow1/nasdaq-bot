@@ -1,0 +1,25 @@
+name: industry-study
+# By hand only. Downloads Kenneth French industry returns into memory, prints checks or runs the registered study.
+# Only results are committed: the library forbids passing its raw data on.
+on:
+  workflow_dispatch:
+    inputs:
+      step: { description: "check or run", required: true, default: "check", type: choice, options: [check, run] }
+permissions:
+  contents: write
+concurrency:
+  group: industry-study
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q pandas numpy scipy
+      - run: |
+          set -o pipefail
+          python -m research.domains.industries.study ${{ inputs.step }} 2>&1 | tee research/domains/industries/${{ inputs.step }}.txt
+      - run: bash .github/actions_common.sh "industry study ${{ inputs.step }}"
