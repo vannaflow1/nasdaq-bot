@@ -20,6 +20,14 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:                                                  # leaves out ~670 of 720 MB this job never opens (tests/test_sparse_checkout.py)
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/knowledge/prop_search/
+            !/knowledge/data/nq_full/
+            !/knowledge/data/chains/
+            !/knowledge/data/*.parquet
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -q -r requirements.txt

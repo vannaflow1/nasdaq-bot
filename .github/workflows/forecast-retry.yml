@@ -20,12 +20,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-        with:
+        with:                                                  # leaves out ~670 of 720 MB this job never opens (tests/test_sparse_checkout.py)
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            .github
-            tools
-            models
-            knowledge/frozen
+            /*
+            !/knowledge/prop_search/
+            !/knowledge/data/nq_full/
+            !/knowledge/data/chains/
+            !/knowledge/data/*.parquet
       - id: gate
         run: python3 tools/forecast_retry.py --gate | tee -a "$GITHUB_OUTPUT"
       - if: steps.gate.outputs.need == 'yes'
