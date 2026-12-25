@@ -1,0 +1,26 @@
+name: contract-study
+# By hand only. Needs the secret TIINGO_KEY. Prices stay in memory (internal use only); only results are committed.
+# About 65 minutes, because the free plan allows 50 requests an hour.
+on:
+  workflow_dispatch:
+    inputs:
+      step: { description: "check or run", required: true, default: "check", type: choice, options: [check, run] }
+permissions:
+  contents: write
+concurrency:
+  group: contract-study
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q pandas numpy scipy
+      - env: { TIINGO_KEY: "${{ secrets.TIINGO_KEY }}" }
+        run: |
+          set -o pipefail
+          python -m research.domains.contracts.study ${{ inputs.step }} 2>&1 | tee research/domains/contracts/${{ inputs.step }}.txt
+      - run: bash .github/actions_common.sh "contract study ${{ inputs.step }}"

@@ -1,6 +1,7 @@
 # Pentagon contracts: feasibility check, 2026-12-25
 
-Status: feasible, not registered. No returns were looked at. No error budget was spent.
+Status: feasible. The design is now in `DESIGN.md`; it replaces the open points at the end of this note. Waiting for the price key.
+Not registered, no returns looked at, no error budget spent.
 
 **Idea.** The Pentagon publishes its larger contracts each business day around 5 p.m. ET, after the close.
 Does the supplier's stock move from the next open on, when the contract is large for that company?
@@ -32,5 +33,6 @@ Coverage was read from the list. No price was downloaded or checked.
 - Size measure known on the day. Real yearly sales by filing date, or average traded dollars as a stand-in.
 - Dated company names and tickers. Tickers get reused (CUB, CSRA), units get sold, UTX and VEC sit under newer tickers.
 - Changes to old contracts and maximum values are not fresh orders. The file keeps only the first dollar figure.
-- The 7.5 million threshold was lower in earlier years. Check when it changed.
+- The 7.5 million threshold was lower earlier: smallest awards are near 6.5 million until autumn 2015, then about 7 to 7.5. No effect on
+  awards that are big for a listed company.
 - Entry at the next open, never the close before the release. Costs per company. Errors grouped by day.
