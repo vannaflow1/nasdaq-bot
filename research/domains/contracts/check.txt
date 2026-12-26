@@ -1,0 +1,8 @@
+pause for the hourly limit
+tickers without any price: ['CSRA', 'CUB']
+events 7018 priced 6960 | line 1.0 | big events 1496 on 924 days, 54 tickers
+big events by year {2014: 114, 2015: 206, 2016: 206, 2017: 225, 2018: 211, 2019: 199, 2020: 177, 2021: 158}
+big events by ticker {'LMT': 188, 'GLDD': 97, 'VVX': 86, 'RTN': 83, 'GD': 70, 'NOC': 67, 'HII': 67, 'SAIC': 63, 'ACM': 54, 'BAH': 47, 'OSK': 42, 'BA': 41, 'CACI': 37, 'AIR': 35, 'MANT': 35, 'KBR': 35, 'LDOS': 34, 'TXT': 34, 'RTX': 34, 'LHX': 29, 'OA': 26, 'LLL': 24, 'EGL': 21, 'MOG-A': 21, 'J': 20, 'VSAT': 20, 'KTOS': 20, 'NAV': 13, 'PAE': 12, 'COL': 11, 'ORN': 11, 'AJRD': 10, 'KAMN': 9, 'XLS': 9, 'GVA': 9, 'FLR': 9, 'TTEK': 8, 'AVAV': 7, 'PRSP': 7, 'VSEC': 6, 'FLIR': 5, 'MRCY': 5, 'HON': 5, 'PSN': 5, 'KEYW': 4, 'GE': 4, 'TPC': 3, 'IRDM': 3, 'TGI': 3, 'CMTL': 3, 'ORB': 2, 'ATRO': 1, 'TDY': 1, 'EBS': 1}
+not priced, by ticker {'CUB': 39, 'CSRA': 12, 'VVX': 3, 'PSN': 2, 'PRSP': 1, 'PLTR': 1} = 0.8% of all events
+zero or negative prices 0 | days that move more than 40% 11 | duplicate days 0 | gaps inside a listing {'PAE': 6}
+first and last day {'COL': '2013-01-02..2018-11-26', 'EGL': '2013-01-02..2019-01-11', 'FLIR': '2013-01-02..2021-05-14', 'KEYW': '2013-01-02..2019-06-12', 'LLL': '2013-01-02..2019-06-28', 'NAV': '2013-01-02..2021-06-30', 'OA': '2013-01-02..2018-06-06', 'ORB': '2013-01-02..2015-02-17', 'PAE': '2018-10-31..2021-12-31', 'PLTR': '2020-09-30..2021-12-31', 'PRSP': '2018-06-01..2021-05-06', 'PSN': '2019-05-08..2021-12-31', 'RTN': '2013-01-02..2020-04-03', 'SAIC': '2013-09-16..2021-12-31', 'VVX': '2014-09-16..2021-12-31', 'XLS': '2013-01-02..2015-05-29'}
