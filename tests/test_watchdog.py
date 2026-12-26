@@ -25,7 +25,7 @@ WED_SESSION = datetime(2026, 11, 18, 19, 0, tzinfo=UTC)          # Wednesday, mi
 
 class Paused(unittest.TestCase):
     def test_a_job_switched_off_on_purpose_raises_no_alarm(self):
-        off = dict(stale_runs=("prop-search.yml", "chain-snap.yml"), stale_paths=("knowledge/prop_search", "knowledge/data/chains/QQQ"))
+        off = dict(stale_runs=("prop-search.yml",), stale_paths=("knowledge/prop_search",))
         self.assertEqual(W.check(WED_SESSION, fetcher(now=WED_SESSION, **off), root="/nonexistent"), {})
 
 

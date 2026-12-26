@@ -68,7 +68,7 @@ OUTPUTS = [
     ("knowledge/level.csv",            "evening run reached its last step",            WEEK,    23.5, 24.0, {"since": 20.5}, True),
 ]
 # Switched off on purpose (owner, 25 Dec 2026, v4.0): no alarm for these. Delete the name here when a job is switched on again.
-PAUSED = {"prop-search.yml", "chain-snap.yml", "knowledge/prop_search", "knowledge/data/chains/QQQ"}
+PAUSED = {"prop-search.yml", "knowledge/prop_search"}
 FAILING = [("tests.yml", "code self-check (tests)"),
            ("evening.yml", "evening recap + tomorrow's forecast")]   # 20 Nov 2026: a failed evening = no forecast = no forward trades next day            # alert when the latest finished run of these FAILED
 
