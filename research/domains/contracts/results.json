@@ -1,0 +1,67 @@
+{
+ "lab_validated": false,
+ "big_line": 1.0,
+ "tests": {
+  "L1": {
+   "test": "L1: reaction, big awards 2014-2021, before costs",
+   "events": 1496,
+   "days": 924,
+   "mean_pct_per_day": 0.0348,
+   "gross_pct_per_day": 0.0348,
+   "t": 0.56,
+   "p": 0.28784592386570684,
+   "smallest_detectable_pct": 0.1533,
+   "strict_p": 1.0,
+   "passes": false
+  },
+  "K1": {
+   "test": "K1: day 1, open to close, big awards 2014-2021, after costs",
+   "events": 1496,
+   "days": 924,
+   "mean_pct_per_day": -0.3024,
+   "gross_pct_per_day": -0.0208,
+   "t": -4.74,
+   "p": 1.0,
+   "smallest_detectable_pct": 0.2268,
+   "strict_p": 1.0,
+   "passes": false
+  },
+  "K2": {
+   "test": "K2: 5 days from the open, big awards 2014-2021, after costs",
+   "events": 1496,
+   "days": 1802,
+   "mean_pct_per_day": -0.0262,
+   "gross_pct_per_day": 0.0254,
+   "t": -0.67,
+   "p": 0.7460241710744104,
+   "smallest_detectable_pct": 0.1397,
+   "strict_p": 1.0,
+   "passes": false
+  },
+  "K3": {
+   "test": "K3: 20 days from the open, big awards 2014-2021, after costs",
+   "events": 1496,
+   "days": 1890,
+   "mean_pct_per_day": 0.0008,
+   "gross_pct_per_day": 0.0121,
+   "t": 0.04,
+   "p": 0.4823701149335075,
+   "smallest_detectable_pct": 0.0674,
+   "strict_p": 1.0,
+   "passes": false
+  }
+ },
+ "calibration": {
+  "false_alarms_at_5%": 0.028,
+  "planted_pct_per_event": 0.3,
+  "planted_found_at_5%": 1.0,
+  "planted_found_at_our_limit": 0.993
+ },
+ "ledger": {
+  "registered": 19,
+  "with_result": 19,
+  "open": 0,
+  "legacy": 799081,
+  "total": 799100
+ }
+}
