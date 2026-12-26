@@ -4,7 +4,13 @@ How the numbers work: the first number changes when Volta's purpose changes (3 -
 added or repaired (4.0 -> 4.1). Daily data updates get no version. Versions before 4.0 were numbered afterwards, on
 25 Dec 2026, from the project notes.
 
-## 4.6 - SIM script on the PC (25 Dec 2026) - current
+## 4.7 - Pentagon contracts (26 Dec 2026) - current
+- New study: do suppliers' stocks keep rising after a contract that is big for them? 1,496 big awards, 54 companies, 2014-2021, with
+  companies that were bought later. Result: no. Nothing is left after costs, and even the immediate reaction did not show.
+- Both lab checks missed their mark, so the study is no proof of the opposite either.
+- No proven edge.
+
+## 4.6 - SIM script on the PC (25 Dec 2026)
 - The NinjaTrader script compiles against the real NinjaTrader 8.1.9 files and now writes a log, so days without a trade can be
   counted by the grader as well. Still to do inside NinjaTrader: compile with F5 and add it to a chart.
 - No proven edge.

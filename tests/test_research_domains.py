@@ -3,6 +3,7 @@ import numpy as np, pandas as pd
 from _util import ROOT
 from research.core.ledger import Ledger
 from research.domains.auctions import study as A
+from research.domains.contracts import study as C
 from research.domains.industries import study as I
 from research.domains.news_days import study as N
 from research.domains.news_days.fetch import HEAD, meeting
@@ -20,9 +21,9 @@ class Studies(unittest.TestCase):
 
     def test_ledger_is_intact_and_holds_every_published_result(self):
         L = Ledger(); self.assertTrue(L.verify()); T = L.trials().set_index("variant")
-        for S, d in ((A, "auctions"), (N, "news_days"), (I, "industries")):
+        for S, d in ((A, "auctions"), (N, "news_days"), (I, "industries"), (C, "contracts")):
             for k, x in json.load(open(os.path.join(ROOT, "research", "domains", d, "results.json")))["tests"].items():
-                self.assertAlmostEqual(T.loc[S.name(k)].effect, x.get("effect_bp", x.get("mean_pct")), places=2); self.assertAlmostEqual(T.loc[S.name(k)].p, x["p"], places=9)
+                self.assertAlmostEqual(T.loc[S.name(k)].effect, x.get("effect_bp", x.get("mean_pct", x.get("mean_pct_per_day"))), places=2); self.assertAlmostEqual(T.loc[S.name(k)].p, x["p"], places=9)
 
     def test_fed_meeting_headings(self):
         for t, want in (("January 26-27 Meeting - 2010", ("2010-01-27", True)), ("April 30-May 1 Meeting - 2013", ("2013-05-01", True)),

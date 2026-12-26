@@ -86,3 +86,19 @@ No new hypothesis tested, no error budget spent.
 - Open: Cboe refuses GitHub's servers; the evening download works only through Volta's relay. A licensed source or Cboe's consent is needed.
 - 2026-12-25: **Pentagon contracts, feasibility only.** Announcements (free, CC0) and prices of companies that disappeared (free key needed) are both available. About 1,455 events of 1% of yearly sales or more, 2014-2021, on a rough count. Not registered, no returns seen, nothing spent. See `domains/contracts/NOTE.md`.
 - 2026-12-25: **Pentagon contracts, study written and locked** (`domains/contracts/DESIGN.md`, 7,018 events, 58 companies) and tried on made-up prices only. Waits for a free price key; TradingView does not carry the companies that disappeared (Raytheon and L3 checked). Not registered, nothing spent.
+
+## Round 6, 2026-12-26 (v4.7): Pentagon contracts
+Four tests registered before the first price was downloaded, run once. 1,496 big awards, 54 companies, Jul 2014 - Dec 2021.
+
+| Test | Before costs, a day | After costs, a day | t | p | Verdict |
+|---|---|---|---|---|---|
+| L1 lab check: close to close over the news | +0.035% | - | 0.56 | 0.29 | Not reproduced |
+| K1 first day, open to close | -0.021% | -0.302% | -4.7 | 1.00 | Not passed |
+| K2 5 days | +0.025% | -0.026% | -0.7 | 0.75 | Not passed |
+| K3 20 days | +0.012% | +0.001% | 0.0 | 0.48 | Not passed |
+
+- C1: false alarms 2.8%, just under the 3-8% band (slightly too strict, not too lenient). C2: a planted 0.3% was found in 99% of cases even at our limit.
+- By the rules, step 2 is not evidence, because L1 and C1 missed. A reaction of 0.3% or more on average would very probably have shown.
+- Possible reasons, not tested: extensions of known contracts, news known before 5 p.m., the first dollar figure is often a maximum value.
+- Error budget spent: 4% of 5%. 2022 on stays closed. No trade.
+- Across four domains: 4 of 6 lab checks reproduced the published effect, 0 of 13 tests for something tradeable passed.

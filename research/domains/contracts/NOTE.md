@@ -1,7 +1,7 @@
 # Pentagon contracts: feasibility check, 2026-12-25
 
-Status: feasible. The design is now in `DESIGN.md`; it replaces the open points at the end of this note. Waiting for the price key.
-Not registered, no returns looked at, no error budget spent.
+Status: done on 2026-12-26. Nothing passed, and the lab checks missed. Results: `results.json` and `research/LOG.md`, round 6.
+Below is the check from before the study.
 
 **Idea.** The Pentagon publishes its larger contracts each business day around 5 p.m. ET, after the close.
 Does the supplier's stock move from the next open on, when the contract is large for that company?
