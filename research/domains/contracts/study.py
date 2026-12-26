@@ -80,6 +80,15 @@ def series(P, pos, col, hold, net, overnight=False, add=0.0):
     H = H[:n] & np.isfinite(x); d = H.any(1); return np.where(H, x, 0)[d].sum(1) / H[d].sum(1) * 100
 
 
+def suspicious(P):
+    """Price errors, judged without any look at events: a move above 40% that is mostly undone the next day, or one that looks like a split that was not adjusted."""
+    r, bad = P["raw"], []
+    for i, k in np.argwhere((r.abs() > .4).to_numpy()):
+        d, t = r.index[i], r.columns[k]; a = r[t].iloc[i]; two = (1 + a) * (1 + (r[t].iloc[i + 1] if i + 1 < len(r) and np.isfinite(r[t].iloc[i + 1]) else 0)) - 1
+        if abs(two) < abs(a) / 4 or min(abs(1 + a - f) / f for f in (1 / 4, 1 / 3, 1 / 2, 2, 3, 4)) < .02: bad.append(f"{t} {d:%Y-%m-%d}")
+    return bad
+
+
 def check(raw=None):
     P = panel(raw or download()); e = size(P, events()); line, b = big(e); miss = e[~e.priced]
     known = e[e.priced]; print("tickers without any price:", sorted(set(events().ticker) - set(P["c"].columns)))
@@ -98,6 +107,8 @@ def run(raw=None, ledger=None, out_dir=HERE, worlds=1000):
     if T.loc[[name(k) for k in TESTS]].p.notna().any(): raise SystemExit("already run once")
     P = panel(raw or download()); e = size(P, events()); line, b = big(e)
     if (~e.priced).mean() > 0.05: raise SystemExit("more than 5% of the events have no price: fix the data first")
+    print("days that move more than 40%:", int((P["raw"].abs() > .4).sum().sum()), "| look like price errors:", suspicious(P), flush=True)
+    if suspicious(P): raise SystemExit("possible price errors: check them first, no result was calculated")
     pos, col = b.pos.to_numpy(), b.col.to_numpy(); out = {}
     for k, (_, hold, net) in TESTS.items():
         x = series(P, pos, col, hold, net, overnight=k == "L1"); g = series(P, pos, col, hold, False, overnight=k == "L1")

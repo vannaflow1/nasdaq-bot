@@ -45,6 +45,16 @@ class Contracts(unittest.TestCase):
         for t in raw: raw[t].loc[raw[t].index > cut, "volume"] *= 50
         B = C.size(C.panel(raw), e); q = A.date <= cut; self.assertTrue(np.allclose(A.ratio[q], B.ratio[q], equal_nan=True)); self.assertFalse(np.allclose(A.ratio[~q], B.ratio[~q], equal_nan=True))
 
+    def test_price_errors_stop_the_run(self):
+        raw = fake(); self.assertEqual(C.suspicious(C.panel(raw)), []); d = raw["LMT"].index[900]
+        raw["LMT"].loc[d, ["adjOpen", "adjClose"]] *= 1.6; self.assertEqual(C.suspicious(C.panel(raw))[0], f"LMT {d:%Y-%m-%d}")          # one bad print
+        raw = fake(); raw["BA"].loc[raw["BA"].index >= d, ["adjOpen", "adjClose"]] /= 2; r = C.panel(raw)["raw"]["BA"].loc[d]
+        self.assertEqual(bool(C.suspicious(C.panel(raw))), abs((1 + r) * 2 - 1) < .02)                                                   # a missed split
+        with tempfile.TemporaryDirectory() as t:
+            raw["LMT"].loc[d, ["adjOpen", "adjClose"]] *= 1.6; L = Ledger(os.path.join(t, "l.jsonl")); C.register(L)
+            with self.assertRaises(SystemExit): C.run(raw, L, t, worlds=10)
+            self.assertEqual(L.count()["with_result"], 0)
+
     def test_whole_run_on_made_up_prices(self):
         with tempfile.TemporaryDirectory() as d:
             for seed, kw, want in ((1, {}, False), (2, dict(jump=.01, day1=.02), True)):

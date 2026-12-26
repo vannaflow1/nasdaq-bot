@@ -52,3 +52,7 @@ This found one mistake: with awards on two days in a row, K1 also earned the nig
 ## Rules
 Larger p of HAC and block bootstrap. Order: register, check the data (no returns shown), run once. If more than 5% of all events have
 no usable price, stop and fix the data first. Extra looks are labelled exploratory. If nothing passes: no trade, 2022 on stays closed.
+
+## Added after the data check, before the run (26 Dec 2026, no returns seen)
+Check: 0.8% of the events have no price (CUB and CSRA are missing in the source), 1,496 big events, line stays at 1. 11 days move more than
+40%. The run stops before any result if one of them is mostly undone the next day or looks like a split that was not adjusted.
