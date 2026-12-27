@@ -1,5 +1,35 @@
 [
 {
+"title": "Assessing the Performance of Machine Learning Methods in Forecasting Financial Market Volatility",
+"learned": "The paper finds that machine\u2011learning models\u2014especially hybrids that combine HAR, LSTM and GARCH\u2014significantly outperform traditional GARCH models in forecasting volatility across stocks, indices, crypto and FX, cutting MAE by roughly 45\u201156%.",
+"concepts": [
+"LSTM",
+"HARNet",
+"GARCH hybrid",
+"volatility forecasting",
+"Diebold\u2011Mariano test"
+],
+"relevance": 4,
+"verdict": "queued for testing",
+"url": "https://www.erfin.org/journal/index.php/erfin/article/download/249/87",
+"date": "2026-12-27"
+},
+{
+"title": "Neural De-Americanisation for Implied Volatility",
+"learned": "The paper introduces a transformer model that learns to convert American option chains into pseudo\u2011European implied volatilities and early\u2011exercise carry in one fast forward pass, outperforming the traditional contract\u2011by\u2011contract constant\u2011volatility calibration.",
+"concepts": [
+"de\u2011Americanisation",
+"implied volatility surface",
+"transformer model",
+"local volatility",
+"early\u2011exercise premium"
+],
+"relevance": 2,
+"verdict": "",
+"url": "https://arxiv.org/pdf/2612.37692",
+"date": "2026-12-27"
+},
+{
 "title": "Options-Implied Volatility and Five-Session-Ahead Volatility Forecasting for the NIFTY 50 Index: An Out-of-Sample Empirical Study, 2015\u20132025",
 "learned": "The study finds that implied volatility extracted from NIFTY 50 options provides better five\u2011day ahead volatility forecasts than traditional HAR, GARCH, EWMA, and India VIX benchmarks.",
 "concepts": [
@@ -4269,32 +4299,6 @@
 "relevance": 3,
 "verdict": "",
 "url": "https://doi.org/10.1086/260062",
-"date": "2026-10-19"
-},
-{
-"title": "A Closed-Form Solution for Options with Stochastic Volatility with Applications to Bond and Currency Options",
-"learned": "The paper presents a closed-form solution for European call options with stochastic volatility, allowing for arbitrary correlation between volatility and spot-asset returns. It also extends the model to include stochastic interest rates and applies it to bond and currency options. The solution technique uses characteristic functions.",
-"concepts": [
-"stochastic volatility",
-"characteristic functions",
-"option pricing"
-],
-"relevance": 4,
-"verdict": "NOT CONFIRMED on my data: range-forecast miss 0.531% -> 0.532% (-0.3%), better in 3/9 unseen years",
-"url": "https://doi.org/10.1093/rfs/6.2.327",
-"date": "2026-10-19"
-},
-{
-"title": "Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation",
-"learned": "The paper introduces the concept of Autoregressive Conditional Heteroscedasticity (ARCH) processes, which model time-varying variances in financial data. It presents a new approach to estimate variance, showing that recent past data can inform future variance forecasts. The ARCH model is applied to UK inflation data, revealing significant ARCH effects and increased variances during the 1970s.",
-"concepts": [
-"ARCH",
-"Volatility Clustering",
-"Time-Varying Variance"
-],
-"relevance": 4,
-"verdict": "TRANSLATION FAILED - RuntimeError: free AI daily limit reached",
-"url": "https://doi.org/10.2307/1912773",
 "date": "2026-10-19"
 }
 ]

@@ -2,11 +2,12 @@
 tags: [concept]
 ---
 # volatility forecasting
-17 papers mention this:
+18 papers mention this:
 
 - [[A Comparative Analysis of Volatility Predictions via EGARCH, Transformer and Hybrid EGARCH]]
 - [[A Practical Guide to Harnessing the HAR Volatility Model]]
 - [[An International Comparison of Implied, Realized, and GARCH Volatility Forecasts]]
+- [[Assessing the Performance of Machine Learning Methods in Forecasting Financial Market Vola]]
 - [[Do Jumps Matter for Volatility Forecasting Evidence from Energy Markets]]
 - [[Does herding affect volatility Implications for the Spanish stock market]]
 - [[Forecasting cryptocurrencies volatility using statistical and machine learning methods A c]]

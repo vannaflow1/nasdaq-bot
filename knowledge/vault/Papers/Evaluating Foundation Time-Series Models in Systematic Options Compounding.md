@@ -13,7 +13,7 @@ The paper finds that zero‑shot large language time‑series models (TimesFM) a
 Examines options selling on individual equities using AI forecasts, but offers no actionable insight for Nasdaq/S&P futures or broader trading.
 
 ## Concepts
-zero‑shot foundation model forecasts, options selling compounding, diebold‑mariano test, deflated sharpe ratio, parameter decay
+zero‑shot foundation model forecasts, options selling compounding, [[diebold‑mariano test]], deflated sharpe ratio, parameter decay
 
 
 Part of [[Research engine]]

@@ -13,7 +13,7 @@ The authors train a neural network to price European options quickly under a loc
 Read the repo's full text; a computational pricing-method paper whose real-data test did not beat Black-Scholes, so it has no use for NQ/QQQ trading decisions.
 
 ## Concepts
-neural operator, local volatility, no-arbitrage bounds, near-expiry curvature, quantum computing
+neural operator, [[local volatility]], no-arbitrage bounds, near-expiry curvature, quantum computing
 
 ## Idea
 None for trading; it is a faster way to compute model prices.

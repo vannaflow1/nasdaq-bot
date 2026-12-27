@@ -92,8 +92,11 @@
   "No FOMC, CPI or jobs report on Fri 25 Dec."
  ],
  "learning": [
-  "LEARNING: 402 papers read (66 more skipped as not relevant enough), 175 ideas tested on my memory, 2 promising.",
+  "LEARNING: 404 papers read (67 more skipped as not relevant enough), 175 ideas tested on my memory, 2 promising.",
   "",
+  "\u2022 Assessing the Performance of Machine Learning Methods in Forecasting Financial Market Volatility (\u2605\u2605\u2605\u2605\u2606)",
+  "  The paper finds that machine\u2011learning models\u2014especially hybrids that combine HAR, LSTM and GARCH\u2014significantly outperform traditional GARCH models in forecasting volatility across stocks, indices, crypto and FX, cutting ",
+  "  tested: queued for testing",
   "\u2022 The Overnight Gap Reversal Anomaly in US Equity Sectors: Microstructure Evidence, Multi-Factor Alpha, and Port (\u2605\u2605\u2605\u2605\u2606)",
   "  The paper finds that across US sector ETFs, the stocks that performed poorly overnight tend to outperform later, and a market\u2011neutral long\u2011short strategy based on past six\u2011month overnight returns generates solid alpha, e",
   "  tested: not testable with my data yet",
@@ -109,12 +112,9 @@
   "\u2022 An Analytical Smile-Based Approximation to Volatility Swaps under Local Volatility (\u2605\u2605\u2605\u2605\u2606)",
   "  The paper shows that for short\u2011dated volatility swaps under a local\u2011volatility model, the fair swap strike can be approximated by the zero\u2011vanna implied volatility plus a correction that depends only on the ATM implied v",
   "  tested: NOT CONFIRMED on my data: range-forecast miss 0.531% -> 0.530% (+0.3%), better in 4/9 unseen years",
-  "\u2022 State Dependence of the Implied Historical Volatility Spread and SPX Call Returns under a Fixed Initial Delta  (\u2605\u2605\u2605\u2606\u2606)",
-  "  The paper finds that the predictive power of the spread between implied vol (IV) of a 30\u2011day SPX call and recent historical vol (20\u2011day RV) for next\u2011day call returns depends on the VIX regime: a positive slope in low\u2011VIX",
-  "  tested: NOT CONFIRMED on my data: 2267 signal days, hit 49.2% (always-long 56.4%), strategy -5.7 bps/day vs +1.4 for the same average exposure held constantly -> timing",
   "This week's tests: 27 run - 0 promising, 18 not confirmed, 1 don't fit my data, 8 translation failures",
   "",
-  "6 papers waiting in my queue."
+  "3 papers waiting in my queue."
  ],
  "today": [
   "TODAY:",
