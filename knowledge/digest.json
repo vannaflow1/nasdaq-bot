@@ -1,5 +1,50 @@
 [
 {
+"title": "Options-Implied Volatility and Five-Session-Ahead Volatility Forecasting for the NIFTY 50 Index: An Out-of-Sample Empirical Study, 2015\u20132025",
+"learned": "The study finds that implied volatility extracted from NIFTY 50 options provides better five\u2011day ahead volatility forecasts than traditional HAR, GARCH, EWMA, and India VIX benchmarks.",
+"concepts": [
+"Implied volatility forecasting",
+"Multi\u2011day volatility prediction",
+"Benchmark comparisons",
+"Option\u2011based models",
+"NIFTY 50 index"
+],
+"relevance": 2,
+"verdict": "not testable with my data yet",
+"url": "https://doi.org/10.5281/zenodo.25558722",
+"date": "2026-12-27"
+},
+{
+"title": "Collective Probability Theory: An Econophysics Framework for Price Formation, Pre-Registered Falsification, and 2D Non-Equilibrium Validation",
+"learned": "The paper proposes a new econophysics model (Collective Probability Theory) for price formation and tests it across many assets, finding limited support for some aspects but confirming a non\u2011equilibrium circulation pattern in volume\u2011range dynamics.",
+"concepts": [
+"non\u2011equilibrium steady state",
+"volume\u2011range irreversibility",
+"Ornstein\u2011Uhlenbeck coupling",
+"entropy production",
+"Mixture of Distributions Hypothesis"
+],
+"relevance": 1,
+"verdict": "",
+"url": "https://zenodo.org/records/25470599/files/KOK_Full_Paper_EN_Preprint.pdf",
+"date": "2026-12-27"
+},
+{
+"title": "A Fuzzy Distributionally Robust Framework for Portfolio Optimization Under Regime-Switching Jump Risk and Endogenous Ambiguity Pricing",
+"learned": "The paper proposes a distributionally robust portfolio optimizer that sets the Wasserstein ambiguity radius endogenously based on a measured divergence between data sources, and adds regime\u2011switching jump risk and Cumulative Prospect Theory loss aversion.",
+"concepts": [
+"distributionally robust optimization",
+"Wasserstein ambiguity radius",
+"regime\u2011switching jump risk",
+"endogenous ambiguity pricing",
+"prospect theory loss aversion"
+],
+"relevance": 2,
+"verdict": "",
+"url": "https://doi.org/10.21203/rs.3.rs-10594366/v1",
+"date": "2026-12-27"
+},
+{
 "title": "The Overnight Gap Reversal Anomaly in US Equity Sectors: Microstructure Evidence, Multi-Factor Alpha, and Portable Alpha Integration with Multi-Asset Risk Parity (2000\u20132026)",
 "learned": "The paper finds that across US sector ETFs, the stocks that performed poorly overnight tend to outperform later, and a market\u2011neutral long\u2011short strategy based on past six\u2011month overnight returns generates solid alpha, especially when combined with a macro risk\u2011parity core.",
 "concepts": [
@@ -4250,45 +4295,6 @@
 "relevance": 4,
 "verdict": "TRANSLATION FAILED - RuntimeError: free AI daily limit reached",
 "url": "https://doi.org/10.2307/1912773",
-"date": "2026-10-19"
-},
-{
-"title": "Generalized autoregressive conditional heteroskedasticity",
-"learned": "The paper introduces the Generalized Autoregressive Conditional Heteroskedasticity (GARCH) model, which is used to analyze and forecast volatility in financial time series. The GARCH model captures the volatility clustering phenomenon, where periods of high volatility tend to be followed by periods of high volatility, and periods of low volatility tend to be followed by periods of low volatility.",
-"concepts": [
-"GARCH",
-"volatility clustering",
-"heteroskedasticity"
-],
-"relevance": 4,
-"verdict": "NOT CONFIRMED on my data: range-forecast miss 0.531% -> 0.529% (+0.4%), better in 7/9 unseen years",
-"url": "http://www.eeri.eu/documents/wp/EERI_RP_1986_01.pdf",
-"date": "2026-10-19"
-},
-{
-"title": "Market intraday momentum",
-"learned": "The paper 'Market Intraday Momentum' explores the concept of intraday momentum in financial markets, suggesting that returns tend to be positively autocorrelated within a trading day. This means that stocks or indices that experience high returns during the morning tend to continue performing well in the afternoon.",
-"concepts": [
-"Intraday Momentum",
-"Autocorrelation",
-"Market Microstructure"
-],
-"relevance": 4,
-"verdict": "TRANSLATION FAILED - 'y_first_hour_return' can't be used on this side (it would peek at the answer)",
-"url": "https://doi.org/10.2139/ssrn.2440866",
-"date": "2026-10-19"
-},
-{
-"title": "Hedging demand and market intraday momentum",
-"learned": "This paper explores the relationship between hedging demand and market intraday momentum, suggesting that hedging activities contribute to intraday market trends.",
-"concepts": [
-"hedging demand",
-"intraday momentum",
-"market microstructure"
-],
-"relevance": 4,
-"verdict": "CAN'T TEST PROPERLY with my data - the paper's effect is within the day (rest-of-day return predicting the last 30 minutes) and my memory only has daily closes",
-"url": "https://www.sciencedirect.com/science/article/pii/S0304405X21001598",
 "date": "2026-10-19"
 }
 ]
