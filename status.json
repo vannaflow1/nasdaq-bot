@@ -91,8 +91,11 @@
   "No FOMC, CPI or jobs report on Fri 25 Dec."
  ],
  "learning": [
-  "LEARNING: 397 papers read (65 more skipped as not relevant enough), 175 ideas tested on my memory, 2 promising.",
+  "LEARNING: 399 papers read (66 more skipped as not relevant enough), 175 ideas tested on my memory, 2 promising.",
   "",
+  "\u2022 The Overnight Gap Reversal Anomaly in US Equity Sectors: Microstructure Evidence, Multi-Factor Alpha, and Port (\u2605\u2605\u2605\u2605\u2606)",
+  "  The paper finds that across US sector ETFs, the stocks that performed poorly overnight tend to outperform later, and a market\u2011neutral long\u2011short strategy based on past six\u2011month overnight returns generates solid alpha, e",
+  "  tested: not testable with my data yet",
   "\u2022 The 0DTE Conundrum: Modeling Intraday Liquidity Distortions and Delta-Neutral Hedging Cascades in Same-Day Exp (\u2605\u2605\u2605\u2605\u2606)",
   "  Zero\u2011day\u2011to\u2011expiry (0DTE) options create massive, nonlinear gamma and speed near expiration, breaking the usual assumptions of continuous price dynamics and linear market depth. Dense open interest in 0DTE contracts forc",
   "  tested: NOT CONFIRMED on my data: range-forecast miss 0.557% -> 0.557% (-0.0%), better in 3/8 unseen years",
@@ -108,12 +111,9 @@
   "\u2022 State Dependence of the Implied Historical Volatility Spread and SPX Call Returns under a Fixed Initial Delta  (\u2605\u2605\u2605\u2606\u2606)",
   "  The paper finds that the predictive power of the spread between implied vol (IV) of a 30\u2011day SPX call and recent historical vol (20\u2011day RV) for next\u2011day call returns depends on the VIX regime: a positive slope in low\u2011VIX",
   "  tested: NOT CONFIRMED on my data: 2267 signal days, hit 49.2% (always-long 56.4%), strategy -5.7 bps/day vs +1.4 for the same average exposure held constantly -> timing",
-  "\u2022 Calibrating Local Rough Volatility Models: A Lifted Optimal-Transport Formulation Solved by Neural Operators (\u2605\u2605\u2605\u2606\u2606)",
-  "  The paper proposes a fast, repeatable calibration method for local stochastic volatility models that incorporate rough volatility (e.g., rough Heston). By approximating the fractional variance kernel with a small number ",
-  "  tested: NOT CONFIRMED on my data: range-forecast miss 0.542% -> 0.542% (-0.0%), better in 4/9 unseen years",
   "This week's tests: 27 run - 0 promising, 18 not confirmed, 1 don't fit my data, 8 translation failures",
   "",
-  "0 papers waiting in my queue."
+  "9 papers waiting in my queue."
  ],
  "today": [
   "TODAY:",

@@ -1,1 +1,101 @@
-[]
+[
+ {
+  "id": "openalex:W7254532545",
+  "title": "A Fuzzy Distributionally Robust Framework for Portfolio Optimization Under Regime-Switching Jump Risk and Endogenous Ambiguity Pricing",
+  "abstract": "I develop a computational framework for distributionally robust portfolio optimization, built around an explicit algorithm (Algorithm 1) whose convergence to a global optimum I establish both theoretically, under stated convexity conditions, and empirically, via twenty independent solver runs from randomized starting points that agree to six decimal places. The framework's central mechanism is endogenous ambiguity pricing: unlike conventional distributionally robust optimization, where the Wasserstein ambiguity radius is a fixed input chosen by the analyst, the radius here is computed as an explicit, monotone function of a cross-source signal-divergence statistic, so that the optimization problem itself adapts to measurable disagreement in the input data rather than requiring a manually retuned robustness parameter. Around this central mechanism I add two complementary, computationally tractable layers: regime-switching jump risk in asset prices, generating fat-tailed, state-dependent tail behavior that a Gaussian diffusion model cannot capture; and behavioral loss aversion, embedded through a Cumulative Prospect Theory value functional combined with the robust optimization layer via a sequential two-stage solution procedure whose ordering I justify formally, showing that the two natural alternative orderings either destroy the continuity of the value function or violate the conditions required for minimax duality under rank-dependent probability weighting. Under an explicit set of regularity conditions, I prove seven supporting results in full \u2014 four theorems, a supporting lemma, and two propositions \u2014 with no proof sketches, establishing that the algorithm's output has closed-form economic content rather than being a numerical black box. Theorem 1 establishes closed-form comparative statics for tail risk under jump intensity and return skewness. Theorem 2 proves, via Wasserstein-DRO duality, that the endogenous ambiguity radius yields a closed-form risk premium \u2014 the paper\u2019s core result, which I further interpret as a shadow price of ambiguity: the dual variable associated with the Wasserstein constraint prices each unit of cross-source signal divergence in expected-loss terms, tilting the optimal portfolio away from assets with poorly agreed-upon risk characteristics. A supporting lemma isolates primitive, checkable conditions under which a classical mean-variance optimizer provably carries higher signal divergence than the proposed optimizer, which The",
+  "url": "https://doi.org/10.21203/rs.3.rs-10594366/v1",
+  "source": "OpenAlex",
+  "date": "2026-12-25",
+  "score": 18,
+  "queued": "2026-12-27",
+  "text_file": "knowledge/papers/openalex_W7254532545.txt"
+ },
+ {
+  "id": "openalex:W7253813367",
+  "title": "Collective Probability Theory: An Econophysics Framework for Price Formation, Pre-Registered Falsification, and 2D Non-Equilibrium Validation",
+  "abstract": "This paper develops and empirically tests Collective Probability Theory (KOK), an econophysics framework modeling financial prices as sequential realizations of a collective probability distribution over heterogeneous expectations. Sections 1-6 establish the micro (order-book probability state and collapse), meso (entropy, accumulated pressure P_t, and mean-field Ising core), macro (Markov regime switching), and ontological layers (law-path-event, \"bed, not water\", 2D quasi-potential, and weight conservation). Section 7 executes a pre-registered, three-tier sample-locked empirical program spanning five years (2022-2026), six asset classes, and nine core markets (augmented by real CME/COMEX futures and NYSE/Nasdaq ETF volumes). Results split sharply along the guiding theoretical boundary: directional and decision-edge tests fail (aggregate OI-entropy, directional echo), remain undetectable under monthly proxies (Deribit options), or reduce to HAR volatility clustering (unconditional Phase-4 cooling). Conversely, extending the daily cryptocurrency range-volume irreversibility first reported by Choi (2026) to intraday scales and multiple asset classes, two robust views of a single non-equilibrium steady-state (NESS) circulation phenomenon survive locked 2026 OOS testing (Gate 5) with zero parameter changes: (i) bar-boundary- and rank-invariant positive Pi_4(tau) across all intraday scales (5m-4h; [+0.02, +0.08] at 15m-1h, Spearman Pi_4,rank = +0.0494; 9/10 positive on NY-aligned real CME/ETF volume, with 2020s daily-to-intraday compression in 30-year equity indices) and (ii) a four-quadrant clockwise probability flux (9/9 markets). A minimal 2D coupled Ornstein-Uhlenbeck decomposition (Weiss, 1975) shows that the cross-coupling difference is negative (a_VR - a_RV < 0) and tau_V / tau_R > 1 (5m-4h medians 2.7-3.5x; 15m cross-market range 2.17-4.95x) in all 36/36 market-scales. While consistent with a relaxation-lag vortex formulation of the Mixture of Distributions Hypothesis (MDH), a reversible noisy single-factor benchmark shows that negative a_VR - a_RV and tau_V / tau_R > 1 can also arise from asymmetric measurement noise; crucially, however, this reversible null strictly implies Pi_4 = 0 and is decisively rejected by empirical Pi_4 > 0 (9/9, p <= 0.001). GPH fractional memory estimates rule out higher low-frequency volume memory. While Gaussian VAR(1) captures 94-99% of Schnakenberg entropy production in U.S. equity indices (US500, US100; vs. GER40 61%), ",
+  "url": "https://zenodo.org/records/25470599/files/KOK_Full_Paper_EN_Preprint.pdf",
+  "source": "OpenAlex",
+  "date": "2026-12-21",
+  "score": 18,
+  "queued": "2026-12-27",
+  "text_failed": true
+ },
+ {
+  "id": "openalex:W7254166605",
+  "title": "Options-Implied Volatility and Five-Session-Ahead Volatility Forecasting for the NIFTY 50 Index: An Out-of-Sample Empirical Study, 2015\u20132025",
+  "abstract": "Using ten years of NIFTY 50 data, this work reveals that implied volatility reconstructed from option prices improves five-session-ahead volatility forecasts relative to HAR, GARCH-type, EWMA and India VIX-based benchmarks.",
+  "url": "https://doi.org/10.5281/zenodo.25558722",
+  "source": "OpenAlex",
+  "date": "2026-12-23",
+  "score": 16,
+  "queued": "2026-12-27",
+  "text_failed": true
+ },
+ {
+  "id": "openalex:W7254171889",
+  "title": "Neural De-Americanisation for Implied Volatility",
+  "abstract": "De-Americanisation estimates the early-exercise premium in American option quotes to obtain pseudo-European prices for implied volatility surface construction. The classical procedure fits a separate constant volatility to each contract and requires repeated numerical American pricing within a carry estimation loop. In theory, a shared local volatility function accounts for the smile and term structure when valuing early exercise, but its calibration entails a coupled, computationally demanding, and ill-conditioned inverse problem. We propose a neural approach that directly learns the map from an American option chain to pseudo-European implied volatilities and residual carry under this local volatility assumption. We formulate a prior for American option chains by combining a generative volatility surface model learned from historical market data with samplers for interest rate and carry curves, discrete dividends, and bid-ask quotes. A transformer trained on this prior approximates marginal posterior quantiles of implied volatility and carry. After training, the transformer de-Americanises a real option chain in a single forward pass. On out-of-sample 2025 chains across nineteen US equities, over 99% of contracts reprice inside the quoted spread. On near-the-money Puts beyond three months, where assuming constant volatility introduces the largest bias, this share is 98%, compared with 88% under the classical procedure. At the same time, inference on CPU is more than an order of magnitude faster, by moving numerical American pricing to offline training data generation.",
+  "url": "https://arxiv.org/pdf/2612.37692",
+  "source": "OpenAlex",
+  "date": "2026-12-22",
+  "score": 16,
+  "queued": "2026-12-27",
+  "text_failed": true
+ },
+ {
+  "id": "openalex:W7254160656",
+  "title": "Assessing the Performance of Machine Learning Methods in Forecasting Financial Market Volatility",
+  "abstract": "This paper empirically verifies whether machine learning methods \u2013 LSTM networks, convolutional networks (HARNet), and hybrids combining the parametric structure of GARCH with the flexibility of neural networks \u2013 outperform classical econometric approaches in forecasting financial market volatility. A verification procedure including seventeen instruments from four asset classes (stock indices, cryptocurrencies, large-cap equities, currency pairs) is proposed. Eleven models were implemented (three econometric, five standalone neural networks, three hybrids) and evaluated using error metrics, the Diebold-Mariano test, and a proprietary multi-criteria index across asset classes. The results confirm the universal advantage of machine learning methods over classical econometrics. The study identifies the three-component hybrid HAR-LSTM-GARCH as the global leader and reveals structural heterogeneity across classes. All standalone LSTM networks and LSTM-GARCH hybrids beat the GARCH(1,1) benchmark statistically significantly in 17 of 17 cases, with an average MAE reduction between 45.3% and 56.1%. Individual stocks were proven to be the hardest class to forecast, while the advantage was largest for currency pairs and cryptocurrencies and in periods of elevated volatility (2008, 2020, 2022). Two findings of the reference literature were not confirmed: the positive contribution of the VIX feature to forecast quality and the weaker predictive properties of neural networks on the cryptocurrency market; the asymmetric EGARCH and GJR-GARCH models performed worse than the symmetric GARCH(1,1).",
+  "url": "https://www.erfin.org/journal/index.php/erfin/article/download/249/87",
+  "source": "OpenAlex",
+  "date": "2026-12-23",
+  "score": 15,
+  "queued": "2026-12-27",
+  "text_failed": true
+ },
+ {
+  "id": "openalex:W7254145568",
+  "title": "Investigating the Effect of Options Trading Value on the Future Returns of the Tehran Stock Exchange All-Share Index",
+  "abstract": "Background and purpose: In addition to its role in hedging risk, the options market can provide a channel through which traders\u2019 information and expectations are incorporated into the prices of underlying assets. This study investigates the relationship between the percentage changes in the trading value of call and put options and the subsequent returns of the Tehran Stock Exchange All-Share Index. Methodology: Methodology: This applied correlational study adopts a historical-data-based approach. The sample comprises 253 trading days of equity options contracts with maturities in 2025 (1404 in the Iranian calendar) listed on the Tehran Stock Exchange. The dependent variable is the daily logarithmic return of the All-Share Index, while the independent variables are the one-day-lagged percentage changes in the trading values of call and put options. Trading value is calculated as the product of trading volume and the closing price of the contracts. Four regression models are estimated using Ordinary Least Squares (OLS) with Newey\u2013West heteroskedasticity and autocorrelation-consistent standard errors with five lags. The previous day\u2019s return and five-day realized volatility are included as control variables. Findings: The estimated coefficient for the percentage change in call option trading value is positive (0.0041), whereas that for the percentage change in put option trading value is negative (\u22120.0029). Both coefficients are statistically significant at the 1% level. The results remain robust after incorporating realized volatility as an additional control variable, with the coefficient of determination (R\u00b2) of the baseline model reaching 0.225. Conclusion: An increase in call option trading value is associated with higher next-day index returns, whereas an increase in put option trading value is associated with lower next-day index returns. This relationship should be interpreted as a statistical and predictive association rather than necessarily reflecting a causal relationship or informed trading. Daily monitoring of these two measures may therefore serve as a complementary tool for assessing the short-term directional outlook of the Tehran Stock Exchange All-Share Index. Keywords : Option trading, Trading value, Future returns, Total Index, Tehran Stock Exchange",
+  "url": "https://zenodo.org/records/25562046/files/EAA-00207-AB.pdf",
+  "source": "OpenAlex",
+  "date": "2026-12-23",
+  "score": 15,
+  "queued": "2026-12-27",
+  "text_failed": true
+ },
+ {
+  "id": "openalex:W7254451260",
+  "title": "Nonexistence of Explicit Formulas for the Black\u2013Scholes Implied Volatility and for the Median of the Generalized Inverse Gaussian Distribution",
+  "abstract": "We prove that two classical quantities admit no explicit formula: Black\u2013Scholes implied volatility and the median of the generalized inverse Gaussian distribution with index p \u2260 0. For every strike different from the forward price, implied volatility is not an explicit function of the option price. It is not an explicit function of the strike, of the price of the underlying asset, or of the interest rate either. Admitting the implied volatility at all other strikes as a known function of the price does not yield a formula. As a function of the option price or of the strike, implied volatility satisfies an algebraic differential equation of order two and none of lower order. Here an explicit formula means an expression built in finitely many steps from algebraic operations, elementary functions, antiderivatives, Bessel and hypergeometric functions, the standard normal distribution function and its inverse, and more generally solutions of first-order algebraic differential equations and linear differential equations of arbitrary order. In this broad sense, our result resolves the question posed by S. Gerhold in \"Can there be an explicit formula for implied volatility?\" (Appl. Math. E-Notes, 2013). The proof relies on the fact that implied volatility is, up to a simple transformation, a quantile of an inverse Gaussian distribution (W. Schadner, arXiv:2604.24480, 2026). More generally, we determine for which densities proportional to x^(p-1) exp(S(x)), where S is a polynomial in x and 1/x, the quantile function is explicit. For the chi-squared distribution with \u03bd degrees of freedom, this holds if and only if \u03bd = 1 or \u03bd is even. As a function of its shape parameter, a quantile of the gamma distribution has no explicit formula, even if the gamma function is admitted.",
+  "url": "https://doi.org/10.83249/1pzr-hz37",
+  "source": "OpenAlex",
+  "date": "2026-12-25",
+  "score": 13,
+  "queued": "2026-12-27",
+  "text_file": "knowledge/papers/openalex_W7254451260.txt"
+ },
+ {
+  "id": "openalex:W7253861062",
+  "title": "A Comparison of EWMA and GARCH for Financial Volatility Forecasting",
+  "abstract": "Financial markets contain fluctuations and uncertainty in prices, interest rates, and investor sentiment. Volatility describes the variation in asset returns. This paper compares two widely used approaches to volatility estimation and forecasting: the exponentially weighted moving average (EWMA) model and the generalized autoregressive conditional heteroskedasticity (GARCH) model. The paper explains the main ideas behind the two models, including their treatment of recent returns, past variance, and long-run volatility. It then discusses their different strengths and limitations. EWMA is simple and responds quickly to recent market changes, but it does not model mean reversion. GARCH is more flexible because it includes recent shocks and previous conditional variance, but its performance depends on parameter estimation and market conditions. The discussion shows that neither model is always better. Their relative usefulness depends on the data, forecast horizon, volatility proxy, and loss function used for evaluation. Future research should compare models under consistent conditions and test whether differences in forecast loss are statistically significant.",
+  "url": "https://aemps.ewaoa.com/article/view/40300.pdf",
+  "source": "OpenAlex",
+  "date": "2026-12-21",
+  "score": 13,
+  "queued": "2026-12-27",
+  "text_file": "knowledge/papers/openalex_W7253861062.txt"
+ },
+ {
+  "id": "openalex:W7253833613",
+  "title": "Role of Derivatives in Investment Risk Management",
+  "abstract": "Investment decisions are exposed to a range of uncertainties arising from movements in interest rates, foreign exchange rates, equity prices, commodity prices, credit conditions and market liquidity. Derivative instruments have developed into important tools for managing these uncertainties because their values are linked to an underlying asset, rate or index and can therefore be used to transfer, reduce or reshape financial risk. This review paper examines the role of derivatives in investment risk management, with particular attention to forwards, futures, options and swaps. It explains how derivatives support hedging, portfolio diversification, downside protection, asset-liability management and the efficient allocation of risk. The paper also considers the limitations of derivatives, including leverage, basis risk, counterparty risk, liquidity risk, model risk, margin requirements and the possibility of speculative misuse. A review of established financial literature shows that derivatives can improve risk management when their use is consistent with clearly defined objectives, appropriate position limits, sound valuation methods and effective governance. At the same time, derivatives do not eliminate risk; they transform its form and may introduce additional sources of exposure. The paper concludes that the effectiveness of derivatives depends less on the instrument itself than on the quality of the investment process in which it is embedded. Appropriate use, monitoring and disclosure are therefore essential for achieving the benefits of derivative-based risk management.",
+  "url": "https://zenodo.org/records/25482304/files/FJFI202601040110.pdf",
+  "source": "OpenAlex",
+  "date": "2026-12-21",
+  "score": 13,
+  "queued": "2026-12-27",
+  "text_failed": true
+ }
+]

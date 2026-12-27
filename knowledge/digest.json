@@ -1,5 +1,34 @@
 [
 {
+"title": "The Overnight Gap Reversal Anomaly in US Equity Sectors: Microstructure Evidence, Multi-Factor Alpha, and Portable Alpha Integration with Multi-Asset Risk Parity (2000\u20132026)",
+"learned": "The paper finds that across US sector ETFs, the stocks that performed poorly overnight tend to outperform later, and a market\u2011neutral long\u2011short strategy based on past six\u2011month overnight returns generates solid alpha, especially when combined with a macro risk\u2011parity core.",
+"concepts": [
+"overnight gap reversal",
+"sector momentum",
+"market\u2011neutral long\u2011short",
+"microstructure order flow",
+"portable alpha integration"
+],
+"relevance": 4,
+"verdict": "not testable with my data yet",
+"url": "https://zenodo.org/records/25434510/files/Overnight_Gap_Reversal_US_Equity_Sectors_Quantpedia_2027.pdf",
+"date": "2026-12-27"
+},
+{
+"title": "Modeling and Forecasting Financial Tail Risk with Scale-Mixture Skew-t Innovations",
+"learned": "The paper builds a Bayesian EGARCH model with skew\u2011t innovations that lets you estimate VaR and ES jointly, separating the skewness parameter from the target quantile and using a penalized quantile score to evaluate tail\u2011risk forecasts.",
+"concepts": [
+"skew\u2011t distribution",
+"EGARCH volatility",
+"Bayesian VaR/ES forecasting",
+"penalized quantile score"
+],
+"relevance": 2,
+"verdict": "not testable with my data yet",
+"url": "https://arxiv.org/abs/2612.02999v2",
+"date": "2026-12-27"
+},
+{
 "title": "The 0DTE Conundrum: Modeling Intraday Liquidity Distortions and Delta-Neutral Hedging Cascades in Same-Day Expiry Options",
 "learned": "Zero\u2011day\u2011to\u2011expiry (0DTE) options create massive, nonlinear gamma and speed near expiration, breaking the usual assumptions of continuous price dynamics and linear market depth. Dense open interest in 0DTE contracts forces market\u2011makers into rapid delta\u2011neutral hedging, which can cause sharp intraday liquidity distortions and self\u2011reinforcing price moves that often reverse later in the session.",
 "concepts": [
@@ -4260,36 +4289,6 @@
 "relevance": 4,
 "verdict": "CAN'T TEST PROPERLY with my data - the paper's effect is within the day (rest-of-day return predicting the last 30 minutes) and my memory only has daily closes",
 "url": "https://www.sciencedirect.com/science/article/pii/S0304405X21001598",
-"date": "2026-10-19"
-},
-{
-"title": "Gamma positioning and market quality",
-"learned": "In a simulated market with simple random traders plus option hedgers who must re-hedge as prices move, the authors find that when hedgers are net long gamma (they buy dips and sell rips) volatility falls and liquidity holds up even under stress, while net short gamma (they sell into drops and buy into rallies) raises volatility, drains liquidity in stressed moments and makes the market more likely to break. More hedging activity of either sign made price discovery worse. I worked from the abstract only because the full text could not be downloaded, so I have no effect sizes.",
-"concepts": [
-"dealer gamma positioning",
-"dynamic hedging",
-"liquidity under stress",
-"negative gamma volatility",
-"agent-based simulation"
-],
-"relevance": 4,
-"verdict": "NO EDGE: range-forecast miss 0.530% -> 0.529% (+0.2%), better in 4/9 unseen years",
-"url": "https://doi.org/10.1016/j.jedc.2024.104880",
-"date": "2026-10-19"
-},
-{
-"title": "Transmission of Information across International Equity Markets",
-"learned": "Using minute-by-minute Korean and Thai stock index data (mostly 1995-2000) and announcement surprises, the author finds that big developed-market releases such as US nonfarm payrolls, US CPI and Japanese industrial production cause large but short-lived jumps in emerging-market volatility, lasting about 30 minutes, and trading volume spikes lasting about 45 minutes. With daily data the same effect shows up as no evidence at all, which is why earlier studies missed it. Bigger disagreement among forecasters before a US CPI or payrolls release went with bigger volatility.",
-"concepts": [
-"macro announcements",
-"intraday volatility",
-"information transmission",
-"trading volume",
-"forecast dispersion"
-],
-"relevance": 2,
-"verdict": "TRANSLATION FAILED - RuntimeError: free AI daily limit reached",
-"url": "http://www.federalreserve.gov/pubs/ifdp/2003/759/ifdp759.pdf",
 "date": "2026-10-19"
 }
 ]
