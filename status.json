@@ -94,8 +94,11 @@
   "No FOMC, CPI or jobs report on Fri 25 Dec."
  ],
  "learning": [
-  "LEARNING: 404 papers read (67 more skipped as not relevant enough), 175 ideas tested on my memory, 2 promising.",
+  "LEARNING: 406 papers read (68 more skipped as not relevant enough), 175 ideas tested on my memory, 2 promising.",
   "",
+  "\u2022 A Comparison of EWMA and GARCH for Financial Volatility Forecasting (\u2605\u2605\u2605\u2606\u2606)",
+  "  EWMA and GARCH are both popular for forecasting volatility; EWMA is simpler and reacts fast but lacks mean\u2011reversion, while GARCH adds a long\u2011run variance component but needs stable parameter estimates. Their relative pe",
+  "  tested: queued for testing",
   "\u2022 Assessing the Performance of Machine Learning Methods in Forecasting Financial Market Volatility (\u2605\u2605\u2605\u2605\u2606)",
   "  The paper finds that machine\u2011learning models\u2014especially hybrids that combine HAR, LSTM and GARCH\u2014significantly outperform traditional GARCH models in forecasting volatility across stocks, indices, crypto and FX, cutting ",
   "  tested: queued for testing",
@@ -111,12 +114,9 @@
   "\u2022 Public News and the Term Structure of Option-Implied Risk (\u2605\u2605\u2605\u2606\u2606)",
   "  Option-implied variance, skewness and kurtosis for S&P 500 options move a lot around public news, especially macro releases, and most of the squared changes (\u224865\u201176%) happen in short news windows that cover only about ha",
   "  tested: NOT CONFIRMED on my data: in-sample 2014-2023: 894 trades, win 33%, avg -0.10R (-0.0 pts/trade after costs), PF 1.0, positive in 4/10 years, max drawdown -147.8",
-  "\u2022 An Analytical Smile-Based Approximation to Volatility Swaps under Local Volatility (\u2605\u2605\u2605\u2605\u2606)",
-  "  The paper shows that for short\u2011dated volatility swaps under a local\u2011volatility model, the fair swap strike can be approximated by the zero\u2011vanna implied volatility plus a correction that depends only on the ATM implied v",
-  "  tested: NOT CONFIRMED on my data: range-forecast miss 0.531% -> 0.530% (+0.3%), better in 4/9 unseen years",
   "This week's tests: 27 run - 0 promising, 18 not confirmed, 1 don't fit my data, 8 translation failures",
   "",
-  "3 papers waiting in my queue."
+  "0 papers waiting in my queue."
  ],
  "today": [
   "TODAY:",

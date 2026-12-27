@@ -1,5 +1,35 @@
 [
 {
+"title": "Role of Derivatives in Investment Risk Management",
+"learned": "Derivatives like forwards, futures, options, and swaps can be used to hedge, diversify, protect downside, and manage assets and liabilities, but they also add new risks such as leverage, basis, and counterparty risk.",
+"concepts": [
+"hedging",
+"basis risk",
+"leverage",
+"portfolio diversification",
+"risk transformation"
+],
+"relevance": 1,
+"verdict": "",
+"url": "https://zenodo.org/records/25482304/files/FJFI202601040110.pdf",
+"date": "2026-12-27"
+},
+{
+"title": "A Comparison of EWMA and GARCH for Financial Volatility Forecasting",
+"learned": "EWMA and GARCH are both popular for forecasting volatility; EWMA is simpler and reacts fast but lacks mean\u2011reversion, while GARCH adds a long\u2011run variance component but needs stable parameter estimates. Their relative performance varies with asset, horizon, volatility proxy, and loss function.",
+"concepts": [
+"EWMA",
+"GARCH(1,1)",
+"decay factor \u03bb",
+"mean reversion",
+"forecast horizon"
+],
+"relevance": 3,
+"verdict": "queued for testing",
+"url": "https://aemps.ewaoa.com/article/view/40300.pdf",
+"date": "2026-12-27"
+},
+{
 "title": "Assessing the Performance of Machine Learning Methods in Forecasting Financial Market Volatility",
 "learned": "The paper finds that machine\u2011learning models\u2014especially hybrids that combine HAR, LSTM and GARCH\u2014significantly outperform traditional GARCH models in forecasting volatility across stocks, indices, crypto and FX, cutting MAE by roughly 45\u201156%.",
 "concepts": [
@@ -4273,32 +4303,6 @@
 "relevance": 4,
 "verdict": "DOESN'T FIT MY DATA - needs strategy return distribution, not just daily market data",
 "url": "https://doi.org/10.3905/jpm.2014.40.5.094",
-"date": "2026-10-19"
-},
-{
-"title": "Empirical properties of asset returns: stylized facts and statistical issues",
-"learned": "The paper discusses stylized empirical facts about asset returns in financial markets, including distributional properties, tail properties, and pathwise regularity. It highlights common statistical properties across various markets and instruments.",
-"concepts": [
-"asset returns",
-"stylized facts",
-"statistical properties"
-],
-"relevance": 3,
-"verdict": "",
-"url": "https://doi.org/10.1080/713665670",
-"date": "2026-10-19"
-},
-{
-"title": "The Pricing of Options and Corporate Liabilities",
-"learned": "The paper discusses a theoretical valuation formula for options and its applicability to corporate liabilities. It suggests that if options are correctly priced, it shouldn't be possible to make risk-free profits by combining long and short positions in options and stocks.",
-"concepts": [
-"Option Pricing",
-"Arbitrage",
-"Corporate Liabilities"
-],
-"relevance": 3,
-"verdict": "",
-"url": "https://doi.org/10.1086/260062",
 "date": "2026-10-19"
 }
 ]

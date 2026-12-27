@@ -2,9 +2,10 @@
 tags: [concept]
 ---
 # GARCH
-18 papers mention this:
+19 papers mention this:
 
 - [[A Comparative Analysis of Volatility Predictions via EGARCH, Transformer and Hybrid EGARCH]]
+- [[A Comparison of EWMA and GARCH for Financial Volatility Forecasting]]
 - [[An International Comparison of Implied, Realized, and GARCH Volatility Forecasts]]
 - [[Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kin]]
 - [[Conditional Heteroskedasticity in Asset Returns A New Approach]]

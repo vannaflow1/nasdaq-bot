@@ -6,5 +6,13 @@
   "relevance": 4,
   "added": "2026-12-27",
   "hunt": null
+ },
+ {
+  "id": "openalex:W7253861062",
+  "title": "A Comparison of EWMA and GARCH for Financial Volatility Forecasting",
+  "idea": "Calibrate EWMA decay \u03bb daily on the past 30\u2011day realized volatility (y_rv_vol) by minimizing MAPE, then use the resulting EWMA forecast as the volatility input for a delta\u2011neutral options straddle trade on NQ, scaling position size by the forecasted variance.",
+  "relevance": 3,
+  "added": "2026-12-27",
+  "hunt": null
  }
 ]

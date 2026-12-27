@@ -13,7 +13,7 @@ The paper proposes a new continuous‑time neural model (ReC‑SDE) that adds a 
 The method improves volatility forecasts, but the paper provides only aggregate error metrics, not concrete numbers applicable to our daily data.
 
 ## Concepts
-neural controlled sde, mean reversion, heteroskedastic diffusion, [[volatility forecasting]], continuous‑time model
+neural controlled sde, [[mean reversion]], heteroskedastic diffusion, [[volatility forecasting]], continuous‑time model
 
 
 Part of [[Research engine]]
