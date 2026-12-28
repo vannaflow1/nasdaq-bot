@@ -1,11 +1,31 @@
 {
  "strategy": "noise band + day stop, steady playbook, lucid_flex_50k",
  "start": "2026-12-28",
- "verdict": "TESTING: 0 of 120 sessions",
- "sessions": 0,
- "total_R": 0,
- "paper_fees": 0.0,
+ "verdict": "TESTING: 1 of 120 sessions",
+ "sessions": 1,
+ "total_R": 0.0,
+ "paper_fees": 146.0,
  "paper_payouts": 0,
- "accounts": [],
- "days": []
+ "accounts": [
+  {
+   "bought": "2026-12-28",
+   "phase": "eval",
+   "profit": 0.0,
+   "peak": 0.0,
+   "wins": 0,
+   "payouts": [],
+   "best_day": 0.0,
+   "end": null
+  }
+ ],
+ "days": [
+  {
+   "session": "2026-12-28",
+   "R": 0.0,
+   "contracts": 1,
+   "usd_at_stop": 428,
+   "pnl": 0,
+   "phase": "eval"
+  }
+ ]
 }

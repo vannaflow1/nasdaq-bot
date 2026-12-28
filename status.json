@@ -375,8 +375,8 @@
   "   Machine health: watchdog last ran 1 h ago; 2 open problem(s): Truth Social watcher (trump.yml); NY outlook (before the US open) (outlook.yml)."
  ],
  "payout": [
-  "PAYOUT STRATEGY (paper, no orders) - TESTING: 0 of 120 sessions",
-  "+0.0R so far; 0 paper evals ($0 in fees), 0 passed, $0 paid out."
+  "PAYOUT STRATEGY (paper, no orders) - TESTING: 1 of 120 sessions",
+  "+0.0R so far; 1 paper evals ($146 in fees), 0 passed, $0 paid out."
  ],
  "risk": {
   "day": "2026-12-29",
@@ -384,12 +384,12 @@
   "by": "evening"
  },
  "range2": [
-  "Second opinion on day size: none for the next session (the last one was a half day or had wrong prices).",
+  "Second opinion on day size for 2026-12-29: high-low range ~1.20% (80% band 0.77% to 1.92%); the brain says ~1.20%.",
   "Compared on 23 days: closer than the brain on 11; 87% inside its band. Too few days to judge.",
   "Size of the day only, not direction."
  ],
  "range2_pred": {
-  "date": "2026-12-24",
-  "pred": 0.011131
+  "date": "2026-12-29",
+  "pred": 0.012018
  }
 }
