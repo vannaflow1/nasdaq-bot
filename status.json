@@ -166,13 +166,11 @@
   "Status: gamma regime = validated. Everything else = context; tested, did NOT improve forecasts."
  ],
  "shortvol": [
-  "SHORT-VOL CHECK Mon 28 Dec 15:54 NY - QQQ 678.38, gamma rank 0.50 (needs > 0.7)",
+  "SHORT-VOL CHECK Mon 28 Dec 15:59 NY - QQQ 677.70, gamma rank 0.48 (needs > 0.7)",
+  "Not a short-vol day: no paper trade.",
+  "(rank vs last 252 readings; 47 of them live from 2026 - it gets sharper as live history builds)",
   "",
-  "LAST GRADED:",
-  "2026-12-24 iron fly 670/680/690 exp 2026-12-28: QQQ closed 679.10 -> WIN +3.37 ($+337 per 1-lot)",
-  "2026-12-25 iron fly 670/680/690 exp 2026-12-28: QQQ closed 679.10 -> WIN +3.37 ($+337 per 1-lot)",
-  "",
-  "Live paper score: 3 trades, 100% wins, avg +52.2 bp of QQQ, total $+1,061 per 1-lot  (backtest: +8.1 bp/trade, 58% wins)"
+  "Live paper score: 1 trades, 100% wins, avg +57.3 bp of QQQ, total $+387 per 1-lot  (backtest: +8.1 bp/trade, 58% wins)"
  ],
  "brain": [
   "\ud83e\udde0 BRAIN v1.0 - tomorrow (Mon 28 Dec) looks CALM",
