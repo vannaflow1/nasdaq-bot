@@ -4,7 +4,7 @@
   "CONFIRMATION": 0,
   "FROZEN EXAM": 1
  },
- "variants_tried": 8,
+ "variants_tried": 18,
  "ideas": {
   "orb_nq": {
    "status": "FORWARD TEST",
@@ -29,8 +29,10 @@
    "best": "3R without small gaps: -0.13R per trade after costs, 524 trades, t -2.1, before costs +0.09R"
   },
   "late_day_nq": {
-   "status": "IDEA",
-   "question": "NQ with the day's move from 14:00 New York"
+   "status": "REJECTED",
+   "question": "NQ with the day's move from 14:00 New York",
+   "on": "2026-12-29",
+   "best": "1R: +0.035R per trade after costs, 353 trades, t 0.7; 2R -0.010R. Weak test: a true +0.08R would pass in 19% of cases"
   },
   "london_open": {
    "status": "IDEA",

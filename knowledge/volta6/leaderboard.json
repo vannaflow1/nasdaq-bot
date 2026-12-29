@@ -1,0 +1,292 @@
+[
+ {
+  "id": "A1-H4",
+  "agent": "a1_momentum",
+  "status": "INCONCLUSIVE",
+  "market": "ES, RTY, GC, CL (NQ left out: its opening candle is frozen; YM only as replication)",
+  "hypothesis": "When the night move and the first 30 minutes agree and the night move is at least 0.5x its usual size, price goes on from 31 minutes after the session open to the end (+5 to +15 bp), more for large nights (z >= 1), more with high night volume; not when they disagree.",
+  "variants_run": 7,
+  "why": "Changed after the independent review of 29 Dec 2026: right sign, pooled t 0.5, but no market excludes an effect of 3x its cost",
+  "again_if": "more years, same rule"
+ },
+ {
+  "id": "A2-H3",
+  "agent": "a2_reversion",
+  "status": "INCONCLUSIVE",
+  "market": "RTY, ES, CL, ZN (NQ and gold are left to the London job)",
+  "hypothesis": "The 18:00-02:00 move beyond its own normal size comes back by 10:30: slope about -10% of the move per z.",
+  "variants_run": 4,
+  "why": "RTY, ES, CL have the expected sign of slope (-2.7 to -4.2 bp per z) but t is -0.4 to -1.2; beyond 1 z the test sees only 12-31 bp. ZN has the wrong sign and an upper limit of 2.4 bp: failed there.",
+  "again_if": "ES and RTY with 8+ more years; CL not, fade was -5 bp"
+ },
+ {
+  "id": "A3-H1",
+  "agent": "a3_microstructure",
+  "status": "INCONCLUSIVE",
+  "market": "NQ GC CL",
+  "hypothesis": "After absorption the price moves AGAINST the aggressors to 15:59; zone exits continue more than the same exits after ordinary hours; a move without flow is given back. Sizes needed to see (80%): NQ 22, gold 6.5, oil 25 bp",
+  "variants_run": 12,
+  "why": "Changed after the independent review of 29 Dec 2026: failed in gold and oil (3x cost excluded); in NQ only 40-90 events, so the test can't tell",
+  "again_if": "more years of NQ buy/sell volume"
+ },
+ {
+  "id": "A3-H2",
+  "agent": "a3_microstructure",
+  "status": "INCONCLUSIVE",
+  "market": "NQ GC CL",
+  "hypothesis": "Residual of morning flow on the morning move predicts the rest of the day with NEGATIVE sign. Seen at 80%: NQ 9.5, gold 3.2, oil 9.2 bp per 1 sd",
+  "variants_run": 6,
+  "why": "Changed after the independent review of 29 Dec 2026: failed in gold and oil; in NQ the test sees 10-11 bp where about 2 bp would be needed",
+  "again_if": "more years of NQ buy/sell volume"
+ },
+ {
+  "id": "A3-H3",
+  "agent": "a3_microstructure",
+  "status": "INCONCLUSIVE",
+  "market": "NQ GC CL",
+  "hypothesis": "For random entries price saving is near zero (martingale), so all that is left is the tick of slippage avoided when filled; for momentum entries the gain is smaller or negative. Expected |saving| under 0.5 bp in NQ. Day-clustered test sees about 0.1 bp",
+  "variants_run": 12,
+  "why": "12 variants. With one tick of slippage saved per fill: random entries +0.04 to +0.09 bp NQ, +0.08 to +0.21 GC, +0.17 to +0.52 CL; momentum entries +0.23, +0.29, +0.60. Before that slippage all but one are negative, at half a tick random entries are <=0. The result rests on a slippage number these data cannot show",
+  "again_if": "live or paper fills that measure real slippage of market orders"
+ },
+ {
+  "id": "A3-H4",
+  "agent": "a3_microstructure",
+  "status": "INCONCLUSIVE",
+  "market": "NQ GC CL",
+  "hypothesis": "Mean run beyond the stop within the same minute is several ticks and grows with volatility; close of that minute is on average at the stop (martingale)",
+  "variants_run": 3,
+  "why": "3 variants, a measurement, not an edge: minute runs beyond the stop 2.6 bp NQ, 4.2 GC, 8.7 CL on average, but is back at the stop by its close. Real fill lies between and is not observable",
+  "again_if": "tick data or live stop fills"
+ },
+ {
+  "id": "A4-H3",
+  "agent": "a4_volatility",
+  "status": "INCONCLUSIVE",
+  "market": "NQ ES RTY with VX5 as signal",
+  "hypothesis": "The part of the VX move from the open not explained by the index (past-120-day regression) predicts the rest of the day with minus sign. Same as: index moves continue when VX confirms them more than usual, revert when it does not. Expected 0.08 sigma per 1 sd. Second look: momentum pays more when VIX is low against past realised volatility (fewer sellers of volatility leaning on moves).",
+  "variants_run": 7,
+  "why": "Changed after the independent review of 29 Dec 2026: right sign, t 0.3; the test sees 0.105 sigma where 0.08 was expected",
+  "again_if": "more years; weak hint only"
+ },
+ {
+  "id": "L3",
+  "agent": "a6_literature",
+  "status": "INCONCLUSIVE",
+  "market": "ES, YM, NQ, RTY; pair NQ-RTY",
+  "hypothesis": "The index that gained most overnight relative to its siblings loses against them from 09:31 to the close. Bigger after big gaps apart and early in the day. A fill at the 09:30 print itself looks better than a fill one minute later.",
+  "variants_run": 7,
+  "why": "Changed after the independent review of 29 Dec 2026: weaker than first written: net t only 1.3 after both legs' costs, and the four sister pairs average -1.0 bp",
+  "again_if": "the unchanged pair on years not used here"
+ },
+ {
+  "id": "R2-H1",
+  "agent": "m_round2",
+  "status": "INCONCLUSIVE",
+  "market": "ES YM RTY, NQ as known comparison",
+  "hypothesis": "The published noise band, unchanged (14 days, band x1, VWAP stop, looks every 30 minutes), earns more than its cost in ES, YM, RTY",
+  "variants_run": 5,
+  "why": "Changed after the independent review of 29 Dec 2026: net positive in ES, YM and RTY (+3.9, +3.1, +2.6 bp). Mean of the three: t 1.35 in the registered run (limit 1.5), 1.69 with yesterday's close repaired after half days, 1.44 without those days. Nowhere near the 3.5 for a pass; 2018 carries it",
+  "again_if": "the unchanged rule on years not used here"
+ },
+ {
+  "id": "R2-H4",
+  "agent": "m_round2",
+  "status": "INCONCLUSIVE",
+  "market": "ES YM NQ, gold as a market without this reason",
+  "hypothesis": "With VIX (evening before) at 20 or more, 5-minute moves above 4 normal moves go on for 60 minutes in ES, YM, NQ too",
+  "variants_run": 5,
+  "why": "Right sign in ES, YM, NQ (+1.0, +3.7, +4.6 bp net) and not in gold, but t about 1 on 53-64 days, nearly all in 2018",
+  "again_if": "years with more days of VIX above 20"
+ },
+ {
+  "id": "A1-H1",
+  "agent": "a1_momentum",
+  "status": "FAILED",
+  "market": "ES, RTY, GC, CL",
+  "hypothesis": "After a 30-minute move of at least its usual size with volume >= 1.3x the usual volume of the same clock minutes, price goes on in the same direction (+3 to +8 bp in 60 minutes, more to the close); same moves on volume < 1.0x do not. Strongest in RTY, weakest in ES.",
+  "variants_run": 13,
+  "why": "After high-volume moves the next 60 min average -1.0/-0.3/+0.2/-0.2 bp (ES/RTY/GC/CL), pooled t -0.40; 95% upper bounds 0.9/1.9/1.6/3.3 bp, all below 3x cost. To the session end +1.0 to +2.5 bp, best t 0.95; there ES (upper 6.9) and RTY (6.0) are not excluded. High-volume moves did not go on more than low-volume ones. RTY's low-volume continuation (+4.9 bp to end, t 2.4) did not repeat in YM (-0.4) and only weakly in NQ (+2.5, t 1.45).",
+  "again_if": "only with new information on who trades (large-lot order data)"
+ },
+ {
+  "id": "A1-H2",
+  "agent": "a1_momentum",
+  "status": "FAILED",
+  "market": "RTY (NQ as market yardstick)",
+  "hypothesis": "RTY goes on in the direction of its 09:30-11:00 move until 13:00 and until the close (+5 to +10 bp). Second look, two-sided: RTY's move minus NQ's (each in units of its own usual size) says whether RTY's own part goes on (+) or RTY catches up with NQ (-).",
+  "variants_run": 3,
+  "why": "RTY 09:30-11:00 move: -0.5 bp to 13:00 (t -0.24), -0.5 to close (t -0.16); against NQ -0.9 (t -0.32). n 593. Visible size 4.9 and 7.3 bp.",
+  "again_if": ""
+ },
+ {
+  "id": "A1-H3",
+  "agent": "a1_momentum",
+  "status": "FAILED",
+  "market": "ES, RTY, GC, CL",
+  "hypothesis": "After a 60-minute move of at least usual size whose relative volume in the second half is under 0.8 of that in the first half, the next 60 minutes go against the move (-3 to -5 bp).",
+  "variants_run": 5,
+  "why": "Drying-up moves: ES +0.6, RTY -2.3 (t -1.71), GC +0.8, CL +1.3 bp; pooled t +0.23, expected sign was minus. RTY alone is half of 3x cost.",
+  "again_if": ""
+ },
+ {
+  "id": "A2-H1",
+  "agent": "a2_reversion",
+  "status": "FAILED",
+  "market": "RTY/ES, RTY/NQ, YM/ES, two legs",
+  "hypothesis": "Residual of RTY or YM against ES/NQ made in the first 60 or 120 minutes partly closes by 15:59. Expect slope of the later residual on z between -5 and -10 bp per 1 z for RTY, -2 for YM; stronger beyond 1 z. A positive slope would mean widening.",
+  "variants_run": 6,
+  "why": "No closing and no widening: slopes -0.9 to +1.7 bp per z, all t under 1.2; fade beyond 1 z -3.2 to +1.2 bp against 1.9-2.7 bp cost. 95% upper limits (2.2-7.0 bp) lie below the 3x cost limits (6 and 8 bp).",
+  "again_if": "only with a new reason, such as known index-rebalancing flow"
+ },
+ {
+  "id": "A2-H2",
+  "agent": "a2_reversion",
+  "status": "FAILED",
+  "market": "NQ, RTY, GC, CL",
+  "hypothesis": "After a 5-minute move above 4 (6) x the normal 5-minute move of that half hour, without a scheduled number, price returns 10-20% of the move in 30 minutes, more in thin hours and for larger moves.",
+  "variants_run": 18,
+  "why": "18 looks, largest reversal +0.55 bp (RTY thin) against 1.6 bp cost; every upper limit is under 3x cost except NQ with VIX>=20 (3.4 against 2.1, mean negative). Fast moves stay.",
+  "again_if": "only with order-book data that tells forced orders from informed ones"
+ },
+ {
+  "id": "A2-H4",
+  "agent": "a2_reversion",
+  "status": "FAILED",
+  "market": "RTY against beta x NQ, two legs",
+  "hypothesis": "A 5 or 30 minute residual move of RTY against beta x NQ above 4 x its normal size gives back 10-30% of itself within 30/60 minutes, more in thin hours and with VIX above 20.",
+  "variants_run": 9,
+  "why": "RTY's own move against NQ gives back -0.1 to +0.7 bp against 2.1 bp cost. VIX>=20 cell +2.9 bp gross, +0.8 net, t 2.2 gross and 0.6 net; five of 64 days give 70% of it and the 30-minute, thin-hour and larger-move sisters don't confirm.",
+  "again_if": "years with high VIX, one single look at the same rule"
+ },
+ {
+  "id": "A4-H1",
+  "agent": "a4_volatility",
+  "status": "FAILED",
+  "market": "NQ ES GC CL RTY",
+  "hypothesis": "Continuation of the open-to-decision move grows with z = surprise of realised volatility so far against the walk-forward forecast (positive interaction sign(move) x z). Expected about 0.08 day-sigma per 1 z; stronger in indexes; weaker late.",
+  "variants_run": 12,
+  "why": "Primary interaction -0.011 sigma per z, t -0.5 (test sees 0.055, expected 0.08). Strategy net R +0.019 NQ, +0.013 RTY, -0.056 GC, +0.007 CL.",
+  "again_if": "only with new information on who must trade"
+ },
+ {
+  "id": "A4-H2",
+  "agent": "a4_volatility",
+  "status": "FAILED",
+  "market": "GC CL RTY",
+  "hypothesis": "After the first 1-minute close outside the midnight-to-open range, price continues more when overnight volatility was low against its walk-forward forecast (slope on minus z positive; quiet third positive by itself). Expected 0.1 day-sigma; stronger in CL and RTY.",
+  "variants_run": 5,
+  "why": "Pooled slope -0.001, t 0.0; quiet-night breaks -3.8 bp before costs, t -1.1. No strategy run.",
+  "again_if": ""
+ },
+ {
+  "id": "A4-H4",
+  "agent": "a4_volatility",
+  "status": "FAILED",
+  "market": "NQ GC",
+  "hypothesis": "Volatility-scaled stops, targets and time exits change the shape (win rate, spread, drawdown) but not net R; only cost per R moves, because a wider stop makes the cost smaller. Expected paired difference below 0.03R.",
+  "variants_run": 15,
+  "why": "Scaled exits do not change net R (paired +0.001R NQ, -0.004R GC), only its spread. By-product 11:30 momentum inconclusive: NQ net +0.088R t 2.2, ES +0.130R t 2.9 (needs 3.5), RTY and CL negative, NQ neighbours t 0.9 and 0.7.",
+  "again_if": "one frozen look at ES 2019 when it is opened"
+ },
+ {
+  "id": "A5-H1",
+  "agent": "a5_crossmarket",
+  "status": "FAILED",
+  "market": "NQ, RTY",
+  "hypothesis": "Among morning moves of equal size, those confirmed by VIX futures, bonds, gold and breadth go on more to 15:59 than contradicted ones. Coefficient on confirmation > 0, stronger at 10:30 and in RTY; confirmed minus contradicted at least 8 bp.",
+  "variants_run": 6,
+  "why": "Coefficient on confirmation negative in all 5 versions (3-year NQ: -2.8 bp, t -0.78 at 10:30; -4.4 bp, t -1.59 at noon). Strategy net +0.026R, t 0.50, no better than coin (p 0.65).",
+  "again_if": "Only with an outside label for news, not with prices of the same window."
+ },
+ {
+  "id": "A5-H2",
+  "agent": "a5_crossmarket",
+  "status": "FAILED",
+  "market": "NQ, RTY, ES",
+  "hypothesis": "VIX futures richer than the index move implies (residual of the change with a prior-60-day beta) forecast a lower index over the next 90 minutes and to the close. Coefficient < 0, at least 2 bp per spread, stronger overnight-to-day.",
+  "variants_run": 8,
+  "why": "Registered sign was negative; NQ, ES, RTY blocks +1.4, +1.7, +0.2 bp per spread, all |t| < 1.4. The 95% range in NQ rules out anything more negative than about -1.1 bp. Reversed reading, found in the same data, also failed: t 1.02, and RTY overnight -0.4 bp.",
+  "again_if": "VX term structure or volume-based VX flow would be new information; the residual alone is not."
+ },
+ {
+  "id": "A5-H3",
+  "agent": "a5_crossmarket",
+  "status": "FAILED",
+  "market": "NQ, RTY",
+  "hypothesis": "(i) TICK mean above what the index move implies forecasts a higher index (coefficient > 0). (ii) At a session extreme at noon, falling breadth forecasts a turn: sign x breadth change has a positive coefficient. At least 2 bp per spread.",
+  "variants_run": 7,
+  "why": "Lagging price does not catch up: NQ blocks -0.8 bp (t -0.61), noon -4.5 bp (t -1.65), RTY +0.8 bp (t 0.87). Part (ii), extremes with failing breadth, has the right sign in NQ (+2.4 bp, t 1.16, visible 5.8) but not in RTY (-0.4); strategy net +0.023R, t 0.38, coin p 0.68.",
+  "again_if": "Part (ii) alone, with more years of TICK, for effects under 6 bp."
+ },
+ {
+  "id": "A5-H4",
+  "agent": "a5_crossmarket",
+  "status": "FAILED",
+  "market": "NQ",
+  "hypothesis": "Index momentum from the signal to 15:59 grows with agreement = |mean scaled move| / root mean square of scaled moves, at equal size of the mean move. Coefficient > 0; momentum near zero or negative on split days.",
+  "variants_run": 5,
+  "why": "Agreement does not help momentum: -2.3 bp (t -0.60) at 10:30, -0.1 bp (t -0.03) at noon, 4 indices -5.2 and -4.1 bp. Strategy 283 trades, net -0.033R, t -0.39. The test could see only 7 to 11 bp per spread with 2 indices, so small effects stay open.",
+  "again_if": "Not before more years of RTY."
+ },
+ {
+  "id": "L1",
+  "agent": "a6_literature",
+  "status": "FAILED",
+  "market": "CL",
+  "hypothesis": "On EIA Wednesdays the 10:30-11:00 return has the same sign as 15:30-16:00 and as 11:00-16:00. Stronger after big reactions, absent on other days. Expected size: under 5 bp in the last half hour, i.e. below the 6 bp cost.",
+  "variants_run": 5,
+  "why": "Release-day slope -0.004 (t -0.2; paper +0.038). Last half hour -0.5 bp gross against 6 bp cost. From 11:01 +7.2 bp gross, +0.010R net, t 0.1, 2018 negative, and big reactions lose 13 bp, the opposite of the hypothesis.",
+  "again_if": "only with inventory forecasts (surprise data) and another decade of releases"
+ },
+ {
+  "id": "L2",
+  "agent": "a6_literature",
+  "status": "FAILED",
+  "market": "NQ (own flow), ES (NQ flow as signal)",
+  "hypothesis": "Negative closing order imbalance (15:15-16:15) predicts a rise 02:00-03:00 and 01:30-03:30 NY. The paper's response is near zero at VIX 12, so 2017 should show about nothing and late 2018 more. Expected 1-4 bp.",
+  "variants_run": 5,
+  "why": "Closing-flow slope has the wrong sign (+0.3 bp per sd, t 0.7); buying after closing selling nets -0.017R (NQ), -0.013R (ES), +0.009R on the price proxy. Quiet years are a weak test of the paper itself (median VIX 12), but the NY Fed reports the effect gone since 2021, so there is nothing to trade.",
+  "again_if": "only if closing imbalances grow back"
+ },
+ {
+  "id": "L4",
+  "agent": "a6_literature",
+  "status": "FAILED",
+  "market": "NQ, RTY, CL, GC",
+  "hypothesis": "After a one-minute fall beyond 3.09 standard deviations on both yardsticks (last 60 minutes; same minute of the last 60 days) futures rebound. First minute strongest, 30 minutes tradable. Futures lead the shares, so I expect far less than 31%.",
+  "variants_run": 5,
+  "why": "The next minute gives back 0.5% (NQ), 0.7% (RTY), -1.2% (CL), 2.9% (GC) of the crash, against 31% in shares. 30 minutes after a tradable entry: +1.2, +0.4, -2.4, -1.0 bp. Strategy NQ +0.003R net, t 0.1.",
+  "again_if": ""
+ },
+ {
+  "id": "R2-H2",
+  "agent": "m_round2",
+  "status": "FAILED",
+  "market": "ES YM",
+  "hypothesis": "If the reason is right, ES must also pay at the times around 11:30, and YM, not looked at, must pay at 11:30",
+  "variants_run": 9,
+  "why": "Changed after the independent review of 29 Dec 2026: verdict stands: YM +0.03R (needed 0.05). ES rises and falls smoothly around 11:30 (+0.13R), average of all times +0.04R, t 1.2: 11:30 was the best of many times, picked after a look",
+  "again_if": "no"
+ },
+ {
+  "id": "R2-H3",
+  "agent": "m_round2",
+  "status": "FAILED",
+  "market": "RTY-ES, RTY-YM, NQ-ES, NQ-YM",
+  "hypothesis": "The hedged pair, same rule, also earns more than both legs' cost in the other pairs",
+  "variants_run": 5,
+  "why": "Mean of four pairs -1.0 bp, t -0.55; NQ-YM clearly the wrong way",
+  "again_if": "no"
+ },
+ {
+  "id": "R3-H1",
+  "agent": "m_round2",
+  "status": "FAILED",
+  "market": "ES YM RTY NQ averaged (frozen NQ rule only used for comparison, not changed)",
+  "hypothesis": "The published noise band pays more per day, measured in units of that day's forecast size, when VIX of the evening before is higher, also inside each year",
+  "variants_run": 4,
+  "why": "Inside each year the slope on VIX is zero (t 0.07, needed 2). Days with high VIX paid more (+4.3 against +0.2 bp) only because 2018 holds most of them",
+  "again_if": "no more filters on these days"
+ }
+]

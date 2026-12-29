@@ -4,7 +4,14 @@ How the numbers work: the first number changes when Volta's purpose changes (3 -
 added or repaired (4.0 -> 4.1). Daily data updates get no version. Versions before 4.0 were numbered afterwards, on
 25 Dec 2026, from the project notes.
 
-## 5.1 - The engine is checked, the simulation is built (29 Dec 2026) - current
+## 6.0 - Research operation with several agents (29 Dec 2026) - current
+- **New: `volta6/`.** Locked price door (2017-2019), one common test, a book per agent, a searchable registry of all earlier research, a leaderboard built from the books.
+- **First campaign: 29 hypotheses, 213 variants, no strategy found.** 19 failed, 10 inconclusive. Best open lead: the published noise band on ES, Dow and Russell, unchanged.
+- **Main finding:** with 2017-2019 alone our gate finds a true edge of +0.08R in only 4 to 22% of cases. More days are needed, not more ideas.
+- An independent reviewer rebuilt the key numbers and found five faults, all repaired or written down in `knowledge/volta6/REPORT.md`.
+- Nothing was switched off or on. Frozen strategies, paper tests and the payout engine are unchanged. No proven edge.
+
+## 5.1 - The engine is checked, the simulation is built (29 Dec 2026)
 - **The no-edge profit is explained.** Every dollar is now booked. Without an edge trading makes about $0; the payouts are paid by losses the firm absorbs, because a lost account only costs its fee. No fee was missing and no loss was hidden.
 - **The numbers were too high and are corrected.** The Builder evaluation costs $107 (the $92 coupon works twice), and funded accounts close after 7 days without a trade. Best policy: +$1,369 instead of +$1,862 a year in the planning case,
   $502 instead of $1,029 without an edge. At the list price of $153: +$240 and -$760.

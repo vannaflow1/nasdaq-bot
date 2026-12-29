@@ -28,6 +28,10 @@ def test_stop_first_and_gap_fill():
     x = H.simulate(bars(o, h, l), trade(bars(o, h, l), side=-1)); assert x.points[0] == 4 and x.how[0] == 1
 
 
+def test_stops_sit_on_the_price_grid():
+    o = np.full(6, 5000.0); l = o.copy(); l[3] = 4992.75; b = bars(o, o, l); x = H.simulate(b, trade(b, stop=7.10, target=np.inf), 1, 0.25); assert x.points[0] == -7.25
+
+
 def test_contract_change_drops_the_trade():
     o = np.full(8, 100.0); b = bars(o, o + .1, o - .1); b["contract"] = ["A"] * 4 + ["B"] * 4; x = H.simulate(b, trade(b)); assert len(x) == 0 and x.attrs["dropped"] == 1
 
@@ -53,3 +57,25 @@ def world(rng, drift=0.0, days=700):
 def test_noise_finds_nothing_and_a_planted_edge_is_found():
     rng = np.random.default_rng(4); t = [H._t(H._day(x, x.R)) for x in (H.simulate(*world(rng, 0.0, 300)) for _ in range(60))]; assert abs(np.mean(t)) < 0.45 and np.mean(np.abs(t) > 1.96) < 0.15
     b, T = world(rng, 0.6); x = H.simulate(b, T); r = H.report(x, "NQ", b, T, 300); assert r["t_gross"] > 3 and r["coin_p"] < 0.02
+
+
+def test_search_hides_results_from_closed_years(capsys):
+    from volta6 import search
+    search.main(["noise band breakout re-entry", "--limit", "1"]); assert "hidden" in capsys.readouterr().out
+    ids = [e["id"] for e in search.load()]; assert len(ids) == len(set(ids)) and len(ids) > 150
+
+
+def test_yesterdays_close_survives_half_days():
+    g = data.days("NQ"); i = list(g["dates"]).index(pd.Timestamp("2018-07-05")); b = data.bars("NQ"); x = b[(b.ny >= "2018-07-03 09:30") & (b.ny < "2018-07-04")]; y = b[(b.ny >= "2018-07-04 09:30") & (b.ny < "2018-07-04 16:00")]
+    assert g["prev_close"][i] == (y if len(y) else x[x.ny < "2018-07-03 16:00"]).close.iloc[-1]
+
+
+def test_trades_needed(): assert 1700 < H.trades_needed(0.08) < 1800
+
+
+def test_no_research_script_opens_closed_files():
+    import glob
+    root = os.path.join(data.HERE, "research", "volta6")
+    for f in glob.glob(root + "/**/*.py", recursive=True):
+        if "a8_integrity" in f: continue
+        s = open(f, encoding="utf-8").read(); assert not any(w in s for w in ("S.load()", "strat_bars", "session_table", "data/archive", "research_out")), f

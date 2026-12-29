@@ -50,8 +50,9 @@ def days(market, start="09:30", end="16:00", need=0.9, b=None):
     cc = pd.DataFrame(g["c"]).ffill(axis=1).bfill(axis=1).to_numpy(); g["v"] = np.nan_to_num(g["v"])
     for k in "ohl": g[k] = np.where(np.isnan(g[k]), cc, g[k])
     g["c"] = cc; g["dates"] = keep; con = w.groupby(d).contract.last().reindex(keep).to_numpy() if "contract" in w else None; g["contract"] = con
-    pc = np.r_[np.nan, cc[:-1, -1]]
-    if con is not None: pc[1:][con[1:] != con[:-1]] = np.nan
+    last = w.groupby(d).close.last(); lc = w.groupby(d).contract.last() if con is not None else None; j = last.index.get_indexer(keep) - 1      # the session before, half days included (fault found by agent 8 on 29 Dec 2026)
+    pc = np.where(j >= 0, last.to_numpy(float)[j], np.nan)
+    if con is not None: pc[(j >= 0) & (lc.to_numpy()[j] != con)] = np.nan
     else:                                                          # unmarked rolls: the 12 days before the third Friday of Mar, Jun, Sep, Dec; drop the roll gap (index futures) or month turn (ZN)
         for i in range(1, len(keep)):
             x = keep[i]
