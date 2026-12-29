@@ -372,7 +372,7 @@
   "   Machine health: watchdog last ran 1 h ago; 1 open problem(s): code self-check (tests) (tests.yml)."
  ],
  "payout": [
-  "PAYOUT STRATEGY (paper, no orders) - TESTING: 1 of 120 sessions",
+  "PAYOUT STRATEGY (paper, no orders) - TESTING: 2 of 120 sessions",
   "+0.0R so far; 1 paper evals ($146 in fees), 0 passed, $0 paid out."
  ],
  "risk": {
@@ -381,12 +381,18 @@
   "by": "evening"
  },
  "range2": [
-  "Second opinion on day size for 2026-12-29: high-low range ~1.20% (80% band 0.77% to 1.92%); the brain says ~1.20%.",
-  "Compared on 23 days: closer than the brain on 11; 87% inside its band. Too few days to judge.",
+  "Second opinion on day size for 2026-12-30: high-low range ~1.18% (80% band 0.76% to 1.88%); the brain says ~1.31%.",
+  "Compared on 24 days: closer than the brain on 11; 88% inside its band. Too few days to judge.",
   "Size of the day only, not direction."
  ],
  "range2_pred": {
-  "date": "2026-12-29",
-  "pred": 0.012018
- }
+  "date": "2026-12-30",
+  "pred": 0.0118
+ },
+ "payout5": [
+  "PAYOUT ENGINE (paper, no orders) - 0 sessions since 2026-12-30",
+  "MyFundedFutures Builder 50K: $+0 after fees, 0 accounts, 0 payouts",
+  "Lucid Daily 50K: $+0 after fees, 0 accounts, 0 payouts",
+  "Lucid Pro 50K: $+0 after fees, 0 accounts, 0 payouts"
+ ]
 }

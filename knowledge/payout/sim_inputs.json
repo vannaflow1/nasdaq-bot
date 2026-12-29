@@ -1,0 +1,6 @@
+{
+ "after_session": "2026-12-29",
+ "skip_gap_below": 0.176574,
+ "sessions_used": 251,
+ "how_to_use": "gap = |09:30 open - last close| / mean day range of the last 14 sessions. No opening-candle trade when the gap is below skip_gap_below. Valid for the sessions right after after_session."
+}
