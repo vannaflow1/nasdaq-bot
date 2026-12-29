@@ -1,5 +1,7 @@
 # SIM execution path (NinjaTrader 8)
 
+This page is about F10 and F13. The opening candle has its own script and page: [OPENING_CANDLE.md](OPENING_CANDLE.md).
+
 **Status, 25 Dec 2026 - honest version**
 
 | | |

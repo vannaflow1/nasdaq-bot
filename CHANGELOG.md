@@ -4,7 +4,18 @@ How the numbers work: the first number changes when Volta's purpose changes (3 -
 added or repaired (4.0 -> 4.1). Daily data updates get no version. Versions before 4.0 were numbered afterwards, on
 25 Dec 2026, from the project notes.
 
-## 5.0 - Payout engine (29 Dec 2026) - current
+## 5.1 - The engine is checked, the simulation is built (29 Dec 2026) - current
+- **The no-edge profit is explained.** Every dollar is now booked. Without an edge trading makes about $0; the payouts are paid by losses the firm absorbs, because a lost account only costs its fee. No fee was missing and no loss was hidden.
+- **The numbers were too high and are corrected.** The Builder evaluation costs $107 (the $92 coupon works twice), and funded accounts close after 7 days without a trade. Best policy: +$1,369 instead of +$1,862 a year in the planning case,
+  $502 instead of $1,029 without an edge. At the list price of $153: +$240 and -$760.
+- A second, separately written set of account rules agrees with the engine on every event. New: refused payouts, inactivity, budgets, limits on evaluations, many more numbers per policy.
+- The frozen paper test keeps its rules and start (30 Dec); only the account facts (fee, inactivity) were corrected, before its first day.
+- **New: NinjaTrader simulation of the opening candle**, four settings on four own simulation accounts, 1 MNQ, with a ledger and a cost grader. Not yet run inside NinjaTrader. Instructions: ninjatrader/OPENING_CANDLE.md.
+- Opening candle in gold and oil: tested on 2017-2019, all eight versions lose after costs. Rejected.
+- The sealed years are now locked in the code, not only in the instructions of the hourly research run.
+- Nothing was switched off or on. No proven edge.
+
+## 5.0 - Payout engine (29 Dec 2026)
 - New purpose: Volta judges everything by the cash prop firms pay out per year, after all fees. Not by Sharpe, not by how often an
   evaluation is passed.
 - New: the `payout/` engine. It lives whole accounts one after the other, for seven Lucid and MyFundedFutures plans, with rules read on the

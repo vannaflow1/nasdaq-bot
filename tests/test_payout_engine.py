@@ -25,7 +25,7 @@ class Accounts(unittest.TestCase):
         o, _ = life("lucid_flex_50k", [1.0] * 8 + [1.0] * 5); self.assertAlmostEqual(o[0, 2] + 89.9, 0.9 * 1000); self.assertEqual(o[0, 6], 13)
 
     def test_buffer_plans_keep_the_buffer_and_check_the_best_day(self):
-        o, tr = life("mffu_builder_50k", [8.0] + [2.0, 2.0, 2.0, 2.0]); self.assertAlmostEqual(o[0, 2] + 91.8, 0.8 * 1100); self.assertAlmostEqual(tr[-1, 2], 2100)      # $3,200 - $2,100
+        o, tr = life("mffu_builder_50k", [8.0] + [2.0, 2.0, 2.0, 2.0]); self.assertAlmostEqual(o[0, 2] + E.plans()["mffu_builder_50k"]["fee"], 0.8 * 1100); self.assertAlmostEqual(tr[-1, 2], 2100)      # $3,200 - $2,100
         self.assertEqual(life("mffu_builder_50k", [8.0, 8.0, 0.0])[0][0, 5], 0)                # one day made everything: no payout
 
     def test_daily_plan_trails_open_profit(self):

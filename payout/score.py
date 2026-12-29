@@ -6,7 +6,7 @@ Choice on DESIGN days only, at half of the measured edge; the CHECK days are loo
 The no-edge control is always shown: money that is left without any edge comes from the account's rules, not from the strategy."""
 import argparse, itertools, json, os
 import numpy as np, pandas as pd
-from . import engine as E, strategies as S
+from . import data, engine as E, strategies as S
 
 OUT = os.path.join(E.HERE, "knowledge", "payout", "leaderboard.json"); DESIGN, CHECK = ("2017-01-01", "2021-12-31"), ("2022-01-01", "2026-01-31")
 RISK = {50: ((200, 300, 400, 500, 750), (150, 200, 300, 400, 500, 750)), 25: ((100, 150, 200, 250, 400), (75, 100, 150, 200, 250, 400))}      # evaluation, funded ($ a day)
@@ -66,9 +66,11 @@ def full():
     json.dump(out, open(OUT, "w"), indent=1); return out
 
 
-def idea(path, name):
-    """A new idea on its own days only: alone and next to the best policy so far, against the gate."""
-    d = pd.read_csv(path, dtype={"date": str}); bars = S.since(S.load(), DESIGN[0]); ses = bars[6]; pool = days(ses, (d.date.min(), d.date.max())); new = S.from_csv(path, ses)
+def idea(path, name, stage="EXPLORATION"):
+    """A new idea on its own days only: alone and next to the best policy so far, against the gate. Refuses trades from years this stage may not see."""
+    d = pd.read_csv(path, dtype={"date": str}); a, b = data.allowed(stage, name)
+    if d.date.min() < a or d.date.max() >= b: raise data.Sealed(f"trades from {d.date.min()} to {d.date.max()}, but {stage} may only see {a} to {b}")
+    bars = S.since(S.load(), DESIGN[0]); ses = bars[6]; pool = days(ses, (d.date.min(), d.date.max())); new = S.from_csv(path, ses)
     best = json.load(open(OUT))["policies"][0]; T = S.table(set(best["eval"] + best["funded"]), bars); mix = tuple(f"{name}_{i}" for i in range(len(new))); T.update(zip(mix, new)); news = S.news_days(ses)
     x = E.journeys(pool, 1000, 21); near = [m for m in (mix, tuple(best["eval"]), tuple(best["funded"]), mix + tuple(best["eval"]), mix + tuple(best["funded"]))]
     now = judge(best, T, pool, news); alone = search(T, pool, x, news, [mix], [best["plan"]])[0][0]; both = search(T, pool, x, news, list(dict.fromkeys(near)), [best["plan"]])[0][0]
@@ -78,8 +80,8 @@ def idea(path, name):
 
 
 def main():
-    p = argparse.ArgumentParser(); p.add_argument("--trades"); p.add_argument("--name", default="idea"); a = p.parse_args()
-    if a.trades: print(json.dumps(idea(a.trades, a.name), indent=1)); return
+    p = argparse.ArgumentParser(); p.add_argument("--trades"); p.add_argument("--name", default="idea"); p.add_argument("--stage", default="EXPLORATION", choices=list(data.SPAN)); a = p.parse_args()
+    if a.trades: print(json.dumps(idea(a.trades, a.name, a.stage), indent=1)); return
     o = full(); print(o["policies_tried"], "policies")
     for q in o["policies"]:
         c = q["check"]; print(f"{q['plan']:17s} eval {'+'.join(q['eval'])} ${q['eval_risk']} | funded {'+'.join(q['funded'])} ${q['funded_risk']}\n   3/6/12m {c['net_3m']:+}/{c['net_6m']:+}/{c['net_12m']:+}  bad/middle/good {c['year_bad10']:+}/{c['year_middle']:+}/{c['year_good10']:+}  paid 3/6/12m {c['p_paid_3m']}/{c['p_paid_6m']}/{c['p_paid_12m']} two+ {c['p_two_plus']} first {c['first_payout_day']} payouts {c['payouts_year']} accts {c['accounts_year']} cushion {c['cushion_needed']}\n   full {c['net_12m_full_edge']:+} none {c['net_12m_no_edge']:+} +2pt {c['net_12m_two_points_worse']:+} edge money {c['edge_money']:+}")

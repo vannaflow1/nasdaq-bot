@@ -7,13 +7,24 @@ import glob, json, os
 import numpy as np, pandas as pd
 from . import engine as E, strategies as S
 
-K = os.path.join(E.HERE, "knowledge", "payout"); RULES, OUT, STATUS = os.path.join(K, "forward_rules.json"), os.path.join(K, "forward.json"), os.path.join(E.HERE, "status.json")
+K = os.path.join(E.HERE, "knowledge", "payout"); RULES, OUT, STATUS, SIM = os.path.join(K, "forward_rules.json"), os.path.join(K, "forward.json"), os.path.join(E.HERE, "status.json"), os.path.join(K, "sim_inputs.json")
 
 
 def bars():
     import payout_forward as PF
     df = pd.concat([pd.read_csv(f, parse_dates=["ts"]) for f in sorted(glob.glob(os.path.join(PF.ARCHIVE, "NQ_*.csv.gz")))]); new = PF.archive_sessions(df); old = S.since(S.load(), "2025-01-01")
     return tuple(np.concatenate([np.asarray(a), np.asarray(b)]) for a, b in zip(old, new))
+
+
+def gap_limit(past, look=252):
+    """The next session is skipped when its gap is below this number: the same rule as strategies.gap_rank (bottom third of `look` sessions, itself included)."""
+    p = np.asarray(past, float)[-(look - 1):]; p = np.sort(p[np.isfinite(p)]); return float(p[(len(p) + 1) // 3 - 1]) if len(p) >= 99 else float("nan")
+
+
+def publish(b):
+    """The one number the NinjaTrader simulation script needs each day. Sizes of past gaps only, no result of any trade."""
+    g = gap_limit(S.gap_size(b)); ses = str(np.asarray(b[6])[-1])
+    if np.isfinite(g): json.dump({"after_session": ses, "skip_gap_below": round(g, 6), "sessions_used": int(min(251, np.isfinite(S.gap_size(b)).sum())), "how_to_use": "gap = |09:30 open - last close| / mean day range of the last 14 sessions. No opening-candle trade when the gap is below skip_gap_below. Valid for the sessions right after after_session."}, open(SIM, "w"), indent=1)
 
 
 def run(b, rules, news=None):
@@ -32,7 +43,7 @@ def run(b, rules, news=None):
 
 
 def main():
-    rules = json.load(open(RULES)); b = bars(); out = run(b, rules, S.news_days(b[6])); json.dump(out, open(OUT, "w"), indent=1)
+    rules = json.load(open(RULES)); b = bars(); publish(b); out = run(b, rules, S.news_days(b[6])); json.dump(out, open(OUT, "w"), indent=1)
     s = json.load(open(STATUS)) if os.path.exists(STATUS) else {}
     s["payout5"] = [f"PAYOUT ENGINE (paper, no orders) - {out['sessions']} sessions since {rules['start']}"] + [f"{E.plans()[p['plan']]['name']}: ${p['cash']:+} after fees, {p['accounts']} accounts, {p.get('payouts', 0)} payouts" for p in out["policies"].values()]
     json.dump(s, open(STATUS, "w"), indent=1); print("\n".join(s["payout5"]))

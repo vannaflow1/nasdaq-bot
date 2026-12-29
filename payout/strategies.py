@@ -24,8 +24,12 @@ def rank(x, look=252, least=100):
     return pd.Series(x).rolling(look, min_periods=least).rank(pct=True).to_numpy()
 
 
-def gap_rank(bars):
-    O, H, L, C, V, pc, ses = bars; r = pd.Series(H.max(1) - L.min(1)).rolling(14).mean().shift(1).to_numpy(); return rank(np.abs(O[:, 0] - pc) / r)
+def gap_size(bars):
+    """Overnight gap in units of the mean day range of the 14 sessions before."""
+    O, H, L, C, V, pc, ses = bars; r = pd.Series(H.max(1) - L.min(1)).rolling(14).mean().shift(1).to_numpy(); return np.abs(O[:, 0] - pc) / r
+
+
+def gap_rank(bars): return rank(gap_size(bars))
 
 
 def opening_candle(bars, stop=1.0, target=5.0, skip_small_gaps=True):

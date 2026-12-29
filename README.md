@@ -1,6 +1,6 @@
 # nasdaq-bot
 
-**Current version: 5.0 (Payout engine).** What changed in each version: [CHANGELOG.md](CHANGELOG.md).
+**Current version: 5.1 (Payout engine, checked).** What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
 **Purpose:** find automated strategies that bring the most cash out of prop-firm accounts, after all fees. Start here: [payout/README.md](payout/README.md). Paper and simulation only.
 

@@ -1,0 +1,44 @@
+{
+ "_about": "Every idea of Volta 5 with its status. Order: IDEA, EXPLORATION, CONFIRMATION, FROZEN EXAM, FORWARD TEST, APPROVED or REJECTED. Change a status only with payout.data.move().",
+ "used": {
+  "CONFIRMATION": 0,
+  "FROZEN EXAM": 1
+ },
+ "variants_tried": 8,
+ "ideas": {
+  "orb_nq": {
+   "status": "FORWARD TEST",
+   "question": "opening candle in NQ (three frozen settings)",
+   "note": "all history to Jan 2026 was seen while tuning, the exam on 29 Dec 2026 FAILED: only new days from 30 Dec 2026 count"
+  },
+  "noise_band_nq": {
+   "status": "FORWARD TEST",
+   "question": "noise band in NQ",
+   "note": "published rule, paper test since 28 Dec 2026"
+  },
+  "orb_gold": {
+   "status": "REJECTED",
+   "question": "opening candle in gold, 08:20 New York",
+   "on": "2026-12-29",
+   "best": "3R without small gaps: -0.11R per trade after costs, 493 trades, t -1.8, before costs +0.11R"
+  },
+  "orb_oil": {
+   "status": "REJECTED",
+   "question": "opening candle in oil, 09:00 New York",
+   "on": "2026-12-29",
+   "best": "3R without small gaps: -0.13R per trade after costs, 524 trades, t -2.1, before costs +0.09R"
+  },
+  "late_day_nq": {
+   "status": "IDEA",
+   "question": "NQ with the day's move from 14:00 New York"
+  },
+  "london_open": {
+   "status": "IDEA",
+   "question": "London open in NQ and gold"
+  },
+  "second_chance_nq": {
+   "status": "IDEA",
+   "question": "second entry after a stopped opening trade in NQ"
+  }
+ }
+}
