@@ -25,7 +25,8 @@ Write its trades to a file, one row per day and `leg` (first trade of the day = 
 date,stop,result,low,peak,leg
 2019-03-04,40,44,-15,44,0
 ```
-Points at today's price level (NQ 28,128), result before costs, 2 points of cost are added. Then:
+Points at today's price level (NQ 28,128), result before costs, 2 points of cost are added. Other markets: points = dollars per micro contract divided by 2 (micro gold $10 a point, micro oil $100 a point), at today's price
+level, with their own cost in an extra column `cost`. Then:
 ```
 pip install -r requirements.txt numba
 python -m payout.score --trades my_idea.csv --name my_idea
