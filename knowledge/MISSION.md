@@ -1,5 +1,7 @@
 # Volta's mission (since 2026-10-20)
 
+**Sharpened on 29 Dec 2026 (Volta 5):** the number that counts is net cash paid out per year after all fees, over 3, 6 and 12 months, measured by `payout/` (see `payout/README.md`). Where the text below differs, this wins. Passing evaluations is only a step. What the search looks for now: 1 to 3 independent trades a day, targets of 1 to 3R, at least +0.05R per trade after costs, flat by the close.
+
 Develop something that **passes prop-firm evaluations and keeps generating payouts**, fully automated. Volta decides how: which firm, which plan, which strategy, which sizing.
 
 **Objective:** expected payouts per evaluation minus the fee. It's measured in `prop_sim.py`, which runs complete accounts (eval -> funded -> payouts) through real NQ days in historical order, starting on every possible day.

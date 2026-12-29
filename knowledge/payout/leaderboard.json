@@ -1,0 +1,254 @@
+{
+ "made": "2026-12-29",
+ "design": [
+  "2017-01-01",
+  "2021-12-31"
+ ],
+ "check": [
+  "2022-01-01",
+  "2026-01-31"
+ ],
+ "policies_tried": 17010,
+ "note": "dollars after all fees; planning case = half of the measured edge; every day up to Jan 2026 has been seen before",
+ "policies": [
+  {
+   "plan": "mffu_builder_50k",
+   "eval": [
+    "orb_100_5g"
+   ],
+   "eval_risk": 750,
+   "funded": [
+    "orb_100_3g"
+   ],
+   "funded_risk": 750,
+   "design_net_12m": 1899,
+   "check": {
+    "net_3m": 162,
+    "net_6m": 723,
+    "net_12m": 1862,
+    "year_bad10": -2662,
+    "year_middle": 1112,
+    "year_good10": 6731,
+    "p_profit_year": 0.66,
+    "p_paid_3m": 0.39,
+    "p_paid_6m": 0.65,
+    "p_paid_12m": 0.87,
+    "p_two_plus": 0.68,
+    "first_payout_day": 72,
+    "payouts_year": 2.7,
+    "passes_year": 7.2,
+    "accounts_year": 24.0,
+    "cushion_needed": 2754,
+    "net_12m_full_edge": 2996,
+    "net_12m_no_edge": 1029,
+    "net_12m_two_points_worse": 1244,
+    "edge_money": 833
+   }
+  },
+  {
+   "plan": "lucid_daily_50k",
+   "eval": [
+    "orb_100_3g"
+   ],
+   "eval_risk": 750,
+   "funded": [
+    "orb_50_15g"
+   ],
+   "funded_risk": 750,
+   "design_net_12m": 4413,
+   "check": {
+    "net_3m": 155,
+    "net_6m": 529,
+    "net_12m": 1233,
+    "year_bad10": -2391,
+    "year_middle": -1196,
+    "year_good10": 7728,
+    "p_profit_year": 0.44,
+    "p_paid_3m": 0.17,
+    "p_paid_6m": 0.33,
+    "p_paid_12m": 0.55,
+    "p_two_plus": 0.26,
+    "first_payout_day": 103,
+    "payouts_year": 1.0,
+    "passes_year": 4.3,
+    "accounts_year": 24.1,
+    "cushion_needed": 2391,
+    "net_12m_full_edge": 2320,
+    "net_12m_no_edge": 636,
+    "net_12m_two_points_worse": 714,
+    "edge_money": 597
+   }
+  },
+  {
+   "plan": "lucid_pro_50k",
+   "eval": [
+    "orb_100_5g"
+   ],
+   "eval_risk": 750,
+   "funded": [
+    "orb_100_3g"
+   ],
+   "funded_risk": 750,
+   "design_net_12m": 1630,
+   "check": {
+    "net_3m": -210,
+    "net_6m": 155,
+    "net_12m": 1016,
+    "year_bad10": -3937,
+    "year_middle": 292,
+    "year_good10": 7315,
+    "p_profit_year": 0.52,
+    "p_paid_3m": 0.3,
+    "p_paid_6m": 0.54,
+    "p_paid_12m": 0.8,
+    "p_two_plus": 0.55,
+    "first_payout_day": 86,
+    "payouts_year": 2.0,
+    "passes_year": 6.7,
+    "accounts_year": 22.1,
+    "cushion_needed": 3937,
+    "net_12m_full_edge": 2343,
+    "net_12m_no_edge": 33,
+    "net_12m_two_points_worse": 253,
+    "edge_money": 983
+   }
+  },
+  {
+   "plan": "lucid_flex_50k",
+   "eval": [
+    "orb_100_3g"
+   ],
+   "eval_risk": 750,
+   "funded": [
+    "orb_50_15g",
+    "noise_band"
+   ],
+   "funded_risk": 500,
+   "design_net_12m": 1486,
+   "check": {
+    "net_3m": -334,
+    "net_6m": -191,
+    "net_12m": 404,
+    "year_bad10": -2068,
+    "year_middle": -278,
+    "year_good10": 4591,
+    "p_profit_year": 0.47,
+    "p_paid_3m": 0.09,
+    "p_paid_6m": 0.29,
+    "p_paid_12m": 0.56,
+    "p_two_plus": 0.3,
+    "first_payout_day": 123,
+    "payouts_year": 1.1,
+    "passes_year": 2.7,
+    "accounts_year": 15.3,
+    "cushion_needed": 2068,
+    "net_12m_full_edge": 1231,
+    "net_12m_no_edge": -305,
+    "net_12m_two_points_worse": -214,
+    "edge_money": 709
+   }
+  },
+  {
+   "plan": "lucid_flex_25k",
+   "eval": [
+    "orb_100_3g"
+   ],
+   "eval_risk": 250,
+   "funded": [
+    "orb_100_5g"
+   ],
+   "funded_risk": 250,
+   "design_net_12m": 546,
+   "check": {
+    "net_3m": -83,
+    "net_6m": 36,
+    "net_12m": 329,
+    "year_bad10": -705,
+    "year_middle": -379,
+    "year_good10": 2348,
+    "p_profit_year": 0.45,
+    "p_paid_3m": 0.1,
+    "p_paid_6m": 0.26,
+    "p_paid_12m": 0.49,
+    "p_two_plus": 0.27,
+    "first_payout_day": 120,
+    "payouts_year": 1.1,
+    "passes_year": 2.3,
+    "accounts_year": 10.0,
+    "cushion_needed": 705,
+    "net_12m_full_edge": 699,
+    "net_12m_no_edge": 35,
+    "net_12m_two_points_worse": 149,
+    "edge_money": 294
+   }
+  },
+  {
+   "plan": "lucid_daily_25k",
+   "eval": [
+    "orb_100_3g"
+   ],
+   "eval_risk": 400,
+   "funded": [
+    "orb_50_15g"
+   ],
+   "funded_risk": 400,
+   "design_net_12m": 1840,
+   "check": {
+    "net_3m": -19,
+    "net_6m": 85,
+    "net_12m": 304,
+    "year_bad10": -1686,
+    "year_middle": -1204,
+    "year_good10": 4074,
+    "p_profit_year": 0.38,
+    "p_paid_3m": 0.12,
+    "p_paid_6m": 0.24,
+    "p_paid_12m": 0.42,
+    "p_two_plus": 0.18,
+    "first_payout_day": 110,
+    "payouts_year": 0.7,
+    "passes_year": 3.9,
+    "accounts_year": 23.4,
+    "cushion_needed": 1686,
+    "net_12m_full_edge": 763,
+    "net_12m_no_edge": -98,
+    "net_12m_two_points_worse": -24,
+    "edge_money": 402
+   }
+  },
+  {
+   "plan": "lucid_pro_25k",
+   "eval": [
+    "orb_100_5g"
+   ],
+   "eval_risk": 400,
+   "funded": [
+    "orb_100_3g"
+   ],
+   "funded_risk": 400,
+   "design_net_12m": 682,
+   "check": {
+    "net_3m": -231,
+    "net_6m": -129,
+    "net_12m": 185,
+    "year_bad10": -2466,
+    "year_middle": -345,
+    "year_good10": 3798,
+    "p_profit_year": 0.45,
+    "p_paid_3m": 0.28,
+    "p_paid_6m": 0.52,
+    "p_paid_12m": 0.78,
+    "p_two_plus": 0.52,
+    "first_payout_day": 88,
+    "payouts_year": 1.9,
+    "passes_year": 6.5,
+    "accounts_year": 21.1,
+    "cushion_needed": 2466,
+    "net_12m_full_edge": 762,
+    "net_12m_no_edge": -480,
+    "net_12m_two_points_worse": -307,
+    "edge_money": 665
+   }
+  }
+ ]
+}

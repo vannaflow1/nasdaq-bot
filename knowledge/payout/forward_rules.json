@@ -1,0 +1,10 @@
+{
+ "_about": "Frozen on 29 Dec 2026, before the first session counted. Never edit: a change is a new test with a new start date. Paper only, no orders.",
+ "retire_why": "a strategy with half of its measured edge falls this low within 120 sessions in 1 of 100 cases", "start": "2026-12-30", "review_at": 120, "looks": [60, 120, 250],
+ "retire_at_R": {"orb_100_5g": -41.0, "orb_100_3g": -34.0, "orb_50_15g": -59.0, "noise_band": -16.0},
+ "policies": {
+  "mffu_main":   {"plan": "mffu_builder_50k", "eval": ["orb_100_5g"], "eval_risk": 750, "funded": ["orb_100_3g"], "funded_risk": 750},
+  "daily_big":   {"plan": "lucid_daily_50k",  "eval": ["orb_100_3g"], "eval_risk": 750, "funded": ["orb_50_15g"], "funded_risk": 750},
+  "pro_main":    {"plan": "lucid_pro_50k",    "eval": ["orb_100_5g"], "eval_risk": 750, "funded": ["orb_100_3g"], "funded_risk": 750}
+ }
+}

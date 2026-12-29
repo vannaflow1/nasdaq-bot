@@ -4,7 +4,7 @@ Volta's simulator rules come partly from third-party guides. This job fetches ea
 plain text, and compares a hash with last week's. A change -> a Discord note and a wish for Claude to re-check
 knowledge/prop_firms.json against the new text (snapshots in knowledge/research_out/rules/). Pages that cannot be fetched
 are reported, never guessed. Add pages to PAGES (official domains only).
-Lucid: its help-center URLs are not public in search results - the owner can add them from inside his account."""
+A change on a Lucid or MyFundedFutures page means: re-check knowledge/payout/plans.json as well."""
 import hashlib, html, json, os, re, sys, urllib.request
 from datetime import datetime, timezone
 
@@ -13,6 +13,13 @@ STATE = os.path.join(K, "rules_watch.json"); SNAP = os.path.join(K, "research_ou
 PAGES = {
     "Tradeify: essential trading rules": "https://intercom.help/tradeify/en/articles/12268167-essential-trading-rules-overview",
     "FundedNext Futures: automated trading": "https://helpfutures.fundednext.com/en/articles/14298560-is-the-usage-of-automated-trading-systems-eas-and-bots-allowed-in-fundednext-futures",
+    # official pages behind knowledge/payout/plans.json (added 29 Dec 2026)
+    "Lucid: LucidPro payouts": "https://support.lucidtrading.com/en/articles/12890092",
+    "Lucid: LucidFlex contract steps": "https://support.lucidtrading.com/en/articles/12945808-lucidflex-scaling-plan",
+    "Lucid: LucidDaily payouts": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts",
+    "Lucid: LucidDaily funded account": "https://support.lucidtrading.com/en/articles/15997244-luciddaily-funded-account",
+    "MyFundedFutures: Builder 50K": "https://help.myfundedfutures.com/en/articles/14290805-builder-plan-50k-a-comprehensive-guide",
+    "MyFundedFutures: fair play and bots": "https://help.myfundedfutures.com/en/articles/8444599-fair-play-and-prohibited-trading-practices",
 }
 
 

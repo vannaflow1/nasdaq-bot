@@ -23,5 +23,7 @@ jobs:
         continue-on-error: true
       - run: python tools/payout_forward.py                # paper test of the payout strategy on the new session (no orders)
         continue-on-error: true
+      - run: python -m payout.forward                      # Volta 5: paper test of the frozen payout policies (no orders)
+        continue-on-error: true
       - if: always()
         run: bash .github/actions_common.sh "bar archive"

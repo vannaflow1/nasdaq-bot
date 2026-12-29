@@ -4,7 +4,20 @@ How the numbers work: the first number changes when Volta's purpose changes (3 -
 added or repaired (4.0 -> 4.1). Daily data updates get no version. Versions before 4.0 were numbered afterwards, on
 25 Dec 2026, from the project notes.
 
-## 4.7 - Pentagon contracts (26 Dec 2026) - current
+## 5.0 - Payout engine (29 Dec 2026) - current
+- New purpose: Volta judges everything by the cash prop firms pay out per year, after all fees. Not by Sharpe, not by how often an
+  evaluation is passed.
+- New: the `payout/` engine. It lives whole accounts one after the other, for seven Lucid and MyFundedFutures plans, with rules read on the
+  firms' own help pages where possible. It chose among 17,010 policies on 2017-21 and checked the winners on 2022 - Jan 2026.
+- Best so far: MyFundedFutures Builder 50K with the opening-candle strategy, about +$1,862 a year in the planning case (half of the measured
+  edge). About $1,029 of it would also be there with no edge at all, and in one year of ten it needs a cushion of about $2,754.
+- New: one command judges a new idea next to the best policy, on its own days only.
+- New: nightly paper test of three frozen policies from 30 Dec 2026. No orders.
+- The weekly rule check now also reads six official Lucid and MyFundedFutures pages.
+- Nothing was switched off. F10, F12, F13 and the older payout paper test run on unchanged.
+- No proven edge: all days up to Jan 2026 have been seen before, and no real fill has been measured.
+
+## 4.7 - Pentagon contracts (26 Dec 2026)
 - New study: do suppliers' stocks keep rising after a contract that is big for them? 1,496 big awards, 54 companies, 2014-2021, with
   companies that were bought later. Result: no. Nothing is left after costs, and even the immediate reaction did not show.
 - Both lab checks missed their mark, so the study is no proof of the opposite either.

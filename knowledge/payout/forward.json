@@ -1,0 +1,68 @@
+{
+ "start": "2026-12-30",
+ "sessions": 0,
+ "strategies": {
+  "orb_100_3g": {
+   "trades": 0,
+   "total_R": 0.0,
+   "lowest_R": 0.0,
+   "verdict": "TESTING",
+   "log": []
+  },
+  "orb_100_5g": {
+   "trades": 0,
+   "total_R": 0.0,
+   "lowest_R": 0.0,
+   "verdict": "TESTING",
+   "log": []
+  },
+  "orb_50_15g": {
+   "trades": 0,
+   "total_R": 0.0,
+   "lowest_R": 0.0,
+   "verdict": "TESTING",
+   "log": []
+  }
+ },
+ "policies": {
+  "mffu_main": {
+   "plan": "mffu_builder_50k",
+   "eval": [
+    "orb_100_5g"
+   ],
+   "eval_risk": 750,
+   "funded": [
+    "orb_100_3g"
+   ],
+   "funded_risk": 750,
+   "accounts": 0,
+   "cash": 0
+  },
+  "daily_big": {
+   "plan": "lucid_daily_50k",
+   "eval": [
+    "orb_100_3g"
+   ],
+   "eval_risk": 750,
+   "funded": [
+    "orb_50_15g"
+   ],
+   "funded_risk": 750,
+   "accounts": 0,
+   "cash": 0
+  },
+  "pro_main": {
+   "plan": "lucid_pro_50k",
+   "eval": [
+    "orb_100_5g"
+   ],
+   "eval_risk": 750,
+   "funded": [
+    "orb_100_3g"
+   ],
+   "funded_risk": 750,
+   "accounts": 0,
+   "cash": 0
+  }
+ }
+}
