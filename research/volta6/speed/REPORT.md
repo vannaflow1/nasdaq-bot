@@ -13,3 +13,19 @@ Video stress, paid in 2 months: one minute later 47%, 3 points worse 44%, inacti
 - What did it: the day cap, 7% to 38%. Goal exit alone raises passing (58 to 76%), not payouts. Immediate re-entry adds nothing: still 0.57 trades a day.
 - The two-account settings were put together from both halves' choices, so a little too good.
 - Unverified: $1,000 on one trade, replacing accounts this often (about 48 a year for the pair), several Lucid Pro rules, bots without a person watching at MFFU, a token trade against inactivity.
+
+## Which plan? (`firms.py`, 30 Dec 2026)
+Ten plans, video strategy, half edge, 2017-2019, settings chosen on one half of the days for the chance of a payout within 42 sessions and judged on the other. Rules and prices read on 30 Dec 2026, mostly review sites. "Spent" = fees until the first payout, up to 3 years.
+| Plan (price used) | paid 2 months | average year | bad year | spent: typical / 90% / 95% / 99% |
+|---|---|---|---|---|
+| MFFU Builder 50K ($107) | 48% | +3,019 | -1,701 | 428 / 1,498 / 1,926 / 2,997 |
+| Lucid Pro 50K ($127) | 46% | +3,167 | -2,320 | 635 / 1,905 / 2,413 / 3,684 |
+| MFFU Builder 25K ($63, $500 a trade) | 44% | +1,094 | -1,132 | 315 / 945 / 1,197 / 1,827 |
+| MFFU Rapid 50K ($125) | 42% | +4,521 | -2,560 | 750 / 2,250 / 2,875 / 4,375 |
+| Tradeify Select Daily 50K ($122) | 40% | +1,601 | -2,438 | 610 / 1,952 / 2,562 / 3,904 |
+| Tradeify Select Flex 50K ($122) | 38% | -708 | -2,100 | 488 / 1,464 / 1,952 / 3,050 |
+| Lucid Pro 25K ($82) | 37% | +1,504 | -1,398 | 410 / 1,394 / 1,804 / 2,706 |
+| MFFU Rapid EOD 50K ($165) | 31% | +2,594 | -3,135 | 990 / 2,970 / 3,795 / 5,775 |
+| Lucid Flex 50K ($90) | 29% | +783 | -1,339 | 450 / 1,350 / 1,800 / 2,700 |
+| MFFU Rapid EOD 25K ($97) | 24% | +1,120 | -1,804 | 582 / 2,037 / 2,619 / 3,977 |
+Rapid 50K set for money instead of speed: +5,846 a year, 31% paid within 2 months. Not simulated: Topstep, Apex, Alpha Futures (monthly fees, activation or five winning days). Accounts are assumed to be kept active with a small trade every 7 days.
