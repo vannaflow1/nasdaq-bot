@@ -250,6 +250,16 @@
   "again_if": "Not before more years of RTY."
  },
  {
+  "id": "HC-H1",
+  "agent": "m_hold",
+  "status": "FAILED",
+  "market": "NQ",
+  "hypothesis": "Some of the old entries earn at least +0.05R after costs when winners run to 15:55",
+  "variants_run": 189,
+  "why": "186 entries of the old search held to 15:55 without a target: best t 2.49 (gap direction at 11:00), whole-search p 0.24, 46% positive after costs. Letting winners run does not rescue these entries",
+  "again_if": "only with a new reason; gap and overnight direction at 11:00 are the best leads but within luck"
+ },
+ {
   "id": "L1",
   "agent": "a6_literature",
   "status": "FAILED",

@@ -49,3 +49,10 @@ Weak spot of the opening candle: one minute later and without the gap filter it 
 
 ## Why 753,404 searched strategies missed this (checked 30 Dec 2026, owner's question)
 `prop_search.py`: every strategy had a target of 3R or less, none could hold a winner to the close; 56% used fixed stops of 10 to 60 points for 2014 (NQ about 3,700) as for 2021 (about 15,000); no noise band and no efficiency ratio in the grid. The viewer trend with a cap: 1.5R +0.077, 2R +0.127, 3R +0.193, none +0.250R. The noise band itself was found by the families (F2/F10), not by this search. So "755,617 patterns are dead" only holds for capped targets.
+
+## Speed (`speed.py`, `need.py`, 30 Dec 2026)
+Settings chosen for the chance of a payout within 42 sessions on one half of the days, judged on the other. Half edge.
+- Fastest: opening candle, MFFU Builder 50K, $1,000 a trade in the evaluation, $700 funded. An evaluation passed within a month in 78% of cases (28% of single evaluations pass), first payout within 1 / 2 / 3 months 12% / 28% / 40%, middle case 94 sessions, first 3 months -$30 on average, 1 in 10 loses $1,391, 31 evaluations a year.
+- Without any edge the same settings pay within two months in 27% of cases, with the full edge in 28%: this speed comes from the bet size, not from the strategy.
+- Viewer trend: best 11% within two months. Both strategies in one account are slower, not faster. Builder candle plus a second account with the viewer trend: 32% within two months, 50% within three.
+- What would be fast (invented strategies, best of 96 account settings each): 1 to 2 trades a day, 1-2R targets, +0.3R per trade after costs: 72-85% paid within two months. +0.2R: 47-63%. +0.1R: 22-38%.

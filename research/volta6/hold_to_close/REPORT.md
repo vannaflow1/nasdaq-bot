@@ -1,0 +1,2 @@
+# Old entries, winners held to the close (30 Dec 2026)
+The old search (753,404 strategies) capped every winner at 3R. Redo in NQ 2017-2019 without a target, stops scaled to the day's range, all variants registered first. Best t 2.49; the best of 1,000 lucky searches is 2.22 in the middle and 2.92 in one of 20: p 0.24. **FAILED.** The cap was a real design flaw, but these entries have no visible edge without it either.
