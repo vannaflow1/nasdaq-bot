@@ -46,3 +46,6 @@ r = H.run("me", "X-H1", "base", "NQ", b, T); print(H.show(r)); print(H.gate(r, G
 - `research/volta6/<your name>/*.py` that reproduce every number, and `REPORT.md` (at most 120 lines): per hypothesis the reason, what was tested, a table of ALL variants, verdict, why, and what you would do next.
 - For anything PROMISING: `trades_<id>.csv` (date, signal, entry, side, stop_bp, R, bp) and the exact rule in words that lets a stranger rebuild it.
 - Your final message (at most 250 words): verdict per hypothesis with n, gross R, net R, t; number of variants; the best next idea; any suspected harness or data fault.
+
+## Several chats at once (30 Dec 2026)
+Each topic has its own folder here and its own book. Never edit another topic's folder; import or copy its code. `git pull --rebase` before every push, add only your own paths, never force-push. On a conflict in LEADERBOARD.md or leaderboard.json run `python -m volta6.board` again. Who works on what: project note claude/who-works-on-what.md.
