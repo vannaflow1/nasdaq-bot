@@ -16,11 +16,21 @@
 ## Is it new?
 Mostly not. Daily results correlate 0.66 (base) and 0.77 (notrail) with the published noise band that is already in the paper test, 0.36 / 0.43 with the opening candle. 335 of 384 trading days are noise-band days too, 97% on the same side. What is left after the noise band: +1.45 bp a day, t 1.5 (notrail +0.95, t 0.9): not proven.
 
-## Payout engine (first trade of each day, 384 days; half of the measured edge)
-Alone: -$54 a year (base), -$51 (notrail). Edge money $401 and $180, needed $500. Next to the best policy (opening candle, +$1,553 on the same days) it adds $0, needed $250. **Gate 2: failed.** With the full measured edge alone +$582 and +$282.
+## Payout engine, CORRECTED on 30 Dec 2026 after the owner doubted the first answer (`prop.py`)
+The first run gave about -$50 a year and was misleading: `payout.score --trades` only tries the plan of the best policy (MFFU Builder 50K). That account closes after 5 sessions without a trade; this rule trades on 384 of 732 sessions. The earlier reason "most accounts die before a big trend day" had not been measured.
+| dollars a year after fees, first trade of the day | half edge | full edge | no edge | profitable years, half / full |
+|---|---|---|---|---|
+| Builder 50K, inactivity rule on, notrail | +51 | +657 | -362 | 27% / 43% |
+| Builder 50K, kept active, notrail ($750 / $400) | +854 | +2,315 | -253 | 58% / 79% |
+| Lucid Flex 50K, notrail ($400 / $400) | +838 | +2,030 | +62 | 45% / 64% |
+| Lucid Pro 50K, notrail ($750 / $400) | +572 | +2,158 | -652 | 54% / 76% |
+| Builder 50K, kept active, base | +607 | +1,813 | -373 | 53% / 73% |
+| for comparison: opening candle, Builder 50K, same days | +1,553 | +2,454 | +621 | |
+Only 23-31% of evaluations pass, 10-41% of funded accounts pay out once. Reason: 37-40% winners and falls of 14-23R against room for about 5 losses of $400. In the SAME account it still adds nothing to the opening candle (it shares the loss limit); a separate account would come on top.
+Limits: plan and risk were chosen on the same 732 days (28 combinations x 49 risk pairs), so these numbers are rather too good. Several Lucid rules come from review sites only. Whether a tiny trade against the inactivity rule is allowed is not known.
 
 ## Checks
 Signal rebuilt from raw minutes on 354 bars: 0 differences. Whole strategy written a second time as a plain loop: 429 of 430 trades identical, the other version misses one (4 Jan 2019). Stops filled at the open after a gap. 20 variants, all registered before the run.
 
 ## Verdict
-VT-H1 PROMISING as an edge (gate 1), not useful for prop payouts so far (gate 2). VT-H2 INCONCLUSIVE. 2020-2021 can't confirm it because the author chose his settings there. Only new days can.
+VT-H1 PROMISING as an edge (gate 1). Gate 2 as written (same account as the best policy) still fails; alone it is clearly positive in a suitable account. VT-H2 INCONCLUSIVE. 2020-2021 can't confirm it because the author chose his settings there. Only new days can.
