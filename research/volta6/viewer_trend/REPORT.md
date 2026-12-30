@@ -34,3 +34,18 @@ Signal rebuilt from raw minutes on 354 bars: 0 differences. Whole strategy writt
 
 ## Verdict
 VT-H1 PROMISING as an edge (gate 1). Gate 2 as written (same account as the best policy) still fails; alone it is clearly positive in a suitable account. VT-H2 INCONCLUSIVE. 2020-2021 can't confirm it because the author chose his settings there. Only new days can.
+
+## Together with the opening candle, in separate accounts (`two_accounts.py`, 30 Dec 2026)
+Only account settings were chosen, no signal changed. Chosen on one half of the days, judged on the other, both ways. Sessions from mid-2017 to 2019 (viewer notrail +0.33R there, more than its +0.25R over all days, so rather flattering). Dollars a year after fees.
+| | half edge | full edge | no edge | middle year | years with profit | bad year (1 in 10) | cushion for fees | evaluations |
+|---|---|---|---|---|---|---|---|---|
+| opening candle, Builder 50K | +899 | +1,756 | +71 | +44 | 51% | -3,424 | 3,424 | 23 |
+| viewer, Lucid Flex 50K ($400 / $400) | +1,197 | +2,980 | +80 | +34 | 51% | -719 | 719 | 5 |
+| viewer, Lucid Pro 50K ($750 / $400) | +1,051 | +3,219 | -659 | +694 | 60% | -2,032 | 2,032 | 9 |
+| candle Builder + viewer Flex | +2,096 | +4,736 | +151 | +1,256 | 61% | -3,250 | 3,818 | 28 |
+| candle Builder + candle Flex | +1,220 | +2,574 | +36 | -371 | 47% | -4,216 | 4,329 | 30 |
+Two different strategies in two accounts add up; the same strategy twice does not smooth anything. Daily correlation 0.29.
+Weak spot of the opening candle: one minute later and without the gap filter it earned nothing in 2017-2019 (-0.014R), the viewer trend stays positive one and two minutes late.
+
+## Why 753,404 searched strategies missed this (checked 30 Dec 2026, owner's question)
+`prop_search.py`: every strategy had a target of 3R or less, none could hold a winner to the close; 56% used fixed stops of 10 to 60 points for 2014 (NQ about 3,700) as for 2021 (about 15,000); no noise band and no efficiency ratio in the grid. The viewer trend with a cap: 1.5R +0.077, 2R +0.127, 3R +0.193, none +0.250R. The noise band itself was found by the families (F2/F10), not by this search. So "755,617 patterns are dead" only holds for capped targets.
