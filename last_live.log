@@ -1,10 +1,5 @@
-Traceback (most recent call last):
-  File "/home/runner/work/nasdaq-bot/nasdaq-bot/live_tracker.py", line 274, in <module>
-    main()
-  File "/home/runner/work/nasdaq-bot/nasdaq-bot/live_tracker.py", line 169, in main
-    ALL = [b for b in bars() if b[0] <= now]
-                      ^^^^^^
-  File "/home/runner/work/nasdaq-bot/nasdaq-bot/live_tracker.py", line 49, in bars
-    for i, t in enumerate(r["timestamp"]):
-                          ~^^^^^^^^^^^^^
-KeyError: 'timestamp'
+NQ 27,934 | range so far 265 pts (0.95%), high 28,196 / low 27,931 | data as of 10:35 NY (may lag a few minutes)
+Brain this morning: ~353 pts for the day (1.26%) - 75% of it already used.
+Updated with what happened so far: full day ~344 pts (80%: 265-507) -> typically ~79 more pts to come (80%: 0-242).
+(brain + neural net, re-estimated at 09:30 CT; tested 2019-2025: 3% more accurate than without the net, band held 80%)
+Far levels today: high 28,398 / low 27,565 (~90% of days stay inside each)
