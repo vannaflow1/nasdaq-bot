@@ -22,6 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
-      - run: pip install -q -r requirements.txt scipy
+      - run: pip install -q -r requirements.txt scipy numba pytest
       - run: python -W ignore::ResourceWarning -m unittest discover -s tests -v
+      - run: python -m pytest -q tests/test_volta6.py      # written for pytest: the line above only loads it
       - run: node worker/backstop.test.mjs                 # the Cloudflare backstop's decisions (no network)
