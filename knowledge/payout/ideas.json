@@ -2,7 +2,7 @@
  "_about": "Every idea of Volta 5 with its status. Order: IDEA, EXPLORATION, CONFIRMATION, FROZEN EXAM, FORWARD TEST, APPROVED or REJECTED. Change a status only with payout.data.move().",
  "used": {
   "CONFIRMATION": 0,
-  "FROZEN EXAM": 1
+  "FROZEN EXAM": 2
  },
  "variants_tried": 30,
  "ideas": {
@@ -43,6 +43,12 @@
   "second_chance_nq": {
    "status": "IDEA",
    "question": "second entry after a stopped opening trade in NQ"
+  },
+  "viewer_trend_nq": {
+   "status": "FROZEN EXAM",
+   "question": "video strategy in NQ with account-aware exits",
+   "on": "2026-12-30",
+   "best": "exam 2 HOLDS: +0.257R net, t 4.31, 892 trades 2020 - Jan 2026; author chose the settings on 2020-2025, so only new days are proof"
   }
  }
 }
