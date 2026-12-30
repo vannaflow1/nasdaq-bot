@@ -1,0 +1,15 @@
+"""Is it the same bet as the opening candle or the published noise band? 2017-2019 only."""
+import sys; sys.path.insert(0, "/home/claude/nasdaq-bot"); sys.path.insert(0, "/home/claude/nasdaq-bot/research/volta6/round2")
+import numpy as np, pandas as pd
+from volta6 import data, harness as H
+import run as R2
+K = pd.read_pickle("/tmp/viewer_trades.pkl"); b = data.bars("NQ"); g = data.days("NQ"); d = g["dates"]; idx = pd.DatetimeIndex(d)
+s = np.sign(g["c"][:, 4] - g["o"][:, 0]); far = np.where(s > 0, g["c"][:, 4] - g["l"][:, :5].min(1), g["h"][:, :5].max(1) - g["c"][:, 4]); T = pd.DataFrame({"signal": idx + pd.Timedelta(minutes=575), "side": s, "stop": far, "exit": idx + pd.Timedelta(minutes=959)}); o = H.simulate(b, T, 1, .25)
+f = [v for k, v in vars(R2).items() if callable(v) and getattr(v, "__doc__", "") and "Published noise band" in v.__doc__][0]; nb = f(g); D = pd.DataFrame({"viewer": K["base"].groupby("day").bp.sum(), "notrail": K["notrail"].groupby("day").bp.sum(), "opening candle": o.groupby("day").bp.sum(), "noise band": nb.groupby("day").bp.sum()}).reindex(idx).fillna(0)
+print(D.corr().round(2)); x = K["base"]; n = nb.groupby("day").side.first(); q = x.groupby("day").side.first(); j = q.index.intersection(n.index); print("viewer days", len(q), "also noise band day", len(j), "same side", round((q[j] == n[j]).mean(), 2)); net = x.R - .71 / x.stop_bp; on = x.day.isin(j); print("net R on shared days", round(net[on].mean(), 3), "on others", round(net[~on].mean(), 3), int((~on).sum()))
+z = x.assign(net=net); print("without best 5%:", round(net.drop(net.nlargest(int(len(net) * .05)).index).mean(), 3)); m = z.groupby(z.day.dt.to_period("M")).net.sum(); print("months positive", (m > 0).mean().round(2), "worst", m.min().round(1)); eq = z.groupby("day").net.sum().cumsum(); pk = eq.cummax(); new = eq[eq >= pk].index; print("longest wait for a new high, days", max(np.diff(new.to_numpy()).astype("timedelta64[D]").astype(int).max(), (eq.index[-1] - new[-1]).days)); print(z.groupby(z.signal.dt.hour).net.agg(["mean", "size"]).round(2).T); rd = D["viewer"].to_numpy(); up = np.sign(g["c"][:, -1] - g["o"][:, 0])
+print("--- does it add anything to the noise band? daily bp, all days, after costs")
+c = .71; NB = (nb.assign(n=nb.bp - c).groupby("day").n.sum()).reindex(idx).fillna(0); V = (x.assign(n=x.bp - c).groupby("day").n.sum()).reindex(idx).fillna(0); W = (K["notrail"].assign(n=K["notrail"].bp - c).groupby("day").n.sum()).reindex(idx).fillna(0); t = lambda s: round(s.mean() / s.std() * len(s) ** .5, 2)
+for n, s in (("noise band", NB), ("viewer", V), ("viewer notrail", W)): print(n, "bp a day", round(s.mean(), 2), "t", t(s), s.groupby(s.index.year).mean().round(2).to_dict())
+for n, s in (("viewer", V), ("viewer notrail", W)):
+    A = np.c_[np.ones(len(s)), NB]; k, res = np.linalg.lstsq(A, s, rcond=None)[:2]; e = s - A @ k; se = np.sqrt(e.var(ddof=2) * np.linalg.inv(A.T @ A)[0, 0]); print(n, "left over after the noise band: bp a day", round(k[0], 2), "t", round(k[0] / se, 2), "beta", round(k[1], 2))

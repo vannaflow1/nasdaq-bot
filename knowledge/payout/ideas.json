@@ -4,7 +4,7 @@
   "CONFIRMATION": 0,
   "FROZEN EXAM": 1
  },
- "variants_tried": 18,
+ "variants_tried": 30,
  "ideas": {
   "orb_nq": {
    "status": "FORWARD TEST",
@@ -35,8 +35,10 @@
    "best": "1R: +0.035R per trade after costs, 353 trades, t 0.7; 2R -0.010R. Weak test: a true +0.08R would pass in 19% of cases"
   },
   "london_open": {
-   "status": "IDEA",
-   "question": "London open in NQ and gold"
+   "status": "REJECTED",
+   "question": "London open in NQ and gold",
+   "on": "2026-12-29",
+   "best": "main version, 90% range of the net result: NQ -0.10R to +0.05R, gold -0.10R to +0.04R; gold with a 30-minute candle +0.157R before costs, all eaten by costs (copied from the hourly job's log)"
   },
   "second_chance_nq": {
    "status": "IDEA",
