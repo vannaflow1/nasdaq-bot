@@ -29,3 +29,14 @@ Ten plans, video strategy, half edge, 2017-2019, settings chosen on one half of 
 | Lucid Flex 50K ($90) | 29% | +783 | -1,339 | 450 / 1,350 / 1,800 / 2,700 |
 | MFFU Rapid EOD 25K ($97) | 24% | +1,120 | -1,804 | 582 / 2,037 / 2,619 / 3,977 |
 Rapid 50K set for money instead of speed: +5,846 a year, 31% paid within 2 months. Not simulated: Topstep, Apex, Alpha Futures (monthly fees, activation or five winning days). Accounts are assumed to be kept active with a small trade every 7 days.
+
+## Three accounts at once (`three.py`, 30 Dec 2026), half edge, 2017-2019
+Three accounts always running, each in evaluation or funded. "Hole" = deepest cash minus within a year, looked at monthly.
+| | paid 1 / 2 / 3 months | 3 months average / middle / bad | year average / middle / bad | hole typical / 1 in 10 | evaluations a year |
+|---|---|---|---|---|---|
+| 1 Builder | 23 / 48 / 64% | +337 / -262 / -856 | +2,965 / +2,479 / -1,749 | 738 / 2,022 | 19 |
+| 3 Rapid, same trades | 21 / 42 / 57% | +2,154 / -1,342 / -3,375 | +13,129 / +9,764 / -7,890 | 3,218 / 8,625 | 74 |
+| 3 Lucid Pro, same trades | 21 / 45 / 62% | +848 / -1,004 / -3,048 | +9,663 / +7,770 / -6,820 | 3,048 / 7,623 | 60 |
+| Builder + Lucid Pro + Rapid, same trades | 36 / 66 / 83% | +1,338 / -558 / -2,747 | +10,562 / +8,646 / -3,828 | 1,919 / 5,723 | 63 |
+| the same, trades dealt out in turn | 7 / 30 / 50% | -384 / -718 / -1,202 | +2,353 / +1,414 / -2,504 | 1,222 / 2,674 | 23 |
+| video in Builder and Rapid, candle in Lucid Pro | 49 / 80 / 92% | +1,121 / +11 / -2,687 | +9,147 / +7,793 / -2,938 | 1,688 / 5,185 | 73 |
