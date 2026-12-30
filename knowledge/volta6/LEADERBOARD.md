@@ -1,10 +1,11 @@
 # Volta 6 leaderboard: experiments, not validated strategies
 
-32 hypotheses, 422 variants. PROMISING: 1, INCONCLUSIVE: 11, FAILED: 20.
+33 hypotheses, 428 variants. PROMISING: 2, INCONCLUSIVE: 11, FAILED: 20.
 Built by `python -m volta6.board` from the agents' books. No entry has passed gate 1.
 
 | Id | Status | Market | Hypothesis | Variants | Why |
 |---|---|---|---|---|---|
+| SP-H1 | PROMISING | NQ | With frozen entries, earlier profit taking, re-entries, closing at the account's goal and a cap on big days raise the chance of a payout within 42 sessions well above 28% | 6 | Account-aware exits: viewer trend 48% paid within 42 sessions at half edge (38% without edge, before 11-12%), average first 3 months +$335; with the candle in a second account 74%. Re-entry adds nothing |
 | VT-H1 | PROMISING | NQ | The rule, unchanged, earns at least +0.05R after costs in NQ in 2017-2019 | 14 | Correction: the payout result of about -$50 a year came from the inactivity rule of one plan. Kept active or in Lucid Flex 50K: about +$840 a year at half edge, +$2,000 to 2,300 at full edge. Gain in the same account as the opening candle stays $0 |
 | A1-H4 | INCONCLUSIVE | ES, RTY, GC, CL (NQ left out: its opening candle is frozen; ... | When the night move and the first 30 minutes agree and the night move is at least 0.5x its usual size, price goes on from 31 minutes after the session open to the end ... | 7 | Changed after the independent review of 29 Dec 2026: right sign, pooled t 0.5, but no market excludes an effect of 3x its cost |
 | A2-H3 | INCONCLUSIVE | RTY, ES, CL, ZN (NQ and gold are left to the London job) | The 18:00-02:00 move beyond its own normal size comes back by 10:30: slope about -10% of the move per z. | 4 | RTY, ES, CL have the expected sign of slope (-2.7 to -4.2 bp per z) but t is -0.4 to -1.2; beyond 1 z the test sees only 12-31 bp. ZN has the wrong sign and an upper limit of 2.4 bp: failed there. |

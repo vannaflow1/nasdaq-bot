@@ -1,5 +1,15 @@
 [
  {
+  "id": "SP-H1",
+  "agent": "m_speed",
+  "status": "PROMISING",
+  "market": "NQ",
+  "hypothesis": "With frozen entries, earlier profit taking, re-entries, closing at the account's goal and a cap on big days raise the chance of a payout within 42 sessions well above 28%",
+  "variants_run": 6,
+  "why": "Account-aware exits: viewer trend 48% paid within 42 sessions at half edge (38% without edge, before 11-12%), average first 3 months +$335; with the candle in a second account 74%. Re-entry adds nothing",
+  "again_if": "rules of the firms must allow bet size and replacement rate; new days"
+ },
+ {
   "id": "VT-H1",
   "agent": "m_viewer",
   "status": "PROMISING",
