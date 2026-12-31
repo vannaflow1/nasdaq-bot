@@ -21,6 +21,6 @@ One year with $600, 25K accounts, $500 a trade, full measured edge:
 - Reason: the candle has many small losses in a row (two thirds or more of its trades lose), and they eat accounts before the winners come.
 - **Filter:** video trades in the candle's direction +0.269R (309), against it +0.156R (122), t 0.6: fails. 2017-2019 only.
 - The two never held opposite positions at the same time (0 of 1,471 video trades).
-- The candle's later years look good because its settings were tuned on them; its separate exam failed (t 0.99), and one late minute costs a third to half of its result.
+- The candle's later years look good because its settings were tuned on them; its separate exam failed (t 0.99), and one late minute costs 37 to 61% of its result.
 - **Correction to today's earlier figure:** a loss year for video alone at $500 is 34 to 47% here, not 35%. Here all of 2017 counts and the cost is 2 flat points, both less kind.
 - Larger purses not tested here.
