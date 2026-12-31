@@ -1,11 +1,11 @@
 downloading CBOE QQQ chain (can take a minute on a slow connection)...
   got 5.2 MB via worker
 NQ basis unavailable, using index level: 'timestamp'
-LIVE options read - Thu 31 Dec 21:45 Lux (15:45 NY), quotes ~15 min delayed, QQQ 662.87
+LIVE options read - Thu 31 Dec 22:15 Lux (16:15 NY), quotes ~15 min delayed, QQQ 662.14
 
-VOLATILITY: 30-day IV 20.9% -> higher than 69% of days since 2011
+VOLATILITY: 30-day IV 20.8% -> higher than 69% of days since 2011
   options are about average-priced vs history
-  realized vol (20d) 27.6% -> premium -6.7 pts: options price LESS movement than the market is delivering (buyers favored)
+  realized vol (20d) 27.6% -> premium -6.8 pts: options price LESS movement than the market is delivering (buyers favored)
 
 TERM STRUCTURE - what each expiry prices (QQQ move to expiry):
-  Mon 04 Jan (4d): ±1.16% (~317 NQ pts), ATM IV 13.8%
+  Mon 04 Jan (4d): ±1.13% (~309 NQ pts), ATM IV 13.5%
