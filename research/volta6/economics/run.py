@@ -64,6 +64,8 @@ if __name__ == "__main__":
     for lab, sh in (("as measured", 1.), ("a third", .3), ("no edge", 0.)): line("Monte Carlo " + lab, show(mc(BASE, sh, ALL)))
     line("replay, true order", show(replay(BASE)))
     for lab, k in (("token trade instead of 7-day rule", dict(token=4.)), ("price always $105", dict(f1=105., f2=105.)), ("10% of payouts refused", dict(refuse=.1)), ("price always $63, token (as told earlier today)", dict(f2=63., token=4.))): line("  " + lab, show(mc(BASE, 1., ALL, **k)))
+    circ = (np.arange(ND)[:, None] + np.arange(252)) % ND; line("  replay, circular (every day counts the same)", show(sim(T, circ, np.zeros(circ.shape), par(BASE), 1., 1., 5)))
+    for bl in (20, 60, 126): gg = np.random.default_rng(3); y = ((gg.integers(0, ND, (20000, 252 // bl + 1))[:, :, None] + np.arange(bl)).reshape(20000, -1)[:, :252]) % ND; line(f"  blocks of {bl} days, history not redrawn", show(sim(T, y, np.zeros(y.shape), par(BASE), 1., 1., 5)))
     # choice on one half, judged on the other
     CH = {}; tab_ = {}
     for h in (0, 1):
@@ -72,10 +74,13 @@ if __name__ == "__main__":
             for s in SET: o = sim(T, y, U, par(s), qe, qf, 5); tab_[h, sh, s] = (o[:, 1].mean(), (o[:, 1] > 0).mean(), (o[:, 0] <= 126).mean(), np.quantile(o[:, 5], .9))
         M = {s: np.mean([tab_[h, 1., s], tab_[h, .3, s]], 0) for s in SET}
         def nb(s): a, m, e, u, r = s; i, j = BE.index(e), BF.index(u); return [s] + [(a, m, BE[i + d], u, r) for d in (-1, 1) if 0 <= i + d < 4] + [(a, m, e, BF[j + d], r) for d in (-1, 1) if 0 <= j + d < 3]
-        S = {s: np.mean([M[t] for t in nb(s)], 0) for s in SET}; ok = [s for s in SET if max(tab_[h, 1., s][3], tab_[h, .3, s][3]) <= 300]; CH[h] = dict(A=max(SET, key=lambda s: S[s][0]), B=max(SET, key=lambda s: S[s][1]), C=max(ok, key=lambda s: S[s][2])); print("\nhalf", h, "chosen", CH[h])
+        S = {s: np.mean([M[t] for t in nb(s)], 0) for s in SET}; cap = next(c for c in (300, 350, 400, 450, 500, 550) if sum(max(tab_[h, 1., s][3], tab_[h, .3, s][3]) <= c for s in SET) >= 10); ok = [s for s in SET if max(tab_[h, 1., s][3], tab_[h, .3, s][3]) <= cap]; print('\nobjective C limit', cap, 'policies', len(ok), 'least own90', min(max(tab_[h, 1., s][3], tab_[h, .3, s][3]) for s in SET)); CH[h] = dict(A=max(SET, key=lambda s: S[s][0]), B=max(SET, key=lambda s: S[s][1]), C=max(ok, key=lambda s: S[s][2])); print("\nhalf", h, "chosen", CH[h])
     print("\nJUDGED ON THE OTHER HALF"); J = {}
     for ob in "ABC":
         for lab, sh in (("measured", 1.), ("a third", .3), ("no edge", 0.)): J[ob, lab] = np.concatenate([mc(CH[h][ob], sh, HALF[1 - h]) for h in (0, 1)]); line(f"{ob} {lab}", show(J[ob, lab]))
+    for ob in "ABC":
+        for lab, sh in (("measured", 1.), ("a third", .3)): line(f"{ob} {lab}, with token trade", show(np.concatenate([mc(CH[h][ob], sh, HALF[1 - h], token=4.) for h in (0, 1)])))
+    for lab, sh in (("measured", 1.), ("a third", .3)): line(f"BASE {lab}, with token trade", show(np.concatenate([mc(BASE, sh, HALF[1 - h], token=4.) for h in (0, 1)])))
     for lab, sh in (("measured", 1.), ("a third", .3), ("no edge", 0.)): line(f"BASE {lab}, same halves", show(np.concatenate([mc(BASE, sh, HALF[1 - h]) for h in (0, 1)])))
     print("\nMONTHLY LIMIT, only the limit differs, all days")
     for a, e, u in (("one", 500., 500.), ("one", 350., 350.), ("two together", 350., 350.)):
@@ -96,7 +101,7 @@ if __name__ == "__main__":
         else: w = Z[0, :, :, 1] > 0; w &= mask[:, None]; Z[0, :, :, 1][w] /= 2; Z[0, :, :, 3][mask] /= 2
         return Z
     rng = np.random.default_rng(4); SC = {"all months": T, "best 15 missed": cut(inb, "miss"), "best 15 with half the winners": cut(inb, "half")}; RP = ("one", 2, 500., 350., 1)
-    for nm, Z in SC.items(): r_ = np.where(Z[0, :, :, 0] > 0, (Z[0, :, :, 1] - 2) / np.where(Z[0, :, :, 0] > 0, Z[0, :, :, 0], 1), 0).sum(); y = journeys(ALL, 20000, 91); line(f"{nm} (strategy total {r_:+.0f}R) MC", show(sim(Z, y, np.zeros(y.shape), par(RP), 1., 1., 91))); line("   replay", show(replay(RP, T_=Z)))
+    for nm, Z in SC.items(): Z = Z; r_ = np.where(Z[0, :, :, 0] > 0, (Z[0, :, :, 1] - 2) / np.where(Z[0, :, :, 0] > 0, Z[0, :, :, 0], 1), 0).sum(); y = journeys(ALL, 20000, 91); line(f"{nm} (strategy total {r_:+.0f}R) MC", show(sim(Z, y, np.zeros(y.shape), par(RP), 1., 1., 91))); line("   replay", show(replay(RP, T_=Z)))
     C_ = [show(sim(cut(np.isin(np.asarray(per), rng.choice(mo.index, 15, replace=False)), "miss"), journeys(ALL, 4000, 50 + i), np.zeros((4000, 252)), par(RP), 1., 1., 9)) for i in range(20)]; line("15 random months missed, 20 draws MC", {k: np.mean([c[k] for c in C_]) for k in C_[0]})
     o = replay(RP); early = np.array([inb[i:i + 63].any() for i in range(len(o))]); line(f"replay, best month in first 63 sessions ({early.mean():.0%} of starts)", show(o[early])); line("replay, none in the first 63 sessions", show(o[~early]))
     print("\nCONFIDENCE: 300 redrawn histories x 1,000 years, 95% range of the true value")
