@@ -100,6 +100,16 @@
   "again_if": "more years; weak hint only"
  },
  {
+  "id": "EC-1",
+  "agent": "m_economics",
+  "status": "INCONCLUSIVE",
+  "market": "NQ",
+  "hypothesis": "Some account policy gives a $600 purse a clearly better year than one Builder 25K after the other at $500 a trade",
+  "variants_run": 3,
+  "why": "Corrects the verdict entered a moment before: by the fixed rule A and B beat the baseline on their own goals, but only slightly in Monte Carlo (B 46/32% of years above zero against 45/26%; true order 47% against 30%). No policy makes $600 a safe bet. The 7-day rule is the largest cost; a token trade lifts it to about 60% but needs the firm's yes",
+  "again_if": ""
+ },
+ {
   "id": "L3",
   "agent": "a6_literature",
   "status": "INCONCLUSIVE",
