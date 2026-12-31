@@ -1,0 +1,14 @@
+# Economics of the unchanged video strategy with $600 (31 Dec 2026, written and committed before the run)
+Account side only. Strategy, entries, stops frozen. NQ 2014 - 11 Dec 2026, all days already used, so results describe, they prove nothing.
+
+**Official rules, MyFundedFutures Builder 25K** (help.myfundedfutures.com 17036130, 16498635, 11802636; copies of 30-31 Dec 2026): goal $1,500, 1 day; loss limit $1,000 trailing at day end, locks at +$100; $600 soft daily pause; 20 micros; no best-day rule in the evaluation; funded: buffer $1,100, $250 above it, best day at most 50% of the cycle, 2 trading days, $250 to $1,000 per payout, 80% split, 5 payouts then live, **closed after 7 calendar days without a trade**, up to 10 evaluations and **2 funded accounts at once**, new funded account from the next trading day. Resets cost the same as a new evaluation (price table lists them as one figure), so a reset = a purchase.
+**Price (not on an official page for the 25K):** list $105 from review sites. The firm advertises 40% off; on its 50K page the 40% code works twice, then 30%. So: two at $63, then $73.50. Stress: $105 always.
+**My assumptions, not rules:** 21 sessions = a month; 5 sessions without a trade = 7 calendar days; 2 points of cost; entry one minute late; 5th payout ends the account (live stage not counted); no refused payouts in the base (stress 10%); $600 is all that ever comes from the owner's pocket.
+**Account exits as fixed on 30 Dec, scaled to 25K:** evaluation out at the goal or 5R, funded out at 1.5R or +$650 on the day.
+
+**Two ways of simulating:** (1) replay: the true order of days, a year starting on every session; (2) Monte Carlo: 20-day blocks, each path first redraws history, so not knowing the true edge is included. Edge cases: as measured, a third of it (cautious), none.
+**Grid:** accounts: one / two bought together on the same trades / two staggered (second bought only when no evaluation is running). Purchases a month: 1, 2, 3, no limit (= about $75, $150, $225 a month). Bet in the evaluation $200, $350, $500, $600; funded $200, $350, $500. Payouts reinvested in fees, or kept. 288 policies.
+**Objectives:** A highest average year; B highest chance to end the year above zero; C highest chance of a payout within 126 sessions among policies where 9 of 10 paths use at most $300 of own money.
+**Against self-deception:** each objective is chosen on one half of the 20-day blocks (average of measured and cautious edge, smoothed over neighbouring bets) and shown only on the other half, both ways. The question "does the two-a-month limit help" compares equal policies that differ only in the limit.
+**Concentration:** best 10% of months (15) missed / their winners halved / 15 random months missed (control); replay years split by whether a best month falls into the first 63 sessions.
+**Also:** 7-day rule enforced (base) against a $4 token trade that keeps the account open (needs the firm's yes).
