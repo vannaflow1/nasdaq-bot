@@ -1,0 +1,7 @@
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[3]))
+from volta6 import registry as G
+G.register("m_payspeed", "PS-1", mechanism="The first payout needs a passed evaluation and then a funded account that survives until buffer and best-day rule are met. Skipping, overlapping or doubling accounts can shorten that without touching the strategy",
+ hypothesis="Some account plan pays out for the first time within 42 sessions more often than one Builder 50K after the other", instrument="NQ", dataset="volta6.data", sample_period="2017-2019, already used",
+ entry="trades of the frozen original", exit="account exits of the plan of 30 Dec 2026", known_at_decision="the accounts' own balances", baseline="one Builder 50K after the other, $1,000 a trade", costs="2 points at 28,128; 5% of payouts refused; fees as in PLAN.md",
+ variants=["builder_750", "builder_pipeline", "lucidpro", "lucidpro_1900", "direct_500", "direct_1000", "builder_lucid", "builder_lucid_pipeline", "rapid"], sample_unit="account path", test="settings fixed beforehand, no search; share paid within 42 sessions at +0.25R and +0.075R, both halves",
+ multiple_testing="nine plans, reported together", validation="none left in the past", rejection="Faster only if faster at both edges and in both halves, and the average year at +0.075R stays above zero", forward_plan="account rule for the first evaluation; needs the firms' written answers")

@@ -418,5 +418,15 @@
   "variants_run": 4,
   "why": "Inside each year the slope on VIX is zero (t 0.07, needed 2). Days with high VIX paid more (+4.3 against +0.2 bp) only because 2018 holds most of them",
   "again_if": "no more filters on these days"
+ },
+ {
+  "id": "PS-1",
+  "agent": "m_payspeed",
+  "status": "OPEN",
+  "market": "NQ",
+  "hypothesis": "Some account plan pays out for the first time within 42 sessions more often than one Builder 50K after the other",
+  "variants_run": 9,
+  "why": "",
+  "again_if": ""
  }
 ]

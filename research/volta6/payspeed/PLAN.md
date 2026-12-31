@@ -1,0 +1,6 @@
+# Fastest first payout with the unchanged video strategy (31 Dec 2026, written before the run)
+Account side only. Entries, stop, signals frozen. NQ 2017-2019 (already used), entry one minute late, 2 points of cost, prices at today's level, 5% of payouts refused, accounts kept active.
+Settings are NOT searched: the ones fixed on 30 Dec ($1,000 a trade, evaluation out at the goal or 5R, funded out at 1.5R, day cap $1,300 Builder / $1,000 Lucid Pro) and a short list of alternatives:
+1 Builder 50K, one after the other (today's plan) - 2 same, funded bet $750 - 3 Builder pipeline: an evaluation always runs beside the funded account, at most one passed account waits - 4 Lucid Pro 50K - 5 Lucid Pro 50K, evaluation bet $1,900 (no daily limit) - 6 Lucid Direct 50K (no evaluation, $515; $361 with discount), $500 and $1,000 a trade, day cap $600 - 7 Builder + Lucid Pro, same trades - 8 pipeline Builder + Lucid Pro, same trades - 9 Rapid 50K.
+Main figure: share with a first payout within 42 sessions at +0.25R and at +0.075R. Beside it: 21 and 63 sessions, middle time, fees until then, year, bad year, deepest cash hole.
+A faster plan counts only if it is faster at both edges and in both halves of the days, and its average year at +0.075R stays above zero.
