@@ -420,6 +420,16 @@
   "again_if": "no more filters on these days"
  },
  {
+  "id": "SG-1",
+  "agent": "m_signs",
+  "status": "FAILED",
+  "market": "NQ",
+  "hypothesis": "At least one sign known at the signal separates trades of the frozen video strategy into better and worse ones",
+  "variants_run": 5,
+  "why": "None of S1-S4 and ALL passes. Best S2 (room): good +0.325R, rest +0.143R, t 2.07 (needed 2.6), shuffle p 0.10. S5 (flow) not run",
+  "again_if": ""
+ },
+ {
   "id": "PS-1",
   "agent": "m_payspeed",
   "status": "OPEN",

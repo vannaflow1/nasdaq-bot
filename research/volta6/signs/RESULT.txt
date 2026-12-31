@@ -1,0 +1,22 @@
+TRADES 1869 per period [428, 436, 892, 113] (before: 428, 426, 892, 113) | signs available {'S1': 1763, 'S2': 1869, 'S3': 1869, 'S4': 1769}
+overlap of the signs (rank correlation)
+       S1    S2    S3    S4
+S1  1.00 -0.15  0.09  0.20
+S2 -0.15  1.00 -0.10 -0.32
+S3  0.09 -0.10  1.00  0.25
+S4  0.20 -0.32  0.25  1.00
+
+ALL TRADES +0.237R [0.166, 0.231, 0.257, 0.367]
+S1   good +0.223R (854) rest +0.232R (859) gap -0.008 t -0.09 | by period good/rest ['+0.07/+0.19', '+0.35/+0.12', '+0.23/+0.31', '+nan/+nan'] | later -0.010 without best 10 days -0.089 | win 40% fall 14R | limits [False, False, False, False] FAIL
+S2   good +0.325R (888) rest +0.143R (931) gap +0.182 t +2.07 | by period good/rest ['+0.20/+0.07', '+0.14/+0.32', '+0.46/+0.06', '+0.38/+0.35'] | later +0.141 without best 10 days +0.093 | win 39% fall 23R | limits [False, False, True, True] FAIL
+S3   good +0.286R (921) rest +0.176R (898) gap +0.110 t +1.26 | by period good/rest ['+0.12/+0.14', '+0.21/+0.25', '+0.35/+0.17', '+0.64/+0.05'] | later +0.163 without best 10 days +0.021 | win 41% fall 14R | limits [False, False, False, True] FAIL
+S4   good +0.183R (859) rest +0.291R (860) gap -0.108 t -1.21 | by period good/rest ['+0.20/+0.06', '+0.20/+0.26', '+0.15/+0.39', '+0.42/+0.70'] | later -0.045 without best 10 days -0.199 | win 39% fall 31R | limits [False, False, False, False] FAIL
+ALL  good +0.298R (845) rest +0.163R (854) gap +0.136 t +1.51 | by period good/rest ['+0.19/+0.03', '+0.18/+0.28', '+0.38/+0.15', '+0.43/+0.31'] | later +0.190 without best 10 days +0.043 | win 40% fall 20R | limits [False, False, True, True] FAIL
+SHUFFLE best t 2.07 chance of luck 0.1 | 95% of lucky bests below 2.32
+S2 loop good +0.323 (892) rest +0.144 (927)
+S3 loop good +0.279 (926) rest +0.183 (893)
+S1 good half +0.223, 95% range +0.10 to +0.34
+S2 good half +0.325, 95% range +0.19 to +0.46
+S3 good half +0.286, 95% range +0.16 to +0.41
+S4 good half +0.183, 95% range +0.06 to +0.30
+ALL good half +0.298, 95% range +0.17 to +0.43

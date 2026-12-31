@@ -1,6 +1,6 @@
 # Volta 6 leaderboard: experiments, not validated strategies
 
-43 hypotheses, 455 variants. PROMISING: 3, INCONCLUSIVE: 11, FAILED: 28, OPEN: 1.
+44 hypotheses, 460 variants. PROMISING: 3, INCONCLUSIVE: 11, FAILED: 29, OPEN: 1.
 Built by `python -m volta6.board` from the agents' books. No entry has passed gate 1.
 
 | Id | Status | Market | Hypothesis | Variants | Why |
@@ -47,4 +47,5 @@ Built by `python -m volta6.board` from the agents' books. No entry has passed ga
 | R2-H2 | FAILED | ES YM | If the reason is right, ES must also pay at the times around 11:30, and YM, not looked at, must pay at 11:30 | 9 | Changed after the independent review of 29 Dec 2026: verdict stands: YM +0.03R (needed 0.05). ES rises and falls smoothly around 11:30 (+0.13R), average of all times +0.04R, t 1.2: 11:30 was the best of many times, picked after a look |
 | R2-H3 | FAILED | RTY-ES, RTY-YM, NQ-ES, NQ-YM | The hedged pair, same rule, also earns more than both legs' cost in the other pairs | 5 | Mean of four pairs -1.0 bp, t -0.55; NQ-YM clearly the wrong way |
 | R3-H1 | FAILED | ES YM RTY NQ averaged (frozen NQ rule only used for ... | The published noise band pays more per day, measured in units of that day's forecast size, when VIX of the evening before is higher, also inside each year | 4 | Inside each year the slope on VIX is zero (t 0.07, needed 2). Days with high VIX paid more (+4.3 against +0.2 bp) only because 2018 holds most of them |
+| SG-1 | FAILED | NQ | At least one sign known at the signal separates trades of the frozen video strategy into better and worse ones | 5 | None of S1-S4 and ALL passes. Best S2 (room): good +0.325R, rest +0.143R, t 2.07 (needed 2.6), shuffle p 0.10. S5 (flow) not run |
 | PS-1 | OPEN | NQ | Some account plan pays out for the first time within 42 sessions more often than one Builder 50K after the other | 9 |  |
