@@ -110,6 +110,16 @@
   "again_if": "the unchanged pair on years not used here"
  },
  {
+  "id": "PS-1",
+  "agent": "m_payspeed",
+  "status": "INCONCLUSIVE",
+  "market": "NQ",
+  "hypothesis": "Some account plan pays out for the first time within 42 sessions more often than one Builder 50K after the other",
+  "variants_run": 9,
+  "why": "Builder + Lucid Pro, a spare evaluation and $1,900 bets pay earlier; account plan only, no edge",
+  "again_if": ""
+ },
+ {
   "id": "R2-H1",
   "agent": "m_round2",
   "status": "INCONCLUSIVE",
@@ -270,6 +280,16 @@
   "again_if": "Not before more years of RTY."
  },
  {
+  "id": "CB-1",
+  "agent": "m_combo",
+  "status": "FAILED",
+  "market": "NQ",
+  "hypothesis": "Opening candle and video strategy together beat the video strategy alone for a purse of $600",
+  "variants_run": 3,
+  "why": "Pair better than video alone in 0 of 8 cases for a $600 purse (faster, but more loss years); filter t 0.59",
+  "again_if": ""
+ },
+ {
   "id": "F-E1",
   "agent": "m_freq",
   "status": "FAILED",
@@ -427,16 +447,6 @@
   "hypothesis": "At least one sign known at the signal separates trades of the frozen video strategy into better and worse ones",
   "variants_run": 5,
   "why": "None of S1-S4 and ALL passes. Best S2 (room): good +0.325R, rest +0.143R, t 2.07 (needed 2.6), shuffle p 0.10. S5 (flow) not run",
-  "again_if": ""
- },
- {
-  "id": "PS-1",
-  "agent": "m_payspeed",
-  "status": "OPEN",
-  "market": "NQ",
-  "hypothesis": "Some account plan pays out for the first time within 42 sessions more often than one Builder 50K after the other",
-  "variants_run": 9,
-  "why": "",
   "again_if": ""
  }
 ]

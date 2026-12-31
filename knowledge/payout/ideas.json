@@ -1,7 +1,7 @@
 {
  "_about": "Every idea of Volta 5 with its status. Order: IDEA, EXPLORATION, CONFIRMATION, FROZEN EXAM, FORWARD TEST, APPROVED or REJECTED. Change a status only with payout.data.move().",
  "used": {
-  "CONFIRMATION": 0,
+  "CONFIRMATION": 1,
   "FROZEN EXAM": 2
  },
  "variants_tried": 30,
@@ -49,6 +49,12 @@
    "question": "video strategy in NQ with account-aware exits",
    "on": "2026-12-30",
    "best": "exam 2 HOLDS: +0.257R net, t 4.31, 892 trades 2020 - Jan 2026; author chose the settings on 2020-2025, so only new days are proof"
+  },
+  "noise_band_es_dow": {
+   "status": "REJECTED",
+   "question": "published noise band, unchanged, on S&P and Dow",
+   "on": "2026-12-31",
+   "best": "confirmation 2019-2021: mean of both +0.30 bp a day, t 0.21; S&P +2.72 bp a trade, Dow -1.76 bp"
   }
  }
 }
