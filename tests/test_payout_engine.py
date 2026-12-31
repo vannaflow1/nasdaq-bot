@@ -69,6 +69,14 @@ class Trades(unittest.TestCase):
         self.assertEqual((len(a), a[0][0, 1], a[1][0, 1], a[0][1, 0]), (2, -20, 30, E.NO_TRADE))
 
 
+class NoBestDayRule(unittest.TestCase):
+    def test_one_big_day_after_a_loss_passes_where_the_firm_has_no_best_day_rule(self):
+        T = np.array([[20., -10, -10, 0, 10, 0], [20., 72, 0, 72, 0, 0]])                          # 25 micros: -$500, then +$3,600; balance $3,100 is smaller than the best day
+        i = np.array([[0, 1]])
+        for plan, passes in (("mffu_builder_50k", 1), ("lucid_pro_50k", 1), ("lucid_flex_50k", 0)):
+            P = E.plans()[plan]; self.assertEqual(int(E.play(P, [T], [1000], [T], [1000], i)[0, 8]), passes, plan)
+
+
 class Paper(unittest.TestCase):
     def test_the_rules_of_the_paper_test_are_frozen(self):
         with open(os.path.join(ROOT, "knowledge", "payout", "forward_rules.json"), "rb") as f: self.assertEqual(hashlib.sha256(f.read()).hexdigest(), "f5a16380369ce6adab6f2ee17022b19a0530f1b9ca28150ff7c2a85673a01bfc")

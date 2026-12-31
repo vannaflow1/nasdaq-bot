@@ -1,0 +1,256 @@
+{
+"L2_main": {
+"trades": {
+"ES": 449,
+"YM": 458,
+"RTY": 564
+},
+"days": 725,
+"net_R": -0.008068141539659797,
+"t": -0.17241714556415125,
+"range90": [
+-0.081,
+0.067
+],
+"markets": {
+"ES": -0.024,
+"YM": 0.012,
+"RTY": -0.002
+},
+"markets_t": {
+"ES": -0.33,
+"YM": 0.16,
+"RTY": -0.04
+},
+"years": {
+"2017": -0.039,
+"2018": 0.006,
+"2019": 0.011
+},
+"gross": 0.040577056169859196,
+"double_cost": -0.056713339249178776,
+"later": 0.027136216916502157,
+"at_once": 0.024702264511970103,
+"harsh": -0.07808981499263824,
+"coin_p": 0.029994001199760048,
+"win": 0.380693405846363,
+"avg_win": 1.4738157794495683,
+"avg_loss": -0.9133107229951792,
+"pf": 0.9919603094074747,
+"deepest_fall": 21.773692156722944,
+"without_best5pct": -0.24853560582515333,
+"long": -0.05447056491193253,
+"short": 0.050140501795478715,
+"checks": {
+"net": "False",
+"markets": false,
+"years": true,
+"later": "True",
+"double": "False",
+"harsh": "False",
+"coin": true
+},
+"verdict": "REJECTED",
+"corr_with_original": 0.21,
+"mean_on_original_losing_days": -0.078
+},
+"L2_no_small_gaps": {
+"trades": {
+"ES": 222,
+"YM": 224,
+"RTY": 296
+},
+"days": 428,
+"net_R": 0.0528960564295133,
+"t": 0.8031391540032827,
+"range90": [
+-0.043,
+0.146
+],
+"markets": {
+"ES": 0.072,
+"YM": 0.071,
+"RTY": 0.053
+},
+"markets_t": {
+"ES": 0.61,
+"YM": 0.6,
+"RTY": 0.62
+},
+"years": {
+"2017": 0.029,
+"2018": 0.035,
+"2019": 0.091
+},
+"gross": 0.10142660837437995,
+"double_cost": 0.004365504484646654,
+"later": 0.09405474385619567,
+"at_once": 0.09163587705916824,
+"harsh": -0.017982016111175482,
+"coin_p": 0.01859628074385123,
+"win": 0.38544474393531,
+"avg_win": 1.6315432350796635,
+"avg_loss": -0.9191510103309477,
+"pf": 1.1133017927568933,
+"deepest_fall": 16.490191180033676,
+"without_best5pct": -0.20338569580014343,
+"long": 0.04594494177724301,
+"short": 0.083683977617123,
+"checks": {
+"net": "True",
+"markets": true,
+"years": true,
+"later": "True",
+"double": "True",
+"harsh": "False",
+"coin": true
+},
+"verdict": "INCONCLUSIVE",
+"corr_with_original": 0.27,
+"mean_on_original_losing_days": -0.099
+},
+"L3_main": {
+"trades": {
+"6E": 396,
+"6B": 330,
+"6J": 369,
+"6A": 355
+},
+"days": 480,
+"net_bp_day": -1.6404332198024236,
+"t": -4.809265628726017,
+"range90": [
+-2.254,
+-1.051
+],
+"net_bp_trade": {
+"6E": -1.79,
+"6B": -2.69,
+"6J": -2.23,
+"6A": -2.41
+},
+"gross_bp_trade": {
+"6E": -0.29,
+"6B": -1.19,
+"6J": -0.73,
+"6A": -0.71
+},
+"years": {
+"2017": -1.61,
+"2018": -1.67
+},
+"gross_day": -0.48433946980242326,
+"double_cost": -2.7965269698024233,
+"later": -1.650849979670112,
+"coin_p": 0.9244151169766047,
+"win": 0.2993103448275862,
+"deepest_fall": 795.8944463785558,
+"checks": {
+"t": false,
+"years": false,
+"markets": "False",
+"neighbours": false,
+"double": "False",
+"later": "False"
+},
+"verdict": "REJECTED",
+"corr_with_original": 0.04,
+"mean_on_original_losing_days": -2.103
+},
+"L3_window_0820_1450": {
+"trades": {
+"6E": 376,
+"6B": 343,
+"6J": 374,
+"6A": 379
+},
+"days": 480,
+"net_bp_day": -1.4537802772712383,
+"t": -3.9606245418163595,
+"range90": [
+-1.988,
+-0.919
+],
+"net_bp_trade": {
+"6E": -1.61,
+"6B": -1.36,
+"6J": -2.1,
+"6A": -2.57
+},
+"gross_bp_trade": {
+"6E": -0.11,
+"6B": 0.14,
+"6J": -0.6,
+"6A": -0.87
+},
+"years": {
+"2017": -1.57,
+"2018": -1.34
+},
+"gross_day": -0.27378027727123805,
+"double_cost": -2.6337802772712378,
+"later": -1.4121310277217798,
+"coin_p": 0.7762447510497901,
+"win": 0.30095108695652173,
+"deepest_fall": 728.2753347470114,
+"checks": {
+"t": false,
+"years": false,
+"markets": "False",
+"neighbours": false,
+"double": "False",
+"later": "False"
+},
+"verdict": "REJECTED",
+"corr_with_original": 0.05,
+"mean_on_original_losing_days": -2.33
+},
+"L3_look20": {
+"trades": {
+"6E": 372,
+"6B": 331,
+"6J": 367,
+"6A": 357
+},
+"days": 480,
+"net_bp_day": -1.6956319877896584,
+"t": -5.023124198840417,
+"range90": [
+-2.291,
+-1.106
+],
+"net_bp_trade": {
+"6E": -1.36,
+"6B": -2.78,
+"6J": -2.43,
+"6A": -2.57
+},
+"gross_bp_trade": {
+"6E": 0.14,
+"6B": -1.28,
+"6J": -0.93,
+"6A": -0.87
+},
+"years": {
+"2017": -1.61,
+"2018": -1.77
+},
+"gross_day": -0.539954904456325,
+"double_cost": -2.851309071122991,
+"later": -1.6687380619539474,
+"coin_p": 0.9532093581283744,
+"win": 0.2880168185003504,
+"deepest_fall": 816.1848569385807,
+"checks": {
+"t": false,
+"years": false,
+"markets": "False",
+"neighbours": false,
+"double": "False",
+"later": "False"
+},
+"verdict": "REJECTED",
+"corr_with_original": 0.04,
+"mean_on_original_losing_days": -2.154
+}
+}

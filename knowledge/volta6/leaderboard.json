@@ -270,6 +270,46 @@
   "again_if": "Not before more years of RTY."
  },
  {
+  "id": "F-E1",
+  "agent": "m_freq",
+  "status": "FAILED",
+  "market": "NQ",
+  "hypothesis": "The 8-bar breakout condition only removes usable entries",
+  "variants_run": 1,
+  "why": "exploratory 2017-2019: total_per_dd_not_worse, added_alone_positive, 2_of_3_years",
+  "again_if": ""
+ },
+ {
+  "id": "F-E2",
+  "agent": "m_freq",
+  "status": "FAILED",
+  "market": "NQ",
+  "hypothesis": "Efficiency ratio 0.30 adds usable entries",
+  "variants_run": 2,
+  "why": "exploratory 2017-2019: total_per_dd_not_worse, added_alone_positive, 2_of_3_years",
+  "again_if": ""
+ },
+ {
+  "id": "F-E3",
+  "agent": "m_freq",
+  "status": "FAILED",
+  "market": "NQ",
+  "hypothesis": "Signals between 15:00 and 15:30 are usable",
+  "variants_run": 2,
+  "why": "exploratory 2017-2019: 2_of_3_years",
+  "again_if": ""
+ },
+ {
+  "id": "F-E4",
+  "agent": "m_freq",
+  "status": "FAILED",
+  "market": "NQ",
+  "hypothesis": "A later same-side signal while a trade is open is worth a second position, more than sizing up the first",
+  "variants_run": 2,
+  "why": "exploratory 2017-2019; passes all checks: none",
+  "again_if": ""
+ },
+ {
   "id": "HC-H1",
   "agent": "m_hold",
   "status": "FAILED",
@@ -307,6 +347,46 @@
   "hypothesis": "After a one-minute fall beyond 3.09 standard deviations on both yardsticks (last 60 minutes; same minute of the last 60 days) futures rebound. First minute strongest, 30 minutes tradable. Futures lead the shares, so I expect far less than 31%.",
   "variants_run": 5,
   "why": "The next minute gives back 0.5% (NQ), 0.7% (RTY), -1.2% (CL), 2.9% (GC) of the crash, against 31% in shares. 30 minutes after a tradable entry: +1.2, +0.4, -2.4, -1.0 bp. Strategy NQ +0.003R net, t 0.1.",
+  "again_if": ""
+ },
+ {
+  "id": "P2-L1",
+  "agent": "m_phase2",
+  "status": "FAILED",
+  "market": "NQ",
+  "hypothesis": "A stop wider than 2 x ATR14 gives calmer results per unit of risk",
+  "variants_run": 3,
+  "why": "exploratory 2017-2019: {'stop15': 'REJECTED', 'stop25': 'REJECTED', 'stop30': 'REJECTED'}",
+  "again_if": ""
+ },
+ {
+  "id": "P2-L2",
+  "agent": "m_phase2",
+  "status": "FAILED",
+  "market": "ES YM RTY",
+  "hypothesis": "Opening candle direction earns at least +0.05R net in ES, YM and RTY together",
+  "variants_run": 2,
+  "why": "main: REJECTED; no small gaps: INCONCLUSIVE",
+  "again_if": ""
+ },
+ {
+  "id": "P2-L3",
+  "agent": "m_phase2",
+  "status": "FAILED",
+  "market": "6E 6B 6J 6A",
+  "hypothesis": "The published noise band, unchanged, earns more than its cost in four currencies together",
+  "variants_run": 3,
+  "why": "main: REJECTED",
+  "again_if": ""
+ },
+ {
+  "id": "P2-SIZE",
+  "agent": "m_phase2",
+  "status": "FAILED",
+  "market": "NQ",
+  "hypothesis": "Bets that depend on the account's state bring more net payouts a year than $1,000 on every trade",
+  "variants_run": 1,
+  "why": "judged halves: {'higher +0.25R': True, 'higher +0.075R': False, 'both halves': False, 'bad year': True, 'fee 153': False}",
   "again_if": ""
  },
  {
