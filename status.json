@@ -1,27 +1,27 @@
 {
- "for": "Thu 31 Dec",
+ "for": "Fri 01 Jan",
  "advice": [
-  "WHAT THIS MEANS FOR YOU - risk \u26aa NORMAL",
+  "WHAT THIS MEANS FOR YOU TOMORROW (Fri 01 Jan) - risk \u26aa NORMAL",
   "- Gamma on the low side: slightly bigger moves than usual. Normal plan, no extra size."
  ],
  "gamma": [
   "",
-  "QQQ GEX  2026-12-30   spot 669.75",
-  "  net GEX (normalised) -40.8   rank vs last 252 days: 0.32   quintile 2",
+  "QQQ GEX  2026-12-31   spot 662.21",
+  "  net GEX (normalised) -60.4   rank vs last 252 days: 0.23   quintile 2",
   "  -> low-mid    - next day avg realized vol ~18.6%",
-  "  !! only 50 live days in history - rank still leans on stale 2025 data",
+  "  !! only 51 live days in history - rank still leans on stale 2025 data",
   "  paper record: 2 trades, total $870, avg $435.0, win 100%"
  ],
  "range": [
-  "  Options price a \u00b1242 pt CLOSE-TO-CLOSE move in NQ futures (0.88%).",
-  "  Gamma-adjusted: \u00b1256 pts -> close likely between 27,295 and 27,808 (NQ futures prices)",
+  "  Options price a \u00b1216 pt CLOSE-TO-CLOSE move in NQ futures (0.79%).",
+  "  Gamma-adjusted: \u00b1228 pts -> close likely between 27,012 and 27,469 (NQ futures prices)",
   "  (options price moves about right on days like this; ~56% of such days closed inside). This is where the day ENDS, not how far it",
   "  swings: the high-to-low range is usually ~1.5-2x wider - see /brain for the full-day range."
  ],
  "walls": [
-  "  NQ futures prices: Call wall 27,600 | Put wall 27,150 | Gamma flip 27,504",
-  "  (from QQQ + NDX options; in QQQ terms ~671 / 660 / 669)",
-  "  NQ is ABOVE the flip (dealers dampen moves)",
+  "  NQ futures prices: Call wall 27,600 | Put wall 27,150 | Gamma flip 27,342",
+  "  (from QQQ + NDX options; in QQQ terms ~671 / 660 / 665)",
+  "  NQ is BELOW the flip (dealers amplify moves)",
   "  Tested 2014-25: walls are NOT support/resistance (no better than random levels).",
   "  If the put wall breaks, drops tended to run a bit further. Below the flip = bigger days."
  ],
@@ -35,16 +35,16 @@
   "Brain upgrades: 0 | self-discovered powers: 13",
   "XP only for verified progress: tests passed on unseen data count far more than activity."
  ],
- "updated": "Thu 31 Dec 20:50 Lux",
+ "updated": "Thu 31 Dec 22:59 Lux",
  "events": [
   "NEXT 5 TRADING DAYS:",
   "  no scheduled macro events or megacap earnings"
  ],
  "news": [
-  "NEWS (last 16h, ranked by keywords):",
-  "- Smuggling operation sets fire to data center as part of ploy to move Nvidia AI chips into China \u2014 chips allegedly sold at a 50% markup, fire erases paper trail  [Tom's Hardware]\n    NVDA, AI chips/capex, export/geo",
-  "- Super Micro Lawsuit Claims an Nvidia Inspector Was Paid Off to Pass Data Centers  [Yahoo (megacaps)]\n    NVDA, AI chips/capex",
-  "- After a brutal year-end selloff, Wall Street sees Micron\u2019s stock regaining its mojo in 2027  [MarketWatch]\n    MU, shock"
+  "NEWS (last 24h, ranked by keywords):",
+  "- Smuggling operation sets fire to data center as part of ploy to move Nvidia AI chips into China  [Tom's Hardware]\n    NVDA, AI chips/capex",
+  "- Broadcom (AVGO) Customers Face Up To Two Year Waits For AI Chips  [Yahoo (megacaps)]\n    AVGO, AI chips/capex",
+  "- Tesla\u2019s Robotaxi Fleet Passes 20 Million Autonomous Miles. So When Do the Miles Show Up in Revenue?  [Yahoo (megacaps)]\n    TSLA, earnings"
  ],
  "trump": [
   "TRUMP on Truth Social (market-relevant, last 24h):",
@@ -57,15 +57,15 @@
  ],
  "recap": [
   "THIS WEEK - what the bot said vs what QQQ did next day:",
-  "  Wed 23 Dec: NORMAL, gamma q4, priced \u00b10.54% -> moved +0.30% (inside)",
   "  Thu 24 Dec: LOW, gamma q5, priced \u00b10.49% -> moved -0.16% (inside)",
   "  Mon 28 Dec: NORMAL, gamma q3, priced \u00b10.65% -> moved -0.69% (OUTSIDE)",
   "  Tue 29 Dec: ELEVATED, gamma q3, priced \u00b10.70% -> moved -0.68% (inside)",
+  "  Wed 30 Dec: NORMAL, gamma q2, priced \u00b10.88% -> moved -1.13% (OUTSIDE)",
   "",
-  "LIVE TALLY since start (47 days):",
-  "  low-gamma days avg move 1.56% (n=35) vs high-gamma 0.71% (n=5)",
+  "LIVE TALLY since start (48 days):",
+  "  low-gamma days avg move 1.55% (n=36) vs high-gamma 0.71% (n=5)",
   "  -> as expected (low gamma = bigger moves) - still too few days to judge",
-  "  stayed inside the options-priced move: 57% of days (backtest: ~55-70%)"
+  "  stayed inside the options-priced move: 56% of days (backtest: ~55-70%)"
  ],
  "brain_pred": null,
  "live": [
@@ -77,7 +77,7 @@
   "Far levels today: high 28,398 / low 27,565 (~90% of days stay inside each)"
  ],
  "playbook": [
-  "No FOMC, CPI or jobs report on Thu 31 Dec."
+  "No FOMC, CPI or jobs report on Fri 01 Jan."
  ],
  "learning": [
   "LEARNING: 406 papers read (68 more skipped as not relevant enough), 175 ideas tested on my memory, 2 promising.",
@@ -108,32 +108,32 @@
   "  no scheduled macro events or megacap earnings"
  ],
  "nerd": [
-  "LIVE options read - Thu 31 Dec 22:15 Lux (16:15 NY), quotes ~15 min delayed, QQQ 662.14",
+  "Read from the US close (Thu 31 Dec), made 22:57 Lux. Live refresh every 30 min once the US market opens (15:30 Lux).",
   "",
-  "VOLATILITY: 30-day IV 20.8% -> higher than 69% of days since 2011",
+  "VOLATILITY: 30-day IV 20.9% -> higher than 69% of days since 2011",
   "  options are about average-priced vs history",
-  "  realized vol (20d) 27.6% -> premium -6.8 pts: options price LESS movement than the market is delivering (buyers favored)",
+  "  realized vol (20d) 27.6% -> premium -6.7 pts: options price LESS movement than the market is delivering (buyers favored)",
   "",
   "TERM STRUCTURE - what each expiry prices (QQQ move to expiry):",
-  "  Mon 04 Jan (4d): \u00b11.13% (~309 NQ pts), ATM IV 13.5%",
-  "  Tue 05 Jan (5d): \u00b11.54% (~419 NQ pts), ATM IV 16.4%",
-  "  Wed 06 Jan (6d): \u00b11.83% (~499 NQ pts), ATM IV 17.8%",
-  "  Thu 07 Jan (7d): \u00b12.09% (~569 NQ pts), ATM IV 18.7%",
-  "  Fri 08 Jan (8d): \u00b12.35% (~641 NQ pts), ATM IV 19.7%",
-  "  Mon 11 Jan (11d): \u00b12.59% (~706 NQ pts), ATM IV 18.6%",
-  "  normal upward slope (front 16.4% < month 20.0%): calm near term",
+  "  Mon 04 Jan (4d): \u00b11.12% (~305 NQ pts), ATM IV 13.3%",
+  "  Tue 05 Jan (5d): \u00b11.53% (~416 NQ pts), ATM IV 16.3%",
+  "  Wed 06 Jan (6d): \u00b11.82% (~496 NQ pts), ATM IV 17.8%",
+  "  Thu 07 Jan (7d): \u00b12.08% (~567 NQ pts), ATM IV 18.7%",
+  "  Fri 08 Jan (8d): \u00b12.35% (~642 NQ pts), ATM IV 19.8%",
+  "  Mon 11 Jan (11d): \u00b12.60% (~709 NQ pts), ATM IV 18.7%",
+  "  normal upward slope (front 16.3% < month 20.2%): calm near term",
   "",
-  "SKEW (~30d): 25-delta puts +5.9 vol pts vs calls; wings +0.2 pts vs ATM",
+  "SKEW (~30d): 25-delta puts +6.1 vol pts vs calls; wings +0.3 pts vs ATM",
   "  normal put skew - people always pay a bit extra for crash protection",
   "",
   "DEALER GREEKS (estimate - assumes dealers long calls / short puts):",
-  "  GAMMA: per 1% QQQ move dealers trade $3.2B WITH the move (they amplify it)",
+  "  GAMMA: per 1% QQQ move dealers trade $2.2B WITH the move (they amplify it)",
   "  VANNA: if IV drops 1 pt, dealers BUY ~$1.1B of QQQ -> falling vol supports the market (classic 'vanna rally')",
-  "  CHARM: time decay alone makes dealers BUY ~$26.4B per day overall; this week's expiries alone: BUY $25.8B/day (biggest into expiry)",
+  "  CHARM: time decay alone makes dealers BUY ~$23.8B per day overall; this week's expiries alone: BUY $23.2B/day (biggest into expiry)",
   "",
-  "MAX PAIN 15 Jan monthly: 667 (QQQ now 662.14) - where option buyers lose most. Weak magnet at best, mostly in expiry week.",
+  "MAX PAIN 15 Jan monthly: 667 (QQQ now 662.21) - where option buyers lose most. Weak magnet at best, mostly in expiry week.",
   "BIGGEST OI (next 5 weeks): calls 700, 680, 695 | puts 600, 630, 625",
-  "PUT/CALL volume today 1.11 (normal)",
+  "PUT/CALL volume today 1.10 (normal)",
   "",
   "Status: gamma regime = validated. Everything else = context; tested, did NOT improve forecasts."
  ],
@@ -149,12 +149,12 @@
   "",
   "Memories: 2,996 days",
   "Backtest (2226 unseen days): brain miss 0.53% vs options-only 0.55%, 80% band held 80%",
-  "LIVE (47 days): brain miss 0.85% vs options-only 0.83% | closer on 53% of days | 80% band held 79% - early, needs 60+ days",
-  "LIVE high/low: whole day stayed inside my far levels on 74% of 47 days (backtest ~80%)"
+  "LIVE (48 days): brain miss 0.85% vs options-only 0.83% | closer on 52% of days | 80% band held 79% - early, needs 60+ days",
+  "LIVE high/low: whole day stayed inside my far levels on 75% of 48 days (backtest ~80%)"
  ],
  "brain_journal": [
-  "Wed 30 Dec: I said 1.31% (band 0.84-2.07%), NQ moved nan% high-to-low -> OUTSIDE \u274c, options-only was closer",
-  "   high 0 (my far level 28,414 \u2705), low 0 (my far level 27,547 \u274c)"
+  "Wed 30 Dec: I said 1.31% (band 0.84-2.07%), NQ moved 2.02% high-to-low -> inside \u2705, options-only was closer",
+  "   high 28,196 (my far level 28,414 \u2705), low 27,631 (my far level 27,547 \u2705)"
  ],
  "strategies": [
   "STRATEGY LAB - 192 strategies tested (55 designed by Volta itself), 3 locked exams taken, 1 passed.",
@@ -323,9 +323,9 @@
   "+0.0R so far; 1 paper evals ($146 in fees), 0 passed, $0 paid out."
  ],
  "risk": {
-  "day": "2026-12-31",
+  "day": "2027-01-01",
   "level": "NORMAL",
-  "by": "morning"
+  "by": "evening"
  },
  "range2": [
   "Second opinion on day size for 2026-12-30: high-low range ~1.18% (80% band 0.76% to 1.88%); the brain says ~1.31%.",
