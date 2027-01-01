@@ -302,13 +302,13 @@
   "Scoreboard: 47/86 graded checks right (55%) over 28 days; history says ~54-58%. (Still counted while paused.)"
  ],
  "scoreboard": [
-  "\ud83d\udccb VOLTA WEEKLY SCOREBOARD - week to Thu 31 Dec 2026",
+  "\ud83d\udccb VOLTA WEEKLY SCOREBOARD - week to Fri 01 Jan 2027",
   "Every live claim next to what actually happened. No forecasts, no spin.",
   "1) Hourly bias (PAUSED - still graded silently): 47/86 checks right (55%) over 28 days; no graded checks this week. The backtest said 54-58%.",
   "   Verdict: in line with the backtest so far.",
   "2) Day-size outlook (NY): 38 days graded. Typical miss of the expected high-low range: 37%, real range 0.63x the quoted one (new formula, 2 days). (too few to judge)",
   "   Days called BUSIER/WIDE (16): real range 795 pts on average vs 462 pts on the other 22 days - bigger, as called.",
-  "   Second opinion vs brain on 1 live days: closer on 0, typical log error 0.13 vs 0.12. (too few to judge)",
+  "   Second opinion vs brain on 2 live days: closer on 0, typical log error 0.39 vs 0.32. (too few to judge)",
   "3) London breakout tracker: 28/57 breaks reversed before the NY open (49%); in 12 years of history 52-55% did. Volta makes no London call from this.",
   "4) Forward tests on real futures bars (the only candidates for a prop edge; F10, F12 and F13 share entries = ONE bet):",
   "   F10: 38 trades, average +0.28R per trade so far (mostly luck at this count). Belief about the true edge: +0.031R \u00b1 0.043, P(edge > 0) 77%. Status CONTINUE; 22 more trades before the eval rule can be asked.",
@@ -316,7 +316,7 @@
   "   F13: 69 trades, average +0.13R per trade so far (mostly luck at this count). Belief about the true edge: +0.032R \u00b1 0.032, P(edge > 0) 84%. Status CONTINUE; 60-trade minimum reached.",
   "5) Short-vol paper trade: 3 closed, 100% wins, average +52.2 bp (backtest +8.1 bp, 58% wins). (too few to judge)",
   "6) Strategy search: 755,617 strategies tested in total (leaderboard and luck bar: /search).",
-  "   Machine health: watchdog last ran 0 h ago; 4 open problem(s): Truth Social watcher (trump.yml); futures bar archive files; bias log (silent checks); NY outlook log."
+  "   Machine health: watchdog last ran 1 h ago; 2 open problem(s): futures bar archive files; London outlook was NOT posted this morning."
  ],
  "payout": [
   "PAYOUT STRATEGY (paper, no orders) - TESTING: 2 of 120 sessions",
