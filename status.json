@@ -1,7 +1,7 @@
 {
  "for": "Fri 01 Jan",
  "advice": [
-  "WHAT THIS MEANS FOR YOU - risk \u26aa NORMAL",
+  "WHAT THIS MEANS FOR YOU TOMORROW (Fri 01 Jan) - risk \u26aa NORMAL",
   "- Gamma on the low side: slightly bigger moves than usual. Normal plan, no extra size."
  ],
  "gamma": [
@@ -35,14 +35,17 @@
   "Brain upgrades: 0 | self-discovered powers: 13",
   "XP only for verified progress: tests passed on unseen data count far more than activity."
  ],
- "updated": "Fri 01 Jan 20:40 Lux",
+ "updated": "Fri 01 Jan 22:59 Lux",
  "events": [
   "NEXT 5 TRADING DAYS:",
   "  no scheduled macro events or megacap earnings"
  ],
  "news": [
-  "NEWS (last 16h, ranked by keywords):",
-  "- Snowflake vs. Microsoft: 45% Data Growth vs. a $457B CapEx Hangover\u2014The \u201cSafe\u201d Giant Might Crack First  [Yahoo (megacaps)]\n    MSFT, AI chips/capex"
+  "NEWS (last 24h, ranked by keywords):",
+  "- Open-source driver supports using Nvidia and AMD GPUs with Apple M4  [Tom's Hardware]\n    NVDA, AAPL, AMD, AI chips/capex",
+  "- Startup's free DLSS rival brings AI upscaling and ray reconstruction to Nvidia, AMD, and Intel GPUs  [Tom's Hardware]\n    NVDA, AMD, INTC, AI chips/capex",
+  "- Meta (META) Stock Looks Like A Bargain On Earnings  [Yahoo (megacaps)]\n    META, earnings",
+  "- AMD\u2019s next-gen RDNA 5 GPUs could pack 3X the compute units of the flagship RX 9070 XT \u2014 latest Adrenalin driver reportedly leaves room for up to 192  [Tom's Hardware]\n    AMD, AI chips/capex"
  ],
  "trump": [
   "TRUMP on Truth Social (market-relevant, last 24h):",
@@ -65,7 +68,18 @@
   "  -> as expected (low gamma = bigger moves) - still too few days to judge",
   "  stayed inside the options-priced move: 56% of days (backtest: ~55-70%)"
  ],
- "brain_pred": null,
+ "brain_pred": {
+  "pred": 0.01671,
+  "nq": 27493.25,
+  "day": "Mon 04 Jan",
+  "date": "2027-01-04",
+  "gex_rank": 0.23,
+  "event_prem": 0.61,
+  "high_mid": 27703.46,
+  "high_far": 27988.58,
+  "low_mid": 27301.59,
+  "low_far": 26931.02
+ },
  "live": [
   "LIVE - Wed 30 Dec 17:00 Lux",
   "NQ 27,946 | range so far 305 pts (1.09%), high 28,196 / low 27,891 | data as of 10:50 NY (may lag a few minutes)",
@@ -106,7 +120,7 @@
   "  no scheduled macro events or megacap earnings"
  ],
  "nerd": [
-  "LIVE options read - Fri 01 Jan 22:14 Lux (16:14 NY), quotes ~15 min delayed, QQQ 662.21",
+  "Read from the US close (Thu 31 Dec), made 22:57 Lux. Live refresh every 30 min once the US market opens (15:30 Lux).",
   "",
   "VOLATILITY: 30-day IV 20.9% -> higher than 69% of days since 2011",
   "  options are about average-priced vs history",
@@ -143,17 +157,29 @@
   "Live paper score: 3 trades, 100% wins, avg +52.2 bp of QQQ, total $+1,061 per 1-lot  (backtest: +8.1 bp/trade, 58% wins)"
  ],
  "brain": [
-  "\ud83e\udde0 brain: no forecast today (ValueError: missing readings: l_rng)",
+  "\ud83e\udde0 BRAIN v1.0 - tomorrow (Mon 04 Jan) looks NORMAL",
+  "  NQ high-to-low range: ~1.67% (~455 pts)",
+  "  80% band: 1.07% to 2.64% (291-719 pts)",
+  "  options alone say ~1.57%",
+  "",
+  "HIGH / LOW (from today's NQ close 27,493):",
+  "  likely high ~27,703 | far high 27,989 (90% of days stay below)",
+  "  likely low  ~27,302 | far low  26,931 (90% of days stay above)",
+  "  'likely' = coin flip it gets there. Whole day inside both far levels ~80% of the time.",
+  "",
+  "MEMORY - today looks like 20 similar past days (of 2,996 I remember):",
+  "  their next day averaged a 1.72% range; 10% were big (>2.5%)",
+  "  - 29 Dec 2026: next day range 2.02%, closed -0.76%",
+  "  - 20 Sep 2024: next day range 1.04%, closed +0.38%",
+  "  - 20 Nov 2020: next day range 1.63%, closed +0.13%",
+  "  (range only - I have no edge on direction, so I don't call it)",
   "",
   "Memories: 2,996 days",
   "Backtest (2226 unseen days): brain miss 0.53% vs options-only 0.55%, 80% band held 80%",
   "LIVE (48 days): brain miss 0.85% vs options-only 0.83% | closer on 52% of days | 80% band held 79% - early, needs 60+ days",
   "LIVE high/low: whole day stayed inside my far levels on 75% of 48 days (backtest ~80%)"
  ],
- "brain_journal": [
-  "Wed 30 Dec: I said 1.31% (band 0.84-2.07%), NQ moved 2.02% high-to-low -> inside \u2705, options-only was closer",
-  "   high 28,196 (my far level 28,414 \u2705), low 27,631 (my far level 27,547 \u2705)"
- ],
+ "brain_journal": null,
  "strategies": [
   "STRATEGY LAB - 192 strategies tested (55 designed by Volta itself), 3 locked exams taken, 1 passed.",
   "",
@@ -323,7 +349,7 @@
  "risk": {
   "day": "2027-01-01",
   "level": "NORMAL",
-  "by": "morning"
+  "by": "evening"
  },
  "range2": [
   "Second opinion on day size: none for the next session (the last one was a half day or had wrong prices).",
